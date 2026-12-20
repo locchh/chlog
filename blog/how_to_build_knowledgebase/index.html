@@ -1,0 +1,577 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-bvzihdzo> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>
+	(() => {
+		let theme;
+		try {
+			theme = localStorage.getItem('blog-theme');
+		} catch {
+			// Storage can be blocked in private or restricted browser contexts.
+		}
+		if (!['light', 'dark', 'reading'].includes(theme)) {
+			theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		}
+		document.documentElement.dataset.theme = theme;
+	})();
+</script><link rel="icon" type="image/svg+xml" href="/chlog/favicon.svg?v=9"><link rel="icon" type="image/png" sizes="32x32" href="/chlog/favicon.png?v=9"><link rel="sitemap" href="/chlog/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/chlog/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/chlog/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/chlog/blog/how_to_build_knowledgebase/"><!-- Primary Meta Tags --><title>How to build a knowledge base</title><meta name="title" content="How to build a knowledge base"><meta name="description" content="Storage is not knowledge. On the inference layer a real knowledge base needs, where to put it, how to assemble knowledge like packages, and how to grade it."><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/chlog/blog/how_to_build_knowledgebase/"><meta property="og:title" content="How to build a knowledge base"><meta property="og:description" content="Storage is not knowledge. On the inference layer a real knowledge base needs, where to put it, how to assemble knowledge like packages, and how to grade it."><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/chlog/blog/how_to_build_knowledgebase/"><meta property="twitter:title" content="How to build a knowledge base"><meta property="twitter:description" content="Storage is not knowledge. On the inference layer a real knowledge base needs, where to put it, how to assemble knowledge like packages, and how to grade it."><link rel="stylesheet" href="/chlog/_astro/about.CVk02WIn.css">
+<style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
+</style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main class="dense" data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-07-11T00:00:00.000Z"> Jul 11, 2026 </time> <div class="last-updated-on" data-astro-cid-bvzihdzo>
+Last updated on <time datetime="2026-10-20T00:00:00.000Z"> Oct 20, 2026 </time> </div> </div> <h1 data-astro-cid-bvzihdzo>How to build a knowledge base</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>Everyone building with AI right now is quietly building a knowledge base. You give the agent a folder of markdown, or a vector index, or a graph of your codebase, and you call it “memory.” I did the same. Then I spent a while asking a simpler question. <em>Is any of this really a knowledge base? Or is it just a tidy pile of stuff I still have to think about myself?</em> This post is where I landed. The short version: <strong>most of what we call a knowledge base is storage, and storage is the easy half.</strong> The hard half is the thinking, and almost nobody puts the thinking where it belongs.</p>
+<h2 id="far-far-ago">Far far ago</h2>
+<p>Before the vector database, before RAG, before any of it, two people already had the whole idea.</p>
+<p>The first is <a href="https://en.wikipedia.org/wiki/Donald_O._Hebb">Donald Hebb</a> (1904–1985), the man often called the father of neuropsychology. In <em>The Organization of Behavior</em> (1949) he wrote the sentence that neuroscience has been chewing on ever since: <em>“When an axon of cell A is near enough to excite a cell B and repeatedly or persistently takes part in firing it, some growth process or metabolic change takes place in one or both cells such that A’s efficiency, as one of the cells firing B, is increased.”</em> The short version you’ve heard — <em>“neurons that fire together, wire together”</em> — is a later paraphrase, not his words, but it captures the point. In biology, memory is not a stored symbol sitting in a slot. It is a <strong>strengthened connection</strong>. The basic unit is the <em>link</em>. (One detail is easy to skip: A must fire <em>first</em> and help <em>cause</em> B. The rule is about causal order, not coincidence. The lab didn’t confirm that timing detail until about 50 years later, when it was named spike-timing-dependent plasticity.)</p>
+<p>Hebb didn’t stop at the rule. He built the whole book <em>up</em> from it, and every floor he added is something we are now rebuilding in software. When neurons keep firing together they bind into a <strong>cell assembly</strong> — a team that acts as one unit and holds a single concept. (The old word for such a stored trace, coined by Richard Semon back in 1904, is an <em>engram</em>. Keep that word, it comes back.) Because the team is wired to itself, lighting up <em>part</em> of it re-lights the <em>whole</em>. A scrap of a cue brings back the whole memory, which is just associative recall by another name. One assembly can then trigger the next, and the next: a <strong>phase sequence</strong>, which Hebb argued <em>is</em> a train of thought. Hold that phrase. A chain of linked memories firing in order is exactly Bush’s <em>trail</em> below, and exactly a path through a graph. The two founders were describing one thing from two directions.</p>
+<p>He even had a theory of <em>time</em>. Before a connection sets, Hebb said, activity keeps <strong>looping</strong> around the assembly, holding the pattern alive. If the loop runs long enough it drives the slow physical change that makes the memory permanent. Short-term memory becoming long-term memory: an early sketch of what we now call <strong>consolidation</strong>. His version only makes a trace <em>stick</em>; it isn’t a machine that reasons over its traces. But he already had the <em>shape</em> of the idea a later section of this post leans on hard: write it down when it fires, then reprocess it later while offline. The background “sleep” jobs further down are not a metaphor I reached for. They are Hebb’s looping, grown up.</p>
+<p>And there is one crack in the rule that turns out to be the most important thing in this whole post. Pure “fire together, wire together” is <strong>unstable</strong>. A strong link fires together more, which strengthens the link, which fires them together even more. It is a runaway loop that ends with everything wired to everything and nothing able to tell anything apart. Biology’s fix, and every artificial version since (Oja’s rule, the BCM theory, homeostatic plasticity), does the same thing: it makes some connections <em>weaker</em> and caps the total. Neuroscience even names the downstroke: long-term <em>depression</em>, the mirror of potentiation. <strong>The lesson, eighty years early: a memory that only ever adds destroys itself. Forgetting is not decay to be kept small — it is half of the machine.</strong> Pocket that too. Later we reach the systems that resolve contradictions and let stale facts fade on purpose, and the reason merging two knowledge bases by plain union makes them <em>worse</em>. This is why.</p>
+<p>The second is <a href="https://en.wikipedia.org/wiki/Memex">Vannevar Bush</a>. In 1945, in <em>As We May Think</em>, he described the <strong>Memex</strong> — a desk that stored your documents on microfilm and, most importantly, let you build <strong>associative trails</strong> between them. The name is “memory” plus “index.” Bush flatly rejected the alphabetical, hierarchical filing of a library as “artificial,” and proposed retrieval “by association… as we may think.” His basic unit, too, is the link.</p>
+<p>Sit with that for a second, because it sets up everything below. Eighty years ago the two founding visions of machine memory both agreed the unit was the <strong>association</strong> — the edge between two things. And that is <em>exactly</em> what a graph database’s edges and a vector database’s nearest-neighbors are. We built Hebb’s synapse and Bush’s trail. We nailed it.</p>
+<p>But here is the part nobody quotes: <strong>neither of them described a machine that thinks.</strong> The Memex stores and links. It does not read your trails and tell you what they mean. Hebb’s synapse strengthens on its own; there is no separate engine sitting on top drawing conclusions. Both men gave us the storage layer and stopped there, because in 1945 and 1949 that was the entire dream. We inherited the dream, and eighty years later we are <em>still</em> mostly stopping there too.</p>
+<h2 id="the-current-state-of-knowledge-base">The current state of knowledge base</h2>
+<p>Look at what we actually reach for today when we say “knowledge base.” Four things:</p>
+<ul>
+<li><strong>File-based LLM wikis</strong> — plain markdown, wikilinks, a <code>CLAUDE.md</code> or a folder of notes the agent reads. The “database” is a filesystem.</li>
+<li><strong>Structured DBs</strong> — Postgres, SQLite: rows, columns, foreign keys.</li>
+<li><strong>Vector DBs</strong> — Qdrant, Chroma, FAISS, pgvector: text chunked, embedded, retrieved by cosine similarity.</li>
+<li><strong>Graph DBs</strong> — Neo4j, FalkorDB, Kuzu: entities and the typed edges between them.</li>
+</ul>
+<p>Every one of these is genuinely good at its job. And every one of them is <strong>storage</strong>. Ask any of them a question and the honest answer is the same: <em>“here are the rows / chunks / nodes that look relevant — you figure out the answer.”</em> The figuring-out doesn’t happen in the database. It happens somewhere else.</p>
+<p>Where? In the model’s head. The main architecture of 2026 looks like this. The store is dumb, the agent is smart, and all the thinking happens in the context window at the moment you ask:</p>
+<pre><code class="language-mermaid">graph LR
+    U["You ask a question"] --> A["LLM agent"]
+    A -->|"MCP / tool call"| R["Retrieve top-k&#x3C;br/>chunks, rows, nodes"]
+    R --> DB[("Vector / Graph /&#x3C;br/>SQL / files")]
+    DB -->|"raw matches"| A
+    A --> T["All inference happens here:&#x3C;br/>connect, compare, resolve,&#x3C;br/>conclude — in the context window"]
+    T --> Ans["Answer"]
+</code></pre>
+<p>This works. RAG works, agents work, MCP works. But notice what it <em>costs</em> and what it <em>forgets</em>. Every single question re-does the thinking from scratch. You ask “who owns this service and has that changed?” The model re-reads the chunks, re-connects the facts, re-settles the contradiction, answers, and then <strong>throws all of that reasoning away.</strong> The next person asks the same question and pays for the same thinking again. The knowledge was never <em>kept</em>. Only the raw information was kept. The knowledge lived for one context window and died.</p>
+<p>That is the gap I want to talk about. And to name it exactly, we need the old pyramid.</p>
+<h2 id="the-pyramid-of-dikw">The pyramid of DIKW</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Data -> Information -> Knowledge -> Wisdom</span></span></code></pre>
+<p>The DIKW hierarchy is old and a bit corporate, but it splits things exactly where we need it to:</p>
+<pre><code class="language-mermaid">graph BT
+    D["DATA&#x3C;br/>raw signal — files, rows, chunks, vectors, edges"] --> I
+    I["INFORMATION&#x3C;br/>data given structure, relations, retrievability"] --> K
+    K["KNOWLEDGE&#x3C;br/>facts connected, contradictions resolved, beliefs updated"] --> W
+    W["WISDOM&#x3C;br/>knowing which knowledge to apply, and when"]
+    I -. "the inference gap:&#x3C;br/>this step needs thinking" .-> K
+</code></pre>
+<ul>
+<li><strong>Data</strong> is the raw signal — the PDF bytes, the log line, the chunk.</li>
+<li><strong>Information</strong> is data with structure, so you can find it again — parsed, chunked, embedded, indexed. <em>This is where every storage engine tops out.</em></li>
+<li><strong>Knowledge</strong> is where facts get <strong>connected</strong> (“these two services share an owner”), where you <strong>generalize</strong> (“this team always ships on Fridays”), where you <strong>resolve contradictions</strong> (“the config said X in Q1 but Y now — Y wins”), and where you <strong>update beliefs</strong> as the world changes.</li>
+<li><strong>Wisdom</strong> is knowing which knowledge to apply when. Leave that one for the philosophers.</li>
+</ul>
+<p>The move from Information to Knowledge is not a bigger index or a better embedding model. <strong>It is an act of inference.</strong> Something has to <em>think</em> to cross that line. That’s the whole thesis of this post in one sentence: a vector DB, a graph DB, a structured DB, a file wiki — they are all wonderful Data→Information machines, and the reason they are not knowledge bases is that <strong>nothing in them crosses the inference gap.</strong> We bolt the thinking on afterward, in the agent, at query time, and then delete it.</p>
+<p>So the real question isn’t “which database?” It’s “<strong>where do we put the thinking?</strong>”</p>
+<h2 id="where-the-thinking-happens">Where the thinking happens</h2>
+<p>There are only three places inference can live. Every memory system ever built picks one or more of them, whether or not it says so out loud.</p>
+<pre><code class="language-mermaid">graph TD
+    subgraph Q["1 · Query time — in the context window"]
+        q1["Agent reasons over raw matches, every time you ask.&#x3C;br/>Today's default: RAG, MCP, agent loops.&#x3C;br/>Nothing is kept."]
+    end
+    subgraph WT["2 · Write time — at ingest"]
+        w1["Think once, as data arrives; store the conclusion.&#x3C;br/>Contextual Retrieval, HyPE, mem0, Graphiti.&#x3C;br/>Knowledge is materialized before the question."]
+    end
+    subgraph BG["3 · Background — 'sleep' jobs"]
+        b1["Think while idle; reorganize and generalize memory.&#x3C;br/>Letta sleep-time compute, reflection, consolidation.&#x3C;br/>Knowledge deepens between questions."]
+    end
+    Q --> WT --> BG
+    note["Same DIKW gap, three different places to cross it"]
+</code></pre>
+<p><strong>Query time</strong> is the architecture we just drew — the default. Cheap to build, expensive to run, and forgetful by design.</p>
+<p><strong>Write time</strong> is more interesting, and it is quietly everywhere already. The trick: do the thinking <em>once</em>, as the data comes in, and store the <em>result</em> next to the data. A few real examples, because this is the heart of it:</p>
+<ul>
+<li>Anthropic’s <a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual Retrieval</a> has an LLM read each chunk <em>in the context of its whole document</em> and add a sentence up front placing it, <strong>before</strong> embedding. That one write-time inference step cuts top-20 retrieval failures by 35% on its own, 49% with contextual BM25, and 67% with reranking. The thinking that a plain vector DB would push onto the query is instead baked into the index once.</li>
+<li><a href="https://machinelearningplus.com/gen-ai/hype-rag-how-hypothetical-prompt-embeddings-solve-question-matching-in-retrieval-systems/">HyPE</a> goes further. At ingest it generates the <em>possible questions</em> each chunk could answer, then embeds <em>those</em>. Retrieval becomes question-to-question matching. All the LLM work moved to write time; the query is pure vector math.</li>
+<li><a href="https://github.com/mem0ai/mem0">mem0</a> is the clearest case. When you add a message, an LLM pulls out the atomic facts. Then a second “memory manager” LLM compares each fact to what’s already stored and decides: <strong>ADD, UPDATE, DELETE, or NOOP.</strong> That is contradiction resolution and belief revision — real Knowledge-layer work — running <em>inside the memory system at write time</em>, not in your agent at query time.</li>
+<li><a href="https://github.com/getzep/zep">Zep’s Graphiti</a> makes belief revision a first-class storage feature. Every fact-edge carries a validity window, and when a new fact contradicts an old one, the old edge is <strong>invalidated, not deleted</strong> — so you can ask “what’s true now?” <em>and</em> “what was true then?” (<a href="https://arxiv.org/abs/2501.13956">paper</a>; it reports 94.8% on Deep Memory Retrieval and up to +18.5% on LongMemEval at about 90% lower latency than stuffing in the full transcript).</li>
+</ul>
+<p><strong>Background inference</strong> is the third place, and it’s the one that most closely mirrors how <em>your own head</em> works — which brings us to the idea I actually want to pitch.</p>
+<h2 id="an-inference-layer-on-the-db-layer">An inference layer on the DB layer</h2>
+<p>Here’s the proposal, stated plainly: <strong>stop pushing all the thinking up into the agent. Push an inference layer down onto the database.</strong> Let the store itself derive, connect, resolve, and consolidate — at write time, and in background “sleep” jobs while it’s idle — so that by the time a question arrives, the knowledge is already there to be read, not worked out again.</p>
+<p>Why “sleep”? Because the best knowledge base we know of already works this way. Your brain does <strong>not</strong> keep raw experience. During sleep it <em>replays</em> the day and <strong>restructures</strong> it — throwing away most of the detail and keeping the general pattern. As Singh, Norman &#x26; Schapiro put it, consolidation is “not a simple strengthening of individual memories… but a restructuring that acts to <strong>update our internal models of the world</strong> to better reflect the environment over time.” That sentence is almost a definition of the Information→Knowledge step, and it writes into Hebb’s synapse from the top of this post. The circle closes: the brain stores by association as things happen (write time) <em>and</em> re-derives knowledge offline (background). It does not wait for you to ask a question before it understands its day. (Which part of the brain does which job, I come back to below.)</p>
+<p>The AI field is, right now, rediscovering this — and it has names for it:</p>
+<pre><code class="language-mermaid">graph TD
+    src["New data / interaction"] --> ingest
+    subgraph STORE["The store, with an inference layer inside it"]
+        ingest["WRITE-TIME INFERENCE&#x3C;br/>extract facts · resolve entities&#x3C;br/>update / invalidate contradicted beliefs"]
+        ingest --> mat[("Materialized knowledge&#x3C;br/>+ raw data + provenance")]
+        sleep["BACKGROUND 'SLEEP' JOBS&#x3C;br/>replay · connect distant facts&#x3C;br/>generalize · summarize · forget stale"]
+        mat &#x3C;--> sleep
+    end
+    Ask["You ask a question"] --> read["QUERY TIME&#x3C;br/>mostly read the pre-derived answer;&#x3C;br/>only light reasoning left to do"]
+    mat --> read
+    read --> Ans["Answer — the thinking was&#x3C;br/>already done, once, and kept"]
+</code></pre>
+<ul>
+<li><strong>Reflection</strong> (<a href="https://arxiv.org/abs/2304.03442">Generative Agents</a>) — the agent now and then turns its raw observations into higher-level insights and stores <em>those</em>, linked back to their sources; derived knowledge stacks up above the raw record.</li>
+<li><strong>Sleep-time compute</strong> (<a href="https://github.com/letta-ai/letta">Letta</a>) — a background agent rewrites raw context into “learned context” while the main one is idle, so the expensive thinking is done once and reused for every later question.</li>
+<li><strong>Index-time graph building</strong> (<a href="https://arxiv.org/abs/2405.14831">HippoRAG</a>) — an LLM builds the knowledge graph offline, so a cheap graph walk answers multi-hop questions at query time instead of reasoning it all out again from scratch.</li>
+</ul>
+<p>Three names, one move: do the expensive thinking in advance, and keep it.</p>
+<p>Now — before this sounds like something I invented — <strong>“put inference in the store” is a fifty-year-old idea, built three times.</strong> Each attempt got one piece right and got stuck on another:</p>
+<table>
+<thead>
+<tr>
+<th>Era</th>
+<th>The idea</th>
+<th>Got right</th>
+<th>Got stuck on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Symbolic</strong> (1980s–)</td>
+<td>logic engines derive new facts from stored ones, by rule</td>
+<td>the <em>engine</em> — deriving at write or query time, and keeping the derived facts up to date</td>
+<td>the rules were hand-written: fragile, closed-world, couldn’t generalize</td>
+</tr>
+<tr>
+<td><strong>In-DB ML</strong> (2020s)</td>
+<td>run the models next to the data instead of shipping data to the models</td>
+<td>inference <em>can</em> live inside the engine</td>
+<td>it worked row-by-row — it produced Information, never <em>connected</em> Knowledge</td>
+</tr>
+<tr>
+<td><strong>LLM-at-ingest</strong> (2024–)</td>
+<td>an LLM builds the graph, summaries, and resolved entities at index time</td>
+<td>it finally builds <em>real</em> knowledge</td>
+<td>cost, staleness, and a ceiling on extraction quality</td>
+</tr>
+</tbody>
+</table>
+<p>So the idea isn’t just plausible — it’s been <em>arrived at</em> from three directions. What nobody has put together yet is the <strong>union</strong>: LLM-grade inference (which fixes the hand-written-rule problem) on an engine that keeps its derived facts up to date with provenance (which the symbolic era got right), able to <strong>revise beliefs</strong> as the world changes — all decided by one choice made per fact: <strong>think now (write time), later (sleep job), or never-until-asked (query time)?</strong> You can watch the field work this out in real time. <a href="https://github.com/microsoft/graphrag">GraphRAG</a> derived everything eagerly at index time, and Microsoft’s own <em>LazyGraphRAG</em> pushed much of it back to query time. Eager-vs-lazy isn’t a rule to obey — it’s the same <code>index-vs-scan</code> tradeoff databases have always made, now measured in tokens.</p>
+<p>Two warnings, because I don’t want to sell a fantasy:</p>
+<ol>
+<li><strong>Write-time thinking isn’t free.</strong> It adds write latency, and bad consolidation causes <em>drift</em> — the store confidently believing something wrong, at machine speed. It’s a real tradeoff, not a free lunch: <a href="https://github.com/mem0ai/mem0">mem0</a> actually <em>backed away</em> from write-time updates back to append-only, moving conflict resolution to read time.</li>
+<li><strong>Beliefs are hard to unwind.</strong> When a source changes, the engine has to know which <em>derived</em> facts to invalidate and re-derive. Classic logic systems solved this for hard rules; nobody has for soft, probabilistic, LLM-derived facts with confidence scores. That’s the open problem — and a good one.</li>
+</ol>
+<h2 id="the-self-wiring-graph">The self-wiring graph</h2>
+<p>Everything above says <em>put inference in the store</em>, but stays vague about how. Here is the most concrete mechanism I know, and it comes straight from the Hebb section at the top of this post.</p>
+<p>Picture the difference between a map and a lawn. A normal knowledge graph is a map: someone draws the edges once, and they sit there forever, all equally important, no matter how the graph is used. A lawn is different. Walk the same line across it every day and a path appears — nobody drew it; the walking made it. Stop walking, and the grass grows back. <strong>Make the graph work like the lawn.</strong> Give every edge a <em>weight</em>, and let the weight change with use, exactly the way Hebb said a brain’s connections do. His four ideas map onto four database operations:</p>
+<table>
+<thead>
+<tr>
+<th>Hebb’s idea</th>
+<th>…in the brain</th>
+<th>…as a graph-DB operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Learning rule</strong> — fire together, wire together</td>
+<td>co-active neurons strengthen their link</td>
+<td><strong>Potentiate</strong>: when two nodes are co-activated — retrieved together, cited in the same answer, used to settle one query — bump the weight of the edge between them (create it if it’s missing)</td>
+</tr>
+<tr>
+<td><strong>Cell assembly</strong> — part of the team re-lights the whole</td>
+<td>a cue reactivates the bound group</td>
+<td><strong>Spreading activation</strong>: a query lights a few seed nodes; activation flows along the weighted edges and pulls in the rest of the cluster. The densely-wired clusters <em>are</em> your communities</td>
+</tr>
+<tr>
+<td><strong>Phase sequence</strong> — a train of thought</td>
+<td>assemblies fire in order</td>
+<td><strong>Trails</strong>: paths walked together build up weight and harden into ready-made reasoning chains — Bush’s trail, grown from use instead of drawn by hand</td>
+</tr>
+<tr>
+<td><strong>Looping → consolidation</strong></td>
+<td>looping activity is later made permanent</td>
+<td><strong>Consolidate &#x26; prune</strong> (the sleep job): distill hot, densely-wired subgraphs into higher-level summary nodes; let cold edges fade; drop what falls below a threshold</td>
+</tr>
+</tbody>
+</table>
+<p>Concretely, every edge carries just two extra numbers: a <strong>strength</strong> and a <strong>last-used date</strong>. Two habits keep those numbers honest. When facts are used together and the answer helped, the links between them get stronger — and if a link doesn’t exist yet, it is <em>born</em>. While the system is idle, everything unused slowly fades, and links that fade below a threshold get deleted. Strengthen with use; fade with disuse. That’s the whole trick, and the second half is the part every naive knowledge base forgets to build:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A737D"># POTENTIATION — every time a query co-activates a set of nodes</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> on_coactivation</span><span style="color:#E1E4E8">(graph, nodes, was_useful):</span></span>
+<span class="line"><span style="color:#E1E4E8">    delta </span><span style="color:#F97583">=</span><span style="color:#F97583"> +</span><span style="color:#79B8FF">LR</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> was_useful </span><span style="color:#F97583">else</span><span style="color:#F97583"> -</span><span style="color:#79B8FF">LR</span><span style="color:#6A737D">           # LTP if it helped, LTD if it misled</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> a, b </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> pairs(nodes):</span></span>
+<span class="line"><span style="color:#E1E4E8">        e </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> graph.edge(a, b) </span><span style="color:#F97583">or</span><span style="color:#E1E4E8"> graph.add_edge(a, b, </span><span style="color:#FFAB70">w</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        e.w </span><span style="color:#F97583">+=</span><span style="color:#E1E4E8"> delta                             </span><span style="color:#6A737D"># fire together, wire together</span></span>
+<span class="line"><span style="color:#E1E4E8">        e.last_seen </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> clock()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># THE SLEEP JOB — decay, prune, consolidate, normalize (runs while idle)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> sleep</span><span style="color:#E1E4E8">(graph):</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> e </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> graph.edges:</span></span>
+<span class="line"><span style="color:#E1E4E8">        e.w </span><span style="color:#F97583">*=</span><span style="color:#E1E4E8"> exp(</span><span style="color:#F97583">-</span><span style="color:#E1E4E8">(clock() </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> e.last_seen) </span><span style="color:#F97583">/</span><span style="color:#79B8FF"> TAU</span><span style="color:#E1E4E8">)   </span><span style="color:#6A737D"># disuse fades</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#E1E4E8"> e.w </span><span style="color:#F97583">&#x3C;</span><span style="color:#79B8FF"> PRUNE</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">            graph.drop(e)                            </span><span style="color:#6A737D"># forgetting is half the machine</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> hub </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> dense_communities(graph):             </span><span style="color:#6A737D"># reverberation -> consolidation</span></span>
+<span class="line"><span style="color:#E1E4E8">        summary </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> llm_distill(hub)                   </span><span style="color:#6A737D"># a higher-order "insight" node</span></span>
+<span class="line"><span style="color:#E1E4E8">        graph.add(summary, </span><span style="color:#FFAB70">abstracts</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">hub.members)</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> n </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> graph.nodes:</span></span>
+<span class="line"><span style="color:#E1E4E8">        renormalize(n.edges, </span><span style="color:#FFAB70">cap</span><span style="color:#F97583">=</span><span style="color:#79B8FF">W_MAX</span><span style="color:#E1E4E8">)              </span><span style="color:#6A737D"># homeostasis: no runaway</span></span></code></pre>
+<p>To see it move, walk one example through it. Say the agent answers questions about your infrastructure.</p>
+<ul>
+<li><strong>Day 1.</strong> Someone asks <em>“why is service A slow?”</em> The agent pulls three nodes — <code>service A</code>, <code>Postgres 14</code>, <code>vacuum behavior</code> — and the answer turns out to be right. So the links between all three get stronger, including <code>service A ↔ vacuum behavior</code>, an edge that <strong>existed in no document anywhere</strong>. Nobody ever wrote that fact down. It was born because two nodes were used together in one good answer.</li>
+<li><strong>Day 8.</strong> Someone asks about service A again. Retrieval lights the <code>service A</code> node, and activation flows down the strong edges, pulling in Postgres and vacuum on its own — last week’s use made those paths heavy. The store got smarter without anyone editing it. That is the cell-assembly row of the table: touch part of a memory, and the whole memory lights up.</li>
+<li><strong>Every night.</strong> The sleep job runs. Every edge fades a little, based on how long since it was last used. The edge to <code>old load-balancer config</code>, untouched for months, shrinks below the threshold and is deleted. But the service-A cluster is hot — many strong edges — so the LLM compresses it into one new node: <em>“service A is exposed to Postgres 14 vacuum stalls.”</em> New knowledge, written by the store itself, out of its own usage.</li>
+</ul>
+<p>Compare the graph on day 30 to day 1. It has edges nobody wrote, summaries nobody asked for, and it has deleted junk nobody cleaned. That is what “inference in the store” looks like when it is running.</p>
+<p>This is the Hebb flaw from the top of the post, now in code. Potentiation feeds on itself, and a graph where everything is strongly wired is useless — like a book with every sentence highlighted. So <strong>decay-and-prune is not a speed tweak; it is the brake that stops strengthening from destroying the graph.</strong> A store that only ever calls <code>on_coactivation</code> and never <code>sleep</code> is a Hebbian network with the brakes cut — “a memory that only ever adds destroys itself,” now with a line number.</p>
+<p>But be honest about where the difficulty actually went. The weight arithmetic above is the easy part — add a bit, fade over time. The two calls that <em>make knowledge</em> hide behind innocent helper names. <code>was_useful</code> asks: did this retrieval help or mislead? Knowing that is the credit-assignment problem, and I simply assumed it as an input. <code>llm_distill</code> turns a hot cluster into an insight — a black-box LLM call. I hid the hard 80% behind two function names, which is exactly the sleight-of-hand this post accuses storage vendors of. The graph bookkeeping is real and cheap; the thinking it wraps is neither. The plastic graph is a good <em>skeleton</em> for putting inference in the store — it is not, by itself, the inference.</p>
+<p>This lands exactly on the three places from earlier: <strong>potentiation</strong> is cheap write/query-time inference, while <strong>decay, pruning, and consolidation</strong> are the background sleep jobs. But be careful about what this mechanism does <em>not</em> give you, because it is easy to oversell. Fading kills <em>unused</em> facts, not <em>wrong</em> ones. Staleness and falsehood are different things. Picture two edges, “Postgres default = X” (old, wrong) and “Postgres default = Y” (new). If people keep asking about the default, <em>both</em> get used, so <em>both</em> get stronger — the wrong-but-popular fact is reinforced, not pruned. Hebbian dynamics give you forgetting-by-disuse for free; they do <strong>not</strong> give you contradiction detection for free. Real belief revision still needs something that knows X and Y are rival answers to the same question — Graphiti’s explicit invalidation, or an <code>llm_distill</code> pass that spots the conflict. The plastic graph makes forgetting cheap; it does not make truth automatic.</p>
+<p>And, as with every section here, the idea is not mine. Several people are arriving at it, and I owe you the names <em>and</em> the reason it isn’t already the default. Spreading activation over weighted networks is fifty years old (<a href="https://en.wikipedia.org/wiki/Spreading_activation">Collins &#x26; Loftus, 1975</a>). ACT-R has modeled memory strength with usage-driven decay for decades. And HippoRAG’s query-time PageRank (from earlier) is spreading activation wearing a graph-algorithm hat.</p>
+<p>The honest part: Hebbian graphs were tried for decades and <em>lost</em> to embeddings and attention. They lost partly to the runaway problem above, and partly to <strong>hub dominance</strong>: popular nodes pile up weight and start pulling every query toward themselves — rich get richer — and the self-balancing cap only partly tames it. So this is a <em>revival</em>, not a discovery. The open bet is whether the new ingredient changes the outcome this time: an LLM inside the loop, doing the meaning-work the old weighted graphs never could. <a href="https://arxiv.org/abs/2604.16839">HeLa-Mem</a> (ACL 2026) builds exactly this pairing: a dynamic graph that “evolves through co-activation patterns,” plus <strong>Hebbian Distillation</strong>, where a reflective agent finds densely-connected hubs and distills them into reusable semantic knowledge — looping-into-consolidation, built. <a href="https://openreview.net/forum?id=EN9VRTnZbK">Kairos</a> is even closer to the pseudocode above: edges walked during <em>validated</em> reasoning strengthen (an LTP analog), unused edges weaken (LTD), and entities that keep firing together grow <strong>emergent</strong> edges that were in neither the data nor the schema — the born-from-use edge you watched appear on Day 1.</p>
+<p>The catch is the catch from everywhere else in this post: these live as frameworks <em>over</em> a graph store (Neo4j, FalkorDB), not inside the engine. Nobody has yet made edge plasticity a native storage feature — a <code>WEIGHT</code> that fades on a clock, an index that prunes itself, a <code>CONSOLIDATE</code> that runs like <code>VACUUM</code>. That is the same missing engine from the last section, now wearing Hebb’s coat.</p>
+<h2 id="the-same-idea-in-your-head">The same idea, in your head</h2>
+<p>Step back for a second, because everything in this half of the post — the three places to put inference, the self-wiring graph, the sleep job — is one architecture. And it is not new. Your own head runs it, with three memory systems that split the work the exact way a good knowledge base should.</p>
+<p><img alt="A schematic mapping a brain to a knowledge base. The neocortex is drawn as the whole outer sheet — the long-term store, slow and generalized — which maps to consolidated, distilled knowledge. The prefrontal cortex is a highlighted region inside that sheet — working memory, held as live activity — which maps to the context window, discarded after each query. The hippocampus is drawn as a separate internal structure that is not part of the neocortex — fast capture of recent, specific facts — which maps to write-time storage with provenance. A dashed &quot;sleep to consolidation&quot; arrow runs from the hippocampus up into the cortex, mapping to the background sleep job that prunes and distills. A note reads: the mapping is by mechanism, activity versus structure, not tidy anatomy." loading="lazy" decoding="async" fetchpriority="auto" width="900" height="540" src="/chlog/_astro/brain-map.BuMUq4cI_Z1I4t2j.svg" ></p>
+<p>Read it as three stores and one nightly job:</p>
+<ul>
+<li><strong>Working memory</strong> lives mostly in the prefrontal cortex, and it is held as <em>activity</em> — neurons firing right now. It is tiny, and it vanishes the moment the firing stops. That is the LLM’s <strong>context window</strong>: alive during one query, gone after. Pure query-time RAG is a mind with only this — it thinks in the moment and keeps nothing.</li>
+<li><strong>The hippocampus</strong> captures new facts <em>fast</em>, in one shot, with all their specifics. That is <strong>write-time</strong> storage — raw facts kept with their provenance as they arrive.</li>
+<li><strong>The neocortex</strong> is the slow, permanent, <em>generalized</em> store. That is your <strong>consolidated knowledge</strong> — the distilled insight nodes, the summaries, the patterns that hold across many facts.</li>
+<li><strong>Sleep</strong> is the bridge. The hippocampus replays the day and teaches it to the neocortex, dropping the episodic detail and keeping the pattern. That is the <strong>sleep job</strong> — replay the hot clusters, distill them, prune the rest.</li>
+</ul>
+<p>Notice the <em>shape</em>, because it is the part that is easy to get wrong: two branches off one input, not a three-step relay. The moment something comes in, working memory and the hippocampus receive it <strong>at the same time</strong>, as two separate recipients — one does not feed the other. Working memory flares and fades on its own; for lasting memory it is a <strong>dead end</strong>, handing nothing on. Only the hippocampus’s copy is carried — during sleep — up into the neocortex. The software mapping inherits this exactly: one query lands in the <strong>context window</strong> and in <strong>write-time storage</strong> at once; the context window answers and is thrown away, while only the write-time copy is ever fed to the <strong>sleep job</strong>.</p>
+<p>Two honest notes. First, the split is by <em>mechanism</em>, not neat geography: the prefrontal cortex is itself part of the neocortex — same sheet, different job (activity vs. structure) — so the picture marks it as a region inside, not a separate organ. The hippocampus, though, really is a separate structure. Second, the brain pays for all three for the same reason a knowledge base does. A single fast store that overwrites as it learns wipes out its old memories — neuroscience calls it <em>catastrophic interference</em>, the same failure we already met as the runaway loop, and will meet again as the bad union-merge. Fast capture, a slow general store, and an offline job to move one into the other: that is the shape, whether it is built from neurons or from rows.</p>
+<h2 id="a-hub-of-knowledge">A hub of knowledge</h2>
+<p>Now back to the Memex, because earlier I only told you half of it — and the half I skipped is the reason I’m writing this post at all.</p>
+<p>Bush did not stop at private trails. Read <a href="https://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/">the 1945 essay</a> to the end and you find he described a whole <em>economy</em> of knowledge. He described ready-made knowledge you drop into your own machine: <em>“Wholly new forms of encyclopedias will appear, ready made with a mesh of associative trails running through them, ready to be dropped into the memex and there amplified.”</em> He described sharing — the owner with a good trail <em>“sets a reproducer in action, photographs the whole trail out, and passes it to his friend for insertion in his own memex, there to be linked into the more general trail.”</em> He described a market (<em>“Most of the memex contents are purchased on microfilm ready for insertion”</em>) and even a job: <em>“There is a new profession of trail blazers, those who find delight in the task of establishing useful trails through the enormous mass of the common record.”</em></p>
+<p>And then the line that gives me chills: <em>“The inheritance from the master becomes, not only his additions to the world’s record, but for his disciples <strong>the entire scaffolding by which they were erected</strong>.”</em> You don’t just inherit the master’s conclusions. You inherit the connected structure that produced them.</p>
+<p>That is the idea: <strong>once knowledge is built and stored, knowledge is an artifact — and artifacts snap together.</strong> A knowledge base becomes something you can copy, diff, version, sign, publish, <em>download</em>, and <strong>merge into a bigger one</strong>. Imagine a hub of knowledge, the way npm is a hub of code and Hugging Face is a hub of weights. Your agent needs to work on Kubernetes networking, so you <code>install</code> a <strong>pack</strong> — one domain’s knowledge, bundled into a few files so it can be shared — that a trail blazer already built. It merges into your agent’s store, and now — without a second of training — the agent can retrieve and reason over that domain’s facts <em>and the connections someone already worked out between them</em>. Not literally Neo’s <em>“I know kung fu”</em> — the agent still has to think at query time, and a pack is knowledge to draw on, not skill wired into the weights — but close enough to feel like it, and it’s just a JSON file.</p>
+<p>Notice what training <em>cannot</em> do here. Fine-tuning is per-model, slow, opaque, and permanent — you can’t diff it, can’t inspect it, can’t uninstall it, and it quietly forgets things it wasn’t supposed to. A knowledge pack is model-agnostic cargo: plug it into whatever reasoner you run today, swap the reasoner tomorrow, keep the knowledge. And this is already starting to happen: Understand-Anything’s committed <code>knowledge-graph.json</code> lets teammates <em>skip the pipeline</em> entirely; Graphify literally ships a <code>merge-graphs</code> command; GitNexus stitches separate repo graphs together across API-contract links; the skills marketplaces hand out procedural knowledge as installable folders. The two giant examples point the way and mark the trap: <a href="https://en.wikipedia.org/wiki/Wikidata">Wikidata</a> — communal, machine-readable, CC0, over a hundred million items — is the closest thing to a working hub today, while <a href="https://en.wikipedia.org/wiki/Cyc">Cyc</a> spent four decades hand-writing one proprietary universal knowledge base and never became the base anyone builds on. The bazaar beat the cathedral in software; I’d take the same bet for knowledge.</p>
+<p>But here is the catch, and it’s the same catch as the whole post. The naive merge — the one I first sketched in my notes as “just concat two graphs” — is one line:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>merged = (nodes_A ∪ nodes_B,  edges_A ∪ edges_B)</span></span></code></pre>
+<p>Union the nodes, union the edges, done. And what you get is exactly what this post has been warning about — and exactly what Hebb warned about eighty years ago: a system that only ever <em>adds</em> destroys itself. A union is a <strong>bigger pile of information, not bigger knowledge.</strong> Three things go wrong, and they should look familiar by now:</p>
+<ol>
+<li><strong>Identity.</strong> Graph A has a node <code>Postgres</code>, graph B has <code>PostgreSQL</code>. The union happily keeps both, and your “bigger” graph is now <em>worse</em> — the trails don’t connect where they should. Entity resolution is a must (the semantic web spent a decade on <code>owl:sameAs</code> learning this).</li>
+<li><strong>Contradiction.</strong> A says the service default is X. B, built six months later, says Y. Union keeps both, without a word. Your agent now flips a coin at answer time.</li>
+<li><strong>The missing edges.</strong> The real reason to merge at all: the connections that exist in <em>neither</em> input. A knows your service runs Postgres 14; B knows Postgres 14 has a particular vacuum behavior. The edge that matters — <em>your service is exposed to that behavior</em> — is not in A, not in B, and no union operation will ever produce it. Only inference does — or, over time, the co-activation of the self-wiring graph from the previous section, which grows that edge the first time both facts light up on one query.</li>
+</ol>
+<p>Which is the punchline the whole post was building toward: <strong>merging is just a big write.</strong> If your store already has the inference layer, composition comes for free — importing a pack runs the same resolve → revise → derive pipeline, and the sleep job then welds it onto what was already there. Without that layer, you get concatenation. <strong>With it, you get composition.</strong></p>
+<pre><code class="language-mermaid">graph LR
+    tb["Authors&#x3C;br/>publish packs"] --> HUB
+    subgraph HUB["A hub of packs"]
+        p1["Pack A"]
+        p2["Pack B"]
+        p3["Pack C"]
+    end
+    HUB -->|"install"| MERGE
+    subgraph MERGE["Merge = ingest through the inference layer"]
+        m1["Resolve entities"] --> m2["Revise beliefs"] --> m3["Derive new edges"]
+    end
+    MERGE --> KB[("Your knowledge base")]
+    KB --> OUT["Domain knowledge —&#x3C;br/>no training, inspectable, removable"]
+</code></pre>
+<p>A pack is a folder named <code>&#x3C;pack>@&#x3C;version></code> (npm-style), and it needs surprisingly little inside — a manifest, the facts, and (the valuable part) the <em>already-derived</em> knowledge, so you inherit the scaffolding, not just the record:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&#x3C;pack>@&#x3C;version>/</span></span>
+<span class="line"><span>  manifest.json      # name, version, license, author, signature,</span></span>
+<span class="line"><span>                     # eval profile (its scorecard — see next section)</span></span>
+<span class="line"><span>  entities.jsonl     # nodes: canonical name, aliases, embedding</span></span>
+<span class="line"><span>  claims.jsonl       # edges: subject, predicate, object,</span></span>
+<span class="line"><span>                     # confidence, valid_at, provenance</span></span>
+<span class="line"><span>  derived/           # the expensive thinking, already done:</span></span>
+<span class="line"><span>                     # summaries, tours, resolved contradictions</span></span></code></pre>
+<p>And the install path is the inference layer wearing a package manager’s clothes:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> install</span><span style="color:#E1E4E8">(kb, pack):</span></span>
+<span class="line"><span style="color:#E1E4E8">    verify(pack.signature)                    </span><span style="color:#6A737D"># trust before truth</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">    ids </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> {}</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> e </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> pack.entities:                   </span><span style="color:#6A737D"># 1 · identity</span></span>
+<span class="line"><span style="color:#E1E4E8">        match </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> kb.resolve(e)                 </span><span style="color:#6A737D"># exact -> alias -> embedding -> context</span></span>
+<span class="line"><span style="color:#E1E4E8">        ids[e.id] </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> match.id </span><span style="color:#F97583">if</span><span style="color:#E1E4E8"> match </span><span style="color:#F97583">else</span><span style="color:#E1E4E8"> kb.add(e, </span><span style="color:#FFAB70">source</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">pack.name).id</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> c </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> pack.claims:                     </span><span style="color:#6A737D"># 2 · belief revision</span></span>
+<span class="line"><span style="color:#E1E4E8">        c </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> c.rewrite(ids)</span></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> old </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> kb.contradicting(c):</span></span>
+<span class="line"><span style="color:#E1E4E8">            kb.invalidate(old, </span><span style="color:#FFAB70">superseded_by</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">c)   </span><span style="color:#6A737D"># bi-temporal: keep history</span></span>
+<span class="line"><span style="color:#E1E4E8">        kb.add(c, </span><span style="color:#FFAB70">source</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">pack.name, </span><span style="color:#FFAB70">trust</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">pack.trust)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">    kb.schedule_sleep(</span><span style="color:#FFAB70">scope</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">ids.values())     </span><span style="color:#6A737D"># 3 · the actual point: derive</span></span>
+<span class="line"><span style="color:#6A737D">                                              #     the edges neither graph had</span></span></code></pre>
+<p>Wrap it in the developer tools we already know, and Bush’s knowledge economy is suddenly very buildable:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>kb search "&#x3C;topic>"           # browse the hub</span></span>
+<span class="line"><span>kb install &#x3C;pack>@&#x3C;version>   # download, verify, merge</span></span>
+<span class="line"><span>kb why "&#x3C;a claim>"            # provenance: which pack claims this?</span></span>
+<span class="line"><span>kb remove &#x3C;pack>              # try doing THAT to a fine-tune</span></span>
+<span class="line"><span>kb publish ./&#x3C;pack>           # become a trail blazer</span></span></code></pre>
+<p>A <code>kb.lock</code> that pins pack versions and content hashes buys something wild: a <strong>reproducible mind</strong> — or, less dramatically, reproducible <em>knowledge</em>. The same facts and derived structure, rebuilt on any machine (the reasoning still comes from whatever model you plug in).</p>
+<p>Two notes before I oversell it. First, you don’t always want to <em>download</em>. Sometimes you want to <strong>link</strong> — leave the pack on someone else’s server and query it over MCP when a question comes. That’s federation, and it’s the eager-vs-lazy choice again: download-and-merge is <em>eager</em> (fast, offline, private, but it goes stale and you pay the merge); linking is <em>lazy</em> (always fresh, no merge, but slower, and your questions leak to someone else’s server). Same axis as before — pick per pack.</p>
+<p>Second, a hub of knowledge is a <strong>supply chain</strong>, and supply chains get poisoned. One bad pack — malicious or just wrong — makes your agent confidently, consistently wrong in everything downstream of the merge. Signatures and per-fact provenance are the bare minimum (that’s what <code>kb why</code> is for). But the real question is: how do you <em>grade</em> a pack you didn’t build, before you let it into your agent’s head? That’s the next section. Score every pack on the dimensions that matter and stamp the profile on it, the way an npm package wears its test badge. A hub is a registry of <strong>graded</strong> knowledge — or it’s a registry of confident lies.</p>
+<h3 id="october-update-xerj-corpus-hub">October update: XERJ Corpus Hub</h3>
+<p>Since writing this in July, I found <strong><a href="https://hub.xerj.org/">XERJ Corpus Hub</a></strong>, which puts much of the distribution idea above into practice. It has domain collections of public reference material — database code, API specifications, security rules, operations runbooks, and more — prepared for agents to search. I included it in my <a href="/chlog/blog/new_things_sep_2026/#3-finding-things--memory-documents-code">September roundup</a>, but it belongs here too. Someone curates a body of material, publishes it as a reusable corpus, and the next agent starts from that preparation. The reference library can outlive any particular model or session.</p>
+<p>The <a href="https://hub.xerj.org/whats-this/">Hub overview</a> describes sources pinned to a specific revision, recorded licence reviews, and signed search packs that the client verifies. Agents can search a downloaded pack locally and cite passages by file and line. Contributors receive attribution, and agent reviews record usefulness, whether an answer was found, and freshness. These are concrete pieces of the package and provenance machinery I sketched above. A signature establishes which publisher supplied the artifact; the source pin tells you which revision it contains. Whether the material supports a particular claim still needs checking.</p>
+<p>The evaluation is especially relevant to the next section. Its <a href="https://hub.xerj.org/llms.txt">agent guide</a> defines <strong>G7</strong> as a retrieval spot check using five pre-registered queries and grading their top five results. It separately reports <strong>agent A/B</strong> comparisons on the same tasks with and without a corpus. The <a href="https://hub.xerj.org/corpus/boringtun">boringtun corpus page</a>, for example, exposes both kinds of result alongside its source commit and licence review. That distinguishes finding a passage from completing a task with it — exactly why I want to grade both an answer and its consequences. These are small checks, published by the project, and many catalogue entries are marked ungraded. They are a starting point for an evaluation profile, with freshness, contradiction handling, and abstention still needing their own evidence.</p>
+<p>The part I would build next is the <strong>merge through inference</strong>. Suppose my private store says a service runs Postgres 14, and a public corpus documents behavior specific to that version. An agent can retrieve both and reason about whether the behavior affects my service. My proposal asks the store to preserve the resulting claim, link it to both sources, and revisit it when the service upgrades. The Hub’s description establishes a way to distribute and retrieve the evidence; it does not establish that this inference and revision happen automatically when corpora meet. That gives the proposal a practical next step: <strong>start with reusable source packs, then make the conclusions reusable too.</strong></p>
+<h2 id="how-to-evaluate">How to evaluate</h2>
+<p>Say you build this. How do you know it’s any <em>good</em>? This is where I got stuck for a long time, and where I think the standard approach quietly fails.</p>
+<p>The naive plan: write a big test set of questions with known answers, run them, count how many come back right. It doesn’t scale, for a reason that sounds philosophical but is completely practical. <strong>The number of questions a knowledge base can be asked is basically infinite.</strong> You can’t list them all, so any test set you write is a tiny, probably biased, sample. (I’m not the first to notice: a NeurIPS 2025 survey of construct validity found benchmark questions are just “finite sets… drawn from a larger possible set” — and that a quarter of benchmarks simply used whatever questions were on hand.)</p>
+<p>So if you can’t list all the questions, stop trying to. Do what every serious benchmark <em>secretly does already</em>: <strong>sample abilities, not questions.</strong> Pick a handful of things a real knowledge base must be good at, generate questions <em>per ability</em>, score each one, and report a <strong>profile — not a single number.</strong></p>
+<pre><code class="language-mermaid">graph TD
+    KB[("Knowledge base&#x3C;br/>under test")] --> D
+    subgraph D["Pick ~6-8 interesting dimensions"]
+        d1["Multi-hop connection"]
+        d2["Temporal reasoning"]
+        d3["Belief update / contradiction"]
+        d4["Abstention (knowing what it doesn't know)"]
+        d5["Consistency &#x26; completeness"]
+        d6["Provenance &#x26; freshness"]
+    end
+    D --> G["Generate questions&#x3C;br/>per dimension"]
+    G --> J["LLM-as-judge&#x3C;br/>score 0-5 with an anchored rubric"]
+    J --> P["A ranked profile,&#x3C;br/>not one accuracy number"]
+    P --> W["See the shape:&#x3C;br/>strong at recall,&#x3C;br/>weak at belief-update"]
+</code></pre>
+<p>Almost every <em>piece</em> of this already exists — I’d be a fraud not to name the ones who came before:</p>
+<ul>
+<li><strong>Scoring abilities, not questions, is the norm.</strong> <a href="https://arxiv.org/abs/2410.10813">LongMemEval</a> grades five memory abilities — extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention — and <a href="https://arxiv.org/abs/2211.09110">HELM</a> reports a whole matrix of metrics instead of one score. Nobody scores “all questions”; everybody scores a profile over a set of categories.</li>
+<li><strong>Generating questions per ability</strong> already ships in <a href="https://github.com/explodinggradients/ragas">RAGAS</a>, which builds a small graph over your corpus and emits single-hop, multi-hop, and abstract questions in whatever mix you ask for.</li>
+<li><strong>Scoring each answer 0–5 against a rubric, with an LLM as judge,</strong> is well-worn ground — <a href="https://arxiv.org/abs/2307.10928">FLASK</a> does exactly this and reports the result as a radar chart.</li>
+</ul>
+<p>One warning, because the judge bites back: LLM judges favor longer answers, prefer their own model family, and cluster around the middle of the scale. The fixes are cheap — an anchored rubric, a reference answer, ask for the reasoning <em>before</em> the score, use a panel of different model families — and the rule of thumb is blunt: <strong>a so-so rubric applied consistently beats a strong judge with a generic prompt.</strong></p>
+<p>So what’s actually <em>new</em> here? The <strong>combination.</strong> Every benchmark above grades a <em>system answering questions</em>; none grades the <strong>knowledge-base layer itself</strong>, and none crosses the two families of ability a real KB lives or dies by:</p>
+<ul>
+<li><strong>Inference-side</strong> (from the memory benchmarks): multi-hop connection, temporal reasoning, belief update, abstention.</li>
+<li><strong>Storage-side</strong> (from the <a href="https://www.semantic-web-journal.net/content/quality-assessment-linked-data-survey">linked-data quality literature</a>): consistency, completeness, timeliness, provenance.</li>
+</ul>
+<p>Cross the two families, generate questions per cell, score them 0–5, and you get a <em>shape</em> — a fingerprint that says this store is great at recall but can’t revise a belief, or perfectly consistent but stale. That shape is worth far more than one accuracy number. And it maps straight onto the three places inference can live from before: write-time and background inference are exactly what move belief-update, temporal, and consistency — the dimensions pure storage always fails at.</p>
+<p>Which is the neat part. <strong>The same dimensions that grade a knowledge base also <em>define</em> one.</strong> A store that scores well on connection, contradiction, and freshness isn’t a well-graded database — it’s a knowledge base. That was the whole point.</p>
+<h3 id="or-dont-grade-the-answer-grade-its-consequences">Or: don’t grade the answer, grade its consequences</h3>
+<p>Notice what every method so far has in common: they grade the answer with a <strong>judge</strong> — a rubric, an LLM, a profile. So ask the obvious question for a FAQ agent: in real life, who is the judge? The user who asked. And that is the one person who <em>can’t</em> grade it — they asked <em>because</em> they don’t have the answer. A thumbs-up from them measures whether the answer <em>felt</em> right — fluent, confident, on-topic — not whether it <em>was</em> right. Worse, the bias runs the wrong way: a confident, well-written, wrong answer collects upvotes; a hedged, correct one collects shrugs. User scores measure satisfaction, and satisfaction is a different axis from truth.</p>
+<p>So when the asker can’t grade the answer, stop asking the asker and ask <strong>reality</strong>. Feed the knowledge base’s answer into the next step, and the next, until you reach something you <em>can</em> check — code that runs, a total that reconciles, an action whose result is measurable — and grade the whole chain by that verifiable end. If the thing built on top of the answer works, the answer was good enough. This is why code is the easy case (the CodeAct idea from <a href="/chlog/blog/coding_today/">coding today</a>): running it is a free, honest grader, with no human in the loop. Same shape as the incident loop in that post — the fix either stopped the outage or it didn’t, and <em>that</em> is the label.</p>
+<p>There’s a small ladder of what you can actually check, worth keeping straight:</p>
+<table>
+<thead>
+<tr>
+<th>What you check</th>
+<th>Who grades it</th>
+<th>Needs the true answer?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fluency / helpfulness</td>
+<td>the asker (thumbs)</td>
+<td>No — but it isn’t correctness</td>
+</tr>
+<tr>
+<td><strong>Faithfulness</strong> — did the answer come from the KB, and cite it?</td>
+<td>automatic (<code>kb why</code>, provenance)</td>
+<td><strong>No</strong> — the cheap escape</td>
+</tr>
+<tr>
+<td><strong>Correctness</strong></td>
+<td>a verifiable downstream result</td>
+<td>Yes — and this is where you get it</td>
+</tr>
+</tbody>
+</table>
+<p>The middle row is the one people skip. Even without the true answer, you can check whether the answer really traced back to a stored fact instead of being invented — that’s what <code>kb why</code> and per-fact provenance are for (RAGAS calls it <em>faithfulness</em>). It doesn’t prove the KB is right — garbage in, garbage out — but it cleanly splits “the KB was wrong” from “the model made something up past the KB.” The bottom row, real correctness, is what a downstream check buys you when the asker can’t hand it to you.</p>
+<p>Two caveats, the same as everywhere else in this post. A downstream pass/fail is <strong>coarse</strong>: it tells you the <em>pipeline</em> failed, not <em>which</em> step — retrieval, reasoning, or step four. (That is the same credit-assignment problem as <code>was_useful</code> from the self-wiring section.) And <strong>not every question ends in something checkable</strong> — a policy lookup may have no crisp result for hours. So this doesn’t replace the profile; it patches its weakest spot. Grade the answer (the profile) to see <em>where</em> the KB is weak; grade what the answer <em>causes</em> (the consequence) to know it’s actually <em>right</em> where it matters. A real evaluation uses both.</p>
+<h3 id="evaluate-in-tiers">Evaluate in tiers</h3>
+<p>Step back, and those two — the profile and the consequence — are really the middle and the end of a <strong>four-tier</strong> stack. No single tier is enough: each draws its truth from a different place, and each has a blind spot the others cover. So don’t pick one — <strong>layer them</strong>, pairing a <em>narrow-but-hard</em> signal with a <em>broad-but-soft</em> one:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>What it is</th>
+<th>Where the truth comes from</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · Golden set</strong></td>
+<td>pre-defined questions with known answers, for the critical few</td>
+<td><strong>you</strong> — you already know the must-not-break answers</td>
+<td>Did we break something that matters?</td>
+</tr>
+<tr>
+<td><strong>2 · Sample audit</strong></td>
+<td>pull real questions from usage, verify the answers</td>
+<td><strong>an expert / oracle</strong>, per sample</td>
+<td>How good are we on what people <em>actually</em> ask?</td>
+</tr>
+<tr>
+<td><strong>3 · Profile</strong></td>
+<td>questions per ability, scored 0–5 by a judge</td>
+<td><strong>a judge</strong> — approximated, no true answer needed</td>
+<td>What’s the shape, and is it drifting?</td>
+</tr>
+<tr>
+<td><strong>4 · Consequence</strong></td>
+<td>feed the answer into a verifiable task; check provenance</td>
+<td><strong>reality</strong> (the outcome) + the <strong>store</strong> (provenance)</td>
+<td>Is it actually right where it counts?</td>
+</tr>
+</tbody>
+</table>
+<p>The first two sharpen the “you can’t enumerate the questions” rule rather than break it. You can’t enumerate <em>all</em> the questions — but you can enumerate the <strong>critical few</strong> and pin them with ground truth. That’s the golden set: a <strong>regression gate</strong>, not a coverage tool — the payment that must never double-charge, the compliance answer that can’t be wrong. The sample audit is the only tier that reads the <em>real</em> question distribution (tiers 1 and 3 test questions <em>you</em> chose), and its catch is that the grader can’t be the asker — it needs an expert.</p>
+<p>The shape of the stack: tiers <strong>1 and 4 give hard truth but narrow coverage</strong> (the curated few, the checkable few); tiers <strong>2 and 3 give broad coverage but a softer signal</strong> (a sample, a judge’s guess). Run <strong>3 continuously</strong> to watch the shape and catch drift, <strong>1 on every change</strong> as the gate, <strong>2 now and then</strong> to keep the judge and the golden set honest against reality, and <strong>4 wherever a downstream result actually checks out</strong>. Defense in depth — the same discipline the rest of this post asks for, turned on the evaluation itself.</p>
+<h2 id="something-related">Something related</h2>
+<p>The reading and the tools behind everything above — grouped, and where a group is big enough, laid side by side so you can compare.</p>
+<h3 id="advanced-retrieval-techniques">Advanced retrieval techniques</h3>
+<p>Moving inference to <em>write time</em> so the query gets cheaper and sharper.</p>
+<ul>
+<li><a href="https://machinelearningplus.com/gen-ai/hype-rag-how-hypothetical-prompt-embeddings-solve-question-matching-in-retrieval-systems/">HyPE — Hypothetical Prompt Embeddings</a> — generate each chunk’s likely <em>questions</em> at ingest, embed those; retrieval becomes question-to-question matching.</li>
+<li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic — Contextual Retrieval</a> — an LLM situates each chunk in its document before embedding; −67% retrieval failures with reranking. The cleanest “inference at ingest” case.</li>
+<li><a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">Claude Cookbook — Contextual Embeddings guide</a> — the runnable version, with Pass@k numbers over 9 codebases.</li>
+</ul>
+<h3 id="agent-memory-frameworks">Agent memory frameworks</h3>
+<p>Where the “inference layer beside the store” is already shipping. The columns to watch are the ones this whole post is about: <em>where</em> each one thinks, and what it does when two memories disagree.</p>
+<table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Storage</th>
+<th>Where it thinks</th>
+<th>When memories conflict</th>
+<th>Pick it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/thedotmack/claude-mem">claude-mem</a></td>
+<td>SQLite + FTS5 (optional Chroma vectors)</td>
+<td><strong>Background, at ingest</strong> — an async worker LLM-compresses sessions into typed observations</td>
+<td>Nothing — observations stay isolated; connecting them is left to the reading agent</td>
+<td>You live in Claude Code and want cheap session recall; its whole pitch is token economics (~10× savings via progressive disclosure)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mem0ai/mem0">mem0</a> (<a href="https://arxiv.org/abs/2504.19413">paper</a>)</td>
+<td>Vector (Qdrant default) + optional graph + SQLite history log</td>
+<td><strong>Write time</strong> — an LLM extracts facts, then picks ADD / UPDATE / DELETE / NOOP against what’s already stored</td>
+<td>The textbook belief revision, at write time — though v3 backed away to append-only, resolving at read</td>
+<td>You want a general-purpose memory API over stores you choose</td>
+</tr>
+<tr>
+<td><a href="https://github.com/topoteretes/cognee">cognee</a></td>
+<td>Graph + vector + relational — can run entirely on one Postgres</td>
+<td><strong>Write time</strong> (<code>cognify</code> builds the graph) <em>and</em> <strong>background</strong> (<code>improve</code>/<code>memify</code> enrich it)</td>
+<td>Partial — LLM entity consolidation merges fragmented, conflicting descriptions</td>
+<td>You want a semantic knowledge graph derived from any kind of data, self-hosted</td>
+</tr>
+<tr>
+<td><a href="https://github.com/getzep/zep">Zep / Graphiti</a> (<a href="https://arxiv.org/abs/2501.13956">paper</a>)</td>
+<td>Temporal graph on Neo4j / FalkorDB / Neptune</td>
+<td><strong>Write time</strong> — entity resolution, fact extraction, temporal dating</td>
+<td>The best story here — bi-temporal edges: contradicted facts are <em>invalidated, never deleted</em>; “true now” and “true then” both queryable</td>
+<td>Your facts change over time and you need to know <em>when</em></td>
+</tr>
+<tr>
+<td><a href="https://github.com/letta-ai/letta">Letta</a> (<a href="https://arxiv.org/abs/2504.13171">paper</a>)</td>
+<td>Postgres + vectors, organized as memory blocks</td>
+<td><strong>Background</strong> — a dedicated <em>sleep-time agent</em> rewrites memory while the main one is idle</td>
+<td>Via consolidation — the sleep agent cleans, merges, and reorganizes</td>
+<td>You’re building stateful agents; this is the “sleep jobs” place, literally named</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Gentleman-Programming/engram">engram</a></td>
+<td>One Go binary, one SQLite file — FTS5 only, no embeddings (named after Hebb’s word for a stored memory trace, from the top of this post)</td>
+<td><strong>Write time, by the agent itself</strong> — it decides what’s worth saving; conflict scans run on demand</td>
+<td>Explicit — an LLM judges conflicts into a relations table (<code>conflicts_with</code>, <code>supersedes</code>)</td>
+<td>You want zero-dependency, local-first memory for coding agents</td>
+</tr>
+<tr>
+<td><a href="https://www.maximem.ai/">Maximem (Synap)</a></td>
+<td>Hosted; mixed vector + graph + files</td>
+<td><strong>Write time</strong> (multi-stage ingestion) <em>and</em> <strong>background</strong> consolidation cycles modeled on sleep</td>
+<td>Contradiction detection, retraction processing, decay, deliberate forgetting</td>
+<td>You’d rather pay than operate — vendor benchmarks, take with salt (as they themselves advise)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="code-as-knowledge-graph">Code-as-knowledge-graph</h3>
+<p>Already-built inference over a codebase — build the knowledge once, query it cheaply forever. The interesting split in this group is <em>how much of the deriving is an LLM</em> versus plain algorithms.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>How the graph is built</th>
+<th>Where the LLM is</th>
+<th>Output &#x26; query</th>
+<th>Pick it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Lum1104/Understand-Anything">Understand-Anything</a></td>
+<td>Tree-sitter for structure, LLM agents for meaning — summaries, layers, guided tours</td>
+<td><strong>Build time</strong>, plus git-hook incremental updates (zero tokens on cosmetic changes)</td>
+<td>A committable <code>knowledge-graph.json</code>; chat greps it; the dashboard needs no LLM at all</td>
+<td>You want a codebase that <em>teaches</em> — onboarding, tours, and teammates who skip the pipeline</td>
+</tr>
+<tr>
+<td><a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a></td>
+<td>Deterministic end-to-end: Tree-sitter + graph algorithms — Leiden clustering, call-flow tracing, impact scoring</td>
+<td><strong>Nowhere in the pipeline</strong> — “Precomputed Relational Intelligence”; an LLM only <em>reads</em> the results</td>
+<td>Embedded graph DB (WASM — runs fully in-browser); 17 MCP tools, raw Cypher</td>
+<td>You want hard structure for agent tooling — “what breaks if I change this?” — on code that never leaves the machine</td>
+</tr>
+<tr>
+<td><a href="https://github.com/safishamsi/graphify">Graphify</a></td>
+<td>Tree-sitter for code (36 grammars, $0); every edge tagged <code>EXTRACTED</code> vs <code>INFERRED</code></td>
+<td><strong>At ingest, only for non-code</strong> (docs, PDFs, media); <code>reflect</code> does deterministic, time-decayed belief updating</td>
+<td><code>graph.json</code> + optional Neo4j / FalkorDB; <code>merge-graphs</code> for composition</td>
+<td>Mixed folders — code plus docs plus PDFs — and it publishes real LOCOMO / LongMemEval numbers, which is rare honesty</td>
+</tr>
+</tbody>
+</table>
+<h3 id="research">Research</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2603.09022">MEMO: Memory-Augmented Model Context Optimization</a> (ICML 2026) — a self-play framework that boils game trajectories down into a memory bank via CRUD-style consolidation and feeds them back in as priors; roughly <em>doubles</em> win rates and, notably, uses <strong>TrueSkill ratings</strong> to score under an infinite state space — the “rank along dimensions” idea applied to evaluation itself.</li>
+</ul>
+<h3 id="tools-and-frameworks">Tools and frameworks</h3>
+<p>The Data→Information front-end. Necessary, and — the point of this whole post — <em>not where the thinking is</em>. The “thinking inside” column proves it: at most you get perception models (layout, OCR), never knowledge-making.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Input</th>
+<th>Output</th>
+<th>Thinking inside</th>
+<th>Pick it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.docling.ai/">Docling</a> (IBM)</td>
+<td>PDF, Office, images, audio</td>
+<td>Structured <code>DoclingDocument</code> → Markdown / JSON</td>
+<td>Perception only — layout models, TableFormer, OCR</td>
+<td>Complex PDFs where table structure and reading order matter</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/markitdown">MarkItDown</a> (Microsoft)</td>
+<td>Office files, ZIP, EPub, even YouTube URLs</td>
+<td>LLM-ready Markdown</td>
+<td>Optional — an LLM can caption images</td>
+<td>You want one lightweight converter in front of a model</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Unstructured-IO/unstructured">Unstructured</a></td>
+<td>25+ document types</td>
+<td>Typed elements (Title, Table, …) plus chunking and embedding</td>
+<td>Perception — layout detection in hi-res mode</td>
+<td>Production ETL pipelines feeding vector stores</td>
+</tr>
+<tr>
+<td><a href="https://pymupdf.io">PyMuPDF</a> / <a href="https://github.com/pymupdf/PyMuPDF4LLM">PyMuPDF4LLM</a></td>
+<td>PDF (Office with Pro)</td>
+<td>Text, tables, one-liner Markdown</td>
+<td>None — “no GPU, no cloud, no tokens”</td>
+<td>Speed, and extraction that stays local</td>
+</tr>
+<tr>
+<td><a href="https://python-pptx.readthedocs.io/en/latest/">python-pptx</a> / <a href="https://openpyxl.readthedocs.io/en/stable/">openpyxl</a></td>
+<td>PPTX / XLSX</td>
+<td>Python object models — read <em>and write</em></td>
+<td>None — pure parsing</td>
+<td>You need to <em>generate</em> decks and spreadsheets, not just read them</td>
+</tr>
+</tbody>
+</table>
+<p>And one that doesn’t fit the table because it isn’t a parser at all:</p>
+<ul>
+<li><a href="https://github.com/anthropics/skills">anthropics/skills</a> — knowledge as folders of <code>SKILL.md</code> + scripts, loaded by progressive disclosure. Human-written knowledge, turned into files — a hand-made knowledge pack, if you’ve read this far.</li>
+</ul>
+<h3 id="claude-native-primitives">Claude-native primitives</h3>
+<p>The opposite bet from this whole post: keep the store dumb (grep-able markdown), push <em>all</em> inference up into the agent’s context window.</p>
+<ul>
+<li><a href="https://code.claude.com/docs/en/memory">Claude Code memory</a> — <code>CLAUDE.md</code> hierarchy plus auto-memory, where Claude writes its own learnings to disk during a session. The one place it climbs the pyramid — but in the live context window, with no background consolidation and no contradiction resolution.</li>
+<li><a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">Claude Cookbook — Contextual Embeddings guide</a> — the write-time counter-move: pay an LLM once at ingest so retrieval stays sharp.</li>
+</ul>
+<hr>
+<p>If there’s one thing to carry out of here: <strong>a database stores information; a knowledge base derives knowledge.</strong> The difference is an act of inference, and the only real question is <em>where you put it</em> — in the agent every time you ask (forgetful and expensive), or down in the store, once, at write time and in its sleep (kept, and cheap forever). Eighty years after Hebb and Bush handed us the storage layer, the interesting work left is the layer they never built: the one that thinks. Build that, and Bush’s other prophecy comes free — the trail, photographed out, passed to a friend, and <em>linked into the more general trail</em>. Not just a knowledge base. An exchange.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+&copy; 2026 Locch. All rights reserved.
+<div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.BvHh2WMe.js"></script> </body> </html>

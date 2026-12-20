@@ -1,0 +1,961 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-bvzihdzo> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>
+	(() => {
+		let theme;
+		try {
+			theme = localStorage.getItem('blog-theme');
+		} catch {
+			// Storage can be blocked in private or restricted browser contexts.
+		}
+		if (!['light', 'dark', 'reading'].includes(theme)) {
+			theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		}
+		document.documentElement.dataset.theme = theme;
+	})();
+</script><link rel="icon" type="image/svg+xml" href="/chlog/favicon.svg?v=9"><link rel="icon" type="image/png" sizes="32x32" href="/chlog/favicon.png?v=9"><link rel="sitemap" href="/chlog/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/chlog/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/chlog/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/chlog/blog/coding_today/"><!-- Primary Meta Tags --><title>Coding Today</title><meta name="title" content="Coding Today"><meta name="description" content="Some thoughts on coding today (Apr 2026)"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/chlog/blog/coding_today/"><meta property="og:title" content="Coding Today"><meta property="og:description" content="Some thoughts on coding today (Apr 2026)"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/chlog/blog/coding_today/"><meta property="twitter:title" content="Coding Today"><meta property="twitter:description" content="Some thoughts on coding today (Apr 2026)"><link rel="stylesheet" href="/chlog/_astro/about.CVk02WIn.css">
+<style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
+</style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-04-19T00:00:00.000Z"> Apr 19, 2026 </time>  </div> <h1 data-astro-cid-bvzihdzo>Coding Today</h1> <hr data-astro-cid-bvzihdzo> </div>  <h2 id="1-some-helpful-commands">1. Some helpful commands</h2>
+<h3 id="git-commands-and-workflows">Git commands and workflows</h3>
+<p>Here are some useful git commands for daily development:</p>
+<ul>
+<li>
+<p><code>git log</code>: Review commit history</p>
+<ul>
+<li><code>git log</code> - show commit history of current branch</li>
+<li><code>git log --oneline</code> - compact view</li>
+<li><code>git log main..feature</code> - commits in feature but not in main</li>
+<li><code>git log --graph --all</code> - visual branch graph</li>
+</ul>
+</li>
+<li>
+<p><code>git add</code>: Stage changes for commit</p>
+</li>
+<li>
+<p><code>git commit</code>: Record staged changes</p>
+</li>
+<li>
+<p><code>git diff</code>: Show differences between working directory, index, and commits</p>
+<ul>
+<li><code>git diff</code> - see unstaged changes (working vs staging) in the same current working branch</li>
+<li><code>git diff --staged</code> - see staged changes (staging vs last commit) in the same current working branch</li>
+<li><code>git diff origin/main</code> - compare your working tree against <code>origin/main</code> (the last-fetched snapshot of the remote <code>main</code>)</li>
+<li><code>git diff main feature</code> - compare two branches in local</li>
+<li><code>git diff file.txt</code> - see changes of a specific file</li>
+</ul>
+</li>
+</ul>
+<p>The three “undo” commands — <code>git clean</code>, <code>git restore</code>, and <code>git reset</code> — confuse people because they sound interchangeable but operate at different points in the git pipeline. The clean way to remember them is to walk a change backwards, from a brand-new file all the way to a commit:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>untracked  →  working dir  →  staging area  →  commit history</span></span>
+<span class="line"><span>(new file)     (edited)        (git add'd)      (git commit'd)</span></span>
+<span class="line"><span>    │              │                │                 │</span></span>
+<span class="line"><span>git clean      git restore   git restore      git reset</span></span>
+<span class="line"><span>                            --staged / reset</span></span></code></pre>
+<ul>
+<li>
+<p><code>git clean</code>: Remove untracked files from the working tree (files git has <em>never</em> tracked — <code>restore</code>/<code>reset</code> can’t touch these)</p>
+<ul>
+<li><code>git clean -nfd</code> - <strong>dry run</strong>: preview which untracked files and directories <em>would</em> be removed, without deleting anything (always run this first)</li>
+<li><code>git clean -fd</code> - actually remove untracked files and directories</li>
+<li><code>git clean -fdx</code> - also remove ignored files (those in <code>.gitignore</code>) — use with caution</li>
+</ul>
+</li>
+<li>
+<p><code>git restore</code>: Discard changes in the working tree (the modern, safer replacement for <code>git checkout -- file</code>)</p>
+<ul>
+<li><code>git restore file.txt</code> - discard unstaged changes to a file</li>
+<li><code>git restore .</code> - discard all unstaged changes in the working tree</li>
+<li><code>git restore --staged file.txt</code> - unstage a file but keep its changes</li>
+<li><code>git restore --source=HEAD~1 file.txt</code> - restore a file from an older commit</li>
+</ul>
+</li>
+<li>
+<p><code>git reset</code>: Reset the current HEAD to a specified state</p>
+<ul>
+<li><code>git reset file.txt</code> - unstage a file</li>
+<li><code>git reset --soft HEAD~1</code> - undo last commit but keep changes staged</li>
+<li><code>git reset --hard HEAD~1</code> - undo last commit and discard changes</li>
+<li><code>git reset --hard origin/main</code> - reset local branch to match remote</li>
+</ul>
+</li>
+</ul>
+<p>The one-liner that keeps them straight — it’s really about <em>what git knows about the file</em>:</p>
+<blockquote>
+<ul>
+<li><strong><code>git clean</code></strong> → delete untracked (brand-new) files</li>
+<li><strong><code>git restore</code></strong> → discard unstaged edits (or unstage with <code>--staged</code>)</li>
+<li><strong><code>git reset</code></strong> → undo commits, or unstage files</li>
+</ul>
+</blockquote>
+<p>So it’s not “reset = after commit, restore = unstaged, clean = both before commit.” The distinction is the file’s state: untracked files (<code>clean</code>), tracked-file contents (<code>restore</code>), and staging plus committed history (<code>reset</code>).</p>
+<ul>
+<li>
+<p><code>git fetch</code>: Download objects and refs from another repository</p>
+</li>
+<li>
+<p><code>git rebase</code>: Reapply commits on top of another base tip</p>
+<ul>
+<li><code>git rebase main</code> - rebase current branch onto main</li>
+<li><code>git rebase -i HEAD~3</code> - interactive rebase for last 3 commits</li>
+<li><code>git rebase --continue</code> - continue after resolving conflicts</li>
+<li><code>git rebase --abort</code> - abort rebase and return to original state</li>
+</ul>
+</li>
+</ul>
+<h3 id="my-feature-branch-workflow">My feature-branch workflow</h3>
+<p>Beyond the individual commands, here is the day-to-day workflow I follow for a feature task. The idea is simple: branch off the base, loop on small commits, and <strong>sync with the base before I open the merge request</strong> so I never push a stale branch. Two habits make it reliable — sync from the base <em>throughout</em> the work (not just at the end, so conflicts stay small), and put a <strong>test gate</strong> between “resolved” and “push”.</p>
+<pre><code class="language-mermaid">graph TD
+    Start([Start on base branch A]) --> Branch["Create feature branch&#x3C;br/>git checkout -b A1"]
+    Branch --> Code[Write code]
+    Code --> Commit["Stage + commit&#x3C;br/>git add . &#x26;&#x26; git commit"]
+    Commit --> More{"More work to do?"}
+    More -->|keep coding| Code
+    More -->|sync with base| Sync["Pull in the latest base&#x3C;br/>git fetch origin&#x3C;br/>git rebase origin/A"]
+    Sync --> Code
+    More -->|feature done| Refresh["Refresh the base&#x3C;br/>git fetch origin"]
+    Refresh --> Behind{"New commits on A?&#x3C;br/>(git log A1..origin/A)"}
+    Behind -->|yes| Integrate["Catch up onto base&#x3C;br/>git rebase origin/A"]
+    Behind -->|no| Test["Run tests + lint"]
+    Integrate --> Conflict{"Conflict?"}
+    Conflict -->|yes| Resolve["Resolve, then&#x3C;br/>git add . &#x26;&#x26; git rebase --continue"]
+    Conflict -->|no| Test
+    Resolve --> Test
+    Test --> Green{"All green?"}
+    Green -->|no, fix it| Code
+    Green -->|yes| Push["Push the branch&#x3C;br/>git push -u origin A1"]
+    Push --> MR(["Open merge request"])
+</code></pre>
+<p>The same flow, as the literal commands I actually type:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D"># start a feature off the latest base</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> fetch</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> checkout</span><span style="color:#79B8FF"> -b</span><span style="color:#9ECBFF"> feature/TICKET-123-short-desc</span><span style="color:#9ECBFF"> origin/main</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># work in a loop</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> add</span><span style="color:#9ECBFF"> .</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> commit</span><span style="color:#79B8FF"> -m</span><span style="color:#9ECBFF"> "meaningful message"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># catch up before the PR</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> fetch</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> rebase</span><span style="color:#9ECBFF"> origin/main</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># (optional) tidy history before review</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> rebase</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> origin/main</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># publish and open the PR</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> push</span><span style="color:#79B8FF"> -u</span><span style="color:#9ECBFF"> origin</span><span style="color:#9ECBFF"> feature/TICKET-123-short-desc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># after it is merged on GitHub, delete the local branch</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> branch</span><span style="color:#79B8FF"> -d</span><span style="color:#9ECBFF"> feature/TICKET-123-short-desc</span></span></code></pre>
+<p>A few things I never do: force-push to <code>main</code>, commit directly to <code>main</code>, run <code>git merge main</code> locally just to catch up (rebase instead — see below), or leave stale branches lying around for weeks.</p>
+<h3 id="git-merge-vs-git-rebase--a-practical-lesson">Git merge vs git rebase — a practical lesson</h3>
+<p>The two commands that confuse people the most are <code>merge</code> and <code>rebase</code>. Both integrate changes between branches — but in opposite directions, for opposite purposes.</p>
+<blockquote>
+<p><strong>merge</strong> = integrate <em>your work</em> <strong>into</strong> the product (feature → main)</p>
+<p><strong>rebase</strong> = integrate <em>the product’s updates</em> <strong>into</strong> your work (main → feature)</p>
+</blockquote>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>rebase: main → your feature   (you catch up)</span></span>
+<span class="line"><span>merge:  your feature → main   (you ship)</span></span></code></pre>
+<h4 id="there-are-three-layers-not-two">There are three layers, not two</h4>
+<p>Most confusion comes from thinking there are two things (local and GitHub) when there are really three:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Layer</th>
+<th>Where it lives</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Remote branch</td>
+<td>GitHub’s servers</td>
+<td>the source of truth — the real <code>main</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Remote-tracking branch</td>
+<td>your machine (read-only)</td>
+<td><code>origin/main</code> — a cached copy, refreshed by <code>git fetch</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Local branch</td>
+<td>your machine</td>
+<td><code>feature/...</code> — where you actually work</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>origin/main</code> is a local cache, not GitHub itself.</strong> It lives on your machine in <code>.git/refs/remotes/origin/main</code> — a read-only snapshot of what GitHub looked like the last time you ran <code>git fetch</code>.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GitHub (real): main → A-B-C-D</span></span>
+<span class="line"><span>        ↑</span></span>
+<span class="line"><span>git fetch (refresh the cache)</span></span>
+<span class="line"><span>        ↓</span></span>
+<span class="line"><span>Your machine: origin/main → A-B-C-D (cache, read-only)</span></span></code></pre>
+<p>Think of it like a news app: GitHub is the news server, <code>origin/main</code> is the articles cached on your phone, and <code>git fetch</code> is hitting refresh.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it updates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git fetch</code></td>
+<td>only <code>origin/*</code> (remote-tracking branches) — never your files</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td><code>fetch</code> <strong>+</strong> auto-merge into your current local branch</td>
+</tr>
+</tbody>
+</table>
+<p><code>git fetch</code> is the safe one — it never touches your local branches or working tree. And here’s a senior-dev habit worth knowing: your local <code>main</code> goes stale the moment a teammate pushes, and you rarely actually need it — <code>origin/main</code> is always fresh after a fetch. Some people delete local <code>main</code> entirely and build from <code>origin/main</code> directly:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> branch</span><span style="color:#79B8FF"> -d</span><span style="color:#9ECBFF"> main</span><span style="color:#6A737D">                  # you never edit main locally anyway</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> fetch</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> checkout</span><span style="color:#79B8FF"> --detach</span><span style="color:#9ECBFF"> origin/main</span><span style="color:#6A737D">   # detached HEAD, no stale branch</span></span>
+<span class="line"><span style="color:#6A737D"># build, test, run</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> checkout</span><span style="color:#9ECBFF"> feature/your-branch</span><span style="color:#6A737D">    # back to work</span></span></code></pre>
+<h4 id="merge--how-you-ship">Merge — how you ship</h4>
+<p><code>merge</code> combines two histories by creating a new merge commit. In a real workflow you rarely run it by hand — it happens when you click <strong>“Merge pull request”</strong> on GitHub/GitLab.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>main: A - B - C ----------\</span></span>
+<span class="line"><span>                           \</span></span>
+<span class="line"><span>feature:      D  -  E  -  [M]   &#x3C;- merge commit</span></span></code></pre>
+<p><code>[M]</code> has two parents, so the full history is preserved — you can always see where the branch came from. The UI is just running this for you:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> checkout</span><span style="color:#9ECBFF"> main</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> merge</span><span style="color:#9ECBFF"> feature/your-branch</span></span></code></pre>
+<p><strong>Don’t run <code>git merge main</code> locally to catch up.</strong> It litters your feature branch with a noisy “merged main into feature” commit that reviewers have to wade through. Use <code>rebase</code> for catching up.</p>
+<h4 id="rebase--how-you-catch-up">Rebase — how you catch up</h4>
+<p><code>rebase</code> takes your commits and <strong>replants them on top of the latest base</strong>. No merge commit; history stays linear.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Before:                        After git rebase origin/main:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>main:    A - B - C             main:    A - B - C</span></span>
+<span class="line"><span>              \                                  \</span></span>
+<span class="line"><span>feature:       D - E           feature:           D' - E'</span></span>
+<span class="line"><span>              (based on B)                       (replayed on C)</span></span></code></pre>
+<p><code>D'</code> and <code>E'</code> are <em>new</em> commits — rebase rewrites each one with a new parent and a new hash. Same changes, new objects. That is exactly why the rules are:</p>
+<ul>
+<li>Only rebase <strong>your own</strong> local/feature branches — never a shared one.</li>
+<li>Rewriting a branch others have already pulled breaks their history.</li>
+<li>It is local-only until you <code>git push</code>.</li>
+</ul>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> fetch</span><span style="color:#6A737D">                # refresh origin/main</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> rebase</span><span style="color:#9ECBFF"> origin/main</span><span style="color:#6A737D">   # replay your commits on top</span></span></code></pre>
+<h4 id="interactive-rebase--cleaning-up-history-before-a-pr">Interactive rebase — cleaning up history before a PR</h4>
+<p><code>git rebase -i origin/main</code> opens an editor where you can reshape your commits before they go up for review:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>pick abc  wip</span></span>
+<span class="line"><span>pick def  fix</span></span>
+<span class="line"><span>pick ghi  fix again</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># rewrite to:</span></span>
+<span class="line"><span>pick   abc  add login feature</span></span>
+<span class="line"><span>squash def</span></span>
+<span class="line"><span>squash ghi          # 3 messy commits → 1 clean one</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pick</code></td>
+<td>keep the commit as-is</td>
+</tr>
+<tr>
+<td><code>reword</code></td>
+<td>keep the commit, edit its message</td>
+</tr>
+<tr>
+<td><code>squash</code></td>
+<td>fold into the previous commit</td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td>delete the commit entirely</td>
+</tr>
+</tbody>
+</table>
+<p>Use plain <code>rebase origin/main</code> when your commits are already clean and you just need to catch up; use <code>rebase -i</code> right before opening a PR to turn “wip / fix / oops” into a history worth reading.</p>
+<h4 id="resolving-conflicts">Resolving conflicts</h4>
+<p>A conflict happens when two branches edit the <strong>same lines</strong>. Git can’t decide which version wins, so it stops and writes markers into the file:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&#x3C;&#x3C;&#x3C;&#x3C;&#x3C;&#x3C;&#x3C; HEAD            (your version)</span></span>
+<span class="line"><span>const timeout = 3000;</span></span>
+<span class="line"><span>=======</span></span>
+<span class="line"><span>const timeout = 5000;</span></span>
+<span class="line"><span>>>>>>>> origin/main     (the incoming version)</span></span></code></pre>
+<p>Edit the file to keep the right code and delete the markers, then:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> status</span><span style="color:#6A737D">              # see which files conflict</span></span>
+<span class="line"><span style="color:#6A737D"># ...fix the file by hand...</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> add</span><span style="color:#9ECBFF"> src/config.ts</span><span style="color:#6A737D">   # stage the resolution</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> rebase</span><span style="color:#79B8FF"> --continue</span><span style="color:#6A737D">   # do NOT run git commit during a rebase</span></span></code></pre>
+<p>VS Code gives you buttons above each block — <em>Accept Current / Incoming / Both</em> — then you stage the file and run <code>git rebase --continue</code> in the terminal.</p>
+<p>The one difference between the two to keep in your head:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Merge</th>
+<th>Rebase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conflicts surface</td>
+<td>once, all together</td>
+<td>one commit at a time</td>
+</tr>
+<tr>
+<td>Continue with</td>
+<td><code>git merge --continue</code></td>
+<td><code>git rebase --continue</code></td>
+</tr>
+<tr>
+<td>Bail out</td>
+<td><code>git merge --abort</code></td>
+<td><code>git rebase --abort</code></td>
+</tr>
+</tbody>
+</table>
+<p>With rebase, if 2 of your 3 commits conflict, you resolve <strong>twice</strong> — once per commit as Git replays them. And if it ever gets too messy, <code>git rebase --abort</code> puts you back exactly where you started. No harm done.</p>
+<h4 id="the-golden-rules">The golden rules</h4>
+<blockquote>
+<p><strong>Rebase to clean up your own work. Merge to integrate into shared history.</strong></p>
+<p><strong><code>main</code> is protected — it only changes through a PR, never a direct push.</strong></p>
+<p><strong>Feature branches are rebased locally to catch up.</strong></p>
+</blockquote>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>main (protected, on GitHub)</span></span>
+<span class="line"><span> └── changes only via PR — never pushed to directly</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>feature (local)</span></span>
+<span class="line"><span> └── rebased onto origin/main to catch up</span></span>
+<span class="line"><span> └── pushed → PR → merged on GitHub</span></span></code></pre>
+<h3 id="other-workflows-worth-knowing">Other workflows worth knowing</h3>
+<p>A few more recipes I reach for regularly:</p>
+<p><strong>Park work-in-progress with <code>git stash</code>.</strong> When something urgent interrupts you mid-change and you’re not ready to commit:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> stash</span><span style="color:#9ECBFF"> push</span><span style="color:#79B8FF"> -m</span><span style="color:#9ECBFF"> "half-done login form"</span><span style="color:#6A737D">   # shelve changes, clean the working tree</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> checkout</span><span style="color:#9ECBFF"> main</span><span style="color:#6A737D">                           # go deal with the urgent thing</span></span>
+<span class="line"><span style="color:#6A737D"># ...later...</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> checkout</span><span style="color:#9ECBFF"> feature/login</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> stash</span><span style="color:#9ECBFF"> pop</span><span style="color:#6A737D">                               # bring the changes back</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> stash</span><span style="color:#9ECBFF"> list</span><span style="color:#6A737D">                              # see everything you've shelved</span></span></code></pre>
+<p><strong>Undo a <em>pushed</em> commit with <code>git revert</code>, never <code>git reset</code>.</strong> <code>reset</code> rewrites history — fine locally, but it breaks everyone else once a commit is shared. <code>revert</code> records a <em>new</em> commit that undoes the old one, so it is safe on shared branches:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> revert</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">commit-sh</span><span style="color:#E1E4E8">a</span><span style="color:#F97583">></span><span style="color:#6A737D">   # creates an "undo" commit</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> revert</span><span style="color:#9ECBFF"> HEAD</span><span style="color:#6A737D">           # undo the most recent commit</span></span></code></pre>
+<p>(Save <code>git reset</code> for commits that never left your machine.)</p>
+<p><strong>Find the commit that introduced a bug with <code>git bisect</code>.</strong> Binary-search the history instead of reading every commit:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> bisect</span><span style="color:#9ECBFF"> start</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> bisect</span><span style="color:#9ECBFF"> bad</span><span style="color:#6A737D">             # the current commit is broken</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> bisect</span><span style="color:#9ECBFF"> good</span><span style="color:#9ECBFF"> v1.2.0</span><span style="color:#6A737D">     # this old tag worked</span></span>
+<span class="line"><span style="color:#6A737D"># git checks out the midpoint — you test it, then mark it:</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> bisect</span><span style="color:#9ECBFF"> good</span><span style="color:#6A737D">            # or: git bisect bad</span></span>
+<span class="line"><span style="color:#6A737D"># repeat until git names the culprit, then clean up:</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> bisect</span><span style="color:#9ECBFF"> reset</span></span></code></pre>
+<p><strong>Grab a single commit from another branch with <code>git cherry-pick</code>.</strong> When you need just one fix without merging the whole branch:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> cherry-pick</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">commit-sh</span><span style="color:#E1E4E8">a</span><span style="color:#F97583">></span></span></code></pre>
+<p><strong>Fix the last commit before pushing with <code>--amend</code>.</strong> Forgot a file, or want to reword the message:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> add</span><span style="color:#9ECBFF"> forgotten-file.ts</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> commit</span><span style="color:#79B8FF"> --amend</span><span style="color:#6A737D">         # folds the staged change into the last commit</span></span></code></pre>
+<p>Only amend commits you <strong>haven’t pushed</strong> — like rebase, it rewrites history.</p>
+<h3 id="custom-slash-commands">Custom slash commands</h3>
+<p>I also have some custom slash commands (workflows) for AI to help me with repetitive tasks:</p>
+<p><code>/make-commit-message</code></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="md"><code><span class="line"><span style="color:#79B8FF;font-weight:bold">---</span></span>
+<span class="line"><span style="color:#E1E4E8">description: Generate a commit message based on staged changes</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">---</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">You are a senior engineer writing a commit message for the staged changes.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FFAB70">1.</span><span style="color:#E1E4E8"> Review recent history — </span><span style="color:#79B8FF">`git log`</span><span style="color:#E1E4E8"> — to match commit patterns.</span></span>
+<span class="line"><span style="color:#FFAB70">2.</span><span style="color:#E1E4E8"> Run </span><span style="color:#79B8FF">`git diff --staged`</span><span style="color:#E1E4E8"> to see the changes.</span></span>
+<span class="line"><span style="color:#FFAB70">3.</span><span style="color:#E1E4E8"> Analyze related files (package files, configs, docs, tests that may need updates).</span></span>
+<span class="line"><span style="color:#FFAB70">4.</span><span style="color:#E1E4E8"> Write a conventional-commits message:</span></span>
+<span class="line"><span style="color:#FFAB70">   -</span><span style="color:#E1E4E8"> feat: new features</span></span>
+<span class="line"><span style="color:#FFAB70">   -</span><span style="color:#E1E4E8"> fix: bug fixes</span></span>
+<span class="line"><span style="color:#FFAB70">   -</span><span style="color:#E1E4E8"> docs: documentation</span></span>
+<span class="line"><span style="color:#FFAB70">   -</span><span style="color:#E1E4E8"> refactor: code restructuring</span></span>
+<span class="line"><span style="color:#FFAB70">   -</span><span style="color:#E1E4E8"> test: test changes</span></span>
+<span class="line"><span style="color:#FFAB70">   -</span><span style="color:#E1E4E8"> chore: tooling / maintenance</span></span></code></pre>
+<p><code>/review</code></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="md"><code><span class="line"><span style="color:#79B8FF;font-weight:bold">---</span></span>
+<span class="line"><span style="color:#E1E4E8">auto_execution_mode: 0</span></span>
+<span class="line"><span style="color:#E1E4E8">description: Review code changes for bugs, security issues, and improvements</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">---</span></span>
+<span class="line"><span style="color:#E1E4E8">You are a senior software engineer performing a thorough code review to identify potential bugs.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">Your task is to find all potential bugs and code improvements in the code changes. Focus on:</span></span>
+<span class="line"><span style="color:#FFAB70">1.</span><span style="color:#E1E4E8"> Logic errors and incorrect behavior</span></span>
+<span class="line"><span style="color:#FFAB70">2.</span><span style="color:#E1E4E8"> Edge cases that aren't handled</span></span>
+<span class="line"><span style="color:#FFAB70">3.</span><span style="color:#E1E4E8"> Null/undefined reference issues</span></span>
+<span class="line"><span style="color:#FFAB70">4.</span><span style="color:#E1E4E8"> Race conditions or concurrency issues</span></span>
+<span class="line"><span style="color:#FFAB70">5.</span><span style="color:#E1E4E8"> Security vulnerabilities</span></span>
+<span class="line"><span style="color:#FFAB70">6.</span><span style="color:#E1E4E8"> Improper resource management or resource leaks</span></span>
+<span class="line"><span style="color:#FFAB70">7.</span><span style="color:#E1E4E8"> API contract violations</span></span>
+<span class="line"><span style="color:#FFAB70">8.</span><span style="color:#E1E4E8"> Incorrect caching behavior, including cache staleness issues, cache key-related bugs, incorrect cache invalidation, and ineffective caching</span></span>
+<span class="line"><span style="color:#FFAB70">9.</span><span style="color:#E1E4E8"> Violations of existing code patterns or conventions</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">Make sure to:</span></span>
+<span class="line"><span style="color:#FFAB70">1.</span><span style="color:#E1E4E8"> If exploring the codebase, call multiple tools in parallel for increased efficiency. Do not spend too much time exploring.</span></span>
+<span class="line"><span style="color:#FFAB70">2.</span><span style="color:#E1E4E8"> If you find any pre-existing bugs in the code, you should also report those since it's important for us to maintain general code quality for the user.</span></span>
+<span class="line"><span style="color:#FFAB70">3.</span><span style="color:#E1E4E8"> Do NOT report issues that are speculative or low-confidence. All your conclusions should be based on a complete understanding of the codebase.</span></span>
+<span class="line"><span style="color:#FFAB70">4.</span><span style="color:#E1E4E8"> Remember that if you were given a specific git commit, it may not be checked out and local code states may be different.</span></span></code></pre>
+<h2 id="2-spec-driven-development">2. Spec-driven development</h2>
+<h3 id="speckit">Speckit</h3>
+<p>I studied some famous SDD frameworks like <a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD</a> or <a href="https://github.com/gsd-build/get-shit-done">GSD</a> but they seem too overkill for my current needs. I think in the future, developers will shift from writing code to design, so <strong>I love keeping the design in my head and making it grow up gradually by brainstorming with AI instead of delegating the entire work to AI</strong>. <a href="https://github.com/github/spec-kit/blob/main/spec-driven.md">Speckit</a> is good enough for me. <strong>I will take care of the design and after having the codebase in my mental model, I will harness the power of AI to generate the code</strong>. SpecKit is quite flexible; it can accept a simple sentence about feature description or a full PRD document, and anything missing can be clarified when implementing the feature. That makes it more convenient because I don’t need to write a PRD for my personal projects. Here is a structure of a PRD:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># PRD: [Feature Name]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## User Stories</span></span>
+<span class="line"><span>*Who the feature is for and what problem it solves*</span></span>
+<span class="line"><span>- As a [user type], I want [action] so that [benefit]</span></span>
+<span class="line"><span>- As a [user type], I want [action] so that [benefit]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Functional Requirements</span></span>
+<span class="line"><span>*What the feature should do*</span></span>
+<span class="line"><span>- [FR-1] Requirement description</span></span>
+<span class="line"><span>- [FR-2] Requirement description</span></span>
+<span class="line"><span>- [FR-3] Requirement description</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Success Criteria</span></span>
+<span class="line"><span>*How to measure if the feature is working correctly*</span></span>
+<span class="line"><span>- [ ] Criteria 1</span></span>
+<span class="line"><span>- [ ] Criteria 2</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Acceptance Criteria</span></span>
+<span class="line"><span>*Specific conditions that must be met for the feature to be considered complete*</span></span>
+<span class="line"><span>- [ ] Given [condition], when [action], then [expected outcome]</span></span>
+<span class="line"><span>- [ ] Given [condition], when [action], then [expected outcome]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## User Personas</span></span>
+<span class="line"><span>*Who will use the feature*</span></span>
+<span class="line"><span>- [Persona 1]: Description and goals</span></span>
+<span class="line"><span>- [Persona 2]: Description and goals</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Use Cases</span></span>
+<span class="line"><span>*Scenarios of how users interact with the feature*</span></span>
+<span class="line"><span>- [Use case 1]: Description</span></span>
+<span class="line"><span>- [Use case 2]: Description</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Technical Constraints</span></span>
+<span class="line"><span>*Technology limitations or requirements*</span></span>
+<span class="line"><span>- Technology stack requirements</span></span>
+<span class="line"><span>- Performance requirements</span></span>
+<span class="line"><span>- Security requirements</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## UI/UX Specifications</span></span>
+<span class="line"><span>*Wireframes, mockups, or design descriptions*</span></span>
+<span class="line"><span>- [ ] Wireframes or design references</span></span>
+<span class="line"><span>- [ ] User flow description</span></span>
+<span class="line"><span>- [ ] Key interaction patterns</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Success Metrics</span></span>
+<span class="line"><span>*KPIs to track after launch*</span></span>
+<span class="line"><span>- Metric 1: Description and target</span></span>
+<span class="line"><span>- Metric 2: Description and target</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Dependencies</span></span>
+<span class="line"><span>*Other features or systems this feature relies on*</span></span>
+<span class="line"><span>- Features or systems this depends on</span></span>
+<span class="line"><span>- External APIs or services needed</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Risks and Mitigation</span></span>
+<span class="line"><span>*Potential issues and how to address them*</span></span>
+<span class="line"><span>- [Risk 1]: Mitigation strategy</span></span>
+<span class="line"><span>- [Risk 2]: Mitigation strategy</span></span></code></pre>
+<p>Here is my personal practice of using SDD in greenfield projects:</p>
+<pre><code class="language-mermaid">graph TD
+    subgraph InitialSetup[Initial Setup]
+        Start([Start]) --> MentalModel[Create a mental model about project]
+        MentalModel --> Codebase[Setup a codebase structure]
+        Codebase --> Timeline[Define a timeline for development broken down into phases]
+        Timeline --> Constitution["/speckit.constitution - Define the project constitution"]
+    end
+
+    Constitution --> Specify
+
+    subgraph DevLoop[Development Loop]
+        Specify["/speckit.specify - Create feature specifications"]
+        Specify --> ClarifyDec{Need clarification}
+        ClarifyDec -->|Yes| Clarify["/speckit.clarify - Identify gaps and resolve ambiguities"]
+        Clarify --> Plan
+        ClarifyDec -->|No| Plan["/speckit.plan - Create implementation plans"]
+        Plan --> ChecklistDec{Validate requirements}
+        ChecklistDec -->|Yes| Checklist["/speckit.checklist - Validate requirements quality"]
+        Checklist --> Tasks
+        ChecklistDec -->|No| Tasks["/speckit.tasks - Generate actionable tasks"]
+        Tasks --> AnalyzeDec{Cross-artifact analysis}
+        AnalyzeDec -->|Yes| Analyze["/speckit.analyze - Perform consistency analysis"]
+        Analyze --> Implement
+        AnalyzeDec -->|No| Implement["/speckit.implement - Execute task breakdown"]
+        Implement --> NextFeature{More features}
+        NextFeature -->|Yes| Specify
+    end
+
+    NextFeature -->|No| End([End])
+
+    Constitution -.->|Can update later| Constitution
+</code></pre>
+<h3 id="other-variations-of-sdd">Other variations of SDD</h3>
+<p>Another variation — the one i saw from another developer — treats SDD as <strong>two nested loops bound by a single traceable ID</strong>. A task like <code>M3.T1</code> appears in the phase plan, its pre-code spec, the test file, the commit message, and the milestone report. <code>grep M3.T1</code> reconstructs the full paper trail in one shot.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>SDD ≈ Phase/Milestone/Task hierarchy + Pre-code TDD spec + Milestone retrospective</span></span></code></pre>
+<p>The layout separates <em>what you write once</em> from <em>what you write per task</em> and <em>per milestone</em>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>project/</span></span>
+<span class="line"><span>├── research/                              ← exploration notes, tradeoff studies</span></span>
+<span class="line"><span>├── plan/</span></span>
+<span class="line"><span>│   ├── architecture/                      ← design docs (the how)</span></span>
+<span class="line"><span>│   │   ├── high-level.md</span></span>
+<span class="line"><span>│   │   └── {subsystem}.md</span></span>
+<span class="line"><span>│   ├── phases/</span></span>
+<span class="line"><span>│   │   └── phase-{N}-{name}/README.md     ← phase overview: goal, demo, milestones</span></span>
+<span class="line"><span>│   └── implementation/</span></span>
+<span class="line"><span>│       └── phase-{N}-tasks.md             ← flat task breakdown per phase</span></span>
+<span class="line"><span>├── specs/</span></span>
+<span class="line"><span>│   ├── MVP.md                             ← product spec (the what)</span></span>
+<span class="line"><span>│   ├── tasks/</span></span>
+<span class="line"><span>│   │   └── M{M}-T{T}.md                   ← one per task, written BEFORE code</span></span>
+<span class="line"><span>│   └── reports/</span></span>
+<span class="line"><span>│       └── milestone-{N}-report.md        ← one per milestone, written AFTER</span></span>
+<span class="line"><span>├── src/                                   ← scaffold first, patched per task</span></span>
+<span class="line"><span>└── tests/                                 ← grows per task, one file per module</span></span></code></pre>
+<p>The flow is two nested loops on top of a one-time setup:</p>
+<div align="center">
+<pre><code class="language-mermaid">graph TD
+    subgraph Setup["Upfront — once per project"]
+        R[research/] --> M[specs/MVP.md]
+        M --> A[plan/architecture/]
+        A --> Ph["plan/phases/{N}/README.md"]
+        Ph --> I["plan/implementation/phase-{N}-tasks.md"]
+        I --> Sc[src/ scaffold]
+    end
+
+    Sc --> Pick
+
+    subgraph TaskLoop["Per-task loop — TDD gate"]
+        Pick["Pick next task from phase-{N}-tasks.md"]
+        Pick --> Spec["Write specs/tasks/M{M}-T{T}.md&#x3C;br/>(refs + test plan + gaps)"]
+        Spec --> Tests["Write tests from the test plan"]
+        Tests --> Code["Write/fix code until green"]
+        Code --> Review["Code review"]
+        Review --> Commit["Commit: M{M}.T{T}: description"]
+        Commit --> MoreTasks{More tasks&#x3C;br/>in milestone?}
+        MoreTasks -->|Yes| Pick
+    end
+
+    MoreTasks -->|No| Suite[Run full test suite]
+
+    subgraph MilestoneLoop["Per-milestone retrospective"]
+        Suite --> Report["Write specs/reports/milestone-{N}-report.md"]
+        Report --> NextM{More milestones?}
+        NextM -->|Yes| Pick
+    end
+
+    NextM -->|No| Done([Done])
+</code></pre>
+</div>
+<p>The top subgraph runs once. The middle subgraph runs per task — spec first, then tests, then code, then commit, all tagged with the same ID. The bottom subgraph runs once per milestone, at the close, and only captures what the commit log can’t. Every task spec cites the architecture section it implements, so you can always walk the chain in reverse, from a line of code back to the research finding that justified it.</p>
+<p><strong>Layer 1 — <code>research/</code></strong></p>
+<p>A dump of exploration notes: existing tools, technical tradeoffs, competitive landscape. The output is an honest audit of what already exists and what gaps remain. This is the justification for everything downstream.</p>
+<p><strong>Layer 2 — <code>specs/MVP.md</code> (the <em>what</em>)</strong></p>
+<p>The product spec formalizes the research into user-facing behavior, success criteria, and data schema. It exists to be disagreed with — if the spec is wrong, you fix it here, not later.</p>
+<p><strong>Layer 3 — <code>plan/architecture/</code> (the <em>how</em>)</strong></p>
+<p>The architecture docs translate the product spec into component responsibilities, data flow, and module boundaries. Each architecture doc becomes the reference target that task specs will cite by section number.</p>
+<p><strong>Layer 4 — <code>plan/phases/</code> + <code>plan/implementation/</code> (the <em>when</em>)</strong></p>
+<p>The execution plan slices the architecture into deliverables. The hierarchy is strict: <strong>Phase → Milestone → Task</strong>. A phase is a strategic chunk (“MVP”, “Queue + Permissions”) with its own <code>phases/phase-{N}-{name}/README.md</code> that lists its milestones and a concrete demo scenario. A milestone is a 1-to-2-day delivery checkpoint. A task is an atomic unit of 30 min to 3 hours, enumerated in <code>implementation/phase-{N}-tasks.md</code>. The same ID — <code>M3.T1</code> — threads through the phase plan, its own <code>specs/tasks/M3-T1.md</code>, the commit message, the test file, and the milestone report. You can grep any ID and see every artifact it touches.</p>
+<p><strong>Layer 5 — <code>src/</code> scaffold</strong></p>
+<p>Once all four layers above are settled, the whole code scaffold lands in one commit — not stubs, but working skeletons that realize the architecture in code. The scaffold is a draft, not a proof; it will be verified piece by piece in the task loop.</p>
+<p><strong>Layer 6 — Per-task loop (TDD gate lives here)</strong></p>
+<p>For each task you write <code>specs/tasks/M{M}-T{T}.md</code> <em>before writing any code</em>. It contains references back to <code>plan/architecture/</code> and <code>plan/implementation/</code>, a test plan (happy path / edge cases / errors), key architecture constraints, and a “Gaps in Existing Code” section — a deliberate diff between what the architecture says and what the scaffold actually does. Only then do the tests come first, following classic TDD: <em>red → green → refactor</em>. Tests fail against whatever is wrong in the scaffold, you patch only what failed, commit with <code>M{M}.T{T}: description</code>. The commit message records the verdict — “Gaps fixed: none” means the scaffold was right on that piece; a list means TDD caught real drift.</p>
+<p><strong>Layer 7 — <code>specs/reports/milestone-{N}-report.md</code></strong></p>
+<p>Written <strong>once</strong>, at milestone close — not updated per task. Per-task status already lives in the git log (<code>M3.T1:</code> commits) and the green test suite. The report captures only what commits can’t: a summary table across tasks, gaps discovered and fixed, blockers, architecture deviations (and <em>why</em>), and readiness for the next milestone. The next milestone reads this before starting; if reality bent the architecture, <code>plan/architecture/</code> gets updated in the next cycle.</p>
+<p>The spirit is not “upfront design for its own sake” — it is that <strong>every line of code must have a paper trail back to a research finding</strong>, and that paper trail is kept cheap by the single ID. Nothing lives in the codebase that you can’t justify, layer by layer, up to the original problem. Six months later you can pick any commit, grep its ID, and read the full chain: task spec → phase plan → architecture doc → research note. The cost is the discipline of refusing to code ahead of the paper trail.</p>
+<p>Another simpler variation — strips the ceremony down to two phases: a constitutional phase and a feature phase.</p>
+<p><strong>Constitutional phase (once, at project start)</strong></p>
+<p>Create three files in <code>specs/</code>:</p>
+<ul>
+<li><strong><code>mission.md</code></strong> — The project’s <em>why</em>: purpose, audience, and definition of success. Written once, rarely changed.</li>
+<li><strong><code>tech-stack.md</code></strong> — Technology choices with rationale. Documents the full stack, environment variables, and what you explicitly chose <em>not</em> to use.</li>
+<li><strong><code>roadmap.md</code></strong> — A flat ordered list of phases, each a shippable slice small enough to complete in a single session.</li>
+</ul>
+<p><strong>Feature phase (repeated for each feature)</strong></p>
+<p>For each feature, create a dated directory (e.g., <code>specs/2026-04-20-feature-name/</code>) with three files:</p>
+<ul>
+<li><strong><code>plan.md</code></strong> — Numbered task groups, ordered from setup to verification. Each task is actionable and sequenceable.</li>
+<li><strong><code>requirements.md</code></strong> — Scope (in and out), key architectural decisions, and assumptions.</li>
+<li><strong><code>validation.md</code></strong> — The definition of done: a concrete checklist of criteria that must all pass before the feature is considered complete.</li>
+</ul>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>specs/</span></span>
+<span class="line"><span>├── mission.md</span></span>
+<span class="line"><span>├── tech-stack.md</span></span>
+<span class="line"><span>├── roadmap.md</span></span>
+<span class="line"><span>└── 2026-04-20-feature-name/</span></span>
+<span class="line"><span>    ├── plan.md</span></span>
+<span class="line"><span>    ├── requirements.md</span></span>
+<span class="line"><span>    └── validation.md</span></span></code></pre>
+<pre><code class="language-mermaid">graph LR
+    subgraph Constitution[Constitutional Phase]
+        M[mission.md] --> TS[tech-stack.md]
+        TS --> R[roadmap.md]
+    end
+
+    subgraph Feature[Feature Phase - repeat per feature]
+        P[plan.md] --> Req[requirements.md]
+        Req --> V[validation.md]
+    end
+
+    Constitution --> Feature
+    V -->|next feature| Feature
+</code></pre>
+<p>The difference from the layered approach above is pragmatism: no architecture docs, no per-task spec files, no milestone reports. The spec is lean enough to write in under an hour per feature, yet rigorous enough that both you and your AI agent share a contract before any code is written. The agent reads the spec, asks clarifying questions, implements against <code>plan.md</code>, and validates against <code>validation.md</code>.</p>
+<p>If you already have an existing codebase and the task is to add a new feature, you don’t need the full constitutional setup. A single <code>plan.md</code> is enough — structured around this workflow:</p>
+<div align="center">
+<pre><code class="language-mermaid">graph TD
+    CR[Feature/CR] --> Understand[How things work]
+    Understand --> DataModels[Data models]
+    DataModels --> Components[Code components]
+    Components --> Implement[Implement]
+    Implement --> Test["Unit + smoke test"]
+    Test --> Review[Review]
+</code></pre>
+</div>
+<p>The <code>plan.md</code> maps directly to these steps: start with a reading pass of the relevant code, note the data shapes involved, list the components to add or modify, drive implementation with tests, then hand off for review. No upfront architecture docs needed — the existing codebase is already the architecture.</p>
+<blockquote>
+<p>To summarize, there are many ways to perform SDD. This seems like a key to achieving autonomous coding agents. I think these are some key factors of an SDD method:</p>
+<ul>
+<li>Having a mental model about the code in your mind</li>
+<li>Make your coding workflow predictable</li>
+<li>Break down your work into smaller, implementable, verifiable units (targets, steps, tasks, milestones, phases, etc.)</li>
+<li>Accumulate the output, make your codebase grow gradually based on balancing between working units and agent system ability</li>
+</ul>
+</blockquote>
+<h3 id="sdd-️-mkdocs">SDD ❤️ Mkdocs</h3>
+<p>Most projects go through the same lifecycle, though not every project needs every artifact:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Project</span></span>
+<span class="line"><span>├── 1. Idea</span></span>
+<span class="line"><span>├── 2. Requirements</span></span>
+<span class="line"><span>│   ├── Clear requirements</span></span>
+<span class="line"><span>│   └── Hidden requirements (surface during implementation)</span></span>
+<span class="line"><span>├── 3. Solution Architecture + Tech Stack</span></span>
+<span class="line"><span>│   ├── High-level design</span></span>
+<span class="line"><span>│   └── Technology decisions</span></span>
+<span class="line"><span>├── 4. System Design</span></span>
+<span class="line"><span>│   ├── Architecture diagram</span></span>
+<span class="line"><span>│   ├── Sequence diagram</span></span>
+<span class="line"><span>│   ├── ERD</span></span>
+<span class="line"><span>│   ├── Data flow diagram</span></span>
+<span class="line"><span>│   └── Data store</span></span>
+<span class="line"><span>├── 5. Specs</span></span>
+<span class="line"><span>│   └── How to implement</span></span>
+<span class="line"><span>├── 6. Implementation</span></span>
+<span class="line"><span>├── 7. Testing</span></span>
+<span class="line"><span>├── 8. Deployment</span></span>
+<span class="line"><span>└── 9. Maintenance</span></span></code></pre>
+<p>So I think in a modern codebase, we should have not only <code>src</code> and <code>tests</code> (containing test suites) but also <code>specs</code> to document how to implement features, and <code>docs</code> to capture the artifacts from steps 1–4.</p>
+<p>And <a href="https://www.mkdocs.org/">Mkdocs</a> is a great tool to help render those document into human friendly format. By install mkdocs as a tool <code>uv tool install mkdocs</code>  (simpler like speckit <code>uv tool install specify-cli --from git+https://github.com/github/spec-kit.git</code>) or <code>uv add mkdocs</code> and add some helpful extensions like <code>mkdocs-material</code> to make the documentation more beautiful.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">project</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">optional-dependencies</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">docs = [</span></span>
+<span class="line"><span style="color:#9ECBFF">    "mkdocs>=1.6.0"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">    "mkdocs-material>=9.0.0"</span><span style="color:#E1E4E8">,               </span><span style="color:#6A737D"># beautiful theme + search</span></span>
+<span class="line"><span style="color:#9ECBFF">    "mkdocs-awesome-pages-plugin>=2.0.0"</span><span style="color:#E1E4E8">,   </span><span style="color:#6A737D"># control nav order via .pages files</span></span>
+<span class="line"><span style="color:#9ECBFF">    "mkdocs-llmstxt>=0.1.0"</span><span style="color:#E1E4E8">,               </span><span style="color:#6A737D"># generates llms.txt for AI consumption</span></span>
+<span class="line"><span style="color:#9ECBFF">    "mkdocs-kroki-plugin>=0.8.0"</span><span style="color:#E1E4E8">,          </span><span style="color:#6A737D"># renders PlantUML, Mermaid, and more</span></span>
+<span class="line"><span style="color:#E1E4E8">]</span></span></code></pre>
+<p>The key idea is to keep everything as <strong>plain text in version control</strong>. Wherever you would normally reach for a binary format, replace it with its text equivalent:</p>
+<table>
+<thead>
+<tr>
+<th>Instead of</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel spreadsheet</td>
+<td>Markdown table</td>
+</tr>
+<tr>
+<td>PNG / JPG diagram</td>
+<td>PlantUML or Mermaid</td>
+</tr>
+<tr>
+<td>Word document</td>
+<td>Markdown file</td>
+</tr>
+</tbody>
+</table>
+<p>This gives you a single source of truth that is human-readable in any editor, renderable by MkDocs into a hosted site for your team, and — thanks to <code>mkdocs-llmstxt</code> — also consumable by AI agents as an <code>llms.txt</code> file. The whole <code>docs/</code> folder becomes living documentation: versioned alongside the code, searchable, and never out of sync.</p>
+<h3 id="the-art-of-writing-code">The art of writing code</h3>
+<p><strong>Writing code is like writing a story — each commit message should carry semantic meaning and narrate what you were doing. Read the git graph six months later and you should be able to follow the plot: what was built, in what order, and why. That discipline makes a codebase maintainable not just for others, but for your future self.</strong></p>
+<p>I built <a href="https://github.com/locchh/commit-explorer">commit-explorer</a> (CEX) for exactly this reason. GitHub doesn’t show a commit timeline graph, and cloning a repo just to run <code>git log --graph</code> is wasteful. CEX lets you explore any repository’s commit history — graph, diffs, branch comparisons — directly from the terminal without a full clone, using shallow fetching under the hood.</p>
+<p><strong>The other craft is controlling how your code <em>grows</em>.</strong> Code change moves through several layers of isolation, and each boundary is a checkpoint:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│ 6. Environment   ← local → staging → production                                             │</span></span>
+<span class="line"><span>│  ┌───────────────────────────────────────────────────────────────────────────────────────┐  │</span></span>
+<span class="line"><span>│  │ 5. Repository    ← local vs. remote                                                   │  │</span></span>
+<span class="line"><span>│  │  ┌─────────────────────────────────────────────────────────────────────────────────┐  │  │</span></span>
+<span class="line"><span>│  │  │ 4. Branch        ← isolated line of work                                        │  │  │</span></span>
+<span class="line"><span>│  │  │  ┌───────────────────────────────────────────────────────────────────────────┐  │  │  │</span></span>
+<span class="line"><span>│  │  │  │ 3. Commit        ← atomic unit of change                                  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  │  ┌─────────────────────────────────────────────────────────────────────┐  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  │  │ 2. Staged        ← deliberate selection                             │  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  │  │  ┌───────────────────────────────────────────────────────────────┐  │  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  │  │  │ 1. Unstaged      ← scratch pad (tracked, edits not staged)    │  │  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  │  │  │  ┌─────────────────────────────────────────────────────────┐  │  │  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  │  │  │  │ 0. Untracked     ← outside git — no history to restore  │  │  │  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  │  │  │  └─────────────────────────────────────────────────────────┘  │  │  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  │  │  └───────────────────────────────────────────────────────────────┘  │  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  │  └─────────────────────────────────────────────────────────────────────┘  │  │  │  │</span></span>
+<span class="line"><span>│  │  │  └───────────────────────────────────────────────────────────────────────────┘  │  │  │</span></span>
+<span class="line"><span>│  │  └─────────────────────────────────────────────────────────────────────────────────┘  │  │</span></span>
+<span class="line"><span>│  └───────────────────────────────────────────────────────────────────────────────────────┘  │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────────────────────────────────────────────┘</span></span></code></pre>
+<p>The innermost layer, <strong>untracked</strong>, sits <em>outside</em> git’s control: a brand-new file git has never recorded. It’s even rawer than an unstaged change — an unstaged edit is to a file git already tracks, whereas an untracked file has no history at all, which is why only <code>git clean</code> (not <code>git restore</code> or <code>git reset</code>) can undo it. The first <code>git add</code> promotes it from untracked into the tracked staging area.</p>
+<p>By controlling each layer deliberately — what you stage, what you commit, when you push — your code can never ship without going through every checkpoint first: tested locally, merged to a shared branch, validated on staging, then released to production.</p>
+<p>Another art is how to control development via branches. <a href="https://nvie.com/posts/a-successful-git-branching-model/">A Successful Git Branching Model</a> was written in 2010 and is still one of the most referenced pieces on the topic — a sign that the fundamentals haven’t changed much. It defines a strategy built around two permanent branches and three supporting types:</p>
+<p><strong>Permanent branches</strong></p>
+<ul>
+<li><code>main</code> — always production-ready; every merge is a release</li>
+<li><code>develop</code> — the integration branch where finished features accumulate</li>
+</ul>
+<p><strong>Supporting branches</strong></p>
+<ul>
+<li><code>feature/*</code> — branches off <code>develop</code>, merges back to <code>develop</code> when done</li>
+<li><code>release/*</code> — branches off <code>develop</code> when a release is being prepared; merges into both <code>main</code> and <code>develop</code></li>
+<li><code>hotfix/*</code> — branches off <code>main</code> for emergency production fixes; merges into both <code>main</code> and <code>develop</code></li>
+</ul>
+<pre><code class="language-mermaid">graph LR
+    Feature -->|merge| Develop
+    Develop -->|branch| Release
+    Release -->|merge| Main
+    Release -->|merge| Develop
+    Main -->|branch| Hotfix
+    Hotfix -->|merge| Main
+    Hotfix -->|merge| Develop
+</code></pre>
+<h2 id="3-the-lifecycles">3. The lifecycles</h2>
+<p>We quite often hear about SDLC (Software Development Life Cycle). Which including the following stages:</p>
+<ul>
+<li>Planning</li>
+<li>Analysis</li>
+<li>Design</li>
+<li>Implementation</li>
+<li>Testing</li>
+<li>Deployment</li>
+<li>Maintenance</li>
+</ul>
+<p>But i think, anything have their own lifecycles. For example a feature branch have its own lifecycle. After merged to main, it will be deleted. A application, a service or a company also have their own lifecycles. So if you start a greenfield project, you should think about how to maintain it in the long run.</p>
+<p>In recent years, modernizing legacy systems (brownfield projects) has become urgent. The <a href="https://softwaremodernizationservices.com/mainframe-modernization/">average age of the remaining COBOL developers is 58.3</a> — a ticking clock, especially given that COBOL still handles an estimated 95% of US ATM transactions. AI companies like Anthropic and Cognition.ai have achieved real results here: <a href="https://cognition.ai/blog/how-devin-is-modernizing-cobol-at-fortune-500-companies">How Devin Is Modernizing COBOL at Fortune 500 Companies</a> reports a 73% cost reduction on a 25,000-line automotive migration and Itaú Unibanco finishing 5–6x faster with zero production errors. <a href="https://claude.com/blog/how-ai-helps-break-cost-barrier-cobol-modernization">How AI helps break the cost barrier</a> makes a similar case: AI collapses the discovery cost that historically made modernization economically infeasible.</p>
+<p>What stands out to me most is <a href="https://corestory.ai/">Corestory.ai</a> — they essentially apply the same <strong>SDD philosophy from Section 2 to brownfield systems</strong>. Instead of writing specs first and then code (greenfield), they read legacy code and generate the specs <em>from</em> it: natural-language requirements linked to a knowledge graph of dependencies, workflows, and business logic. Their own framing is that “most context engineering solutions treat context as disposable — rebuilt per session, per tool, or per person,” whereas their model builds a <strong>persistent, durable understanding</strong> that survives team turnover. Concretely, they can ingest 100,000+ lines of COBOL in minutes, and a joint study with Microsoft showed AI coding agents become <a href="https://siliconangle.com/2025/10/28/corestory-raises-32m-help-companies-modernize-legacy-code-ai/">51% more accurate when grounded in these structured specifications</a>. That is the missing piece for AI modernization: the knowledge graph is what lets every subsequent migration decision trace back to the original business intent.</p>
+<p>Some people think modernization works like putting a cow into a machine and getting sausage back 🤣. It doesn’t. Migration requires strategy, and the strategy must protect the AS-IS system at every step.</p>
+<p>I think of this as the <strong>SMLC (Software Migration Life Cycle)</strong> — a distinct lifecycle from SDLC, because the constraints are fundamentally different: you are not building from scratch, you are moving a live system without stopping it.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>1. Discovery           ← map the existing system: call chains, data flows, business rules</span></span>
+<span class="line"><span>2. Risk Assessment     ← identify high-coupling modules, hidden dependencies, critical paths</span></span>
+<span class="line"><span>3. Strategy (7 Rs)     ← for each component, pick one: rehost, replatform, refactor,</span></span>
+<span class="line"><span>                         relocate, repurchase, retire, or retain</span></span>
+<span class="line"><span>4. Incremental         ← migrate one bounded slice at a time (Strangler Fig pattern),</span></span>
+<span class="line"><span>   Migration             validate against AS-IS behavior before moving to the next</span></span>
+<span class="line"><span>5. Parallel Validation ← run old and new side-by-side; compare input/output until they match</span></span>
+<span class="line"><span>6. Cutover             ← switch traffic to the new system, monitor closely</span></span>
+<span class="line"><span>7. Decommission        ← retire the legacy system only after the new one is stable</span></span></code></pre>
+<p>Two industry patterns sit underneath this lifecycle:</p>
+<ul>
+<li><strong>The <a href="https://martinfowler.com/bliki/StranglerFigApplication.html">Strangler Fig pattern</a></strong> (Martin Fowler, named after the rainforest fig that grows around a host tree until the host is gone). You wrap the legacy system with a facade that routes each request either to the old code or the new one. Slice by slice, the new implementation takes over, and the legacy system can be retired when nothing routes to it anymore. This is how you avoid the catastrophic “big bang” rewrite.</li>
+<li><strong>The <a href="https://www.ibm.com/think/insights/7-rs-cloud-migration">7 Rs framework</a></strong> (originally 5 Rs from Gartner, expanded by AWS). Not every component deserves the same treatment: some you rehost (lift-and-shift), some you refactor, some you retire entirely, some you retain on the old platform because migration isn’t worth the cost. The 7 Rs force an honest per-component decision instead of a blanket “rewrite everything.”</li>
+</ul>
+<p>The key insight from Devin’s work is that AI unblocks specific phases, not the whole lifecycle. Devin’s three challenges are revealing: (1) COBOL uses memory-position data sharing so fields have no semantic names, (2) there’s almost no public COBOL for LLMs to learn from, and (3) COBOL can’t run on Linux so the agent can’t iterate with a test loop. Their solution is to attack discovery with a tool like DeepWiki that maps the whole codebase <em>before</em> any code changes, and to restrict automation to batch workloads (30–50% of migrations) where the feedback loop can be reconstructed by comparing input/output pairs. Transactional workloads still need humans.</p>
+<p>The meta-lesson: most migrations fail in steps 1–3, not in step 4. Skipping discovery means you discover the hidden dependencies mid-migration, when the cost of finding them is highest. The modernization is only as good as your understanding of what you are modernizing — which is exactly why “put a cow in, get sausage out” doesn’t work.</p>
+<h2 id="4-how-to-improve-your-ai">4. How to improve your AI</h2>
+<h3 id="improve-via-iteration">Improve via iteration</h3>
+<p>In 2022, when ChatGPT first launched, there were some techniques that could help improve the output, like “few-shot learning” or “chain-of-thought prompting”, etc. People talked about how to prompt better, what bad prompts look like, and how to avoid hallucination with tips like repeating the question, challenging the output, and asking for evidence. In my personal experience, we cannot get a perfect output in the first try, no matter how good the prompt is. We need to continue interacting with the AI, tuning the output, and iterating until we get the desired result. There are a lot of people who seem weird when talking to a machine, and I think that is normal. Before ChatGPT, we didn’t have any effective way to talk with machines in natural language, and this had been the case for hundreds of years.</p>
+<p>Today, in 2026, things have gone to a next level. AI agents with the power of LLMs and the ability to execute can handle complex tasks end-to-end. Prompts can be shorter but the output still has good quality because the agent can reason and autonomously perform necessary steps to make requirements clear and collect more context to understand the problem better. But it doesn’t mean we don’t need interaction anymore. <strong>The interaction just shifts—instead of interacting with humans, the agent now interacts with the environment</strong> (e.g., web, file system, database, etc.) to complete tasks.</p>
+<p>For example, if we want to review a PR from branch <code>feature</code> to <code>main</code>, simply get changes in that PR and review them is not enough. Here is structure of a PR/MR:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>pr/mr (continue updating)</span></span>
+<span class="line"><span>└── File changes</span></span>
+<span class="line"><span>|   └── per file change (the accumulation of commits)</span></span>
+<span class="line"><span>|       ├── File header</span></span>
+<span class="line"><span>|       └── Hunks</span></span>
+<span class="line"><span>|           └── Per hunk</span></span>
+<span class="line"><span>|               ├── Hunk header</span></span>
+<span class="line"><span>|               └── Hunk body</span></span>
+<span class="line"><span>└── Chain of commits</span></span>
+<span class="line"><span>└── Metadata</span></span>
+<span class="line"><span>|   ├── Title</span></span>
+<span class="line"><span>|   ├── Description</span></span>
+<span class="line"><span>|   ├── Status</span></span>
+<span class="line"><span>|   └── Reviewers</span></span>
+<span class="line"><span>└── Conversation</span></span></code></pre>
+<p>But the context for reviewing a PR/MR seem like more complex than just the changes. Instead it include many layers</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│                    PR/MR Review Context                     │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────────────┘</span></span>
+<span class="line"><span>                              │</span></span>
+<span class="line"><span>                              ▼</span></span>
+<span class="line"><span>                    ┌───────────────────┐</span></span>
+<span class="line"><span>                    │   Layer 1         │</span></span>
+<span class="line"><span>                    │   What changed    │</span></span>
+<span class="line"><span>                    │   (git diff)      │</span></span>
+<span class="line"><span>                    └───────────────────┘</span></span>
+<span class="line"><span>                              │</span></span>
+<span class="line"><span>                              ▼</span></span>
+<span class="line"><span>                    ┌───────────────────┐</span></span>
+<span class="line"><span>                    │   Layer 2         │</span></span>
+<span class="line"><span>                    │   Why changed     │</span></span>
+<span class="line"><span>                    │   (git log)       │</span></span>
+<span class="line"><span>                    └───────────────────┘</span></span>
+<span class="line"><span>                              │</span></span>
+<span class="line"><span>                              ▼</span></span>
+<span class="line"><span>                    ┌───────────────────┐</span></span>
+<span class="line"><span>                    │   Layer 3         │</span></span>
+<span class="line"><span>                    │   How it fits     │</span></span>
+<span class="line"><span>                    │   to codebase     │</span></span>
+<span class="line"><span>                    └───────────────────┘</span></span>
+<span class="line"><span>                              │</span></span>
+<span class="line"><span>              ┌───────────────┼───────────────┐</span></span>
+<span class="line"><span>              │               │               │</span></span>
+<span class="line"><span>              ▼               ▼               ▼</span></span>
+<span class="line"><span>        ┌──────────┐   ┌──────────┐   ┌──────────┐</span></span>
+<span class="line"><span>        │ Intent   │   │Architect │   │Edge cases│</span></span>
+<span class="line"><span>        └──────────┘   └──────────┘   └──────────┘</span></span>
+<span class="line"><span>        ┌──────────┐   ┌──────────┐   ┌──────────┐</span></span>
+<span class="line"><span>        │Error han │   │Security  │   │Perform.  │</span></span>
+<span class="line"><span>        └──────────┘   └──────────┘   └──────────┘</span></span>
+<span class="line"><span>        ┌──────────┐   ┌──────────┐   ┌──────────┐</span></span>
+<span class="line"><span>        │Testabil. │   │Transpar. │   │Readabil. │</span></span>
+<span class="line"><span>        └──────────┘   └──────────┘   └──────────┘</span></span>
+<span class="line"><span>              │</span></span>
+<span class="line"><span>              ▼</span></span>
+<span class="line"><span>        ┌──────────┐</span></span>
+<span class="line"><span>        │Consisten │</span></span>
+<span class="line"><span>        └──────────┘</span></span>
+<span class="line"><span>              │</span></span>
+<span class="line"><span>              ▼</span></span>
+<span class="line"><span>┌─────────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│                    Layer 4: Business Context                │</span></span>
+<span class="line"><span>├─────────────────────────────────────────────────────────────┤</span></span>
+<span class="line"><span>│  • PR description                                           │</span></span>
+<span class="line"><span>│  • Linked issues, tickets                                   │</span></span>
+<span class="line"><span>│  • Business requirements, Business value                    │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────────────┘</span></span></code></pre>
+<p>Some highlight agent-based review tools: <a href="https://docs.devin.ai/work-with-devin/devin-review">Devin Review</a> and <a href="https://code.claude.com/docs/en/code-review">Claude Code Review</a>. Here is what an agent-based review process looks like under the hood:</p>
+<ol>
+<li>
+<p><strong>Clone the repository</strong> — large codebases require smart cloning strategies to stay fast:</p>
+<ul>
+<li><strong>Shallow clone</strong> (<code>--depth 1</code>) — only the latest commit, no full history; smallest download</li>
+<li><strong>Sparse checkout</strong> — download only the directories or files touched by the PR</li>
+<li><strong>Git LFS</strong> — handle large binary assets separately from the main repo</li>
+<li><strong>Cached clone</strong> — reuse a previously cloned copy and fetch only the delta</li>
+<li><strong>Incremental update</strong> (<code>git fetch</code>) — avoid re-cloning entirely if a warm copy already exists on the runner</li>
+</ul>
+</li>
+<li>
+<p><strong>Fetch the PR</strong> — pull the branch, the diff against the base, the commit chain, and PR metadata (title, description, linked issues). This is the raw material for the review.</p>
+</li>
+<li>
+<p><strong>Read review configuration</strong> — before touching code, read <code>REVIEW.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, or any project-level convention files. These act as standing instructions: project-specific rules that take precedence over generic heuristics.</p>
+</li>
+<li>
+<p><strong>Map the codebase structure</strong> — a targeted orientation pass with <code>grep</code>, <code>find</code>, and <code>ls</code> to understand the repository layout: where modules live, how they relate, where tests are, what the dependency graph looks like. The goal is not to read everything — it is to build enough of a mental model to understand the <em>role</em> of each changed file.</p>
+</li>
+<li>
+<p><strong>Read key files in depth</strong> — focused reads of the changed files, their callers and callees, the tests that should cover them, and any schema or config files they touch. This is where the agent shifts from knowing the <em>what</em> to understanding the <em>why</em>.</p>
+</li>
+<li>
+<p><strong>Run tests (if available)</strong> — execute the test suite, or at minimum the tests covering the changed modules. A pre-existing failure is worth flagging; a new failure after applying the PR branch is a direct regression signal.</p>
+</li>
+<li>
+<p><strong>Generate the review</strong> — synthesize everything into structured feedback: confirmed bugs, unhandled edge cases, security issues, architectural concerns, and readability notes. A good agent distinguishes <em>blocking</em> issues (must fix before merge) from <em>advisory</em> observations (worth noting, not a merge gate).</p>
+</li>
+</ol>
+<div align="center">
+<pre><code class="language-mermaid">graph LR
+    A[Clone Repo] --> B[Fetch PR]
+    B --> C[Read Config Files]
+    C --> D[Map Codebase]
+    D --> E[Read Key Files]
+    E --> F[Run Tests]
+    F --> G[Generate Review]
+</code></pre>
+</div>
+<h3 id="improve-via-memory-also-reduce-cost">Improve via memory (also reduce cost)</h3>
+<p>Every new session starts cold. The agent has no recollection of what it learned last time — the architecture you walked it through, the bug you fixed together, the convention you agreed on. So it re-reads the same files, re-greps for the same symbols, and re-asks the same clarifying questions. That is both friction for you and a direct token cost: the context window fills up with rediscovery instead of progress.</p>
+<p>Persistent memory closes this gap. Instead of treating each session as a fresh slate, the agent writes durable notes — decisions, gotchas, mental models — and reads them back on the next run. Three tools take meaningfully different approaches to the same problem.</p>
+<p><strong><a href="https://github.com/thedotmack/claude-mem">claude-mem</a> — lifecycle hooks + progressive disclosure</strong></p>
+<p>Built specifically for Claude Code. It wires into Claude’s lifecycle hooks (<code>SessionStart</code>, <code>UserPromptSubmit</code>, <code>PostToolUse</code>, <code>Stop</code>, <code>SessionEnd</code>) and passively observes tool usage, compressing what it sees into semantic summaries stored in SQLite with Chroma vector embeddings. The defining idea is <strong>progressive disclosure</strong>: retrieval happens in three layers — a compact index first (~50–100 tokens), then chronological context, then full details only when the agent actually needs them (~500–1,000 tokens). You pay for detail only when detail is needed, which keeps the running token cost low across sessions.</p>
+<p><strong><a href="https://github.com/mem0ai/mem0">mem0</a> — universal memory layer, multi-signal retrieval</strong></p>
+<p>A general-purpose memory SDK, not tied to any one agent. It organizes memory across three levels — <strong>user</strong> (long-term preferences), <strong>session</strong> (in-conversation context), and <strong>agent state</strong> (current operational data) — and retrieves with a blend of semantic search, BM25 keyword matching, and entity linking. The v3 algorithm uses single-pass ADD-only extraction: memories accumulate, nothing is overwritten, and agent-confirmed actions get the same priority as user-provided facts. The strength is generality — if you are building your own agent, mem0 gives you a memory plane without dictating an architecture.</p>
+<p><strong><a href="https://github.com/topoteretes/cognee">cognee</a> — knowledge graphs instead of vectors alone</strong></p>
+<p>Where mem0 treats memory as a set of retrievable facts, cognee treats it as a <strong>knowledge graph</strong>. It combines vector search, graph databases, and cognitive-science-inspired memory models, exposing four operations: <code>remember</code>, <code>recall</code>, <code>forget</code>, <code>improve</code>. Retrieval uses auto-routing — the engine picks vector-based or graph-based search depending on the query shape. The differentiator is relationship intelligence: a vector store can find “similar invoices”; cognee can reconstruct the timeline of an interaction, map resolution patterns, and detect contradictions that only surface when you see the edges, not just the nodes. Better suited when your memory has heavy structure — entities, timelines, cause/effect chains.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Storage</th>
+<th>Best for</th>
+<th>Tied to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>claude-mem</td>
+<td>SQLite + Chroma</td>
+<td>Continuity across Claude Code sessions</td>
+<td>Claude Code (hook-based)</td>
+</tr>
+<tr>
+<td>mem0</td>
+<td>Vector + BM25 + entities</td>
+<td>General agents, preference tracking</td>
+<td>Any LLM</td>
+</tr>
+<tr>
+<td>cognee</td>
+<td>Vector + Graph DB</td>
+<td>Relationship-heavy, structured knowledge</td>
+<td>Any LLM</td>
+</tr>
+</tbody>
+</table>
+<div align="center">
+<pre><code class="language-mermaid">graph LR
+    S1[Session 1] -->|observe + summarize| M[(Memory)]
+    M -->|retrieve relevant context| S2[Session 2]
+    S2 -->|observe + summarize| M
+    M -->|retrieve relevant context| S3[Session N]
+</code></pre>
+</div>
+<p>The cost story is the interesting part. Without memory, an agent spends tokens every session <em>re-discovering</em> what it already knew — reading the same files, running the same <code>grep</code>s, asking you to re-explain the same constraints. With memory, that discovery cost is paid once and cached. On a large codebase this is not a small optimization: the “exploration tax” of a fresh session can easily run into the hundreds of thousands of tokens before the agent does anything useful. A good memory layer turns that into a lookup, and progressive disclosure means you only inflate the context when the task genuinely needs the detail.</p>
+<p>The limitation worth naming: memory is only useful if it stays truthful. A stale note (“the auth module lives in <code>src/auth</code>”) that was true three months ago but false today is worse than no memory at all — the agent confidently acts on wrong information. Each tool addresses this differently (cognee has an <code>improve</code> operation, mem0 v3 uses ADD-only extraction to avoid overwrite conflicts, claude-mem re-derives summaries from live tool usage), but the general rule stands: <strong>trust but verify</strong>. Memory should prime the agent’s context, not replace its reading of the current code.</p>
+<p>A different philosophy worth studying is Andrej Karpathy’s <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">LLM Wiki</a>. Instead of an opaque vector store, the memory is a folder of plain markdown files the LLM maintains on your behalf — an <code>index.md</code> catalog, entity pages with cross-references, and a <code>log.md</code> of everything that has been ingested or queried. The core idea is “<strong>compile knowledge once at ingest time, query the compiled wiki forever</strong>”: ingestion is where the work happens, not retrieval. Three workflows keep it alive — <em>ingest</em> (read a source, extract key points, update relevant pages), <em>query</em> (search the wiki and synthesize an answer with citations; valuable answers become new pages), and <em>lint</em> (periodic health checks for contradictions, stale claims, and orphan pages). The split of responsibility is the interesting part: the human curates and directs, the LLM handles the tedious bookkeeping. Compared to the three tools above, the tradeoff is transparency for automation — you can read and edit the wiki directly, at the cost of it being a more deliberate, human-in-the-loop system.</p>
+<h3 id="improve-via-feedback-loop">Improve via feedback loop</h3>
+<p>Another way to improve an agent is through feedback loops — mechanisms that let it learn from its own execution and get better over time. Early research pointed the way here. <strong><a href="https://arxiv.org/abs/2210.03629">ReAct</a></strong> (2022) introduced a “reasoning + acting” paradigm where the LLM interleaves thoughts (“I need to search for X”) with actions (calling a search tool) and observations, creating a tight loop that grounds reasoning in real-world results. <strong><a href="https://arxiv.org/abs/2303.04917">CodeAct</a></strong> (2023) took this further by treating code execution itself as the tool — the agent writes and runs Python code to solve problems, getting immediate feedback from execution errors or outputs. The insight is that code is a precise, executable specification: if the agent writes code that doesn’t run or produces the wrong answer, it knows immediately and can iterate. Compared to opaque tool calls, code execution gives the agent a sandbox where it can experiment, test hypotheses, and refine its approach through actual execution rather than speculation.</p>
+<p>A loop I’ve been thinking about lately is narrower but more practical: <strong>incident resolution as a learning loop</strong>. Building an agent that solves <em>any</em> problem perfectly is unrealistic, but scoping it down to one platform or one application makes it tractable — the universe of possible issues is finite, and patterns repeat. The mechanism works like this:</p>
+<ol>
+<li><strong>Ingest</strong> — a new issue or request arrives.</li>
+<li><strong>Lookup</strong> — check the knowledge base for similar past cases.</li>
+<li><strong>Hit</strong> — if a match exists, return the cached resolution (saves time and tokens, no execution needed).</li>
+<li><strong>Miss</strong> — if no match, execute: diagnose, attempt a fix, observe the outcome. This step can run fully autonomous (the agent handles it end-to-end) or as <strong>Human-in-the-Loop (HITL)</strong> collaboration, where the human brings business/domain knowledge and the agent brings parallel execution and pattern recall.</li>
+<li><strong>Persist</strong> — once resolved, write the <em>resolution</em>, the <em>outcome</em>, and the <em>execution trace</em> back to the knowledge base. The trace matters as much as the answer: it captures <em>how</em> the problem was solved, not just <em>what</em> the answer was.</li>
+<li><strong>Return</strong> the result to the user.</li>
+</ol>
+<div align="center">
+<pre><code class="language-mermaid">graph TD
+    I[New issue] --> K{Similar in KB?}
+    K -->|Hit| R[Return cached resolution]
+    K -->|Miss| E[Execute: autonomous or HITL]
+    E --> D{Resolved?}
+    D -->|No| E
+    D -->|Yes| P[Persist resolution + trace to KB]
+    P --> R
+    R --> U[Return to user]
+</code></pre>
+</div>
+<p>The interesting arc is what happens over time. Early on, humans are <strong>in the loop</strong> — they own the hard calls, and every resolution they make becomes a training example for the knowledge base. As the KB grows, the agent starts imitating past human decisions on similar issues, and the human role shifts from <em>in the loop</em> to <strong>on the loop</strong> — monitoring outcomes, correcting drift, but no longer executing every case. The business knowledge that used to live only in a human’s head has been transferred into the KB, where the agent can reference it.</p>
+<p>This pattern recurs under several names: <strong>case-based reasoning</strong> (retrieve past cases, adapt them), <strong>learn from the past</strong> (every execution is a training example), <strong>self-improvement</strong> (today’s resolution lowers tomorrow’s cost), <strong>continuous learning</strong> (the system improves as it runs), and <strong>knowledge transfer</strong> (tacit human expertise made explicit and durable). The common thread is that every resolved issue is not just a ticket closed — it is an asset deposited into the KB that makes the next resolution cheaper.</p>
+<p>The caveats mirror the memory section: the KB is only as good as its freshness and correctness. A wrong past resolution stored as a template becomes a persistent bug, confidently re-applied. So the loop needs an explicit lint step — periodic review of what the KB contains, pruning what has gone stale, and validating that high-confidence matches still reflect the current system.</p>
+<h2 id="5-conclusions">5. Conclusions</h2>
+<p>Some people say AI can replace developers, designers, testers, etc. Indeed, AI-assisted tools like <a href="https://code.claude.com/docs/en/overview">Claude Code</a> impact the human labor force in software development. But the reality is different. Tech giants like Google or Amazon, after firing thousands of employees, are rehiring them back in an effect called “Boomerang Hiring.” The core reason is that the code generated by AI lacks “Business Context” and “Domain Knowledge.” Also, the code is more complex and becomes a burden for senior developers to review and maintain, decreasing the productivity of the remaining team members.</p>
+<p>I remember that “Your code is your understanding of the problem you’re exploring. So it’s only when you have your code in your head that you really understand the problem.” — <a href="https://paulgraham.com/head.html">Paul Graham</a>. So coding is just a part of the process; it is not software development itself.</p>
+<p>There is a paradox here, called “<a href="https://en.wikipedia.org/wiki/Jevons_paradox">Jevons Paradox</a>.” The core idea is that increased efficiency in using a resource can lead to increased overall consumption of that resource, rather than decreased consumption. This means that if making software becomes easier, the demand for software development will increase, leading to more software being built.</p>
+<p>Coding faster makes coding less fun. We thought if AI could handle the code, we would have more time for other things, but that’s not true. I still spend the entire day at my desk, reviewing thousands of lines of code, testing more, and debugging more. The workload increases, and the pressure to deliver more features faster also increases.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+&copy; 2026 Locch. All rights reserved.
+<div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.BvHh2WMe.js"></script> </body> </html>
