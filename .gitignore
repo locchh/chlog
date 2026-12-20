@@ -1,0 +1,40 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# Claude config (the project hook settings are shared; worktrees and review stamps stay local)
+.claude/*
+!.claude/settings.json
+.mcp.json
+.playwright-mcp
+
+# Temporary files, folders
+*PLAN.md
+*PROMPT.md.mmcheck*
+
+# Local source material, not for the repo
+tmp/

@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage, dense } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			main {
+				width: min(calc(100% - 2rem), 1040px);
+				max-width: 100%;
+				margin: 2em auto;
+			}
+			/* dense: true in a post's frontmatter. The page and the text column both get wider. */
+			main.dense {
+				width: min(calc(100% - 2rem), 1280px);
+			}
+			main.dense .prose {
+				max-width: 1040px;
+			}
+			.hero-image {
+				width: 100%;
+			}
+			.hero-image img {
+				display: block;
+				margin: 0 auto;
+				border-radius: 12px;
+				box-shadow: var(--box-shadow);
+			}
+			.prose {
+				width: 100%;
+				max-width: var(--prose-width);
+				margin: auto;
+				color: rgb(var(--gray-dark));
+			}
+			.title {
+				margin-bottom: 1em;
+				padding: 1em 0;
+				text-align: center;
+				line-height: 1;
+			}
+			.title h1 {
+				margin: 0 0 0.5em 0;
+			}
+			.date {
+				margin-bottom: 0.5em;
+				color: rgb(var(--gray));
+			}
+			.last-updated-on {
+				font-style: italic;
+			}
+			@media (max-width: 768px) {
+				main {
+					width: 100%;
+					margin: 0;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+		<main class:list={[{ dense }]}>
+			<article>
+				<div class="hero-image">
+					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+				</div>
+				<div class="prose">
+					<div class="title">
+						<div class="date">
+							<FormattedDate date={pubDate} />
+							{
+								updatedDate && (
+									<div class="last-updated-on">
+										Last updated on <FormattedDate date={updatedDate} />
+									</div>
+								)
+							}
+						</div>
+						<h1>{title}</h1>
+						<hr />
+					</div>
+					<slot />
+				</div>
+			</article>
+		</main>
+		<Footer />
+		<script>
+			import { mermaidConfig, withThemedChecks } from '../scripts/mermaidThemes.js';
+
+			const diagrams = Array.from(document.querySelectorAll('pre > code.language-mermaid'), (block) => {
+				const container = document.createElement('div');
+				container.classList.add('mermaid');
+				const source = block.textContent ?? '';
+				block.parentElement!.replaceWith(container);
+				return { container, source };
+			});
+
+			if (diagrams.length) {
+				let rendering = Promise.resolve();
+				const renderDiagrams = () => {
+					// Serialize renders so switching modes cannot race Mermaid's shared state.
+					rendering = rendering.then(async () => {
+						const { default: mermaid } = await import('mermaid');
+						const mode = document.documentElement.dataset.theme ?? 'light';
+						mermaid.initialize(mermaidConfig(mode));
+						for (const { container, source } of diagrams) {
+							container.removeAttribute('data-processed');
+							container.textContent = withThemedChecks(source, mode);
+						}
+						await mermaid.run({ nodes: diagrams.map(({ container }) => container) });
+						for (const { container } of diagrams) {
+							const svg = container.querySelector('svg');
+							if (svg) svg.style.height = 'auto';
+							container.style.textAlign = 'center';
+							container.style.overflowX = 'auto';
+						}
+					}).catch((error) => console.error('Unable to render diagrams:', error));
+				};
+				document.addEventListener('theme-change', renderDiagrams);
+				renderDiagrams();
+			}
+		</script>
+	</body>
+</html>
