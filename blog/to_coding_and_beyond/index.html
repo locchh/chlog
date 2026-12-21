@@ -178,7 +178,8 @@
 </ol>
 <p>The first goal sounds the most concrete, so it is the place to start.</p>
 <h3 id="pixel-perfection-comes-from-removing-the-translation">Pixel perfection comes from removing the translation</h3>
-<p>Pixel differences are born in the translation from design to code. So pixel perfection does not come from drawing carefully. <strong>It comes from how you handle the translation step.</strong> There are two ways, and this diagram shows both:</p>
+<p>Pixel differences are born in the translation from design to code. So pixel perfection does not come from drawing carefully. <strong>It comes from how you handle the translation step.</strong> There are two ways.</p>
+<p><strong>Way 1, measure and fix.</strong> Everything in a design is an exact number. So take a screenshot of the product, lay it over the mockup, find the differences, fix them, and repeat. This diagram shows that loop:</p>
 <pre><code class="language-mermaid">flowchart LR
     M["Mockup in a&#x3C;br/>design tool"] --> T["Translate:&#x3C;br/>rebuild it in code"]
     T --> P["Product code"]
@@ -187,12 +188,15 @@
     D -->|"yes"| F["Fix the code"]
     F --> S
     D -->|"no"| OK["Matches, until&#x3C;br/>the next change"]
-    G["Shared design tokens + shared components&#x3C;br/>+ same rendering engine"] --> X["The design is the product:&#x3C;br/>nothing to compare"]
 </code></pre>
-<ul>
-<li><strong>Way 1, measure and fix</strong> (the loop at the top). Everything in a design is an exact number. So take a screenshot of the product, lay it over the mockup, find the differences, fix them, and repeat. It costs effort, and it must be redone after every change.</li>
-<li><strong>Way 2, remove the translation</strong> (the path at the bottom). Design and code share one set of design tokens, one set of components, and are drawn by the same rendering engine. When all three match, the design is the product, and there is nothing left to compare.</li>
-</ul>
+<p>The loop costs effort, and it must be redone after every change.</p>
+<p><strong>Way 2, remove the translation.</strong> Design and code share one set of design tokens, one set of components, and are drawn by the same rendering engine (the software that turns them into pixels, such as the browser). This diagram shows the path without a translate step. There is no mockup to rebuild and no screenshot to compare:</p>
+<pre><code class="language-mermaid">flowchart LR
+    G["Shared design tokens&#x3C;br/>+ shared components"] --> E["Design directly on code,&#x3C;br/>drawn by the same rendering engine"]
+    E --> P["Product code"]
+    P --> X["The design is the product:&#x3C;br/>nothing to compare"]
+</code></pre>
+<p>When design and code share all three (tokens, components, and rendering engine), the design is the product, and there is nothing left to compare.</p>
 <p>In practice the two ways work together. A design system gives a team two of the three conditions of way 2: shared design tokens and shared components. The third, the same rendering engine, only exists when you design directly on code. As long as the design lives in a separate drawing tool, you still need way 1, ideally as an automatic image comparison, to catch what slips through.</p>
 <h3 id="pixel-perfection-is-only-the-floor">Pixel perfection is only the floor</h3>
 <p>But even a perfect match only covers what was drawn: one screen, at one size, with sample content, in a still state. A screen can match the mockup pixel for pixel and still fail goal 3. And a version that is a few pixels off but handles every state well is often the better product.</p>
