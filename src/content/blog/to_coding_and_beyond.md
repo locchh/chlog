@@ -109,7 +109,9 @@ The first goal sounds the most concrete, so it is the place to start.
 
 ### Pixel perfection comes from removing the translation
 
-Pixel differences are born in the translation from design to code. So pixel perfection does not come from drawing carefully. **It comes from how you handle the translation step.** There are two ways, and this diagram shows both:
+Pixel differences are born in the translation from design to code. So pixel perfection does not come from drawing carefully. **It comes from how you handle the translation step.** There are two ways.
+
+**Way 1, measure and fix.** Everything in a design is an exact number. So take a screenshot of the product, lay it over the mockup, find the differences, fix them, and repeat. This diagram shows that loop:
 
 ```mermaid
 flowchart LR
@@ -120,11 +122,20 @@ flowchart LR
     D -->|"yes"| F["Fix the code"]
     F --> S
     D -->|"no"| OK["Matches, until<br/>the next change"]
-    G["Shared design tokens + shared components<br/>+ same rendering engine"] --> X["The design is the product:<br/>nothing to compare"]
 ```
 
-- **Way 1, measure and fix** (the loop at the top). Everything in a design is an exact number. So take a screenshot of the product, lay it over the mockup, find the differences, fix them, and repeat. It costs effort, and it must be redone after every change.
-- **Way 2, remove the translation** (the path at the bottom). Design and code share one set of design tokens, one set of components, and are drawn by the same rendering engine. When all three match, the design is the product, and there is nothing left to compare.
+The loop costs effort, and it must be redone after every change.
+
+**Way 2, remove the translation.** Design and code share one set of design tokens, one set of components, and are drawn by the same rendering engine (the software that turns them into pixels, such as the browser). This diagram shows the path without a translate step. There is no mockup to rebuild and no screenshot to compare:
+
+```mermaid
+flowchart LR
+    G["Shared design tokens<br/>+ shared components"] --> E["Design directly on code,<br/>drawn by the same rendering engine"]
+    E --> P["Product code"]
+    P --> X["The design is the product:<br/>nothing to compare"]
+```
+
+When design and code share all three (tokens, components, and rendering engine), the design is the product, and there is nothing left to compare.
 
 In practice the two ways work together. A design system gives a team two of the three conditions of way 2: shared design tokens and shared components. The third, the same rendering engine, only exists when you design directly on code. As long as the design lives in a separate drawing tool, you still need way 1, ideally as an automatic image comparison, to catch what slips through.
 
