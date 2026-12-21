@@ -12,6 +12,8 @@ Coding agents are now good at their job. So people expect the same agents to des
 
 This post argues one answer. Two foundations of AI design are still weak: the **core action** (what the agent actually writes) and the **check loop** (how anyone knows the result is right). Meanwhile, a lot of **wrapping** (the tools, loops, and checks around a model) has already been built around them. This post goes with an earlier one, [Agent-Driven Design](https://locchh.github.io/chlog/blog/agent_driven_design/), which tested two of these tools by hand.
 
+On the way, the post makes three points that reach beyond design. **Agents can do the work, but a person still checks it. Doing the work is not the same as a company adopting it. And the right path depends on how long the project will live.** It ends with a draft architecture for a demo, offered as a suggestion, not as a tested design.
+
 ## Agents reach new fields by writing code
 
 The question starts outside design, because agents are moving into many fields at once: research, back office, office work, 3D, CAD, electronics, and user interface design. In every field where the product is not code, the same trick shows up. Most of these tools use **MCP** (Model Context Protocol), a standard way to give an agent tools that talk to another program. This table shows the trick in four fields. Look at the third column, "what the agent writes":
@@ -23,18 +25,19 @@ The question starts outside design, because agents are moving into many fields a
 | Electronics (PCB) | KiCad MCP servers (KiCAD-MCP-Server, KiCad MCP Pro); a JLCPCB trial with Claude Code (October 2026, updated December 2026) | Commands that edit the schematic and board through KiCad's API | KiCad's built-in checks for wiring mistakes and layout-rule mistakes (ERC and DRC), then the engineer |
 | Office | Agent Mode in Word, Excel, and PowerPoint, part of Microsoft 365 Copilot (generally available 22 April 2026) | Formulas, tables, and slides, edited right in the file | The agent itself, in a loop of do, check, fix (the weakest kind of check, as the model section shows); then the user |
 
-In every row, the agent does not draw. **It writes code or commands, and the software draws for it.** So the industry is pulling every field back to the one action that agents already do well.
+In every row, the agent does not click or drag. **It writes code or commands, and the software draws for it.** So the industry is pulling every field back to the one action that agents already do well. But being able to write the commands is not the same as getting a right result.
 
-But writing commands does not make these fields mature. The evidence from each one points the same way:
+## Agents can do the work, but a person still checks it
 
-- **Office.** At launch (September 2025), Microsoft measured Excel's Agent Mode on SpreadsheetBench (912 tasks) at 57.2% of tasks solved, against 71.3% for people. That number is old and Microsoft ran it on its own product. A harder test, SpreadsheetBench 2 (June 2026, 321 multi-sheet workflows), shows the gap is still wide: the best model solved 34.89% of the workflows, and only 12% of the debugging tasks. So even in spreadsheets, an agent cannot yet be trusted to find its own errors.
-- **CAD.** AutoCAD 2027 has an official MCP server. But guides from late 2026 describe it as a preview: Windows only, usable only by Autodesk Assistant, and mostly able to read drawings, not draw them. To use Claude or ChatGPT with AutoCAD, you need a community server. A Fabbaloo article (2026) concludes that text-to-CAD systems can sometimes follow machining instructions, but do not yet behave like an experienced engineer.
-- **Electronics.** KiCad MCP Pro describes itself as "a drafting and review assistant, not a sign-off authority". In the JLCPCB trial, Claude laid out a board for a 5A buck converter from an existing netlist (the list of which pins connect to which).
-- **3D.** The speed comparison for 3D-Agent comes from its own developer, and nobody else has checked it. A study (January 2026) found that adding a critic agent (a second agent that reviews the work) and a human supervisor gave better results than giving Blender MCP one command and taking what came back.
+**Outside coding, the code an agent writes is only a middle step, and nothing in it reports right or wrong by itself.** In coding, the code is the product, so a test can judge it directly. In other fields, the code makes a board, a part, or a screen, and that result needs its own check. This table compares how well that check works in three fields:
 
-The JLCPCB trial also shows the limit of a machine check. KiCad's electrical rule check (ERC) did not catch one wiring error in Claude's board. Someone had to compare the netlist pin by pin to find it. So a machine checker helps, but it only catches the kinds of error it was written to catch.
+| Field | What checks the result | What the check found |
+|---|---|---|
+| Coding | Automated checks that grade the code directly | All 507 of 507 automated code checks passed in the final, scored match of the [Toward an Agent Fleet](https://locchh.github.io/chlog/blog/toward_an_agent_fleet/) contest, where teams of coding agents competed. The points teams lost came from elsewhere (see "Coding is not finished either") |
+| Circuit boards | KiCad's electrical rule check (ERC) | It missed one wiring error in a board Claude laid out, in a trial by [JLCPCB](https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code), a circuit-board maker. Someone found it by comparing the netlist (the list of which pins connect to which) pin by pin |
+| Interface design | A model looking at the rendered page | Models correctly named the visual issues only about 27% of the time ([DesignBench](https://arxiv.org/abs/2506.06251), details in the model section) |
 
-This diagram shows the shared shape of all four fields, and where the check happens:
+So only in coding does the check grade the product itself. This diagram shows where a check sits in these fields, when a field has one:
 
 ```mermaid
 flowchart LR
@@ -45,11 +48,30 @@ flowchart LR
     D -->|"not right"| A
 ```
 
-In 3D and in interface design, the machine-checker step is missing. Those fields depend on a person's eye, so they lack even the machine check that electronics has. To see how far an agent can go in such a field, we first need to know why it went so far in coding.
+So a machine checker helps, but it only catches the kinds of error it was written to catch. In 3D and in interface design, no machine checker is built into the usual workflow. Those fields depend on a person's eye.
+
+**Following instructions is not enough; the work also needs domain knowledge.** In the same JLCPCB trial, Claude laid out a board for a 5A buck converter (a power-supply circuit) from a sample netlist. That netlist had 4 errors against the parts' datasheets. The MCP server builds exactly what the netlist says, so the netlist has to be checked before the agent starts.
+
+CAD shows the same gap. A [Fabbaloo article](https://www.fabbaloo.com/?p=238331) (2026) concludes that text-to-CAD systems can sometimes follow machining instructions, but do not yet behave like an experienced engineer.
+
+3D points the same way. [A study](https://arxiv.org/abs/2601.05016) (January 2026) found that adding a critic agent (a second agent that reviews the work) and a human supervisor gave better results than giving Blender MCP one command and taking what came back. The speed claims for 3D-Agent also come from its own developer, and nobody else has checked them. So in these fields, a person still checks the result and brings the knowledge the agent lacks. Yet even a right result does not mean a company will use it.
+
+## Doing the work is not the same as adopting it
+
+**Being able to do a task is only the entry ticket. A company adopts an agent when it is stable, the system around it works, its cost is predictable, and someone can sign off on its output.** This table lists those four barriers with the evidence for each:
+
+| Barrier | Evidence |
+|---|---|
+| Stability | On real multi-sheet Excel workflows, SpreadsheetBench 2 (June 2026, 321 workflows) found the best model solved only 34.89% of them, and 12% of its debugging tasks. An older, easier benchmark is not comparable: at launch (September 2025), Microsoft measured its own Excel Agent Mode on SpreadsheetBench (912 tasks) at 57.2% of tasks solved, against 71.3% for people |
+| Infrastructure | In the Agent Fleet contest, most problems came from the system built around the agent, not from the agent (see "Coding is not finished either"). AutoCAD 2027's official MCP server is still a Windows-only preview that mostly reads drawings; to use Claude or ChatGPT with AutoCAD, you need a community server |
+| Cost | The same design-conversion task cost roughly 10 times more tokens in a 4-hour-old session than the estimate for a fresh one (see the measured run below) |
+| Responsibility | KiCad MCP Pro describes itself as "a drafting and review assistant, not a sign-off authority". A person still has to answer for the result |
+
+Coding has got furthest past these barriers, though not all the way. So before asking how far an agent can go in design, it helps to see why coding got so far.
 
 ## Why coding matured first
 
-Coding went that far because of one simple core action. Strip away the wrapping and a coding agent does one thing: it **turns model tokens into code**. Model tokens are the small pieces of text a model outputs. That is, it writes or edits a text file. Everything else (tools, loops, hooks, many agents) is a layer wrapped around that action.
+Coding went that far because of one simple core action. Strip away the wrapping and a coding agent does one thing: it **turns model tokens** (the small pieces of text a model outputs) **into code**. That is, it writes or edits a text file. Everything else (tools, loops, hooks, many agents) is a layer wrapped around that action.
 
 Coding got ahead because that core action was already solid, for three reasons:
 
@@ -57,7 +79,7 @@ Coding got ahead because that core action was already solid, for three reasons:
 - Code **is** the product. Once written, it can run, be diffed, and be tested at once.
 - Nobody has to rebuild it in another form before it reaches the user.
 
-The [Toward an Agent Fleet](https://locchh.github.io/chlog/blog/toward_an_agent_fleet/) post gives recent evidence. In the official match of that contest, teams of coding agents were scored out of 1000 points, and every automated check that graded the code directly passed: 507 of 507.
+That is why the coding row of the check table above passed 507 of 507.
 
 Interface design differs on all three points. First, the core action is not settled: should the model's output become HTML, a piece of JavaScript that calls a plugin's API, or a canvas's JSON file? Second, the design is **not yet** the product, because it still has to be translated into code. Third, that translation is where pixels get lost: a person (or an agent) looks at the drawing and rebuilds it somewhere else.
 
@@ -120,8 +142,8 @@ Camp A starts where every design starts, with a brief. These tools turn a writte
 
 | Tool | Open or closed | Main traits |
 |---|---|---|
-| **Claude Design** (Anthropic) | Closed | Keeps the project's design system, accepts `DESIGN.md` as the source of truth, and generates design tokens, a UI kit, and a `SKILL.md` (an instruction file an agent loads for one kind of task). Open Design presents itself as an open-source replacement for it |
-| **Google Stitch** | Closed, free | Good for exploring ideas quickly. Supports `DESIGN.md`. One review complains that the output is mostly view-only: to change it you must write another prompt |
+| **[Claude Design](https://claude.com/product/design)** (Anthropic) | Closed | Keeps the project's design system, accepts `DESIGN.md` as the source of truth, and generates design tokens, a UI kit, and a `SKILL.md` (an instruction file an agent loads for one kind of task). Open Design presents itself as an open-source replacement for it |
+| **[Google Stitch](https://stitch.google.com/)** | Closed, free | Good for exploring ideas quickly. Supports `DESIGN.md`. One review complains that the output is mostly view-only: to change it you must write another prompt |
 | **Figma Make** | Closed | Builds working prototypes in code from a prompt ("prompt to code"), inside Figma, using the team's design context (design system, images) |
 | **Open CoDesign** | Open (MIT) | Same idea as Open Design, launched April 2026, works with many models (Claude, GPT, Gemini, Kimi, GLM, Ollama) |
 | **Open Design** | Open (Apache-2.0) | The tool tested in the Agent-Driven Design post. Launched April 2026 and changing very fast: v0.8.0-preview when that post was written (May 2026), v0.27.4 in December 2026 |
@@ -145,22 +167,45 @@ So camp B still keeps a design file between the agent and the product.
 
 Camp C drops the design file: the agent writes product code directly.
 
-- **v0** (Vercel) and **Lovable**: the output is code, and changes are made in code. This is the path closest to production.
+- **[v0](https://v0.app/)** (Vercel) and **[Lovable](https://lovable.dev/)**: the output is code, and changes are made in code. This is the path closest to production.
 - **Onlook** (open source, Apache-2.0, about 28K GitHub stars, a Y Combinator company): a desktop app that opens your own Git repo, runs your dev server on a canvas, and lets your agent (Claude Code, Codex) write the code. Its README says that what you design is the real product, not a mockup for someone else to rebuild. This is the opposite direction from the Agent-Driven Design pipeline: it designs directly on code.
 
 Onlook is way 2 from the pixel-perfection section in tool form. But every camp still needs to know the project's taste, which is what camp D stores.
 
 ### `DESIGN.md` carries taste across tools
 
-Camp D is not a tool but a file, and it is the trend most worth watching. According to the awesome-claude-design collection, Google Stitch introduced the idea first, and getdesign.md then gathered examples into a collection. **`DESIGN.md` does for design agents what `AGENTS.md` (the instruction file a coding agent reads in a repo) does for coding agents:**
+Camp D is not a tool but a file, and it is the trend most worth watching. According to the awesome-claude-design collection, Google Stitch introduced the idea first, and [getdesign.md](https://getdesign.md/what-is-design-md) then gathered examples into a collection. **`DESIGN.md` does for design agents what `AGENTS.md` (the instruction file a coding agent reads in a repo) does for coding agents:**
 
 - It has nine sections: theme, color, typography, components, layout, elevation and shadow, do's and don'ts, responsive behavior, and prompts for the agent.
 - One file works for Claude Design, Stitch, v0, Claude Code, and others.
 - It targets the "two Claudes disagree" gap that the Agent-Driven Design post found: the Claude inside Open Design and the Claude in the user's own chat shared no context, so they made different taste choices. Instead of leaving the design's DNA (its look and rules) in a chat's context, you store it in a file such as `DESIGN.md` or `dna.yaml` and give it to every agent. The 150 design systems that ship with Open Design are also `DESIGN.md` files in this nine-section shape.
 
-### If you must choose today
+### Pick the camp by the project's size and lifetime
 
-The camps answer different needs. This table maps a need to a choice:
+The four camps are not ranked; each fits a different project. [When Code Is Cheap](https://locchh.github.io/chlog/blog/when_code_is_cheap/) quotes Microsoft's AI Decision Framework in two short sentences:
+
+> "Building got cheap. Owning didn't."
+
+So the real choice is between a path that is cheap to build and a path that is cheap to own. The project's size decides which one wins, and lifetime matters most. Here size means five things: how long the project lives, how many screens repeat, how often the design changes, how many people edit it, and where the output is handed over and reviewed. This table maps size to a path:
+
+| Project | Path | Why |
+|---|---|---|
+| Small and short-lived (a landing page, a demo, a prototype) | Generate a draft or code directly (camp A or C), then throw it away | There is no maintenance phase, so this is the cheapest |
+| Medium, with an unknown lifetime | Generate directly first. When screens start to repeat, pull them into design tokens, components, and a `DESIGN.md` (camp D) | You pay for structure only once you see the need |
+| Large, long-lived, with many people | The AI writes into a design file (camp B), goes through the design system (camp D), and only then becomes code | The design file is the hand-off product: it is measured, and it is where users and stakeholders review, comment, and keep versions. Going straight to code skips that place, and code copied from an image is hard to maintain ([Figma2Code](https://arxiv.org/abs/2604.13648)) |
+
+The large-project row holds the main point for big companies. **"Done" is decided by whoever receives the output**, as the tenth of the eleven questions in When Code Is Cheap puts it. In a large company, the receiver is the person who reviews in a design tool such as Figma, not the person who reads code. **So for large companies, camp B is the one that must mature, not camp C.**
+
+Keeping the design file as the hand-off has a price, and the measured run in the next section shows part of it. The old session explains most of that run's token cost, but the three failed calls and the missing part of the surface remain. Two rules from earlier posts keep that price down:
+
+- **Let the agent do the cheap, throwaway parts** (screen drafts, prototypes), and **keep people on the parts that are hard to reverse** (design tokens, components, conventions). This follows the fourth question in When Code Is Cheap.
+- **Present every choice with its reversal cost**: if we pick this path now and must change it later, what will that cost? This frame comes from [From Request to Running System](https://locchh.github.io/chlog/blog/from_request_to_running_system/).
+
+Once the camp is chosen, a specific tool still has to be picked.
+
+### Then pick a tool inside the camp
+
+Inside a camp, the tool depends on what the team already uses and needs. Some answers span two camps. This table maps a need to a tool:
 
 | Need | Use |
 |---|---|
@@ -235,13 +280,13 @@ Every row says "not yet" or "partly". It is tempting to fix that by adding more 
 
 ## Coding is not finished either
 
-Coding is solid at the core action, but its **automation layer** (the system that runs many agents at once) is still young. Gas Town, an open-source system for running many coding agents together, has all the parts of that layer: watcher agents at three levels, a merge queue (a line that merges finished work one change at a time), and telemetry (usage data sent back for monitoring).
+Coding is solid at the core action, but its **automation layer** (the system that runs many agents at once) is still young. [Gas Town](https://github.com/gastownhall/gastown), an open-source system for running many coding agents together, has all the parts of that layer: watcher agents at three levels, a merge queue (a line that merges finished work one change at a time), and telemetry (usage data sent back for monitoring).
 
 But "done" in Gas Town means passing the project's own tests, and if `test_command` (the setting that names those tests) is left empty, that step is skipped.
 
-There is no outside measure of whether the result is what was wanted, so "done" can mean that no test ran at all. Also, by default the watcher agents run on the same runtime (the same model setup) as the worker agents, so they share the workers' blind spots, although each role can be configured differently.
+There is no outside measure of whether the result is what was wanted, so "done" can mean that no test ran at all. Also, by default the watcher agents run on the same model and settings as the worker agents, so they share the workers' blind spots, although each role can be configured differently.
 
-The Toward an Agent Fleet post measured two related facts. First, of the 15 problems that cost points or time, only 4 were the agent failing to follow instructions. The other 11 came from the system built around the agent. Second, a backup agent with the same model and the same brief tended to make the same mistakes as the first, and never once turned a wrong answer into a right one before submission.
+The Toward an Agent Fleet post measured two related facts. First, of the 15 problems that cost points or time, only 4 were the agent failing to follow instructions. The other 11 came from the system built around the agent. Second, a backup agent with the same model and the same brief tended to make the same mistakes as the first, and never once turned a wrong answer into a right one before submission. Even the winning team lost 221 of the final match's 1000 points, and 202 of those came from three faults in its own wrapping, not in the code.
 
 So even in coding, more layers do not fix a weak inner layer. **The order in which the layers mature matters more than how many there are.**
 
@@ -258,7 +303,7 @@ flowchart LR
 
 The model section below is about design directly. The two sections after it first describe the coding side, where a working pattern exists, and then ask what design should take from it.
 
-### The model can see but cannot yet compare
+### The model sees poorly and has no style of its own
 
 The model is what produces the tokens. For coding, a model only needs to read and write text. For design, it must also **see**, and this is where it is much weaker.
 
@@ -285,6 +330,10 @@ These benchmarks are the closest thing design has to a **grader**, an automatic 
 - LLM4SVG (CVPR 2025) fine-tunes a language model just for SVG. On the paper's own benchmark, it beats general-purpose models, and beats optimization-based methods on three of four image-quality measures, while being much faster (12–25 seconds against 5–50 minutes). On the paper's rating scale, human raters scored its image quality 0.92, against 0.95 for SVGs drawn by designers.
 - This links straight to the core-action question. The VGBench result suggests letting the model write at a high level (components, layout) rather than raw coordinates.
 
+**Seeing is not the only gap: the model also has no style of its own.** When nobody steers it, the output drifts to the average of its training data. Anthropic's article on [improving frontend design through skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) names the typical result: the Inter font and a purple gradient on a white background. The Agent-Driven Design post also found that two Claude sessions can disagree about taste: the one inside Open Design and the one in the user's chat (see camp D).
+
+This can be fixed, because models are easy to steer: style comes in from outside through skills, a `DESIGN.md`, or a design system. That is what camp D is for.
+
 **Letting the model look back at its output and fix it helps, but it is costly and has a ceiling:**
 
 - ReLook (ACL 2026) uses a loop of generate, diagnose, fix. During training, a vision model scores screenshots, and a broken render scores zero so the model cannot game the reward. At run time, the vision scorer can be removed and most of the improvement stays.
@@ -294,12 +343,13 @@ These benchmarks are the closest thing design has to a **grader**, an automatic 
 
 > Numbers in this section were checked against the arXiv abstracts on 2026-12-21. DesignBench, LLM4SVG, GameUIAgent, and Vision-Guided Iterative Refinement were also checked against the full text. The other papers were not read in full.
 
-Four lessons follow from this research:
+Five lessons follow from this research:
 
 - **The limit of the eye is in the model.** The 2024 numbers are old, but the 2026 benchmark still shows weak reasoning about small details. Do not build a workflow that assumes the model can compare pixels exactly.
-- **Today the fix lives in the harness:** render the output, then show the image to the model. It works, but it is costly and has a ceiling.
+- **Style must come from outside the model.** Give it a `DESIGN.md` or skills, or every screen drifts toward the same average look.
+- **Today the fix for seeing lives in the harness:** render the output, then show the image to the model. It works, but it is costly and has a ceiling.
 - **The checker should differ from the maker.** This matches the Toward an Agent Fleet result above: the same-model backup agent never fixed a wrong answer.
-- **Design needs both a better model and a better harness.** In coding, maturity did not mainly come from the model. In the contest from that post, the strongest model was on the allowed list, so every team could use it. The winning team still lost 221 of the official match's 1000 points, and 202 of those came from three faults in its own wrapping. In design, the model is still a real limit on seeing, so a better model and a harness that makes up for it are both needed.
+- **Design needs both a better model and a better harness.** In the fleet contest, the strongest model was open to every team, and the lost points came mostly from the wrapping (see "Coding is not finished either"). In design, the model still limits seeing, so both must improve.
 
 Since the model will not see perfectly soon, the next layer out has to make up for it.
 
@@ -321,7 +371,7 @@ That next layer is the **harness**, the wrapping around one agent. In coding it 
 - **Core action:** what should the agent write so that no translation is needed? The sensible direction is a text format that models write well, that can be diffed, and that shares design tokens and components with the code. Onlook (writing straight into the real repo) and Pencil and OP Studio (design files in JSON) are versions of this direction.
 - **Loop:** "run" means rendering an image and showing it back to the agent. An "error" must be defined as something a machine can check: a difference from a reference image (compared by code), a value outside the design tokens, a missing state, low contrast, a layout that breaks at some screen size.
 - **Context:** the design's DNA lives as `DESIGN.md` or a design-token file in the repo, not in the chat.
-- **Hooks:** block the hand-off while hard-coded values remain or a screenshot is missing, instead of telling the agent "remember to use the design system".
+- **Hooks:** block the hand-off while hard-coded values remain or a screenshot is missing, instead of telling the agent "remember to use the design system". The Toward an Agent Fleet contest showed why: a message that only asked the agent to act ("take the screenshot now") was sometimes ignored, and the fix was to do that step in code.
 
 This diagram puts those parts into one loop. Each check that fails sends the work back to the agent before a person ever sees it:
 
@@ -352,7 +402,7 @@ Automation, as defined above, wraps many harnesses. In coding it has eight parts
 | Escalation | work an agent cannot unblock goes to a person |
 | Observation | logs, telemetry, dashboards, who did what |
 
-**For design, this is the last step, and it may not be needed yet:**
+Tools such as Gas Town already run many tasks at once, with no person watching each session. **But this layer only makes more, not more right. For design, it is the last step, and it may not be needed yet:**
 
 - Inferring from Little's Law (see the goals table), review time, not draft speed, sets the length of the queue. So the bottleneck in design is the person who reviews, not the number of agents. More agents only pile up that person's desk.
 - Without a measure, many agents with the same model tend to produce many similar versions that are wrong in the same way, as the fleet post's backup agent showed.
@@ -365,10 +415,41 @@ Even with every layer in place, some work does not move to the machine.
 Three kinds of work remain with people:
 
 - **Intent:** what users really need, and whether the brief says that.
-- **Taste and difference:** the Agent-Driven Design post observes that AI pulls results toward the average of its training data.
+- **Taste and difference:** as the model section showed, AI pulls results toward the average of its training data.
 - **Trade-offs** decided with product and engineering.
 
-A good harness does not replace a person in this work. **It only makes sure that person receives fewer small chores.** That leaves one practical question: where to start.
+A good harness does not replace a person in this work. **It only makes sure that person receives fewer small chores.** Put together, the three layers and the person could look like the demo below.
+
+## A draft architecture for a demo
+
+> **Draft, a suggestion only.** This architecture has not been built or tested. It shows one way the three layers could fit together in a design demo. Every part, and every choice of tool, is open to change.
+
+**Following this post's order, the worker and its check loop matter most. The automation layer can come last, and a demo could start with one worker and no queue at all.** The layers above are abstract, so this table maps each one onto a suggested part. It lists each layer's job, a part a demo could use, and what could replace it:
+
+| Layer | Job | Suggested part | Could be replaced by |
+|---|---|---|---|
+| **Automation layer** | Task queue, dispatch, a check gate (a step that accepts or rejects a result before it moves on), escalation to a person | A small custom TUI (a text-based app in the terminal) | [Gas Town](https://github.com/gastownhall/gastown) |
+| **Worker** (one agent in its harness) | Takes one task and does it over MCP | Claude Code | Codex (OpenAI's coding agent) |
+| **Model** | Produces the tokens inside the worker | Claude | GPT |
+| **Runtime** (the design canvas) | Where the design file lives | [Penpot](https://penpot.app/penpot-mcp-server), because it is open and self-hosted, as in the earlier run | [Figma](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/), [pen.dev](https://www.pencil.dev/) |
+
+Each part can be swapped; the flow between them is what matters. This diagram shows how one task would move between the parts:
+
+```mermaid
+graph TB
+    A["Automation layer<br/>queue · dispatch · check gate · escalation"]
+    W["Worker<br/>Claude Code / Codex"]
+    M["Model<br/>Claude / GPT"]
+    R["Runtime<br/>Penpot / Figma / pen.dev"]
+    A -->|"assigns a task"| W
+    W -->|"result + screenshot"| A
+    W --> M
+    M ~~~ R
+    W -->|"MCP"| R
+    A -->|"escalates"| P["A person"]
+```
+
+The worker sends back a screenshot with every result, so the check gate can run the machine checks from the harness diagram on an image, not on the agent's word. Work the gate cannot settle is escalated to a person. Either way, the first step is much smaller than the whole demo.
 
 ## A first step this week
 
@@ -387,9 +468,15 @@ Some parts of this post are inference from principles, not results from real des
 - [Agent-Driven Design](https://locchh.github.io/chlog/blog/agent_driven_design/). The measured run from Open Design to Penpot MCP used in this post, and the "two Claudes disagree" gap.
 - [Toward an Agent Fleet](https://locchh.github.io/chlog/blog/toward_an_agent_fleet/). A contest of coding-agent teams: full marks on code checks, most lost points from the wrapping, and a second same-model agent that never fixed a wrong answer.
 - [Through a Senior's Eyes](https://locchh.github.io/chlog/blog/through_a_seniors_eyes/). Uses Little's Law to show that faster output with the same review speed makes the queue longer.
+- [When Code Is Cheap](https://locchh.github.io/chlog/blog/when_code_is_cheap/). Quotes "Building got cheap. Owning didn't."; question 4 says to spend people on what is hard to reverse, and question 10 says "done" is decided by whoever receives the output.
+- [From Request to Running System](https://locchh.github.io/chlog/blog/from_request_to_running_system/). Presents every design choice with its reversal cost.
 
 **Design tools**
 
+- [Claude Design](https://claude.com/product/design). Anthropic's product page for its design tool that keeps a project's design system.
+- [Google Stitch](https://stitch.google.com/). Google's tool for generating interface designs from a prompt.
+- [v0](https://v0.app/) and [Lovable](https://lovable.dev/). Tools that generate and edit app code directly from a prompt.
+- [What is DESIGN.md (getdesign.md)](https://getdesign.md/what-is-design-md). Explains the `DESIGN.md` format and collects examples.
 - [VoltAgent/awesome-claude-design](https://github.com/VoltAgent/awesome-claude-design). A collection of `DESIGN.md` files and design-agent resources; credits Google Stitch with the idea.
 - [nexu-io/open-design](https://github.com/nexu-io/open-design). Open Design's repo: an open-source generator that writes designs from a brief, with 150 bundled design systems.
 - [OpenCoworkAI/open-codesign](https://github.com/OpenCoworkAI/open-codesign). Open CoDesign's repo: the same idea as Open Design, with many model providers.
@@ -413,6 +500,11 @@ Some parts of this post are inference from principles, not results from real des
 - [Claude Design vs Stitch vs v0 vs Lovable vs Figma Make](https://mcp.directory/blog/claude-design-vs-stitch-vs-v0-vs-lovable-vs-figma-make-2026). A comparison of the draft-from-brief and straight-to-code tools.
 - [Google Stitch review (designproject.io)](https://designproject.io/blog/google-stitch-review/). The review that finds Stitch output mostly view-only.
 - [Claude Design vs Figma Make vs Google Stitch](https://wetheflywheel.com/en/comparisons/claude-design-vs-figma-make-vs-google-stitch/). Another comparison of the three closed draft tools.
+
+**Agents and models**
+
+- [Anthropic: improving frontend design through skills](https://claude.com/resources/articles/improving-frontend-design-through-skills). Unsteered models fall back to an average look (Inter font, purple gradient on white); skills bring style in from outside.
+- [Gas Town](https://github.com/gastownhall/gastown). An open-source system that runs many coding agents at once, with watchers and a merge queue.
 
 **Other fields**
 
