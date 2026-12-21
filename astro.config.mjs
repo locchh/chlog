@@ -10,7 +10,8 @@ export default defineConfig({
 	base: '/chlog',
 	output: 'static',
 	redirects: {
-		'/blog/to_pixel_perfection_and_beyond': '/chlog/blog/from_coding_and_beyond/',
+		'/blog/to_pixel_perfection_and_beyond': '/chlog/blog/to_coding_and_beyond/',
+		'/blog/from_coding_and_beyond': '/chlog/blog/to_coding_and_beyond/',
 	},
 	integrations: [mdx(), sitemap()],
 	markdown: {

@@ -1,5 +1,5 @@
 ---
-title: "From Coding and Beyond"
+title: "To Coding and Beyond"
 description: "Why AI design tools still lag behind coding agents, what design needs before it can call a job done, and the first layer to build"
 pubDate: "2026-12-21"
 dense: true
