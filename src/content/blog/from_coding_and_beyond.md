@@ -1,5 +1,5 @@
 ---
-title: "To Pixel Perfection and Beyond"
+title: "From Coding and Beyond"
 description: "Why AI design tools still lag behind coding agents, what design needs before it can call a job done, and the first layer to build"
 pubDate: "2026-12-21"
 dense: true
@@ -108,7 +108,7 @@ In practice the two ways work together. A design system gives a team two of the 
 
 But even a perfect match only covers what was drawn: one screen, at one size, with sample content, in a still state. A screen can match the mockup pixel for pixel and still fail goal 3. And a version that is a few pixels off but handles every state well is often the better product.
 
-That is the "and Beyond" in the title. **The real target is a product that works the way the designer meant, for real users.** That part is also where designers and front-end developers need to talk the most. With these four goals in hand, we can measure today's tools against them.
+**The real target is a product that works the way the designer meant, for real users.** That gap, between matching the mockup and working for real users, is also where designers and front-end developers need to talk the most. With these four goals in hand, we can measure today's tools against them.
 
 ## Today's tools split into four camps
 

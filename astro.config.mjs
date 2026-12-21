@@ -9,6 +9,9 @@ export default defineConfig({
 	site: 'https://locchh.github.io/chlog',
 	base: '/chlog',
 	output: 'static',
+	redirects: {
+		'/blog/to_pixel_perfection_and_beyond': '/chlog/blog/from_coding_and_beyond/',
+	},
 	integrations: [mdx(), sitemap()],
 	markdown: {
 		syntaxHighlight: {
