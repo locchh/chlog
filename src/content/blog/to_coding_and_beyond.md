@@ -54,7 +54,9 @@ So a machine checker helps, but it only catches the kinds of error it was writte
 
 CAD shows the same gap. A [Fabbaloo article](https://www.fabbaloo.com/?p=238331) (2026) concludes that text-to-CAD systems can sometimes follow machining instructions, but do not yet behave like an experienced engineer.
 
-3D points the same way. [A study](https://arxiv.org/abs/2601.05016) (January 2026) found that adding a critic agent (a second agent that reviews the work) and a human supervisor gave better results than giving Blender MCP one command and taking what came back. The speed claims for 3D-Agent also come from its own developer, and nobody else has checked them. So in these fields, a person still checks the result and brings the knowledge the agent lacks. Yet even a right result does not mean a company will use it.
+3D points the same way. [A study](https://arxiv.org/abs/2601.05016) (January 2026) found that adding a critic agent (a second agent that reviews the work) and a human supervisor gave better results than giving Blender MCP one command and taking what came back.
+
+The evidence for 3D tools is also thin: the speed claims for 3D-Agent come from their own developer, and nobody else has checked them. So in these fields, a person still checks the result and brings the knowledge the agent lacks. Yet even a right result does not mean a company will use it.
 
 ## Doing the work is not the same as adopting it
 
@@ -286,7 +288,9 @@ But "done" in Gas Town means passing the project's own tests, and if `test_comma
 
 There is no outside measure of whether the result is what was wanted, so "done" can mean that no test ran at all. Also, by default the watcher agents run on the same model and settings as the worker agents, so they share the workers' blind spots, although each role can be configured differently.
 
-The Toward an Agent Fleet post measured two related facts. First, of the 15 problems that cost points or time, only 4 were the agent failing to follow instructions. The other 11 came from the system built around the agent. Second, a backup agent with the same model and the same brief tended to make the same mistakes as the first, and never once turned a wrong answer into a right one before submission. Even the winning team lost 221 of the final match's 1000 points, and 202 of those came from three faults in its own wrapping, not in the code.
+The Toward an Agent Fleet post measured two related facts. First, of the 15 problems that cost points or time, only 4 were the agent failing to follow instructions. The other 11 came from the system built around the agent. Second, a backup agent with the same model and the same brief tended to make the same mistakes as the first, and never once turned a wrong answer into a right one before submission.
+
+Those two facts explain the score. Even the winning team lost 221 of the final match's 1000 points, and 202 of those came from three faults in its own wrapping, not in the code.
 
 So even in coding, more layers do not fix a weak inner layer. **The order in which the layers mature matters more than how many there are.**
 
@@ -330,7 +334,9 @@ These benchmarks are the closest thing design has to a **grader**, an automatic 
 - LLM4SVG (CVPR 2025) fine-tunes a language model just for SVG. On the paper's own benchmark, it beats general-purpose models, and beats optimization-based methods on three of four image-quality measures, while being much faster (12–25 seconds against 5–50 minutes). On the paper's rating scale, human raters scored its image quality 0.92, against 0.95 for SVGs drawn by designers.
 - This links straight to the core-action question. The VGBench result suggests letting the model write at a high level (components, layout) rather than raw coordinates.
 
-**Seeing is not the only gap: the model also has no style of its own.** When nobody steers it, the output drifts to the average of its training data. Anthropic's article on [improving frontend design through skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) names the typical result: the Inter font and a purple gradient on a white background. The Agent-Driven Design post also found that two Claude sessions can disagree about taste: the one inside Open Design and the one in the user's chat (see camp D).
+**Seeing is not the only gap: the model also has no style of its own.** When nobody steers it, the output drifts to the average of its training data.
+
+Anthropic's article on [improving frontend design through skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) names the typical result: the Inter font and a purple gradient on a white background. The Agent-Driven Design post also found that two Claude sessions can disagree about taste: the one inside Open Design and the one in the user's chat (see camp D).
 
 This can be fixed, because models are easy to steer: style comes in from outside through skills, a `DESIGN.md`, or a design system. That is what camp D is for.
 
