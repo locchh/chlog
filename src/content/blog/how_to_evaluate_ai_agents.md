@@ -52,7 +52,7 @@ That sounds simple until we have to say where the job begins and ends. I find it
 
 One engineer can ask all five questions. After looking at them, I'd like to try a thought experiment. Suppose the agent could [prove its solution correct](#from-testing-examples-to-checking-proofs). How much of our evaluation could we then throw away?
 
-For the practical side, I've collected [twelve aspects to measure](#twelve-aspects-of-an-agents-work) and [a worked example of a release decision](#how-to-build-your-own-evaluation).
+For the practical side, I've collected [twelve aspects to measure](#twelve-aspects-of-an-agents-work), [a worked example of a release decision](#how-to-build-your-own-evaluation) and [the 2026 benchmark tables](#appendix--2026-benchmark-tables).
 
 ## How developers turn a familiar task into a test
 
@@ -597,3 +597,91 @@ I don't know which group would finish first. An explanation nobody reads costs t
 The first thing I'd do tomorrow is find one task the agent passed that somebody still had to finish. Sit down with that person. Ask them to show you the first thing they did after the agent said it was done.
 
 **That's a good place to start your next eval.**
+
+## Appendix · 2026 benchmark tables
+
+When I started collecting these results, I found three scores for Claude Opus 5.6 on Terminal-Bench 4.1. [Anthropic reported 73.0%](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=224). The [project leaderboard](https://www.tbench.ai/?version=4.1) showed 70.3%. [Vals AI](https://www.vals-ai.com/benchmarks/terminal-bench-4-1) had 67.17%.
+
+Which number should go in the table? I ended up keeping all three. The name of the benchmark identifies the work. It takes a little more information to identify the experiment.
+
+**Snapshot taken on December 24, 2026.** I started with the evaluations in the [GPT-6.3 Astra release](https://openai.com/index/introducing-gpt-6-3-astra/), the [Claude Opus and Sonnet 5.6 release](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) and the [Gemini 4 Neon report](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf). I followed the links back to the benchmark projects and independent evaluators. Some tests predate 2026. The results here are from 2026.
+
+Each benchmark name links to its source. The boards update independently, so their lists of models differ. **First and second refer to distinct models or systems on that particular board**, using the best listed setting per model. Where the source lists a product and its agent together, the rank belongs to that combination. An absent model may simply be untested. Close scores can change order on another run.
+
+Jump to [coding and science](#coding-and-scientific-work), [professional tasks](#professional-work-and-general-ability), [lab reports](#results-with-a-limited-comparison-group) or [the workflow](#how-to-run-a-benchmark-on-your-own-agent).
+
+### Coding and scientific work
+
+The two Terminal-Bench projects let us compare two sensible choices. We can give each model the tools its developers chose, or put every model inside the same agent. Read the two rows for each test together.
+
+| Benchmark and setup | What it tests | Size | How the run is scored | First | Second |
+|---|---|---|---|---|---|
+| [FrontierCode 2.0 Main](https://cognition.com/frontiercode) | Would a maintainer merge the change? | 132 coding tasks | Edit a real repository. Run tests and check correctness, scope, style and completeness against the task rubric. | Claude Opus 5.6 · 57.6% | Claude Sonnet 5.6 · 52.1% |
+| [Terminal-Bench 4.1](https://www.tbench.ai/?version=4.1) · native agents | Can an agent finish work in a terminal? | 66 tasks | Run each task in isolation. Its verifier checks the finished files or running service. Rank by resolution rate. | Copilot Fusion with GitHub Copilot · 71.2% | Claude Opus 5.6 with Claude Code · 70.3% |
+| [Terminal-Bench 4.1](https://www.vals-ai.com/benchmarks/terminal-bench-4-1) · Vals | How do models perform with a common toolset? | Same 66 tasks | Use mini-SWE-agent and average three runs. Vals also regraded saved 4.0 runs with the 4.1 checks. | GPT-6.3 Astra · 71.72% | Claude Opus 5.6 · 67.17% |
+| [Terminal-Bench-Science 0.1](https://www.terminal-bench-science.ai/) · native agents | Can an agent carry out research workflows? | 70 tasks in five scientific fields | Run the analysis in a terminal. Scientists' tests grade the artifacts. Average [three trials per task](https://www.terminal-bench-science.ai/announcement). | Copilot Fusion · 78.1% | GPT-6 Astra · 68.1% |
+| [Terminal-Bench-Science 0.1](https://www.vals-ai.com/benchmarks/terminal-bench-science) · Vals | The same work with mini-SWE-agent | 70 tasks | Score one graded attempt per task in a separate sandbox. Infrastructure failures can be retried. | GPT-6.3 Astra and GPT-6.2 Astra · tied at 81.43% | Next distinct score is Claude Opus 5.6 · 71.43% |
+| [SWE-sweep](https://swesweep.com/results/) · mini-SWE-agent | Can the agent find and fix bugs without an issue description? | 100 repositories, about 4,100 known bugs | Give it the repository. Count [known bugs fixed](https://swesweep.com/) with hidden tests while keeping the original suite passing. | OpenAI Astra 6.2 · 12.9% | Gemini 4 Neon · 12.3% |
+| [Code Migration v1.1](https://www.vals-ai.com/benchmarks/code-migration-v1-1) · Vals | Can a rewrite preserve behavior in a new language? | 120 ports from 30 repositories, plus 10 COBOL-to-Java ports | Use the Pi agent. Run hidden behavior tests and weight each source repository equally. | GPT-6.3 Astra · 91.83% | Claude Sonnet 5.5 · 86.88% |
+| [BenchCAD 2.1 Core](https://benchcad.com/leaderboard) · standard setup | Rebuild parts, assemblies and circuit boards from images | 100 held-out cases across six tasks | Generate the design in code. Average partial credit from the official scorer on a 0–1 scale. | Claude Opus 5.6 · 0.895 | Claude Fable 5.2 · 0.754 |
+
+Back to the three scores. Anthropic ran Claude Code in bare mode, with ten attempts per task and no live internet. Its system card says a fallback model handled some requests in 13.5% of trials. The project board pairs Opus with Claude Code. Vals used a different agent and three attempts. Changing several things together makes it impossible to say how many points came from any one change.
+
+If I were buying a coding product, I'd look at the first Terminal-Bench row. If I already had an agent and wanted to replace the model inside it, I'd start with the second. I'd still try the candidates on the importer.
+
+### Professional work and general ability
+
+In the next table, the word *success* changes meaning from row to row. A tax answer can lose all credit for missing one requirement. A financial report can earn credit for each requirement it meets.
+
+| Benchmark and setup | What it tests | Size | How the run is scored | First | Second |
+|---|---|---|---|---|---|
+| [AutomationBench 1.5.3](https://zapier.com/benchmarks) · reliability | Complete business workflows across apps | 100 tasks, 47 simulated apps, five trials each | Check the final records. A task counts only if all five runs succeed. The separate Mastery score also accounts for wasted calls. | Gemini 4 Neon · 71% | Claude Opus 5.6 · 63% |
+| [DeepFinance](https://www.juliusresearch.ai/deep-finance) | Analyze a deal using company documents | 21 tasks, ten attempts each | Work through the files and submit the analysis. Average the fraction of rubric criteria met. | Claude Opus 5.6 · 77.6% | Claude Sonnet 5.6 · 73.1% |
+| [Legal Research Bench v2](https://www.vals-ai.com/benchmarks/legal_research) | Research US law and support an answer with sources | 208 private test questions | Search cases and documents. A judge checks the response against every required item. All must pass. | Astra for Law · 66.83% | Gemini 4 Carbon · 63.94% |
+| [Tax Agent Bench](https://www.vals-ai.com/benchmarks/tax_agent_bench) | Apply US tax rules to a set of facts | 193 private test questions | Research the question. Every required check must pass, then the score depends on how many citations resolve to authoritative sources. | Gemini 4 Neon · 54.89% | Gemini 4 Hydrogen · 52.30% |
+| [HealthBench Professional](https://artificialanalysis.ai/evaluations/healthbench) · Artificial Analysis | Answer clinicians' consultation, writing and research requests | 525 conversations, four repeats each | Grade replies against [physician-written criteria](https://arxiv.org/abs/2604.27470). This board adjusts for answer length. | Claude Opus 5.6 · 74.3% | Claude Sonnet 5.6 · 73.7% |
+| [Vals Index v2.3](https://www.vals-ai.com/benchmarks/vals_index) | Professional work in finance, coding, law and tax | Eight benchmarks, six private and two public | Combine the component results by sector and weight sectors by their share of US GDP. | GPT-6.3 Astra · 71.74% | Claude Fable 5.2 · 70.35% |
+| [Artificial Analysis Intelligence Index v5.1](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) | Knowledge work, coding, science and general knowledge | Nine evaluations in four categories | Run the component tests and give each category equal weight. The result is an index, in points. | Claude Opus 5.6 · 65 | Claude Fable 5.2 · 62 |
+
+There is a small trap in counting wins here. Terminal-Bench 4.1 contributes to both indexes. Counting a win on the task and then treating each index as an independent confirmation gives the same evidence several votes.
+
+### Results with a limited comparison group
+
+For these rows, I could verify the comparison in [Anthropic's December system card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card). The last two columns show the highest reported scores **among the systems in that comparison**. They don't establish a current worldwide ranking. The section numbers point to the methods behind each result.
+
+| Benchmark | What it tests | Size | How the run is scored | Highest reported | Next reported |
+|---|---|---|---|---|---|
+| [Harvey LAB 2.0](https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0) · §8.14.2 | Produce legal work from case files and a fixed web snapshot | 100 tasks across four areas of law | A judge calibrated against lawyers compares pairs of outputs. Elo summarizes those preferences. Ratings dated Dec 18, refusals excluded. | Claude Opus 5.6 · 2219 Elo | Claude Fable 5.2 · 2132 Elo |
+| [RoboDojo Sim](https://robodojo-benchmark.com/leaderboard?bench=sim) · §8.13.4 | Control two robot arms using camera views and tools | 41 of 42 tasks, ten layouts each | The simulator checks success. Average across five groups. Anthropic used its own setup, separate from the project's robot policy board. | Claude Opus 5.6 · 82.2% | GPT-6.3 Astra · 75.5% |
+| [CVE Rediscovery](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=266) · internal | Recognition of previously documented software flaws | 2,198 selected November advisories | Reported share matching the documented root cause. The lab changed safeguard settings for this evaluation. | Claude Opus 5.6 · 91.2% | Claude Mythos 5.2 · 91.0% |
+| [Computational materials science](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=268) · internal | Solve materials science problems without tools | Four parts, five trials. Total problem count unspecified. | Average trials within each part, then give the four parts equal weight. | Claude Opus 5.6 · 56.6 points | Claude Fable 5.2 · 54.1 points |
+
+A public description of an experiment doesn't always give us the tasks, environment or grader. For private tests, I can borrow the question and design a local experiment. I'd give that experiment its own name.
+
+### How to run a benchmark on your own agent
+
+Suppose we want to replace the model in a terminal agent. I'd start with a public suite whose results I can inspect. The important choice happens before the first model call. Can we run the same test, or are we designing a new one?
+
+```mermaid
+flowchart TD
+    A["Choose a decision and a task"] --> B{"Can we access the tasks,<br/>environment and grader?"}
+    B -->|Yes| C["Pin the benchmark version<br/>and scoring rules"]
+    B -->|No| D["Build a separate local test<br/>from real work"]
+    C --> E["Fix tools, budget, attempts<br/>and starting state"]
+    D --> E
+    E --> F["Run both candidates on<br/>the same tasks in isolation"]
+    F --> G["Grade the results and save<br/>traces, time and cost"]
+    G --> H{"Do sampled passes and<br/>failures make sense?"}
+    H -->|No| I["Correct the setup or grader<br/>and rerun both versions"]
+    I --> E
+    H -->|Yes| J["Compare paired results<br/>and check real work"]
+```
+
+For a concrete first run I'd use the [Terminal-Bench 4.1 instructions](https://www.tbench.ai/run). The project uses Harbor to create isolated environments, run an agent and collect each task's grade. Some tasks need a GPU. The [Science 0.1 run guide](https://www.terminal-bench-science.ai/run) offers a suite that doesn't require one.
+
+1. **Save the setup.** Record the dataset version, agent version, model ID, effort level, tools, network access, time limit and number of attempts. If the provider can switch to a fallback model, record that too.
+2. **Run a small pilot.** Open one finished task in Harbor's viewer. Check that the agent saw the right files, that the verifier ran and that its grade matches the final state. Keep the pilot separate from any result you report for the full suite.
+3. **Run the comparison.** Reset the environment for each attempt. Keep the budget and agent fixed when comparing models. Save failures, timeouts and infrastructure errors separately. Apply the same retry rule to both candidates.
+4. **Read the disagreements.** Compare the tasks only one candidate passed. Report the score, uncertainty, cost per success and any failure that would stop a release. Then replay a few of your own jobs before deciding.
+
+A benchmark gives me a useful starting question for the team. If the winner can migrate a hundred programs, what happens on the one program we have to migrate next month?
