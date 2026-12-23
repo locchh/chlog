@@ -12,6 +12,7 @@ export default defineConfig({
 	redirects: {
 		'/blog/to_pixel_perfection_and_beyond': '/chlog/blog/to_coding_and_beyond/',
 		'/blog/from_coding_and_beyond': '/chlog/blog/to_coding_and_beyond/',
+		'/blog/who_checks_the_checker': '/chlog/blog/how_to_evaluate_ai_agents/',
 	},
 	integrations: [mdx(), sitemap()],
 	markdown: {
