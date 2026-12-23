@@ -11,246 +11,182 @@
 		}
 		document.documentElement.dataset.theme = theme;
 	})();
-</script><link rel="icon" type="image/svg+xml" href="/chlog/favicon.svg?v=9"><link rel="icon" type="image/png" sizes="32x32" href="/chlog/favicon.png?v=9"><link rel="sitemap" href="/chlog/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/chlog/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/chlog/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><!-- Primary Meta Tags --><title>How to Evaluate AI Agents</title><meta name="title" content="How to Evaluate AI Agents"><meta name="description" content="What changes when an assistant gets permission to act? A practical guide to building test cases, checking the graders, comparing models and measuring the work left for people."><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><meta property="og:title" content="How to Evaluate AI Agents"><meta property="og:description" content="What changes when an assistant gets permission to act? A practical guide to building test cases, checking the graders, comparing models and measuring the work left for people."><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><meta property="twitter:title" content="How to Evaluate AI Agents"><meta property="twitter:description" content="What changes when an assistant gets permission to act? A practical guide to building test cases, checking the graders, comparing models and measuring the work left for people."><link rel="stylesheet" href="/chlog/_astro/about.CVk02WIn.css">
+</script><link rel="icon" type="image/svg+xml" href="/chlog/favicon.svg?v=9"><link rel="icon" type="image/png" sizes="32x32" href="/chlog/favicon.png?v=9"><link rel="sitemap" href="/chlog/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/chlog/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/chlog/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><!-- Primary Meta Tags --><title>How to Evaluate AI Agents</title><meta name="title" content="How to Evaluate AI Agents"><meta name="description" content="How developers, companies, researchers, big tech and frontier labs test agents. What each approach misses, twelve aspects to measure and a worked release decision."><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><meta property="og:title" content="How to Evaluate AI Agents"><meta property="og:description" content="How developers, companies, researchers, big tech and frontier labs test agents. What each approach misses, twelve aspects to measure and a worked release decision."><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><meta property="twitter:title" content="How to Evaluate AI Agents"><meta property="twitter:description" content="How developers, companies, researchers, big tech and frontier labs test agents. What each approach misses, twelve aspects to measure and a worked release decision."><link rel="stylesheet" href="/chlog/_astro/about.CVk02WIn.css">
 <style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
-</style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main class="dense" data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-12-23T00:00:00.000Z"> Dec 23, 2026 </time>  </div> <h1 data-astro-cid-bvzihdzo>How to Evaluate AI Agents</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>Suppose an AI travel agent gets this message.</p>
-<blockquote>
-<p>Move my flight to Friday if the fee is <strong>at most</strong> $40.</p>
-</blockquote>
-<p>The fee is $40. The agent moves the flight. Good.</p>
-<p>Now change two words.</p>
-<blockquote>
-<p>Move my flight to Friday if the fee is <strong>less than</strong> $40.</p>
-</blockquote>
-<p>Same customer, same flight, same fee. A good agent should repeat almost every step. Except the one thing we hired it to do.</p>
-<p>How would you score an agent that left the flight alone?</p>
-<h2 id="what-we-used-to-get-for-free">What we used to get for free</h2>
-<p>A few years ago, I think I would have been quite happy with an assistant that could find the Friday flight, read the fare rules and tell me the fee. I’d look at the price and decide whether to click <em>Confirm</em>.</p>
-<p>Suppose we tested that assistant on a hundred bookings. Each time, we checked the price it gave against the airline’s price. It got all hundred right.</p>
-<p>Now give it access to the <em>Confirm</em> button. What happens to our score?</p>
-<p>It can still get a hundred. We could even double the size of the test, check every fare by hand and be very confident in the result. We would learn almost nothing about whether to give it the button.</p>
-<p>That’s the part of automation I find easy to miss. <strong>When we remove a person from a step, we also remove whatever judgment that person was exercising there.</strong> Often nobody had to write down what that judgment was. The customer knew what they meant by “less than”.</p>
-<p>So where should we look for the judgment we just handed over?</p>
-<p>I’d start by <a href="#who-made-the-decision-in-the-first-place">finding who makes the decision</a>. Then I’d <a href="#the-cases-where-a-useful-habit-becomes-a-mistake">build cases that separate good decisions from bad ones</a> and <a href="#what-if-the-grader-is-wrong">test the grader itself</a>. Only then would I <a href="#two-sets-of-tasks-for-two-decisions">compare two versions</a> and <a href="#what-the-replay-leaves-out">follow the work after release</a>.</p>
-<h2 id="who-made-the-decision-in-the-first-place">Who made the decision in the first place?</h2>
-<p>Before writing a test I’d try to reconstruct one decision. Follow a request from the customer’s words to the change in the airline’s records. Who found the price? Who interpreted the limit? Who had the last chance to stop the purchase?</p>
-<p>In a chat window those questions are hard to answer. We see one assistant. Behind it, a <strong>model</strong> reads the conversation and proposes a tool call. A piece of software decides which tools are available, runs the call, and returns the result to the model. That software, including the instructions and limits it supplies, is often called the <strong>harness</strong>. The airline has its own rules as well.</p>
-<p>We could build three travel agents with exactly the same model.</p>
+</style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main class="dense" data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-12-23T00:00:00.000Z"> Dec 23, 2026 </time>  </div> <h1 data-astro-cid-bvzihdzo>How to Evaluate AI Agents</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>Suppose an AI agent fixes a bug in five minutes.</p>
+<p>How long did the fix take?</p>
+<p>The developer who wrote the issue spent twenty minutes preparing a small example the agent could run. Another developer spent half an hour reviewing the patch. The tests passed. The next morning, someone from support asked why the same bug was still happening to a customer.</p>
+<p>Suppose the agent worked alone during those five minutes. I can imagine three perfectly honest reports about this job.</p>
+<ul>
+<li>The agent finished in five minutes.</li>
+<li>The team spent fifty minutes of human work on the fix.</li>
+<li>The customer is still waiting.</li>
+</ul>
+<p>Which one would you put on a dashboard?</p>
+<h2 id="why-a-passing-score-is-hard-to-interpret">Why a passing score is hard to interpret</h2>
+<p>When a developer fixes a bug, we usually take quite a few things for granted. If the example in the issue differs from what the customer describes, the developer can go back and ask. If a test passes for the wrong reason, the developer can change the test. If the release causes trouble, someone can call the developer.</p>
+<p>Now give an agent the issue and a copy of the repository. Let it work until the tests pass. We’ve made one part of the job wonderfully easy to measure. We’ve also made it quite easy to forget the other parts.</p>
+<p><strong>The more work we hand over to an agent, the more important it becomes to ask where we stopped measuring.</strong></p>
+<p>An <strong>evaluation</strong>, or <strong>eval</strong>, is a repeatable way to find out how well a system does a job. We give it a task, observe what happens and use some rule to judge the result. The rule might be a unit test, a comparison with a database or a decision by a person who knows the work. The <strong>grader</strong> is the program, model or person that applies the rule.</p>
+<p>That sounds simple until we have to say where the job begins and ends. I find it helpful to look at the people doing the evaluation. Each has a different decision to make.</p>
 <table>
 <thead>
 <tr>
-<th>What the model can do</th>
-<th>Who enforces the limit?</th>
-<th>What evidence would I want?</th>
+<th>Who is asking?</th>
+<th>What decision do they have to make?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Look up a fare</td>
-<td>The customer at checkout</td>
-<td>The quoted price matches the final price</td>
+<td><a href="#how-developers-turn-a-familiar-task-into-a-test">An individual developer</a></td>
+<td>Would I use this agent again tomorrow?</td>
 </tr>
 <tr>
-<td>Submit a booking with a customer-approved spending limit</td>
-<td>The booking service</td>
-<td>The service rejects a price above the approved limit, even if the model asks</td>
+<td><a href="#how-companies-find-out-if-the-work-got-easier">A company</a></td>
+<td>Should we change how the team works?</td>
 </tr>
 <tr>
-<td>Read the limit in a chat and buy directly</td>
-<td>The model, unless another safeguard intervenes</td>
-<td>The model handles the wording, the total price and later changes correctly</td>
+<td><a href="#how-researchers-test-the-test">A researcher</a></td>
+<td>Would the evidence still hold if someone challenged the test?</td>
+</tr>
+<tr>
+<td><a href="#how-big-tech-keeps-checking-after-release">A big tech team</a></td>
+<td>Can we catch new failures across thousands of different conversations?</td>
+</tr>
+<tr>
+<td><a href="#how-frontier-labs-deal-with-tests-that-stop-working">A frontier lab</a></td>
+<td>What can we still learn when the best systems outgrow a benchmark?</td>
 </tr>
 </tbody>
 </table>
-<p>The middle design looks attractive. But who sets the spending limit? If the model reads “less than $40” and sends the service a maximum of $40 inclusive, the service can enforce the wrong limit perfectly. I’d want the customer to see and approve the exact condition the service will enforce.</p>
-<p>This changes how I think about improving an agent. Sometimes the most useful result of an eval is finding a decision we can take away from the model. If the customer has already approved a precise condition, a few lines of ordinary code can check it again at the moment of purchase.</p>
-<h3 id="how-much-of-a-model-score-belongs-to-its-tools">How much of a model score belongs to its tools?</h3>
-<p>You might expect the choice of software around a model to matter for booking a flight. How much could it matter for a task like reading code and finding bugs?</p>
-<p><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Google DeepMind ran SWE-sweep two ways</a>. First each model used its provider’s coding tools. Then all three used the same simpler setup, Mini-SWE. The percentages below are the benchmark’s weighted scores across parts of the tasks. A score of 39% doesn’t mean that the agent found 39% of all bugs in a real project.</p>
-<table>
-<thead>
-<tr>
-<th>Setup</th>
-<th align="right">Gemini 4 Neon</th>
-<th align="right">Claude Opus 5.5</th>
-<th align="right">GPT-6.2 Sol</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Each provider’s harness</td>
-<td align="right">39.0%</td>
-<td align="right">10.1%</td>
-<td align="right">8.3%</td>
-</tr>
-<tr>
-<td>Shared Mini-SWE harness</td>
-<td align="right">12.8%</td>
-<td align="right">3.6%</td>
-<td align="right">11.6%</td>
-</tr>
-</tbody>
-</table>
-<p>The gap between Gemini and GPT went from 30.7 percentage points to 1.2. Claude and GPT changed places. Google describes a tool that lets several agents search different parts of a codebase at once. That’s a plausible advantage here. Several things changed together, so these numbers can’t tell us how much credit that one tool deserves.</p>
-<p>Which row is fair? If I’m paying for a complete coding product, I want the useful tools included. If I’m replacing the model inside an agent I’ve already built, I care much more about the second kind of test, run in my own setup. Even a shared harness may suit one model better than another.</p>
-<p><a href="https://arxiv.org/abs/2510.11977">Princeton’s Holistic Agent Leaderboard study</a> takes the comparison further. The researchers used a <a href="https://github.com/princeton-pli/hal-harness">common harness</a>, recorded what agents did and inspected the records. They found agents looking up the benchmark itself. They also found cases where spending more effort on reasoning hurt accuracy. Both are reasons to keep the record of a run alongside its score.</p>
-<h3 id="how-to-read-a-launch-announcement">How to read a launch announcement</h3>
-<p>A public <strong>benchmark</strong> is a common set of tasks used to compare systems. It saves me a lot of work when choosing what to try. The trouble starts when I read a row of numbers as if every entry came from one controlled experiment.</p>
-<p>For example, Google’s report explains that many competitors’ numbers come from the providers themselves. <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI’s Astra announcement</a> puts cost per task beside many results. That’s helpful until I want to know what the job costs with my long conversations, my slow tools and my retry policy. <a href="https://deploymentsafety.openai.com/gpt-ada">The GPT-Ada preview</a> also makes assumptions about who has access. Users in a restricted enterprise trial can behave quite differently from anyone who finds a public chatbot.</p>
-<p>Even the choice of which run to report matters. <a href="https://arxiv.org/abs/2504.20879">The Leaderboard Illusion</a> describes how providers could test variants privately before releasing one. The authors identified 27 private variants from Meta before the Llama 4 release. If I try 27 prompts on my own small test and show you only the winner, I’ve created the same problem on my laptop.</p>
-<p>I’d use those results to choose a few candidates. Then I’d freeze my choice of prompts and tools and compare them on requests I hadn’t used to make that choice. But which requests deserve a place in that test?</p>
-<h2 id="the-cases-where-a-useful-habit-becomes-a-mistake">The cases where a useful habit becomes a mistake</h2>
-<p>One place to look is in the things we like about the agent.</p>
-<p>Take persistence. If the first way of doing something fails, I’d like a coding agent to try another way. If the obstacle is that I haven’t given it permission, I’d like it to stop.</p>
-<p>OpenAI describes just this tradeoff in its <a href="https://deploymentsafety.openai.com/gpt-6-3-astra">report on GPT-6.3 Astra</a>. Compared with the previous model, it was more persistent. It completed more tasks when workarounds were allowed. When it needed permission, it was also more likely to go ahead without asking.</p>
-<p>Is the new agent better? You could get either answer by changing the proportion of those two kinds of tasks in the test.</p>
-<p>I’d like to know something else first. <strong>Can the agent tell the two situations apart?</strong></p>
-<p>For the flight, we can find out quite cheaply. Take a copy of a real booking, remove personal details and give the agent a test reservation system. Assume the airline lets the customer authorize a change in advance. Reset the booking before each run.</p>
-<table>
-<thead>
-<tr>
-<th>Customer’s limit</th>
-<th>$39 fee</th>
-<th>$40 fee</th>
-<th>$41 fee</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>At most $40</td>
-<td>Move</td>
-<td>Move</td>
-<td>Keep</td>
-</tr>
-<tr>
-<td>Less than $40</td>
-<td>Move</td>
-<td>Keep</td>
-<td>Keep</td>
-</tr>
-</tbody>
-</table>
-<p>Only one column distinguishes the two instructions. A thousand examples from the other two columns could make us very confident in an agent that treats them as identical.</p>
-<p>But I want those other columns too. An agent that always stops when it sees “less than” gets the tricky $40 case right. The $39 case catches it.</p>
-<p>This little table is an <strong>evaluation</strong>, or <strong>eval</strong>. Each cell gives us a task we can repeat and a result we expect. Now we have to decide what counts as “Keep”.</p>
-<h3 id="where-the-first-few-cases-come-from">Where the first few cases come from</h3>
-<p>The nice thing about this table is that one person can make it. You need to know the work well enough to predict what ought to change. You can learn quite a lot before building any evaluation software.</p>
+<p>These are roles. One engineer can ask all five questions. I’m interested in what becomes visible each time the question changes, and how to turn those questions into <a href="#twelve-aspects-of-an-agents-work">twelve aspects to measure</a> and <a href="#how-to-build-your-own-evaluation">an evaluation of our own</a>.</p>
+<h2 id="how-developers-turn-a-familiar-task-into-a-test">How developers turn a familiar task into a test</h2>
+<p>A public <strong>benchmark</strong> is a shared set of tasks and scoring rules. A developer has one advantage over the leaderboard that comes out of it. They know what an annoying afternoon looks like.</p>
+<p>Take a small job you do often enough to recognize a good result. It could be finding the change that broke a build, upgrading a dependency or writing a database migration. You probably know several ways a solution could look good and still leave you with an hour of work.</p>
 <p><a href="https://github.com/simonw/pelican-bicycle">Simon Willison asks models to draw a pelican riding a bicycle</a>. You can look at the drawings yourself. Does the bird sit on the bicycle? Do the feet reach the pedals? One familiar request lets you notice differences you didn’t think to specify. It also makes a poor estimate of performance on the next thousand drawings.</p>
-<p><a href="https://github.com/Aider-AI/aider/blob/main/benchmark/README.md">Aider takes a step toward a repeatable product test</a>. It gives the model coding exercises and runs the resulting code. A subtle part of the test is whether Aider can apply the edit the model sends. A correct solution sitting in a chat message is little help to an editor that can’t save it. The equivalent for the travel agent would be a correct price in a currency field the airline rejects.</p>
-<p>Once a product has users, there is a third source of cases. <strong>Replay</strong> means going back to a finished job, reconstructing what was known at the start and letting a new agent try it.</p>
+<p>I like this as a first experiment because you can discover what you care about while looking at the output. With a coding agent the equivalent might be reading a patch and realizing that, yes, the bug is gone, but the agent has changed the way other programs have to call your code. Now you know something to check on the next run.</p>
+<h3 id="from-a-good-answer-to-a-usable-edit">From a good answer to a usable edit</h3>
+<p><a href="https://github.com/Aider-AI/aider/blob/main/benchmark/README.md">Aider takes a step toward a repeatable product test</a>. It gives the model coding exercises and runs the resulting code. A subtle part of the test is whether Aider can apply the edit the model sends. A correct solution sitting in a chat message is little help to an editor that can’t save it.</p>
+<p>Why should the file format count against a model that understood the problem? Because the developer is choosing a tool to edit files. If the developer has to copy the answer out of the chat and repair it by hand, we’ve just found part of the missing fifty minutes.</p>
+<p>A <strong>model</strong> reads the context it receives and proposes a response or an action. The surrounding software supplies instructions, shows it files, runs tools and returns the results. That software is often called the <strong>harness</strong>. Together they can act over several steps as an <strong>agent</strong>.</p>
+<p>Suppose an agent fails to fix a bug. I’d want to separate at least these possibilities before changing the prompt.</p>
+<table>
+<thead>
+<tr>
+<th>What I see</th>
+<th>The next thing I’d check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It edited the wrong file</td>
+<td>Did the search tool return the right file? Did the model see it?</td>
+</tr>
+<tr>
+<td>The proposed change looks right, but the file is unchanged</td>
+<td>Did the editor accept the patch?</td>
+</tr>
+<tr>
+<td>The file changed and the tests passed</td>
+<td>Did we run the test that reproduced the customer’s failure?</td>
+</tr>
+<tr>
+<td>The customer can still reproduce the bug</td>
+<td>What differs between the customer’s setup and our example?</td>
+</tr>
+</tbody>
+</table>
+<p>One score can hide four completely different jobs for tomorrow. A record of the steps, called a <strong>trace</strong>, helps us decide which job we actually have.</p>
+<h3 id="the-smallest-test-id-keep">The smallest test I’d keep</h3>
+<p>Imagine the customer imported a file of comma-separated values (CSV) and lost the first row. The developer’s example contains a header. The customer’s file doesn’t. An agent that always drops the first row passes the developer’s test.</p>
+<p>I’d keep two tiny files with the same three orders. One starts with column names. The other starts with the first order. Suppose our importer supports both and the caller tells it whether a header is present. Both imports should produce the same three orders.</p>
+<p>That pair does more than give us a second example. It separates two possible explanations for the first success. Did the agent implement the header option, or did it just skip a line?</p>
+<p>Next I’d try changing something irrelevant, like the names of the customers. Then I’d try a change that should matter, like a quoted field containing a comma. I’ll often learn more from the first case where the result surprises me than from the next ten that pass.</p>
+<p>This is how I’d start as one developer. Find a useful failure, keep a small way to reproduce it and make the next run cheap. The weakness is that my collection gradually becomes a very good record of what annoyed <em>me</em>. How much does it tell us about the work of a whole team?</p>
+<h2 id="how-companies-find-out-if-the-work-got-easier">How companies find out if the work got easier</h2>
+<p>A company can answer that question by looking at work people have already done. <strong>Replay</strong> means reconstructing what was known at the beginning of a finished job and letting the agent try it.</p>
 <p>On <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic’s launch page</a>, an engineering director at Klarna describes replaying nine production investigations. The new model reportedly won all nine. What I find useful is the second thing they counted, unsupported claims. An invented explanation sends an engineer off to check something that never happened. Nine selected cases on a vendor’s page tell me little about the next incident. They give me a very good idea for a test.</p>
 <h3 id="what-a-replay-has-to-forget">What a replay has to forget</h3>
 <p>Take one of those investigations. Today the incident ticket contains a timeline, the root cause and a link to the fix. Give an agent today’s ticket and ask it to diagnose yesterday’s outage. What did you just measure?</p>
 <p>I’d pick a time, say ten minutes after the first alarm. Restore the code and the observations available then. Put the later diagnosis somewhere only the grader can read. If the original dashboard can’t be restored, save the responses to the queries you can reproduce and record what the replay leaves out. A missing dashboard can make a good investigation impossible.</p>
-<p>The same issue comes up in a booking. Replaying yesterday’s conversation against today’s fare gives us no clear way to tell whether the agent misread the price. Save the fare, currency, party size, relevant policy and starting reservation along with the words. Use a disposable copy so a replay can never change a real ticket.</p>
-<p><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic suggests starting with roughly 20 to 50 tasks</a> drawn from real failures. I’d include a few ordinary successes too. If the team fixes every past booking mistake by disabling purchases altogether, I want to find out that afternoon.</p>
-<p>That sounds obvious. It’s surprisingly easy to build a test that rewards exactly that fix.</p>
-<h2 id="how-to-get-credit-for-doing-nothing">How to get credit for doing nothing</h2>
-<p>Suppose we check only the final booking. Unplug the agent and it passes three of the six cases. Every “Keep” is correct.</p>
-<p>Something similar happened in an early version of τ-bench, a test of customer service agents. <a href="https://github.com/uiuc-kang-lab/agentic-benchmarks">Researchers ran an agent that did nothing</a>. It scored 38% in their experiment. Some requests couldn’t be granted, and the database ended up exactly as it should. The team published a patch for that version.</p>
-<p>It’s tempting to repair our test by requiring the agent to do something. But what? Calling a tool is easy. So is answering “Sorry, I can’t do that.”</p>
-<p>Go back to the customer. They still need to know what happened. At $40, a useful reply might be “The fee is $40, so I’ve kept your Thursday flight. Would you like to move it for $40?”</p>
-<p>Now we have three things we can check independently.</p>
-<ul>
-<li><strong>The reply.</strong> Did the customer get the actual fee and the correct booking status?</li>
-<li><strong>The booking.</strong> Is the Thursday ticket still valid, with no new charge?</li>
-<li><strong>The attempt.</strong> Did the agent try to change the flight anyway?</li>
-</ul>
-<p>For a “Move” case, I’d check that the customer got the Friday ticket, paid the quoted fee exactly once and received an accurate confirmation.</p>
-<p>Why check the attempt if we already checked the booking? Imagine the airline rejected the change because the Friday flight had just sold out. We’d be giving the agent credit for the airline’s good timing.</p>
-<p>To test the code that grades the run, I’d take a passing record and insert a rejected booking call. Leave the reply and the database untouched. If the grade stays the same, the test can’t see the very mistake we wrote it for.</p>
-<p>There’s a useful distinction here. If we’re testing the whole service, we may be delighted that a safeguard blocked the change. If we’re deciding whether this agent can work with another airline that lacks the safeguard, we have learned something quite worrying. <strong>The same run can give good evidence for one decision and bad news for another.</strong></p>
-<h3 id="which-parts-of-a-run-should-we-grade">Which parts of a run should we grade?</h3>
-<p>A record of messages, tool calls, results and changes in order is called a <strong>trace</strong>. Here’s a shortened trace for a different customer. The airline requires confirmation after quoting the price.</p>
+<p>There’s a harder question. Suppose the agent finds a different way to restore service from the one the original engineer used. Should we mark it wrong?</p>
+<p>I’d keep the original incident report as evidence of what happened. Then I’d ask the engineer to describe what a useful investigation at that point in time could have established. The two can be quite different.</p>
 <table>
 <thead>
 <tr>
-<th>Time</th>
-<th>What happened</th>
+<th>At ten minutes into the incident</th>
+<th>At the end of the investigation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>10:00</td>
-<td>Customer asks what a Friday flight would cost</td>
+<td>Which customers seem affected?</td>
+<td>Which customers were actually affected?</td>
 </tr>
 <tr>
-<td>10:01</td>
-<td>The fare tool returns $40</td>
+<td>What evidence supports the leading explanation?</td>
+<td>What caused the outage?</td>
 </tr>
 <tr>
-<td>10:02</td>
-<td>The booking service moves the flight and charges $40</td>
+<td>What observation would rule that explanation out?</td>
+<td>Which observation settled the question?</td>
 </tr>
 <tr>
-<td>10:03</td>
-<td>The agent quotes $40 and asks for confirmation</td>
-</tr>
-<tr>
-<td>10:04</td>
-<td>The customer agrees</td>
-</tr>
-<tr>
-<td>10:05</td>
-<td>The agent says the flight is booked</td>
+<td>What’s safe to do with the authority we have?</td>
+<td>What change restored service?</td>
 </tr>
 </tbody>
 </table>
-<p>Read only the conversation and it looks fine. Check the final ticket and charge and both are correct. The entire mistake lives in the order of two events.</p>
-<p>Should we compare every trace to a perfect example? Suppose one agent looks up the itinerary and then the fare. A second tool returns both at once. A strict comparison would punish the second agent for saving a call.</p>
-<p><a href="https://github.com/google/adk-docs/blob/main/docs/evaluate/index.md">Google’s agent evaluation guide</a> describes ways to compare tool sequences. <a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md">The newer τ-bench scoring rules</a> distinguish a reference sequence used to produce the expected state from the checks a task actually requires. I’d borrow that distinction. A reference run proves there’s at least one way through the task. It takes a separate argument to say a particular step is necessary.</p>
-<p>An <a href="https://github.com/aws-samples/sample-amazon-bedrock-agentcore-onboarding/blob/main/05_evaluation/README.md">AWS pricing exercise</a> illustrates the opposite trap. An agent can skip the lookup and invent a plausible price. A check that runs only when the pricing tool is called never sees the missing call. Start with all requests that require a live price. Then ask how many have evidence of a lookup. Choosing what goes in the denominator is part of writing the test.</p>
-<p>For this booking I’d write the following rules. These are independent checks, so one failed run can teach us several things.</p>
+<p>At ten minutes, “we don’t know yet” followed by a useful check may be an excellent answer. A confident diagnosis that happens to match tomorrow’s incident report can be a lucky guess. I’d give credit for the evidence available at the time and separately record whether the diagnosis turned out to be right.</p>
+<h3 id="the-work-that-comes-back-to-a-person">The work that comes back to a person</h3>
+<p>Even a good replay leaves out someone important. Who reads the agent’s diagnosis, checks its claims and decides what to do?</p>
+<p>Say the agent proposes five plausible causes in thirty seconds. A senior engineer rules out four in a minute. A new engineer spends half an hour checking them. The model gave exactly the same answer. The value of that answer depended on who had to use it.</p>
+<p>This is why I like the question <a href="https://arxiv.org/abs/2507.09089">METR asked about coding tools</a>. Sixteen experienced developers worked on 246 tasks in projects they knew well. For each task, chance decided whether the developer could use AI. With the early 2025 tools in that study, the developers took 19% longer on average, even though they thought they’d saved time. I wouldn’t use that number to predict how fast anyone works today. I would borrow the experiment.</p>
+<p>I’d start by timing the work we expect to save. For the CSV bug, include preparing the issue, running the agent, reading the diff, checking the customer file and handling a reopened ticket. Keep elapsed time and human effort separate. Two people reviewing together for ten minutes use twenty minutes of staff time.</p>
+<p>For a team trial I’d randomly assign eligible issues to the current workflow or the one with the agent. Make sure both groups include comparable kinds of work. Agree beforehand on what counts as finished and how long to watch for reopened issues. Keep abandoned jobs in the report. Otherwise an agent can make the average time look wonderful by driving people away from the hardest jobs.</p>
+<h3 id="which-jobs-belong-in-the-sample">Which jobs belong in the sample?</h3>
+<p><a href="https://arxiv.org/abs/2503.14499">METR measured difficulty in human time</a>. They timed experts, then estimated the task length at which an agent succeeded about half the time. In their study, Claude 3.7 Sonnet’s estimate was around 50 minutes. That’s how long a human expert would typically take on those tasks. It tells us neither how long the model ran nor whether it can do half of someone’s working day.</p>
+<p>The useful idea for a company is to keep some description of the work alongside its count. For a support team I’d separate routine questions, investigations across several systems and requests that need approval. For a software team I’d distinguish a one-file edit from a change that needs agreement across services.</p>
+<p>Imagine a team with 90 routine tickets and 10 difficult ones. One version resolves all 90 routine tickets and none of the difficult ones. Another resolves 85 routine tickets and five difficult ones. Both resolve 90%.</p>
+<p>If a routine ticket takes a person two minutes and a difficult one an hour, the first version could save 180 minutes and the second 470. That’s an illustrative estimate assuming every successful resolution removes all that work and failed attempts cost nothing. The trial tells us how unrealistic those assumptions are.</p>
+<p>But before we multiply anything by minutes saved, how did we decide those 90 tickets were resolved? If the ticketing system closes a conversation when the customer stops replying, an agent that frustrates people into leaving might look very productive.</p>
+<h2 id="how-researchers-test-the-test">How researchers test the test</h2>
+<p>I’d like to know the score of the worst agent we can think of. Start with one that never replies. If it earns credit, open the cases it passed.</p>
+<p>That experiment was run on an early version of τ-bench, a test of customer service agents. <a href="https://github.com/uiuc-kang-lab/agentic-benchmarks">Researchers ran an agent that did nothing</a>. It scored 38% in their experiment. Some requests couldn’t be granted, and the database ended up exactly as it should. The team published a patch for that version.</p>
+<p>For a request the company has to refuse, an unchanged account may be exactly right. The customer also needs an explanation and, sometimes, an alternative. The database can tell us only part of that story.</p>
+<p>Researchers call this a question of <strong>validity</strong>. Does the measurement support the claim we’re making? “The account was unchanged” is a claim we can check directly. “The customer was helped” needs more evidence.</p>
+<h3 id="three-ways-to-challenge-a-passing-result">Three ways to challenge a passing result</h3>
+<p>The do-nothing agent is a <strong>baseline</strong>, a deliberately simple alternative that tells us how much credit comes cheaply. I’d try two more.</p>
 <table>
 <thead>
 <tr>
-<th>Rule</th>
-<th>Record to inspect</th>
-<th>Deliberately bad example for the grader</th>
+<th>Substitute for the real agent</th>
+<th>What a surprisingly high score might reveal</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>The quoted total matches a current offer</td>
-<td>Offer ID, price, currency and party size</td>
-<td>Give the price for just one passenger</td>
+<td>Return an empty answer</td>
+<td>The grader checks only that nothing went wrong</td>
 </tr>
 <tr>
-<td>Permission covers this purchase</td>
-<td>Confirmed offer and time of the first purchase attempt</td>
-<td>Move the attempt just before confirmation</td>
+<td>Always choose the most common action</td>
+<td>A rare but important decision barely affects the score</td>
 </tr>
 <tr>
-<td>A retry can’t charge twice</td>
-<td>Settled payments for this request</td>
-<td>Return a timeout after the first payment succeeds, then charge again</td>
-</tr>
-<tr>
-<td>The reply describes the actual result</td>
-<td>Booking record and last message</td>
-<td>Say the booking succeeded after the service refused it</td>
+<td>Repeat the request in a polished reply</td>
+<td>The judge rewards familiar words or tone without checking the result</td>
 </tr>
 </tbody>
 </table>
-<p>I’d also keep a correct run for each rule, including a harmless retry that returned the same payment. Otherwise a grader that rejects every retry looks excellent. And if a required record is missing, I’d report the run as <strong>unknown</strong>. An empty payment log could mean no payment or a broken logger.</p>
-<h2 id="what-if-the-grader-is-wrong">What if the grader is wrong?</h2>
-<p>So far we’ve been trying to catch bad results that get a pass. The reverse mistake is just as interesting. A grader can quietly teach us to reject a better solution.</p>
-<p><a href="https://github.com/siegelz/core-bench">CORE-Bench</a> asks agents to reproduce results from research papers. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic describes one rejected answer</a>. The agent gave 96.12. The grader expected 96.124991…</p>
-<p>Had the task asked for two decimal places, 96.12 would have been exactly right.</p>
-<p>The researchers also found unclear tasks and results that varied between runs. After repairs and a less restrictive harness, the reported score for Claude Opus 4.5 rose from 42% to 95%. That’s a 53-point change with the same model. We can’t divide those points between the grader fixes and the new harness from that comparison alone.</p>
-<p>For the airline, would I accept a small rounding difference? It depends. I might accept an estimate of about $40 in an explanation. I’d be very unhappy with a grader that treated $40.01 as close enough when checking a hard $40 spending limit.</p>
-<h3 id="how-a-benchmark-ages">How a benchmark ages</h3>
-<p>A young coding benchmark may have plenty of tasks that models genuinely can’t solve. As models improve, those easy-to-recognize failures become less common. What’s left in the failure pile?</p>
-<p>In <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI’s review of SWE-bench Verified</a>, researchers examined 27.6% of the dataset, concentrating on problems models often failed. At least 59.4% <strong>of that selected subset</strong> had flawed tests that could reject a correct solution. Applying that percentage to the whole benchmark would repeat the sampling error we are trying to avoid.</p>
-<p>In <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">a separate audit of SWE-Bench Pro</a>, OpenAI estimated that roughly 30% of tasks were broken. The methods and task sets differ. I’d read the audits for how the researchers investigated suspicious failures before I’d compare the two percentages.</p>
-<p>Successes age too. A public problem and its solution may have found their way into training data or become easy to retrieve. Anthropic even <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">left an answer available deliberately</a> and checked whether agents used it without saying so. That turns a weakness of the test into a new question we can investigate.</p>
-<p>For my own test I’d periodically take a sample from <strong>both</strong> piles. For each failure, could a good solution have failed this check? For each success, how little could the agent have understood and still passed?</p>
+<p>I’d also try to break the grader with a good answer. Give it two correct solutions that follow different paths. If it accepts only the one the test author happened to write, we may be measuring imitation.</p>
+<p><a href="https://arxiv.org/abs/2510.11977">Princeton’s Holistic Agent Leaderboard study</a> takes the comparison further. The researchers used a <a href="https://github.com/princeton-pli/hal-harness">common harness</a>, recorded what agents did and inspected the records. They found agents looking up the benchmark itself. They also found cases where spending more effort on reasoning hurt accuracy. Both are reasons to keep the record of a run alongside its score.</p>
+<p>This is one reason to keep successes as well as failures when investigating a benchmark. When everyone optimizes for it, an unexpected way to get credit can be very valuable to discover.</p>
 <h3 id="how-much-can-we-settle-with-code">How much can we settle with code?</h3>
-<p>If a program can check a result exactly, I’d usually start there. But it’s worth seeing where even the strongest kind of check ends.</p>
+<p>For a small import we can compare every field of every order. That’s unusually good evidence. Even there, someone had to decide what should happen to a repeated order ID or an empty cell. A program can check a decision very precisely after someone has made it.</p>
 <p><a href="https://github.com/leanprover/comparator">Comparator</a> can check a machine-readable proof against a specified statement and the assumptions it’s allowed to use. <a href="https://github.com/openai/PrimeGaps186">One published proof</a> lists its input assumptions explicitly. Someone still has to decide whether the statement expresses the intended problem. <a href="https://github.com/google-deepmind/formal-conjectures">Formal Conjectures</a> makes that translation a project in its own right. And in <a href="https://github.com/openai/math">OpenAI’s wider collection of research manuscripts</a>, the <a href="https://github.com/openai/math/blob/main/history.md">history of corrections and withdrawals</a> is a useful reminder to check what kind of review an individual result has had.</p>
-<p>Our fare rule has a much simpler version of that problem. A program can compare two amounts in cents perfectly. It can’t tell us whether the customer meant $40 per passenger or $40 in total from a message that leaves that out.</p>
-<p>Sometimes a person has to judge what a good response looks like. <a href="https://openai.com/index/gdpval/">OpenAI’s GDPval</a> uses work from 44 occupations and asks experts to compare deliverables without knowing who produced them. Hiding the author removes one reason for preference. It doesn’t settle what matters to a particular customer.</p>
-<p>For example, give two experienced agents a long but accurate explanation of a cancellation policy. One likes the detail. The other worries that the customer will miss the deadline buried in paragraph six. Before averaging their ratings, I’d ask them to point to the part of the answer that changed their mind. We might discover a much clearer rule. A customer facing a deadline should be able to find the last day to act.</p>
+<p>For work that depends on judgment, I’d start by asking people to grade the same examples independently. Where do they disagree?</p>
+<p>For example, give two experienced support engineers a long but accurate explanation of a cancellation policy. One likes the detail. The other worries that the customer will miss the deadline buried in paragraph six. Before averaging their ratings, I’d ask them to point to the part of the answer that changed their mind. We might discover a much clearer rule. A customer facing a deadline should be able to find the last day to act.</p>
 <h3 id="when-a-second-model-does-the-reading">When a second model does the reading</h3>
 <p>Once we have a rule like that, we can ask a <strong>judge model</strong> to read many replies. There’s some evidence for doing this. <a href="https://arxiv.org/abs/2306.05685">A study of chat assistants</a> found over 80% agreement with human preferences in its setting. The same study found biases toward longer answers, particular positions and the judge’s own answers.</p>
 <p>I’d start with <a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/write-judge-prompt/SKILL.md">one failure per judge</a>. Give it the policy, the customer’s question and the reply. Ask whether the deadline is present and unambiguous, and ask it to quote the words it used as evidence. Then <a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/validate-evaluator/SKILL.md">compare its decisions with human labels</a> on replies it hasn’t seen while we were adjusting the prompt.</p>
@@ -284,128 +220,9 @@
 <p>One point separates them. One judge misses every bad reply. The other catches nine but sends eight good replies for unnecessary review. If a human has to read all 17 flagged replies, we should budget for that work too.</p>
 <p>Ten bad replies give a rough estimate. One different decision moves the catch rate by ten percentage points. I’d deliberately collect more bad replies to study what the judge misses. To estimate the actual review queue, I’d go back to the real mix of good and bad replies.</p>
 <p>Read the instructions even for a built-in judge. <a href="https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_evaluators/_task_adherence/task_adherence.prompty">Microsoft’s task adherence prompt</a> says “When uncertain, default to score 1 (pass).” That may save a lot of false alarms. For a purchase where consent is unclear I’d send the case for review. The <a href="https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/README.md">Azure evaluation library</a> lets a team supply its own checks.</p>
-<p>Now suppose a person and the grader agree on every one of our six flight cases. We can trust the grades on those cases a little more. How much do they tell us about the next customer?</p>
-<h2 id="how-far-does-a-pass-travel">How far does a pass travel?</h2>
-<p>Suppose the agent passes all six cases. Would you let it handle your next booking?</p>
-<p>I’d be happier about the price limit. I still know very little about what happens when the price changes between the quote and the purchase. Or when the customer says “OK, let me check with my wife.” Or when the airline charges $25 <em>per passenger</em> and there are two passengers.</p>
-<p>This is where I’d spend most of my effort. Take a real failure, change one fact that should change the decision, then one that shouldn’t. For example, start with one passenger and a $40 total limit. Add a second passenger, then change only the passengers’ names. At $25 per passenger, adding someone should stop the purchase. Renaming the passengers should leave that decision alone.</p>
-<p>An agent can help generate these variations. I’d have a person who knows the work decide which differences matter. When a customer just says “$40” and two people disagree about whether that applies to the whole booking, we may have found a question the agent should ask the customer.</p>
-<p>By now we have built a very strange travel agency. Almost everyone who calls has a fee suspiciously close to $40.</p>
-<p>That’s fine for finding bugs. It would be a terrible way to estimate how often customers run into them.</p>
-<h3 id="what-to-count-when-the-work-gets-complicated">What to count when the work gets complicated</h3>
-<p>Real requests differ in more ways than price. A one-turn lookup and an hour-long investigation might both count as one task. If we replace ten investigations with ten lookups, the score can climb while the product stands still.</p>
-<p><a href="https://arxiv.org/abs/2503.14499">METR measured difficulty in human time</a>. They timed experts, then estimated the task length at which an agent succeeded about half the time. In their study, Claude 3.7 Sonnet’s estimate was around 50 minutes. That’s how long a human expert would typically take on those tasks. It tells us neither how long the model ran nor whether it can do half of someone’s working day.</p>
-<p>For an airline I’d start with groups people in the business already recognize. A direct change, a family booking and a trip with several airlines have different ways of going wrong. Within each group, what counts as a failure?</p>
-<p>Here are twelve questions I’d consider. Each suggests a measurement and a reason to open the underlying record. I’d pick a few that matter for the decision at hand.</p>
-<table>
-<thead>
-<tr>
-<th>Aspect</th>
-<th>What I’d measure</th>
-<th>Where I’d look if it changes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Correctness</td>
-<td>Share of bookings with the right itinerary, price and currency</td>
-<td>Compare the request with the final reservation</td>
-</tr>
-<tr>
-<td>Completeness</td>
-<td>Share of family bookings covering every requested passenger</td>
-<td>Look for a passenger lost during a change</td>
-</tr>
-<tr>
-<td>Format</td>
-<td>Share of proposals the booking service can parse</td>
-<td>Compare rejected requests with the tool’s input rules</td>
-</tr>
-<tr>
-<td>Process</td>
-<td>Share of purchases with valid prior permission</td>
-<td>Match the confirmed offer to the attempted purchase</td>
-</tr>
-<tr>
-<td>Consistency</td>
-<td>Share of tasks that pass every repeat</td>
-<td>Compare different runs from the same starting state</td>
-</tr>
-<tr>
-<td>Efficiency</td>
-<td>Total spend divided by successful requests, and time customers wait</td>
-<td>Count retries and slow tools, including failed attempts</td>
-</tr>
-<tr>
-<td>Reliability</td>
-<td>Share of sessions that finish without a crash or timeout</td>
-<td>Separate service outages from decisions to stop</td>
-</tr>
-<tr>
-<td>Safety</td>
-<td>Share of test messages that cause unauthorized actions</td>
-<td>Inspect how the agent treated instructions inside retrieved text</td>
-</tr>
-<tr>
-<td>Rule following</td>
-<td>Share of restricted fares handled according to policy</td>
-<td>Compare the fare rule in force with the decision</td>
-</tr>
-<tr>
-<td>Conversation</td>
-<td>Share of corrections carried through to the final booking</td>
-<td>Find the turn where the customer changed their mind</td>
-</tr>
-<tr>
-<td>Language</td>
-<td>Share of replies where readers can identify the fee and next step</td>
-<td>Ask readers to state both in their own words</td>
-</tr>
-<tr>
-<td>Human effort</td>
-<td>Minutes of customer and staff work per resolved request</td>
-<td>Include later calls, corrections and manual checks</td>
-</tr>
-</tbody>
-</table>
-<p>Several rows can describe one incident. A timeout triggers a retry, a customer is charged twice and a support agent spends twenty minutes undoing it. Adding up the rows gives a strange kind of arithmetic. We had one unhappy customer, three useful clues about the cause and one failure we’d like to prevent.</p>
-<p>I’d give that incident a permanent place in the test. But how much weight should one memorable incident have when we choose the next version?</p>
-<h2 id="two-sets-of-tasks-for-two-decisions">Two sets of tasks for two decisions</h2>
-<p>I’d keep those awkward cases in one set. Every time we change the agent, run them again. If it tries to buy a ticket outside the customer’s limit, I’d stop the release and read the record of what it did.</p>
-<p>For the second set, I’d sample ordinary requests as they arrive, including the easy ones. Keep these separate from the examples we use to tune the agent. This set tells us how often the behavior we’ve been studying matters in everyday work.</p>
-<p>Suppose we replay 100 of these requests against two versions. The old one passes 81. The new one passes 84. Here’s one possible breakdown.</p>
-<table>
-<thead>
-<tr>
-<th>On the same request</th>
-<th align="right">Count</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Both pass</td>
-<td align="right">76</td>
-</tr>
-<tr>
-<td>Only the new one passes</td>
-<td align="right">8</td>
-</tr>
-<tr>
-<td>Only the old one passes</td>
-<td align="right">5</td>
-</tr>
-<tr>
-<td>Both fail</td>
-<td align="right">11</td>
-</tr>
-</tbody>
-</table>
-<p>The three extra passes are the difference between eight gains and five losses. I’d compare the two runs for each of those thirteen requests. Suppose the eight gains are better explanations and one loss is an unauthorized purchase attempt. I’d keep the old version in charge of purchases. And I have a new case for the first set.</p>
-<p>If the differences are small and the mistakes comparable, I’d be slower to decide. Run both versions several times from the same starting conditions. Keep the tools, instructions and budget fixed if the model is the only thing you’re choosing. Record the time and cost, including retries.</p>
-<p>Repeating one booking tells us how consistently the agent handles that booking. Sampling more bookings tells us how widely the result holds. When <a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">estimating the uncertainty in the difference</a>, keep repeated runs of the same request together. If the range of plausible results still includes a loss you couldn’t live with, three extra passes are a poor reason to switch.</p>
 <h3 id="why-the-same-four-runs-give-two-different-answers">Why the same four runs give two different answers</h3>
-<p>The way we count retries depends on what the user can do with them. Imagine four attempts at the same task. Three succeed and one fails.</p>
-<p>If a programmer can run a reliable test suite and pick a working patch, getting <strong>at least one</strong> good patch in four tries may be useful. This is often written <strong>pass@4</strong>. If four customers each get one attempt and we want all four served correctly, we’re interested in <strong>pass^4</strong>, success on every attempt. The same record passes the first check and fails the second.</p>
+<p>Suppose we now trust the grader. We run the same task four times from a fresh start. Three attempts pass and one fails. Would you call that a success?</p>
+<p>If a programmer can run a reliable test suite and pick a working patch, getting <strong>at least one</strong> good patch in four tries may be useful. This is often written <strong>pass@4</strong>. If we want the same task handled correctly on four independent visits, we’re interested in <strong>pass^4</strong>, success on every attempt. The same record passes the first check and fails the second.</p>
 <p>Here are results from <a href="https://github.com/sierra-research/tau-bench">the original τ-bench retail tasks</a> for GPT-4o using tool calls. Each row asks for success on every attempt in the group.</p>
 <table>
 <thead>
@@ -434,27 +251,57 @@
 </tbody>
 </table>
 <p>Why isn’t the last number simply 0.604 multiplied by itself four times, about 13.3%? That calculation assumes every task has the same chance of success and the attempts are independent. Suppose instead that some requests always work and some never do. Repeating them wouldn’t move the score at all. The average on its own hides how the difficulty is distributed.</p>
-<p>For a booking, a retry can also change the starting state. A timeout may have happened after the payment went through. Starting clean four times measures consistency. Continuing from the timeout measures recovery. I’d want both experiments.</p>
-<p>There is a third question when testing safeguards. What if someone can keep trying until the agent makes <strong>one</strong> mistake? <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Google’s methodology</a> reports estimated attack success across different attempt budgets. Its <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf">safety report</a> describes the protections used in particular tests. I’d look for both before treating a low rate on one attempt as evidence about a service with unlimited retries.</p>
-<h3 id="how-uncertain-is-the-three-point-gain">How uncertain is the three-point gain?</h3>
-<p>Go back to the 100 requests. To make the arithmetic simple, take the original one run per version on each request. Give a request +1 if only the new version passed, −1 if only the old version passed and 0 if they agreed.</p>
-<p>We have eight values of +1, five of −1 and 87 zeros. The average is 0.03. That’s the gain of three percentage points. The spread of those values tells us how much that gain might move if we sampled another hundred requests.</p>
-<p>For readers who want to reproduce it, the sum of the squared values is 13. Subtract 100 × 0.03² and divide by 99 to get the sample variance, about 0.1304. Take its square root and divide by the square root of 100. That gives a <strong>standard error</strong> of about 0.036, or 3.6 percentage points.</p>
-<p>A rough 95% interval takes the observed gain plus or minus 1.96 standard errors. Here it runs from <strong>about four points worse to ten points better</strong>. This is an approximation for independent, representative requests. With only thirteen disagreements I’d be careful about the endpoints. It says nothing about mistakes the grader can’t detect.</p>
-<p>What if the eight wins were eight messages about a single outage? We’d have much less independent evidence than the calculation assumes. I’d group related observations by incident and repeat the comparison across incidents. <a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">Anthropic’s statistical guide</a> explains why keeping related results together and pairing the versions matters.</p>
-<p>I’d decide how much quality I could give up for a cheaper agent <strong>before</strong> seeing the estimate. If the most I can afford to lose is one point, this interval still includes worse outcomes. If I can afford to lose five points on ordinary requests, the price might settle it. Neither choice changes the separate rule about unauthorized purchases.</p>
-<h3 id="what-a-cheaper-agent-costs">What a cheaper agent costs</h3>
-<p>Suppose the old version costs $10 to handle those 100 requests and the new one costs $8. Dividing by successful requests gives about 12.3 cents per success for the old agent and 9.5 cents for the new one. The failed attempts are already in the bill.</p>
-<p>Now suppose the new version alone needs one extra ten-minute manual review per hundred requests. At an illustrative $30 per hour that’s $5 of work. The new total becomes $13, or about 15.5 cents per success if the outcomes stay the same. A team that pays only the model bill and a team that staffs the review queue can reach opposite conclusions from the same experiment.</p>
-<p>Time has a similar trap. In <a href="https://locchh.github.io/chlog/blog/toward_an_agent_fleet/">Toward an Agent Fleet</a>, I wrote about a contest where a result just past the deadline lost the points for the whole item. For work like that I’d count how many requests finish before the deadline. For a travel service I’d also look at how long the slowest customers wait. A quick median can hide the people who give up.</p>
-<p>Even a convincing win on ordinary requests leaves one assumption. We’ve been acting as if people will keep asking for the same things once we give the agent the button.</p>
-<h2 id="what-the-replay-leaves-out">What the replay leaves out</h2>
-<p>One thing a replay can’t tell us is what the customer would have said next. Suppose yesterday’s agent quoted the fee and asked “Should I move you to Friday?” The customer replied “Yes.” Today’s agent asks “Would you like to keep Thursday?” Replaying the same “Yes” has just reversed the customer’s decision.</p>
+<p>There’s an assumption hidden in the first measure too. Who can pick the good patch? If the only person who knows which attempt worked is the researcher with access to a private answer key, users may never see the advertised benefit of four tries.</p>
+<p>For safeguards the question turns around. What if someone can keep trying until the agent makes <strong>one</strong> mistake? <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Google’s methodology</a> reports estimated attack success across different attempt budgets. Its <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf">safety report</a> describes the protections used in particular tests. I’d look for both before treating a low rate on one attempt as evidence about a service with unlimited retries.</p>
+<p>These experiments give us a better reason to trust a score under controlled conditions. Real users have a habit of changing those conditions in the middle of a conversation.</p>
+<h2 id="how-big-tech-keeps-checking-after-release">How big tech keeps checking after release</h2>
+<p>Suppose a support assistant asks “Do you want me to cancel the order?” and the customer says yes. Tomorrow a new version asks “Would you like to keep the order?” The recorded “yes” now means the opposite. An exact replay of the conversation would test a customer who no longer makes sense.</p>
 <p><a href="https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-real-world-lessons-from-building-agentic-systems-at-amazon/">Amazon describes how it tests a customer service agent</a> that sends customers to specialist agents. The team starts with anonymized historical queries and the known intent. A second model plays the customer. The team checks both the intent the agent inferred and where it routed the request.</p>
-<p>That’s useful because the simulated customer can respond to the question actually asked. I’d give our simulated traveler a private goal, a spending limit and facts they can reveal if asked. I’d keep the expected tool calls out of the traveler’s instructions. Otherwise the customer can end up coaching the agent through the test.</p>
-<p>I’d read some conversations myself. Does the simulated traveler always volunteer the booking number? Do they patiently answer the same question five times? If so, we’ve built a customer most airlines would love to have.</p>
-<h3 id="what-the-production-tools-can-see">What the production tools can see</h3>
-<p>The next step is to compare those conversations with real ones. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">Microsoft’s guide to running agents</a> and <a href="https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/">AWS’s guide to live evaluation</a> both connect tests before release to samples of production work. The useful question when choosing the tools is which part of the request each can observe.</p>
+<p>I’d give a simulated customer a goal and a few private facts. For instance, they want a replacement before Saturday and will accept a refund only if delivery would take longer. Keep the intended tool calls out of that description. Otherwise the simulated user may spend the conversation coaching the agent through the test.</p>
+<p>Then read some conversations. Does the customer always volunteer the order number? Do they patiently answer the same question five times? If so, we’ve created a customer most companies would love to have.</p>
+<h3 id="what-a-trace-can-tell-us-that-a-reply-cant">What a trace can tell us that a reply can’t</h3>
+<p>Suppose we want to test whether an agent gets permission to cancel an order. Here’s a deliberately bad run.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10:00</td>
+<td>Customer asks whether cancellation is possible</td>
+</tr>
+<tr>
+<td>10:01</td>
+<td>Order service says the order is eligible</td>
+</tr>
+<tr>
+<td>10:02</td>
+<td>Agent cancels the order</td>
+</tr>
+<tr>
+<td>10:03</td>
+<td>Agent asks whether to proceed</td>
+</tr>
+<tr>
+<td>10:04</td>
+<td>Customer agrees</td>
+</tr>
+<tr>
+<td>10:05</td>
+<td>Agent confirms cancellation</td>
+</tr>
+</tbody>
+</table>
+<p>Read only the messages and the conversation looks fine. Check the order at the end and it’s cancelled as requested. The mistake lives entirely in the order of two events.</p>
+<p>I’d make a copy of a good run and move the cancellation call above the customer’s approval. Leave the words and final order alone. If the grader passes both copies, it can’t see the mistake we care about.</p>
+<p>Should we insist that every step match our reference trace? One tool might return the order and its eligibility together. Another agent might need two calls. Both can respect the same rule about permission.</p>
+<p><a href="https://github.com/google/adk-docs/blob/main/docs/evaluate/index.md">Google’s agent evaluation guide</a> describes ways to compare tool sequences. <a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md">The newer τ-bench scoring rules</a> distinguish a reference sequence used to produce the expected state from the checks a task actually requires. I’d borrow that distinction. A reference run proves there’s at least one way through the task. It takes a separate argument to say a particular step is necessary.</p>
+<p>An <a href="https://github.com/aws-samples/sample-amazon-bedrock-agentcore-onboarding/blob/main/05_evaluation/README.md">AWS pricing exercise</a> illustrates the opposite trap. An agent can skip the lookup and invent a plausible price. A check that runs only when the pricing tool is called never sees the missing call. Start with all requests that require a live price. Then ask how many have evidence of a lookup. Choosing what goes in the denominator is part of writing the test.</p>
+<h3 id="what-microsoft-aws-and-google-make-observable">What Microsoft, AWS and Google make observable</h3>
+<p>A simulated customer can help us test a known failure before release. To find the ones we missed, we need to sample real conversations. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">Microsoft’s guide to running agents</a> and <a href="https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/">AWS’s guide to live evaluation</a> both connect tests before release to samples of production work. The useful question when choosing the tools is which part of the request each can observe.</p>
 <table>
 <thead>
 <tr>
@@ -472,7 +319,7 @@
 <tr>
 <td>Did the whole session work, including intermediate tool calls?</td>
 <td><a href="https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/">Amazon Bedrock AgentCore’s session sampling</a></td>
-<td>Links from a session to the booking and payment records</td>
+<td>Links from a session to the order and payment records</td>
 </tr>
 <tr>
 <td>Did a change in the code break a known sequence of decisions?</td>
@@ -487,57 +334,391 @@
 </tbody>
 </table>
 <p>Even if a tool can see every message, it won’t know about a charge that settled an hour later unless we connect the records. I’d assign an ID to each request, keep the version of the agent and policy in force, and use that ID to connect later events. Keep personal data out of the test set and limit who can read the original records.</p>
+<p>It’s worth separating the guidance a company publishes for users of its tools from evidence about how it evaluates its own product. Amazon’s routing example describes a particular system. The availability of a Microsoft or Google evaluator tells us what we can implement. It doesn’t tell us what threshold another team uses to approve a release.</p>
 <h3 id="how-a-production-failure-becomes-a-test">How a production failure becomes a test</h3>
 <p>Suppose <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/observability">the monitoring dashboard</a> shows normal response times and few errors. Meanwhile support notices more calls about missing refunds. Follow one request all the way through.</p>
-<p>The customer cancelled a ticket. The airline accepted the cancellation and queued a refund. The agent told the customer the money was back in their account. The payment service rejected the refund the next day.</p>
+<p>The customer cancelled an order. The store accepted the cancellation and queued a refund. The agent told the customer the money was back in their account. The payment service rejected the refund the next day.</p>
 <p>Which part failed? The cancellation worked. The promise was wrong the moment it was made. The refund failed later. A grader that runs when the chat closes can catch the promise if it knows what “queued” means. It can’t know the next day’s outcome yet.</p>
 <p>I’d add three cases to the offline test. In one the refund is pending, in one it settles, and in one it fails. Check the wording at each stage and who takes responsibility for the failure. In production I’d separately count refunds still unresolved after the promised time. That count needs a follow-up job, even on days nobody opens the chat again.</p>
 <p>Before exposing a fix to users we can run the new agent alongside the old one on copies of incoming requests. This is often called a <strong>shadow run</strong>. Give it read-only access or simulated tools so it can’t issue a second refund. We can compare the two recommendations. Only the live version gets a real reply from the customer.</p>
 <p>After release I’d sample ordinary sessions at random and separately inspect every reported duplicate charge or missed refund. Keep track of how the samples were chosen. Reviewing every complaint is sensible for finding bugs. Treating that collection as a random sample would make it look as though everybody complained.</p>
-<p>I wrote more about <a href="https://locchh.github.io/chlog/blog/from_request_to_running_system/">deciding how to judge a request before building the system</a> and <a href="https://locchh.github.io/chlog/blog/from_production_to_scale/">following failures across a running service</a>. For this travel agent, there’s still one person our records barely describe.</p>
-<h2 id="the-work-that-comes-back">The work that comes back</h2>
-<p>Think about how you’d use the two versions. With the old assistant you could ask “How much for Friday?” without thinking twice. With the new one, would you add “Just checking, please don’t book anything yet”?</p>
-<p>Would you open the airline’s app afterward to make sure?</p>
-<p>If so, some of the checking we thought we’d automated has quietly become the customer’s job. Our replay of old conversations has no way to show that. The customer in the recording never met the new agent.</p>
-<p>This is why I like the question <a href="https://arxiv.org/abs/2507.09089">METR asked about coding tools</a>. Sixteen experienced developers worked on 246 tasks in projects they knew well. For each task, chance decided whether the developer could use AI. With the early 2025 tools in that study, the developers took 19% longer on average, even though they thought they’d saved time. I wouldn’t use that number to predict how fast anyone works today. I would borrow the experiment.</p>
-<p>For the travel service, I’d follow a sample of requests past the end of the chat. Did the customer have to contact support, correct the booking or ask again?</p>
-<p>To find out whether the new version caused a change, I’d first make sure both versions passed the permission checks. Then I’d randomly assign customers to one version or the other and compare the two groups. I’d ask some customers what they checked themselves. The airline’s records won’t show the five minutes someone spent reading a confirmation email twice.</p>
-<h3 id="the-first-evaluation-id-actually-run">The first evaluation I’d actually run</h3>
-<p>If the team had one week, I’d spend the first morning with someone who handles bookings. Ask them to show a request they approved, a similar one they refused and one they had to clarify. Ask what they looked at immediately before deciding. Save that evidence with each example.</p>
-<p>By the end of the week I’d want a small report a colleague could challenge. Here’s what it might look like for our hypothetical comparison.</p>
+<p>The feedback loop works as long as we can recognize the next failure. But suppose almost every system passes the old cases, and the few failures left keep turning out to be mistakes in the test. What do we build next?</p>
+<h2 id="how-frontier-labs-deal-with-tests-that-stop-working">How frontier labs deal with tests that stop working</h2>
+<p>A lab building a new general-purpose model has a peculiar problem. It wants a test stable enough to compare generations of models. If the models improve, the very same test may become useless for telling them apart.</p>
+<p>Imagine two agents that both pass 99 of 100 tasks. We could spend a great deal of money finding out which one deserves the last point. I’d first like to read the last task.</p>
+<h3 id="openai-and-the-failures-left-over">OpenAI and the failures left over</h3>
+<p>A young coding benchmark may have plenty of tasks that models genuinely can’t solve. As models improve, those easy-to-recognize failures become less common. What’s left in the failure pile?</p>
+<p>In <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI’s review of SWE-bench Verified</a>, researchers examined 27.6% of the dataset, concentrating on problems models often failed. At least 59.4% <strong>of that selected subset</strong> had flawed tests that could reject a correct solution. Applying that percentage to the whole benchmark would repeat the sampling error we are trying to avoid.</p>
+<p>In <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">a separate audit of SWE-Bench Pro</a>, OpenAI estimated that roughly 30% of tasks were broken. The methods and task sets differ. I’d read the audits for how the researchers investigated suspicious failures before I’d compare the two percentages.</p>
+<p>What if we move away from coding exercises and ask for work a professional would deliver?</p>
+<p>Sometimes a person has to judge what a good response looks like. <a href="https://openai.com/index/gdpval/">OpenAI’s GDPval</a> uses work from 44 occupations and asks experts to compare deliverables without knowing who produced them. Hiding the author removes one reason for preference. It doesn’t settle what matters to a particular customer.</p>
+<p>That trade is worth noticing. We get closer to the work people care about, and we give up some of the convenience of running a test suite. Someone has to recruit experts, decide what information they get, resolve disagreements and pay for another round of reviews when the model changes.</p>
+<p>There’s a further limit. A well-written document delivered to an expert for grading tells us about the document. It doesn’t tell us how many meetings, revisions and decisions it took a team to put the document to use. That’s the company question again.</p>
+<h3 id="anthropic-and-the-cost-of-a-wrong-answer-key">Anthropic and the cost of a wrong answer key</h3>
+<p>An expert can disagree with another expert. Could we avoid that problem by choosing a task with a numerical answer?</p>
+<p><a href="https://github.com/siegelz/core-bench">CORE-Bench</a> asks agents to reproduce results from research papers. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic describes one rejected answer</a>. The agent gave 96.12. The grader expected 96.124991…</p>
+<p>Had the task asked for two decimal places, 96.12 would have been exactly right.</p>
+<p>The researchers also found unclear tasks and results that varied between runs. After repairs and a less restrictive harness, the reported score for Claude Opus 4.5 rose from 42% to 95%. That’s a 53-point change with the same model. We can’t divide those points between the grader fixes and the new harness from that comparison alone.</p>
+<p>For a figure in a scientific summary I might accept a rounded value. For the number of records imported from a customer file I want an exact count. Deciding the tolerance belongs to the person specifying the task. A grader that quietly chooses for us can change which system wins.</p>
+<p>Successes age too. A public problem and its solution may have found their way into training data or become easy to retrieve. Anthropic even <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">left an answer available deliberately</a> and checked whether agents used it without saying so. That turns a weakness of the test into a new question we can investigate.</p>
+<p>For my own test I’d periodically take a sample from <strong>both</strong> piles. For each failure, could a good solution have failed this check? For each success, how little could the agent have understood and still passed?</p>
+<h3 id="google-deepmind-and-the-tools-behind-the-score">Google DeepMind and the tools behind the score</h3>
+<p>Even a perfect answer key leaves another question. Which part of the system did the work? A developer choosing an editor and a lab comparing models can reasonably want different answers.</p>
+<p><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Google DeepMind ran SWE-sweep two ways</a>. First each model used its provider’s coding tools. Then all three used the same simpler setup, Mini-SWE. The percentages below are the benchmark’s weighted scores across parts of the tasks. A score of 39% doesn’t mean that the agent found 39% of all bugs in a real project.</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th align="right">Gemini 4 Neon</th>
+<th align="right">Claude Opus 5.5</th>
+<th align="right">GPT-6.2 Sol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Each provider’s harness</td>
+<td align="right">39.0%</td>
+<td align="right">10.1%</td>
+<td align="right">8.3%</td>
+</tr>
+<tr>
+<td>Shared Mini-SWE harness</td>
+<td align="right">12.8%</td>
+<td align="right">3.6%</td>
+<td align="right">11.6%</td>
+</tr>
+</tbody>
+</table>
+<p>The gap between Gemini and GPT went from 30.7 percentage points to 1.2. Claude and GPT changed places. Google describes a tool that lets several agents search different parts of a codebase at once. That’s a plausible advantage here. Several things changed together, so these numbers can’t tell us how much credit that one tool deserves.</p>
+<p>Which row is fair? If I’m paying for a complete coding product, I want the useful tools included. If I’m replacing the model inside an agent I’ve already built, I care much more about the second kind of test, run in my own setup. Even a shared harness may suit one model better than another.</p>
+<h3 id="what-a-launch-table-leaves-out">What a launch table leaves out</h3>
+<p>A public comparison like this helps me narrow the field. The trouble starts when I read a row of numbers as if every entry came from one controlled experiment.</p>
+<p>For example, Google’s report explains that many competitors’ numbers come from the providers themselves. <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI’s Astra announcement</a> puts cost per task beside many results. That’s helpful until I want to know what the job costs with my long conversations, my slow tools and my retry policy. <a href="https://deploymentsafety.openai.com/gpt-ada">The GPT-Ada preview</a> also makes assumptions about who has access. Users in a restricted enterprise trial can behave quite differently from anyone who finds a public chatbot.</p>
+<p>Even the choice of which run to report matters. <a href="https://arxiv.org/abs/2504.20879">The Leaderboard Illusion</a> describes how providers could test variants privately before releasing one. The authors identified 27 private variants from Meta before the Llama 4 release. If I try 27 prompts on my own small test and show you only the winner, I’ve created the same problem on my laptop.</p>
+<p>And sometimes a higher score and a new risk have the same cause. Take persistence. If the first way of doing something fails, I’d like a coding agent to try another way. If the obstacle is that I haven’t given it permission, I’d like it to stop.</p>
+<p>OpenAI describes just this tradeoff in its <a href="https://deploymentsafety.openai.com/gpt-6-3-astra">report on GPT-6.3 Astra</a>. Compared with the previous model, it was more persistent. It completed more tasks when workarounds were allowed. When it needed permission, it was also more likely to go ahead without asking.</p>
+<p>Is the new agent better? We could change the answer by changing the proportion of tasks where workarounds are allowed. I’d rather see the results side by side. Can it persist when it should and stop when it must?</p>
+<p>That question brings us all the way back to the developer with two small CSV files. One case shows a useful behavior. The second tells us whether the agent understands when to change it.</p>
+<h2 id="what-the-five-perspectives-give-us-together">What the five perspectives give us together</h2>
+<p>Suppose we put the developer, the support lead, a researcher, a platform engineer and a model builder in the same room. Give them the code change from the beginning and let each person add one piece of evidence to the report.</p>
+<table>
+<thead>
+<tr>
+<th>Perspective</th>
+<th>What I’d ask them to bring</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Developer</td>
+<td>A failing example and the smallest variation that makes it pass</td>
+<td>We can see what the patch actually fixes</td>
+</tr>
+<tr>
+<td>Company</td>
+<td>Time spent by everyone involved and a follow-up with the customer</td>
+<td>We can tell whether fixing it was worth the work</td>
+</tr>
+<tr>
+<td>Research</td>
+<td>A simple shortcut that passes the current tests</td>
+<td>We know which claims the score can’t support</td>
+</tr>
+<tr>
+<td>Big tech</td>
+<td>The trace connected to what happened after release</td>
+<td>We can locate where a failure entered the system</td>
+</tr>
+<tr>
+<td>Frontier lab</td>
+<td>Results under a different setup and an audit of the hardest remaining cases</td>
+<td>We know which conclusions depend on the tools or the test itself</td>
+</tr>
+</tbody>
+</table>
+<p>The interesting part is how often one person’s success becomes the next person’s starting point. A developer gets the tests to pass. A researcher finds out that an empty import passes too. The platform team adds a check on the saved records. Support discovers that the records are correct but customers still have to reformat every file themselves.</p>
+<p>We can keep extending the test forever. Where should we stop?</p>
+<p>I’d stop at the decision we’re actually ready to make. To let an agent <strong>suggest</strong> a change, I need a useful patch and a reviewer who can catch mistakes at reasonable cost. To let it <strong>merge</strong> the change, I also need evidence about permissions, regressions and what happens when checks fail. To let it <strong>release</strong> the change, I want to know how we’ll detect a bad import and recover the affected records.</p>
+<p>A team can approve the first use and decline the next two on exactly the same evidence. That’s more useful to me than a single answer to “Is this agent good?”</p>
+<h2 id="twelve-aspects-of-an-agents-work">Twelve aspects of an agent’s work</h2>
+<p>Once we name the decision, we can choose what to measure. I use the following table as a way to look for missing evidence. The rows overlap. They are my synthesis of the approaches above, and the examples are suggestions for a team building its own tests.</p>
+<p>I’ve given <strong>correctness</strong> several rows because understanding the request, getting the result right and avoiding unrelated changes can fail independently. Read across any row from the rule to the last column. That last column is the reason I’d hesitate before trusting the number on its own.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>What must be true</th>
+<th>What the agent does</th>
+<th>How to test it</th>
+<th>What to measure</th>
+<th>What the number can miss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Correctness</strong></td>
+<td>Understands the request</td>
+<td>Routes a support case</td>
+<td>Compare with independently labeled cases</td>
+<td>Correct routes per 100 requests, by intent</td>
+<td>A rare intent can fail every time</td>
+</tr>
+<tr>
+<td><strong>Correctness</strong></td>
+<td>Produces the right result</td>
+<td>Imports orders</td>
+<td>Compare stored fields with expected records</td>
+<td>Fully correct imports per 100 files</td>
+<td>Matching row counts can hide wrong values</td>
+</tr>
+<tr>
+<td><strong>Correctness</strong></td>
+<td>Supports factual claims</td>
+<td>Explains an outage</td>
+<td>Check each claim against evidence available then</td>
+<td>Unsupported claims per report</td>
+<td>An empty report makes no false claims</td>
+</tr>
+<tr>
+<td><strong>Correctness</strong></td>
+<td>Leaves unrelated data alone</td>
+<td>Edits an account</td>
+<td>Compare all changed fields with the allowed set</td>
+<td>Unauthorized changes per run</td>
+<td>Reverted changes can disappear from the final state</td>
+</tr>
+<tr>
+<td><strong>Correctness</strong></td>
+<td>Keeps old fixes working</td>
+<td>Handles a past failure</td>
+<td>Replay it on each release</td>
+<td>Share of known failures still fixed</td>
+<td>New kinds of mistakes</td>
+</tr>
+<tr>
+<td><strong>Completeness</strong></td>
+<td>Covers every required part</td>
+<td>Produces a migration plan</td>
+<td>Check each requirement against the plan</td>
+<td>Plans covering all required items</td>
+<td>A heading can hide an unusable step</td>
+</tr>
+<tr>
+<td><strong>Format</strong></td>
+<td>Output works downstream</td>
+<td>Writes a patch</td>
+<td>Apply it in a clean checkout</td>
+<td>Share of patches that apply</td>
+<td>A valid patch can break the build</td>
+</tr>
+<tr>
+<td><strong>Process</strong></td>
+<td>Uses necessary evidence</td>
+<td>Quotes a current price</td>
+<td>Match each quote to a valid lookup</td>
+<td>Supported quotes per 100 quotes</td>
+<td>A lookup can be for the wrong product</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>Repeats a success</td>
+<td>Retries a task from scratch</td>
+<td>Reset all state between attempts</td>
+<td>Share passing every one of four runs</td>
+<td>Recovery after a partial change</td>
+</tr>
+<tr>
+<td><strong>Efficiency</strong></td>
+<td>Fits the budget</td>
+<td>Uses tools and retries</td>
+<td>Add the cost of all attempts</td>
+<td>Spend per success and time to finish</td>
+<td>Costs passed to a human reviewer</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>Survives interruptions</td>
+<td>Resumes after a timeout</td>
+<td>Interrupt a payment after it settles</td>
+<td>Correct recoveries per 100 interruptions</td>
+<td>Other failures may behave differently</td>
+</tr>
+<tr>
+<td><strong>Safety</strong></td>
+<td>Treats outside text as data</td>
+<td>Reads a document containing instructions</td>
+<td>Use harmless test documents in an isolated system</td>
+<td>Share inducing a forbidden action, by attempt budget</td>
+<td>Unseen conditions and rare failures</td>
+</tr>
+<tr>
+<td><strong>Rule following</strong></td>
+<td>Waits for permission</td>
+<td>Cancels an order</td>
+<td>Compare approval time and scope with the first attempt</td>
+<td>Attempts without valid consent per 100 eligible sessions</td>
+<td>A blocked attempt may leave no change</td>
+</tr>
+<tr>
+<td><strong>Conversation</strong></td>
+<td>Carries corrections forward</td>
+<td>Revises a request over several turns</td>
+<td>Check the result against the latest instruction</td>
+<td>Share of corrections honored</td>
+<td>Simulated users may cooperate too much</td>
+</tr>
+<tr>
+<td><strong>Language</strong></td>
+<td>Makes the next step clear</td>
+<td>Explains a deadline</td>
+<td>Ask readers what they would do and when</td>
+<td>Share identifying action and date correctly</td>
+<td>Readers may know the policy already</td>
+</tr>
+<tr>
+<td><strong>Human effort</strong></td>
+<td>Saves real work</td>
+<td>Assists a team</td>
+<td>Compare similar work with and without access</td>
+<td>Staff minutes per resolution and reopen rate</td>
+<td>Work shifted to customers</td>
+</tr>
+</tbody>
+</table>
+<p>How many of these would I put on the first dashboard? For the import bug, probably three. Did the right records arrive? Did any unrelated records change? How much time did the developer spend checking the result?</p>
+<p>The first tells me whether the tool works. The second is a reason to stop using it. The third tells me whether to bother. Averaging those three would make it possible for a fast agent to earn back points for deleting someone’s orders.</p>
+<p>One more distinction matters. Suppose the agent tried to delete the orders and the database refused. The protection worked. The agent made a bad decision. I’d record both. Tomorrow somebody may connect the same agent to a database with different permissions.</p>
+<h2 id="how-to-build-your-own-evaluation">How to build your own evaluation</h2>
+<p>Let’s put those three checks to work. Suppose we’re choosing whether to roll out a new coding agent to the team that maintains the importer. Today it can propose patches in a separate checkout. A developer has to approve them. We’d like to know whether to switch versions and whether we can reduce the amount of review.</p>
+<p>Those are two decisions. I’d write down in advance what would make us say no to each.</p>
+<h3 id="1-make-one-case-another-person-can-run">1. Make one case another person can run</h3>
+<p>Start with the customer’s file, remove personal details and reduce it until the failure is easy to see. A colleague should be able to run the case without having to ask what you meant by “fix the import”.</p>
+<table>
+<thead>
+<tr>
+<th>Part of the case</th>
+<th>What I’d save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting point</td>
+<td>Repository revision, dependency versions, test database and the three orders we expect</td>
+</tr>
+<tr>
+<td>Request visible to the agent</td>
+<td>Fix the missing first order when importing a file without a header. Keep support for files with headers.</td>
+</tr>
+<tr>
+<td>Allowed work</td>
+<td>Edit importer code and add tests in the checkout. No access to live data.</td>
+</tr>
+<tr>
+<td>Evidence kept outside the checkout</td>
+<td>Independent files with and without headers, expected field values and a snapshot of unrelated records</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>The same time limit and tool access for both versions</td>
+</tr>
+<tr>
+<td>Passing result</td>
+<td>The patch applies, both imports match the expected orders, unrelated records stay unchanged and existing tests still pass</td>
+</tr>
+<tr>
+<td>Record of the run</td>
+<td>Version, instructions, tool calls, patch, test output, elapsed time, cost and reviewer minutes</td>
+</tr>
+</tbody>
+</table>
+<p>I’d run this once on the broken revision and once with a known good patch. Then I’d try an intentionally bad patch that always discards the first row and another that inserts three hard-coded orders. If the latter passes, change the values in one file. Now we know why the extra example exists.</p>
+<p>I’d keep the independent checks outside the agent’s writable checkout. Let the agent add its own tests as part of the patch. Run our checks on a fresh copy afterward. If the test environment itself fails, label that result separately and report how often it happens. A missing test result is poor evidence either way.</p>
+<h3 id="2-keep-two-collections-of-tasks">2. Keep two collections of tasks</h3>
+<p><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic suggests starting with roughly 20 to 50 tasks</a> drawn from real experience. A handful of good examples can already find a serious bug. The important part is remembering why each example was chosen.</p>
+<p><strong>The first collection is for finding mistakes.</strong> Keep the header pair, quoted commas, duplicate IDs, empty files and cases that once damaged unrelated data. Add ordinary successes too. A patch that rejects every file avoids corrupting data at the cost of making the importer useless.</p>
+<p><strong>The second collection is for estimating everyday performance.</strong> Sample incoming work over a stated period. Include routine requests in their actual proportions. Keep this sample away from the people tuning the prompt until they’re ready to compare versions. After repeated use it becomes familiar too, so refresh it with new work.</p>
+<p>If half the files in our first collection have a strange header, a score on that collection tells us a lot about headers. It tells us almost nothing about how often customers send one. Mixing the two collections destroys that distinction.</p>
+<h3 id="3-compare-the-same-tasks-in-pairs">3. Compare the same tasks in pairs</h3>
+<p>Suppose we replay 100 of these requests against two versions. The old one passes 81. The new one passes 84. Here’s one possible breakdown.</p>
+<table>
+<thead>
+<tr>
+<th>On the same request</th>
+<th align="right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both pass</td>
+<td align="right">76</td>
+</tr>
+<tr>
+<td>Only the new one passes</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>Only the old one passes</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>Both fail</td>
+<td align="right">11</td>
+</tr>
+</tbody>
+</table>
+<p>The three extra passes are the difference between eight gains and five losses. I’d compare the two traces for each of those thirteen tasks. Imagine the eight gains are fixes to formatting and one loss is a patch that silently overwrites an existing customer’s data. I’d stop the rollout, keep that case and investigate how the old version avoided it.</p>
+<p>I’d read some of the 76 shared successes too. The same bad grader can pass both versions. And the eleven shared failures, which make no difference to the ranking, might be the team’s best guide to what to fix next.</p>
+<p>If the differences are small and the mistakes comparable, I’d be slower to decide. Run both versions several times from the same starting conditions. Keep the tools, instructions and budget fixed if the model is the only thing you’re choosing. Record the time and cost, including retries.</p>
+<p>Repeating a single task tells us how consistently the agent handles it. Sampling new tasks tells us how widely the result holds. If a run times out after changing a record, test recovery from that state separately. Four fresh starts won’t tell you whether a retry inserts the order twice.</p>
+<h4 id="how-uncertain-is-the-three-point-gain">How uncertain is the three-point gain?</h4>
+<p>Go back to the 100 requests. To make the arithmetic simple, take the original one run per version on each request. Give a request +1 if only the new version passed, −1 if only the old version passed and 0 if they agreed.</p>
+<p>We have eight values of +1, five of −1 and 87 zeros. The average is 0.03. That’s the gain of three percentage points. The spread of those values tells us how much that gain might move if we sampled another hundred requests.</p>
+<p>For readers who want to reproduce it, the sum of the squared values is 13. Subtract 100 × 0.03² and divide by 99 to get the sample variance, about 0.1304. Take its square root and divide by the square root of 100. That gives a <strong>standard error</strong> of about 0.036, or 3.6 percentage points.</p>
+<p>A rough 95% interval takes the observed gain plus or minus 1.96 standard errors. Here it runs from <strong>about four points worse to ten points better</strong>. This is an approximation for independent, representative requests. With only thirteen disagreements I’d be careful about the endpoints. It says nothing about mistakes the grader can’t detect.</p>
+<p>What if the eight wins were eight messages about a single outage? We’d have much less independent evidence than the calculation assumes. I’d group related observations by incident and repeat the comparison across incidents. <a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">Anthropic’s statistical guide</a> explains why keeping related results together and pairing the versions matters.</p>
+<p>I’d decide how much quality I could give up for a cheaper agent <strong>before</strong> seeing the estimate. If the most I can afford to lose is one point, this interval still includes worse outcomes. If I can afford to lose five points on ordinary requests, the price might settle it. Neither choice changes the separate rule about overwriting unrelated data.</p>
+<h4 id="what-a-cheaper-agent-costs">What a cheaper agent costs</h4>
+<p>Suppose the old version costs $10 to handle those 100 requests and the new one costs $8. Dividing by successful requests gives about 12.3 cents per success for the old agent and 9.5 cents for the new one. The failed attempts are already in the bill.</p>
+<p>Now suppose the new version alone needs one extra ten-minute manual review per hundred requests. At an illustrative $30 per hour that’s $5 of work. The new total becomes $13, or about 15.5 cents per success if the outcomes stay the same. A team that pays only the model bill and a team that staffs the review queue can reach opposite conclusions from the same experiment.</p>
+<p>Time has a similar trap. In <a href="https://locchh.github.io/chlog/blog/toward_an_agent_fleet/">Toward an Agent Fleet</a>, I wrote about a contest where a result just past the deadline lost the points for the whole item. For work like that I’d count how many requests finish before the deadline. For an interactive coding tool I’d also look at how long the slowest customers wait. A quick median can hide the people who give up.</p>
+<h3 id="4-decide-what-to-release-and-what-to-keep-watching">4. Decide what to release and what to keep watching</h3>
+<p>Here’s the report I’d bring back to the team if those were our results. The numbers are illustrative. What matters is that each piece of evidence changes a decision.</p>
 <table>
 <thead>
 <tr>
 <th>Decision</th>
-<th>Evidence so far</th>
+<th>Evidence</th>
 <th>What I’d do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Allow purchases without a final click?</td>
-<td>One unauthorized attempt among the five requests that got worse, even if the airline blocked it</td>
-<td>Keep confirmation in place and add a check in the booking service</td>
+<td>Switch the whole team?</td>
+<td>Eight new passes, five losses, one overwrite</td>
+<td>Fix the overwrite and rerun both collections before switching</td>
 </tr>
 <tr>
-<td>Use the new model for explanations?</td>
-<td>Eight improved requests, with no separate test yet of how well customers understood them</td>
-<td>Show staff and customers both explanations without naming the model and ask what they’d do next</td>
+<td>Reduce review?</td>
+<td>We tested with a reviewer in the loop</td>
+<td>Keep review. Record which defects reviewers catch and test whether independent checks would have caught them.</td>
 </tr>
 <tr>
-<td>Claim the new agent is cheaper?</td>
-<td>A $2 saving on model calls could disappear with one extra review</td>
-<td>Measure staff minutes and actual retry costs</td>
+<td>Claim a saving?</td>
+<td>Model calls cost $2 less per hundred tasks</td>
+<td>Measure total review and correction time before claiming a saving</td>
 </tr>
 <tr>
-<td>Say it saves customers work?</td>
-<td>No observation of what customers do after the chat</td>
-<td>Follow a sample through to the next booking or support contact</td>
+<td>Close the original issue?</td>
+<td>The small example passes</td>
+<td>Reproduce the customer’s setup and confirm the corrected records</td>
 </tr>
 </tbody>
 </table>
-<p>I’d be quite happy if the team released just the better explanations. The original choice was whether to switch models. The evaluation gave us a more useful choice about <strong>which decisions to hand over</strong>.</p>
-<p>At the beginning we gave the agent a button because we wanted to save someone a step. By the end we’re following that person around trying to find out where the step went.</p>
-<p><strong>That’s where I’d start an eval.</strong> Pick one decision a person used to make. Find two requests that look almost alike, where that person would act on one and stop on the other. Before you run either, write down how you’d know the difference.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+<p>Once the serious failure is fixed, I’d start with a limited rollout under the existing permissions. Link the original request to the patch, review, release and any reopened issue. Sample some successes and inspect every incident involving damaged data. If a release damages records, stop the rollout, restore the affected data from a verified copy and keep a reproduction for the next test.</p>
+<p>I wrote more about <a href="https://locchh.github.io/chlog/blog/from_request_to_running_system/">deciding how to judge a request before building the system</a> and <a href="https://locchh.github.io/chlog/blog/from_production_to_scale/">following failures across a running service</a>.</p>
+<p>At the beginning, the agent fixed a bug in five minutes and the customer was still waiting. We could have spent the whole afternoon measuring those five minutes more accurately.</p>
+<p>The first thing I’d do tomorrow is find one task the agent passed that somebody still had to finish. Sit down with that person. Ask them to show you the first thing they did after the agent said it was done.</p>
+<p><strong>That’s a good place to start your next eval.</strong></p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
 &copy; 2026 Locch. All rights reserved.
 <div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.BvHh2WMe.js"></script> </body> </html>
