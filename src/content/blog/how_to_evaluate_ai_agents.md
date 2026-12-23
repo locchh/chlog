@@ -1,6 +1,6 @@
 ---
 title: "How to Evaluate AI Agents"
-description: "How developers, companies, researchers, big tech and frontier labs test agents. What each approach misses, twelve aspects to measure and a worked release decision."
+description: "How developers, companies, researchers, big tech and frontier labs test agents. What Lean and Rattle can verify, what a passing score misses and how to build your own evaluation."
 pubDate: "2026-12-23"
 author: "locchh"
 tags: ["ai", "agent", "evaluation", "testing", "2026"]
@@ -24,11 +24,19 @@ Which one would you put on a dashboard?
 
 ## Why a passing score is hard to interpret
 
-When a developer fixes a bug, we usually take quite a few things for granted. If the example in the issue differs from what the customer describes, the developer can go back and ask. If a test passes for the wrong reason, the developer can change the test. If the release causes trouble, someone can call the developer.
+For a long time, a working patch told us a little more than what had changed in the code. Usually somebody had reproduced the failure, tried a few explanations and worked out why one of them fit. If a similar bug turned up a week later, that person knew where to look.
 
-Now give an agent the issue and a copy of the repository. Let it work until the tests pass. We've made one part of the job wonderfully easy to measure. We've also made it quite easy to forget the other parts.
+Of course, people have always fixed bugs by accident. But it was quite reasonable to expect that, in the course of fixing a difficult bug, somebody on the team would learn something about the system.
 
-**The more work we hand over to an agent, the more important it becomes to ask where we stopped measuring.**
+Now imagine an agent that can produce a hundred candidate patches overnight and keep the first one that passes the tests. In the morning we have a working patch. What else do we have?
+
+In [*Math 2.0*](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf), Terence Tao asks what happens to mathematics when finding a proof gets much easier. A problem can be valuable for what people learn on the way to solving it. I think something similar happens in software.
+
+**Getting the fix and learning why it works used to happen together often enough that we could measure one and take the other for granted.**
+
+The two can come apart in either direction. We might accept a patch nobody understands. We might also ask the agent to find the smallest example that breaks our explanation, and learn something in five minutes that would have taken us days to notice.
+
+How would we tell which of those two things was happening on our team?
 
 An **evaluation**, or **eval**, is a repeatable way to find out how well a system does a job. We give it a task, observe what happens and use some rule to judge the result. The rule might be a unit test, a comparison with a database or a decision by a person who knows the work. The **grader** is the program, model or person that applies the rule.
 
@@ -42,7 +50,9 @@ That sounds simple until we have to say where the job begins and ends. I find it
 | [A big tech team](#how-big-tech-keeps-checking-after-release) | Can we catch new failures across thousands of different conversations? |
 | [A frontier lab](#how-frontier-labs-deal-with-tests-that-stop-working) | What can we still learn when the best systems outgrow a benchmark? |
 
-These are roles. One engineer can ask all five questions. I'm interested in what becomes visible each time the question changes, and how to turn those questions into [twelve aspects to measure](#twelve-aspects-of-an-agents-work) and [an evaluation of our own](#how-to-build-your-own-evaluation).
+One engineer can ask all five questions. After looking at them, I'd like to try a thought experiment. Suppose the agent could [prove its solution correct](#from-testing-examples-to-checking-proofs). How much of our evaluation could we then throw away?
+
+For the practical side, I've collected [twelve aspects to measure](#twelve-aspects-of-an-agents-work) and [a worked example of a release decision](#how-to-build-your-own-evaluation).
 
 ## How developers turn a familiar task into a test
 
@@ -163,8 +173,6 @@ This is one reason to keep successes as well as failures when investigating a be
 ### How much can we settle with code?
 
 For a small import we can compare every field of every order. That's unusually good evidence. Even there, someone had to decide what should happen to a repeated order ID or an empty cell. A program can check a decision very precisely after someone has made it.
-
-[Comparator](https://github.com/leanprover/comparator) can check a machine-readable proof against a specified statement and the assumptions it's allowed to use. [One published proof](https://github.com/openai/PrimeGaps186) lists its input assumptions explicitly. Someone still has to decide whether the statement expresses the intended problem. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) makes that translation a project in its own right. And in [OpenAI's wider collection of research manuscripts](https://github.com/openai/math), the [history of corrections and withdrawals](https://github.com/openai/math/blob/main/history.md) is a useful reminder to check what kind of review an individual result has had.
 
 For work that depends on judgment, I'd start by asking people to grade the same examples independently. Where do they disagree?
 
@@ -344,9 +352,98 @@ OpenAI describes just this tradeoff in its [report on GPT-6.3 Astra](https://dep
 
 Is the new agent better? We could change the answer by changing the proportion of tasks where workarounds are allowed. I'd rather see the results side by side. Can it persist when it should and stop when it must?
 
-That question brings us all the way back to the developer with two small CSV files. One case shows a useful behavior. The second tells us whether the agent understands when to change it.
+That question brings us all the way back to the developer with two small CSV files. One case shows a useful behavior. The second tells us whether the behavior changes when it should. What about all the files we didn't try?
+
+## From testing examples to checking proofs
+
+Suppose we could settle the question for every file our importer accepts. No matter how many orders there are, no matter what the first customer is called, the importer always keeps the first order.
+
+Would you close the issue?
+
+I'd like to say yes. Before deciding, I'd ask to see the exact sentence we managed to prove.
+
+### How OpenAI uses Lean to check a mathematical claim
+
+There's a good reason to look at mathematics here. [OpenAI describes what happened when its existing math tests became too easy](https://github.com/openai/math). The lab gave a model open research problems. This creates a small difficulty for anyone building an eval. Where do you get the answer key to an unsolved problem?
+
+For some questions, you can ask for something better than an answer key. Ask for a proof that someone else can check without having to discover it again.
+
+**Lean** is a programming language and proof assistant. You can write a precise statement in Lean and construct a proof of it. A person, an AI model or a combination of the two can do the searching. Lean's [kernel](https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/) is the small part of the system that checks whether the resulting proof follows the rules of its logic.
+
+Here's how I'd use Lean in an evaluation. There are two checks at the bottom. The second is easy to forget if the first one succeeds.
+
+```mermaid
+flowchart TD
+    Q["Question we want answered"] --> T["Agreed statement and<br/>allowed assumptions"]
+    T --> A["Person or agent<br/>constructs a proof"]
+    A --> K{"Does Lean accept<br/>the proof?"}
+    K -->|No| R["Revise the proof"]
+    R --> A
+    K -->|Yes| C{"Same statement and only<br/>allowed assumptions?"}
+    T --> C
+    C -->|No| D["Investigate the mismatch"]
+    C -->|Yes| E["The stated claim follows<br/>from those assumptions"]
+```
+
+Why check the statement again? Imagine I ask for a proof about every file. The agent gives me a perfectly good proof about every file *with a header*. Lean can accept it. The agent has quietly left out the very case that brought the customer to us.
+
+[Comparator](https://github.com/leanprover/comparator) helps check a submission against a separately supplied statement and the assumptions the evaluator permits. Someone still has to translate the original question into that statement. [Google DeepMind's Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) treats that translation as a research project in its own right.
+
+Consider [OpenAI's work on gaps between prime numbers](https://github.com/openai/PrimeGaps186). The claim is that infinitely many pairs of consecutive primes are at most 186 apart. The repository names three mathematical inputs it takes as assumptions. The Lean proof establishes the conclusion **given those inputs**. The estimates and computations supporting the inputs haven't themselves been proved in Lean in that project.
+
+I find that qualification useful. It tells a reader where further checking would strengthen the result. Across OpenAI's larger collection, the manuscripts have different levels of verification. Its [record of corrections and withdrawals](https://github.com/openai/math/blob/main/history.md) is worth reading alongside the results.
+
+### How Anthropic's Rattle connects a promise to a running program
+
+A proof about an algorithm still leaves a software engineer with a question. Does the executable we give the customer actually run that algorithm?
+
+[**Rattle**](https://github.com/anthropics/rattle) is Anthropic's experimental programming language for writing programs together with proofs about their behavior. It looks a little like Rust. Its proof assistant is called **AnTT**. One aim is to let an agent do much of the work of constructing a proof while a separate checker verifies the result.
+
+A Rattle function can have a **contract**. The `requires` part says what must be true when the function is called. The `ensures` part says what the caller can count on in return.
+
+Take a function that reads an item from a list. The caller has to show that the position exists. The function has to show that it returns the item at that position. Both sides have work to do. If the list is empty, the caller can't justify asking for the first item.
+
+How does that promise get all the way to an executable? Rattle translates the source into a simpler internal form called **MIR**. That's where the program has a precise mathematical meaning. Two pieces of reasoning meet there.
+
+```mermaid
+flowchart TD
+    S["Rattle source"] -->|Trusted translation| M["Internal program<br/>MIR"]
+    C["Contract<br/>requires and ensures"] --> P["AnTT checks proofs about<br/>the internal program"]
+    M --> P
+    M --> B["Compiler backend produces<br/>x86 Linux machine code"]
+    B --> V["Backend proof connects the code<br/>to the meaning of MIR"]
+    P --> G["Contract holds for the executable<br/>under the stated assumptions"]
+    V --> G
+    X["Model of the processor<br/>and operating system"] --> V
+```
+
+One proof connects the contract to the internal program. The other shows that compiling the program preserves its meaning on a model of the machine. If either connection is missing, we have less reason to trust the bytes that will actually run.
+
+Anthropic's [small verified compiler](https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md) makes this concrete. Give it an expression like `(1 + 2) × 7`. A simple interpreter calculates 21. The compiler takes a longer route. It produces an executable that prints 21 when run. The proof connects the two routes for the expressions covered by the theorem. The authors also built [a Lean version of the same example](https://github.com/anthropics/rattle/tree/main/x86-model/x86-demo).
+
+I like the choice of an interpreter as the specification. I can read a short description of what addition and multiplication mean. I'd have a much harder time reading the machine instructions and deciding whether some clever optimization changed the answer.
+
+There are limits to the claim. Rattle trusts the translation from source to MIR. The match between the machine model and real hardware and Linux has been tested. It remains an assumption in the proof. Anthropic [lists other assumptions and known gaps](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) and warns against production use of this research preview.
+
+### What if the proof succeeds and the customer is still right?
+
+Let's grant ourselves a perfect checker and a correct compiler. Go back to the importer and suppose we've proved the following.
+
+> Whenever the caller correctly indicates whether the file has a header, the importer preserves every order.
+
+Now remove one assumption. The customer drops a file into a folder. Nobody tells the importer whether it has a header. Can we keep the promise?
+
+Imagine a file with one text column. The first line says *Name*. The second says *Mai*. In one file, *Name* is the column heading. In another, *Name* is the first value somebody entered. The two files are identical, byte for byte.
+
+In the first case the importer should keep one value. In the second it should keep two. If it sees only those bytes, what could it possibly look at to tell the cases apart?
+
+We could spend a month improving the agent's ability to guess. We could also ask the exporting system to include the missing information, or let the customer preview the first row and confirm how to treat it. The proof helped us discover a decision that belongs in the design of the product.
+
+**A good use of an agent that can prove things is to ask it which assumptions we can afford to lose.** Ask for a proof with one assumption removed. If it gets stuck, ask for two inputs that would need different answers despite looking identical to the program. Failure to find a proof settles very little. A pair like the one above can settle the design question in a minute.
 
 ## What the five perspectives give us together
+
+So how much of the evaluation could we throw away? With that proof I'd retire a lot of tests that exercise the same property under the same assumptions. I'd keep the tests that tell us whether real files meet those assumptions. And I'd like to know who notices when an exporter changes its format.
 
 Suppose we put the developer, the support lead, a researcher, a platform engineer and a model builder in the same room. Give them the code change from the beginning and let each person add one piece of evidence to the report.
 
@@ -487,7 +584,15 @@ Once the serious failure is fixed, I'd start with a limited rollout under the ex
 
 I wrote more about [deciding how to judge a request before building the system](https://locchh.github.io/chlog/blog/from_request_to_running_system/) and [following failures across a running service](https://locchh.github.io/chlog/blog/from_production_to_scale/).
 
-At the beginning, the agent fixed a bug in five minutes and the customer was still waiting. We could have spent the whole afternoon measuring those five minutes more accurately.
+### 5. Come back a week later
+
+At the beginning, the agent fixed a bug in five minutes and the customer was still waiting. Suppose the customer is happy now. There's one experiment I'd still like to try.
+
+Give the next developer a file from a new exporter. This time the first line is a comment, followed by the column names. Before running the importer, can they predict which line will become the first order? Can they show where the program makes that decision? Let them use whatever the first investigation left behind, including the agent.
+
+To try this with a team, I'd randomly give half the developers just the passing patch. Give the other half the same patch plus a small counterexample and a description of the assumption it exposes. Let both groups work on the new case. Record whether they predict the failure, how long a correct repair takes and what else breaks. Include the cost of producing the extra material.
+
+I don't know which group would finish first. An explanation nobody reads costs time too. But now we have a way to find out whether the first fix made the next one easier.
 
 The first thing I'd do tomorrow is find one task the agent passed that somebody still had to finish. Sit down with that person. Ask them to show you the first thing they did after the agent said it was done.
 
