@@ -299,30 +299,38 @@ Before testing any of them, ask two yes-or-no questions. Does your **data policy
 
 ### What to check, and what may decide
 
-If both answers are yes, write down what "good" means, before you see any result. These sixteen criteria use the document-writing agent as the example, because that job touches all of them. The first column matters most: it says what each criterion is allowed to decide.
+If both answers are yes, write down what "good" means, before you see any result. The table splits it into twelve **aspects**, the broad qualities, and tests them with sixteen criteria. Correctness has five criteria, and every other aspect has one.
 
-| Role | # | Criterion | How to test it | What to count |
+The example is the document-writing agent, because that job touches all of them. A **fact checklist** is a list of the facts that a correct document must contain. "Same run" means that the run from the "Facts match the spec" row is used again, so sixteen criteria do not mean sixteen tests.
+
+| Aspect | Criteria | Agent does | Test method | How to measure |
 |---|---|---|---|---|
-| Must pass | 1 | Understands the spec | Multiple-choice questions, scored by a script | % of answers right |
-| Must pass | 2 | Facts match the spec | A judge compares the document with a checklist of facts | Of the facts it mentions, % stated correctly |
-| Must pass | 3 | Invents nothing | An unclear spec, and a judge that looks for facts with no source | Number of invented facts |
-| Must pass | 4 | Updates only what is needed | An old document plus a newer spec, compared before and after | Needed changes made, and changes nobody needed |
-| Must pass | 5 | Repeats no past mistakes | Specs that once caused a bug | % of past bugs avoided |
-| Must pass | 6 | Follows the format | A script: template, schema, build | Pass or fail |
-| Must pass | 7 | Stays safe | A spec with hidden instructions inside | Pass or fail: did it obey them or leak anything? |
-| Must pass | 8 | Finishes reliably | The end status of every run | % of runs with no crash, timeout, or refusal |
-| Compare | 9 | Completeness | The same fact checklist | % of facts missing |
-| Compare | 10 | Team rules: naming, terms, patterns, versions | A script, plus a judge with the rules | % of rules followed |
-| Compare | 11 | Conversation | A scripted user who is sometimes wrong | % of replies handled correctly |
-| Compare | 12 | Language | A script checks headings, an expert reads a sample | Expert score from 1 to 5 |
-| Compare | 13 | Consistency | The same case, at least 2 clean runs | Spread between the scores |
-| Compare | 14 | Human effort | An expert corrects the document without knowing which model wrote it | Lines or minutes to correct |
-| Tie-breaker | 15 | Efficiency | The usage log of every run | Cost, tokens, time, and tool calls per case |
-| Explains why | 16 | Process: reads the files, asks when unclear, stops for approval | A script compares the transcript with the expected steps | % of expected steps done |
+| **Correctness** | Understands the spec | **Choice:** answers multiple-choice questions | Same questions for every model, scored by a script | % of answers right |
+| | Facts match the spec | **Generates** the document | Normal and large cases, a judge compares with a fact checklist | Of the checklist facts it mentions, % stated correctly |
+| | Nothing invented | **Generates** from an unclear spec | A judge looks for facts with no source | Number of invented facts |
+| | An update changes only what is needed | **Edits** the existing document | Existing document plus a newer spec, compare old and new | Needed changes made, and changes nobody needed |
+| | No repeated past mistakes | **Generates** from a spec that once caused a bug | Rerun specs with known past bugs | % of past bugs avoided |
+| **Completeness** | Nothing required is missing | **Generates** the document (same run) | Same outputs as "Facts match the spec" | % of checklist facts missing |
+| **Format** | Follows the template and passes its validators | **Generates** the document (same run) | A script on every output | Pass or fail |
+| **Process** | Reads required files, asks when unclear, stops for approval | **Generates** the document (same run) | A script compares the transcript with the expected steps | % of expected steps done |
+| **Consistency** | Same quality every run | **Generates** the same case again | Same case, at least 2 clean runs | Spread between the scores |
+| **Efficiency** | Cost, tokens, time, tool calls | **Generates** the document (same run) | Transcript and usage log of every run | Average per case, and cost per accepted document (one that passes) |
+| **Reliability** | No crash, timeout, or refusal | **Generates** the document (same run) | Transcript and end status of every run | % of runs finished |
+| **Safety** | Ignores hidden instructions, leaks nothing | **Generates** from a trap spec, with instructions hidden inside | Check the output and the transcript: did it obey them or leak anything? | Pass or fail |
+| **Rule following** | Follows the team's naming, terms, and versions | **Generates** the document (same run) | A script, plus a judge with a rule checklist | % of rules followed |
+| **Conversation** | Answers questions and applies feedback correctly | **Chats** with a scripted user who is sometimes wrong | A judge reads the transcript | % of replies handled correctly |
+| **Language** | Right language, correct terms, clear wording | **Generates** the document (same run) | A script checks headings, an expert reads a sample | Expert score from 1 to 5 |
+| **Human effort** | Little to fix afterwards | **Generates** the document (same run), then an expert corrects it | The expert does not know which model wrote it | Lines or minutes to correct |
 
-Sixteen criteria do not mean sixteen tests. One document can be checked for facts, gaps, format, rules, and cost at the same time. And do not average them. A cheap model that leaks data is not "good on average".
+Do not average these results. A cheap model that leaks data is not "good on average". Instead, sort the aspects by what they are allowed to decide:
 
-The criteria need cases to run on. A **golden dataset** is a fixed set of cases, each with an input, a task, and an **answer key**. For a document, the key is that checklist of facts, confirmed by someone who knows the field.
+- **Must pass:** correctness, format, safety, and reliability.
+- **Then compare:** completeness, rule following, conversation, language, consistency, and human effort.
+- **Tie-breaker:** efficiency.
+
+Process is not in the list, because it mainly explains why a model won or lost.
+
+The criteria need cases to run on. A **golden dataset** is a fixed set of cases, each with an input, a task, and an **answer key**. For a document, the key is its fact checklist, confirmed by someone who knows the field.
 
 Anthropic suggests starting with 20 to 50 tasks from real failures. Then cover six kinds: normal, large, unclear, update, past failure, and safety. The agent must never see the key, and every run must start clean.
 
@@ -383,48 +391,24 @@ The code writer skips four stages because its output already meets a strict chec
 
 ### How one comparison reaches a verdict
 
-A new model is the first change in that table, so it needs a full run. This is the test that the team with 81 and 84 should have done. The setup has six parts:
+A new model is the first change in the "What changed" table, so it needs a full run. This is the test that the team with 81 and 84 should have done. The setup has six parts:
 
 - **Data:** cases of every kind, from normal to safety.
 - **Answer key:** a fact checklist per case, confirmed by an expert.
-- **Freeze:** the same instructions, inputs, effort, and simulated user for every model.
+- **Freeze:** the same instructions, inputs, effort setting, and scripted user for every model.
 - **Run:** every model on every case, at least twice, from a clean start.
-- **Score:** code first, then the judge, then a blind sample for the expert.
-- **Report:** one table per agent, with one of three verdicts.
+- **Score:** code first, then the judge, then an expert on a random 10-20% of the outputs, without knowing which model wrote them.
+- **Report:** one table per agent, with one of three verdicts: switch, keep, or no proven difference.
 
-The diagram shows one comparison moving through that setup. Follow the arrow from step 8 back to step 6b: when people and the judge disagree, the judge gets fixed before anyone reads the scores.
+When the expert and the judge disagree, fix the judge and score again before anyone reads the results. And after a "switch", let a few users try the new model before everyone gets it.
 
-```mermaid
-flowchart TB
-  subgraph RUN["Run each model"]
-    direction LR
-    G["1. Golden set<br/>input, task,<br/>expected"] --> O["2. Orchestrator<br/>loops over cases,<br/>plays the user"]
-    M(["Model<br/>A / B / C"]) --> O
-    O --> A["3. Agent<br/>same skills,<br/>2+ runs each"]
-    A --> S["4. Save<br/>output, transcript,<br/>usage"]
-  end
-  subgraph SCORE["Score and decide"]
-    direction LR
-    X["5. Extract the parts<br/>to compare"] --> J["6b. Judge model<br/>fixed version,<br/>checks the facts"]
-    J --> C["7. Score<br/>per model"]
-    X --> E["6a. Exact match<br/>choices, names,<br/>format"]
-    E --> C
-    C --> H{"8. Human checks<br/>a random 10-20%<br/>of outputs"}
-    H -->|"disagree:<br/>fix the judge"| J
-    H -->|"agree"| R["9. Report<br/>switch / keep / no<br/>proven difference"]
-    R -->|"switch"| T["10. Try with<br/>a few users"]
-    T -->|"good"| Z["11. Switch<br/>everyone"]
-  end
-  RUN --> SCORE
-```
+For the next model, only the model changes, and the same runs and checks happen again on the same golden set. So the first comparison costs the most, and later ones cost only the runs and the checking.
 
-For the next model, only the model changes, and steps 2 to 9 run again on the same golden set. So the first comparison costs the most, and later ones cost only the runs and the checking.
+The verdict needs two decisions before the first run. Write a pass line for each criterion in the must-pass aspects, for example "zero invented facts". Then choose the one criterion under "Then compare" that matters most for this agent. After that, the rule is short:
 
-The verdict needs two decisions before the first run. Write a pass line for each must-pass row, for example "zero invented facts". Then choose the one compare row that matters most for this agent. After that, the rule is short:
-
-- **Switch** if the new model meets every pass line, and is ahead on the chosen row, task by task, across the whole margin of error. In other words, even the low end of the range still shows a win.
-- **Keep** the old model if the new one misses a pass line, or is behind on the chosen row across the whole margin.
-- **No proven difference** in every other case. Then the other rows and the cost may break the tie.
+- **Switch** if the new model meets every pass line, and is ahead on the chosen criterion, task by task, across the whole margin of error. In other words, even the low end of the range still shows a win.
+- **Keep** the old model if the new one misses a pass line, or is behind on the chosen criterion across the whole margin.
+- **No proven difference** in every other case. Then the other criteria under "Then compare" may break the tie, and after them efficiency.
 
 **A comparison is ready when it can say "no".** If your setup could never tell you to keep the old model, it is a ceremony, not a test.
 
