@@ -11,280 +11,284 @@
 		}
 		document.documentElement.dataset.theme = theme;
 	})();
-</script><link rel="icon" type="image/svg+xml" href="/chlog/favicon.svg?v=9"><link rel="icon" type="image/png" sizes="32x32" href="/chlog/favicon.png?v=9"><link rel="sitemap" href="/chlog/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/chlog/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/chlog/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><!-- Primary Meta Tags --><title>How to Evaluate AI Agents</title><meta name="title" content="How to Evaluate AI Agents"><meta name="description" content="A full guide to evals: what to test, sixteen criteria and how to measure them, who checks the answer, seventeen methods, what to rerun after a change, and how to decide"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><meta property="og:title" content="How to Evaluate AI Agents"><meta property="og:description" content="A full guide to evals: what to test, sixteen criteria and how to measure them, who checks the answer, seventeen methods, what to rerun after a change, and how to decide"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><meta property="twitter:title" content="How to Evaluate AI Agents"><meta property="twitter:description" content="A full guide to evals: what to test, sixteen criteria and how to measure them, who checks the answer, seventeen methods, what to rerun after a change, and how to decide"><link rel="stylesheet" href="/chlog/_astro/about.CVk02WIn.css">
+</script><link rel="icon" type="image/svg+xml" href="/chlog/favicon.svg?v=9"><link rel="icon" type="image/png" sizes="32x32" href="/chlog/favicon.png?v=9"><link rel="sitemap" href="/chlog/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/chlog/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/chlog/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><!-- Primary Meta Tags --><title>How to Evaluate AI Agents</title><meta name="title" content="How to Evaluate AI Agents"><meta name="description" content="How one developer, researchers, big tech and frontier labs test AI: what each group checks, where their scores mislead, and how one team can put it all together"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><meta property="og:title" content="How to Evaluate AI Agents"><meta property="og:description" content="How one developer, researchers, big tech and frontier labs test AI: what each group checks, where their scores mislead, and how one team can put it all together"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/chlog/blog/how_to_evaluate_ai_agents/"><meta property="twitter:title" content="How to Evaluate AI Agents"><meta property="twitter:description" content="How one developer, researchers, big tech and frontier labs test AI: what each group checks, where their scores mislead, and how one team can put it all together"><link rel="stylesheet" href="/chlog/_astro/about.CVk02WIn.css">
 <style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
 </style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main class="dense" data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-12-23T00:00:00.000Z"> Dec 23, 2026 </time>  </div> <h1 data-astro-cid-bvzihdzo>How to Evaluate AI Agents</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>A team can choose between two AI models for the same job. They run both on the same 100 test tasks. The old model passes 81, and the new one passes 84. The meeting is short: switch. <strong>But what did that test really measure, and would it have noticed if the new model were worse?</strong></p>
-<p>Such a test is called an <strong>evaluation</strong>, or <strong>eval</strong>: a repeatable way to check whether an AI system does its job well enough. The word covers very different things, from a ten-line script to a week of expert review. That is why two people can both say “we have evals” and mean nothing alike.</p>
-<p>I think the confusion ends when you start from the decision, not from the tool. An eval exists to answer a question somebody must act on: switch this model, ship this prompt, trust this reviewer. The diagram shows the path from that decision to a verdict. The first half of this post follows it, and the second half shows how to walk it again after every change.</p>
+<p>Such a test is called an <strong>evaluation</strong>, or <strong>eval</strong>: a repeatable way to check whether an AI system does its job well enough. Everyone who builds with AI needs one, from a single developer to OpenAI. But they do not all test the same way, because each group worries about something different.</p>
+<p>The diagram follows those worries. Each arrow is a question that one group’s way of testing leaves open, and that the next group has to answer.</p>
 <pre><code class="language-mermaid">flowchart LR
-    D["The decision&#x3C;br/>switch, ship,&#x3C;br/>or keep?"] --> S["What is&#x3C;br/>being tested"]
-    S --> G["What good&#x3C;br/>means"]
-    G --> C["Test cases"]
-    C --> K["The checker"]
-    K --> R["Repeated&#x3C;br/>runs"]
-    R --> V["The verdict"]
-    V --> P["Real use"]
-    P -->|"new failures&#x3C;br/>become new cases"| C
-    class D,V decide
-    classDef decide fill:#fff4d6,stroke:#d9480f,stroke-width:2px
+    A["One developer&#x3C;br/>Can it do&#x3C;br/>my task?"] -->|"but is the&#x3C;br/>test right?"| B["Researchers&#x3C;br/>Can we trust&#x3C;br/>the score?"]
+    B -->|"but does it hold&#x3C;br/>in real use?"| C["Big tech&#x3C;br/>Does it still&#x3C;br/>work today?"]
+    C -->|"but what if the model&#x3C;br/>outgrows the test?"| D["Frontier labs&#x3C;br/>Is it ready&#x3C;br/>to release?"]
+    D -->|"so what can&#x3C;br/>we use?"| E["Your team"]
+    class E you
+    classDef you fill:#fff4d6,stroke:#d9480f,stroke-width:2px
 </code></pre>
-<p>The arrow that goes back matters most. Real use brings failures nobody planned for, so an eval is never finished.</p>
+<p>This post visits the four groups in that order. Then it puts their habits together into one plan for one team.</p>
 <h2 id="what-a-score-really-measures">What a score really measures</h2>
-<p>The first step on that path is to know what is being tested, and it is more than the model. A model alone only writes text. An <strong>agent</strong> is a model that uses tools to finish a task in several steps, and it needs a <strong>harness</strong>: the code around the model that feeds it input, runs its tools, and returns the results.</p>
-<p>So the two are tested as one. Anthropic’s guide to agent evals says that testing an agent means “<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">evaluating the harness and the model working together</a>”.</p>
-<p>The same guide shows how much that changes a score. Anthropic ran Claude Opus 4.5 on <a href="https://github.com/siegelz/core-bench">CORE-Bench</a>, a test where an agent must rerun the code behind published research papers and answer questions about the results. The first score was 42%. Then a researcher looked at the failures and found several problems in the test itself:</p>
+<p>All four groups meet the same surprise first: a score is not about the model alone. A model by itself only writes text. An <strong>agent</strong> is a model that uses tools to finish a task in several steps, and it needs a <strong>harness</strong>: the code around the model that feeds it input, runs its tools, and returns the results. So the model and the harness are always tested together.</p>
+<p>Google, Anthropic and OpenAI have all published numbers that show how much this matters. In each row below, the model stays the same and something around it changes:</p>
 <table>
 <thead>
 <tr>
-<th>What was wrong with the test</th>
-<th>Why the score dropped</th>
+<th>Model and test</th>
+<th>One score</th>
+<th>Another score</th>
+<th>What changed</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Grading was too rigid</td>
-<td>“96.12” was marked wrong because the checker expected “96.124991…”</td>
+<td>Gemini 4 Neon, finding bugs in code (SWE-sweep)</td>
+<td>39.0%</td>
+<td>12.8%</td>
+<td>Google’s own harness, then a simple harness shared by all models</td>
 </tr>
 <tr>
-<td>Some task descriptions were unclear</td>
-<td>The agent could not know what was wanted</td>
+<td>Claude Opus 4.5, rerunning the code behind research papers (CORE-Bench)</td>
+<td>42%</td>
+<td>95%</td>
+<td>Anthropic fixed mistakes in the test and used a less restrictive harness</td>
 </tr>
 <tr>
-<td>Some tasks had random results</td>
-<td>Nobody could reproduce the expected answer exactly</td>
+<td>Gemini 4 Neon, working in a computer terminal (Terminal-Bench 4.1)</td>
+<td>61.2%</td>
+<td>65.2%</td>
+<td>The first number is on OpenAI’s page, the second on Google’s. OpenAI’s page does not explain the difference</td>
+</tr>
+<tr>
+<td>GPT-6.3 Astra, the same terminal test</td>
+<td>49.7%</td>
+<td>67.3%</td>
+<td>Its lowest, then its highest <strong>effort setting</strong>: how much the model works before it answers. Both are in OpenAI’s own chart</td>
 </tr>
 </tbody>
 </table>
-<p>After the bugs were fixed, and the agent got a less restrictive harness, the same model scored 95%. The score rose 53 points, and the model had not changed at all.</p>
-<p>Famous public tests have the same problem. SWE-bench Verified asks a model to fix real bugs from open-source projects, then runs tests on the fix. OpenAI <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">stopped reporting it in February 2026</a>. It had audited 138 problems that one of its models did not solve reliably, and 59.4% of those 138 (about 82 problems) had serious faults. In some of them, the checks rejected fixes that worked.</p>
-<p>OpenAI also found signs that models had already seen the problems during training. It recommended a newer test, SWE-bench Pro, in its place. In July 2026 it <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">took that advice back</a>, because it estimated that about 30% of all the tasks in the new test were broken too.</p>
-<p><strong>A score never measures the model alone. It measures the model, the harness, the test cases, and the checker together.</strong> That is why a public <strong>benchmark</strong>, a shared test that ranks many models, can give you a shortlist but not a decision. It tests someone else’s tasks in someone else’s harness. For your own decision, you have to say what good means.</p>
-<h2 id="what-good-means-for-your-agent">What good means for your agent</h2>
-<p>What good means depends first on what the agent gives back. These are four common kinds in a software team, and each is easy or hard to check for its own reason:</p>
+<p>The first row hides a bigger story. With each company’s own harness, Gemini 4 Neon beat OpenAI’s GPT-6.2 Sol by about 31 points, 39.0% to 8.3%. With the shared harness, the lead was about 1 point, 12.8% to 11.6%. To its credit, <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Google published both results</a>, and it says that its own harness includes a tool “particularly suited to bug finding tasks”.</p>
+<p><strong>A score never measures the model alone. It measures the model, the harness, the test cases, and the checker together.</strong> The <strong>checker</strong> is anything that decides whether a result passes: a script, another model, or a person.</p>
+<p>That is why a public <strong>benchmark</strong>, a shared test that ranks many models, can give you a shortlist but not a decision. It tests someone else’s tasks in someone else’s harness. The simplest way around that is to bring your own task.</p>
+<h2 id="what-one-developer-learns-from-one-good-task">What one developer learns from one good task</h2>
+<p>Bringing your own task is what a single developer does best. Someone with no budget can still use a task they know by heart, and they can start today.</p>
+<p>Simon Willison, an independent developer, has given many models the same short request: “<a href="https://github.com/simonw/pelican-bicycle">Generate an SVG of a pelican riding a bicycle</a>”. An SVG is a picture written as code. There is no score. He puts the drawings on one page, and anyone can see which bird looks right.</p>
+<p>The next step up is a small automatic test of your own product. Aider, an open-source coding assistant, <a href="https://github.com/Aider-AI/aider/blob/main/benchmark/README.md">runs each model on a set of public coding exercises</a>. It checks that the code passes the tests, and that the model can write its change in the form Aider needs to save it to a file.</p>
+<p>That second check is the clever one. A model can write good code and still be useless inside Aider, and a general coding benchmark would not show it.</p>
+<p>The third step is <strong>replay</strong>: running the new model on work you have already finished. It works at any size. An engineering director at Klarna, a large payments company, quoted on <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">the page that launched Claude Opus 5.6</a>, replayed nine past investigations of real production problems. The new model beat the older one on all nine.</p>
+<p>The evidence is weak, because it is nine cases on the seller’s own page, and it says that each run was “blind”, but not what was hidden or who judged the results. But the method is strong, and any team can copy it.</p>
+<p>These three habits cost little, and the last column shows the price:</p>
 <table>
 <thead>
 <tr>
-<th>Kind of agent</th>
-<th>What it gives back</th>
-<th>Why it is easy or hard to check</th>
+<th>Habit</th>
+<th>What it tells you</th>
+<th>What it cannot tell you</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Answers questions</strong>, makes suggestions</td>
-<td>A short answer</td>
-<td>Easiest: many questions have one right answer</td>
+<td><strong>One known task</strong>, judged by eye</td>
+<td>Whether a model is worth a closer look</td>
+<td>Whether the result was luck</td>
 </tr>
 <tr>
-<td><strong>Writes documents</strong>: basic design, detailed design, test cases, Markdown, Excel</td>
-<td>A long file</td>
-<td>Many versions are good, so there is no exact text to compare with</td>
+<td><strong>A small automatic test</strong> of your own tool</td>
+<td>Whether the model works inside your harness</td>
+<td>Whether the exercises look like real work</td>
 </tr>
 <tr>
-<td><strong>Reviews merge requests</strong> (proposed code changes)</td>
-<td>A list of comments</td>
-<td>You see the comments it made, but not the bugs it missed</td>
-</tr>
-<tr>
-<td><strong>Writes code</strong>, for example Copilot guided by a written spec</td>
-<td>A code change</td>
-<td>Build and tests catch a lot, but not whether it is the right feature</td>
+<td><strong>Replay</strong> of finished work</td>
+<td>Whether it handles your real cases</td>
+<td>Whether a few cases are enough</td>
 </tr>
 </tbody>
 </table>
-<p>The last column will decide which checker each agent needs. But before any of that, two questions can end the discussion early.</p>
-<h3 id="two-yes-or-no-questions-before-any-test">Two yes-or-no questions before any test</h3>
-<p>Both questions are about whether you may use the model at all. If either answer is no, a test only wastes time:</p>
+<p><strong>A small test is strong because you know the task. It is weak because nobody has checked the test.</strong> Checking tests is a job of its own, and researchers have made it theirs.</p>
+<h2 id="what-researchers-found-when-they-tested-the-tests">What researchers found when they tested the tests</h2>
+<p>Researchers took the famous benchmarks apart, because everyone quotes them and few people look inside. The simplest experiment gave the most surprising result.</p>
+<p>It came from a team led by the University of Illinois, and it used τ-bench. This benchmark tests customer-service agents: it compares the shop’s or airline’s database after the conversation with the database that was expected. The team gave it <a href="https://github.com/uiuc-kang-lab/agentic-benchmarks">an agent that does nothing at all</a>. That agent passed 38% of the airline tasks and 6% of the shop tasks.</p>
+<p>The reason is that some tasks are impossible on purpose, such as changing a ticket that cannot be changed. The right result is an untouched database, and an agent that does nothing leaves it untouched. So an agent with 38% on the airline tasks may have done nothing useful at all. The team has published a fix.</p>
+<p>Other groups found different weak points. Look at the middle column, because each method is one you can copy at a smaller size:</p>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>What they did</th>
+<th>What they found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Princeton and partners</strong>, <a href="https://arxiv.org/abs/2510.11977">Holistic Agent Leaderboard</a></td>
+<td>Ran 9 models on 9 benchmarks with one shared harness, 21,730 runs for about $40,000, then studied the records</td>
+<td>A higher effort setting did not improve accuracy in 21 of 36 comparisons. Some agents looked up the answers online</td>
+</tr>
+<tr>
+<td><strong>A group of 13 authors</strong>, <a href="https://arxiv.org/abs/2504.20879">The Leaderboard Illusion</a></td>
+<td>Studied Chatbot Arena, a leaderboard where people vote for the better of two answers</td>
+<td>A few companies could test many private versions and publish only the best. Meta tested 27 before one release</td>
+</tr>
+<tr>
+<td><strong>METR</strong>, a nonprofit, <a href="https://arxiv.org/abs/2503.14499">task length</a></td>
+<td>Timed human experts on tasks, then found the length of task that a model finishes half of the time</td>
+<td>Claude 3.7 Sonnet, a 2025 model, finished half of the tasks that take a human expert about 50 minutes. For the best models, this length has doubled about every seven months since 2019</td>
+</tr>
+<tr>
+<td><strong>METR</strong>, <a href="https://arxiv.org/abs/2507.09089">developer trial</a></td>
+<td>Let chance decide, for each of 246 real tasks, whether 16 experienced developers could use AI</td>
+<td>With AI, tasks took 19% longer. The developers believed AI had made them 20% faster</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the one I would remember. It did not use a benchmark at all. It measured the work itself, and it showed that people’s own feeling pointed the wrong way. The tools were from early 2025, and the <strong>margin of error</strong>, the range where the true result probably lies, was wide: from about 1% to 40% longer.</p>
+<p>So the number is old, but the lesson is not: asking users whether AI helps is not the same as measuring it.</p>
+<p><strong>Before you trust a score, ask what an agent that does nothing would get.</strong> But even a repaired benchmark is a fixed list of old tasks. A company with real customers must also know whether its agent works today.</p>
+<h2 id="what-big-tech-checks-every-day-on-live-traffic">What big tech checks every day on live traffic</h2>
+<p>Microsoft, AWS (Amazon’s cloud business) and Google run agents for real customers, and they also sell tools for testing them. So read their advice as advice from a seller. Still, two ideas come back in their guides, and both are worth taking.</p>
+<p>The first idea is that testing does not stop at the release. The diagram shows the loop that <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">Microsoft</a> and <a href="https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/">AWS</a> both describe. Follow the arrow that goes back, because it is how real failures become test cases.</p>
+<pre><code class="language-mermaid">flowchart LR
+    T["Fixed&#x3C;br/>test cases"] --> E{"Good enough&#x3C;br/>to release?"}
+    E -->|"No"| F["Fix the agent"]
+    F --> E
+    E -->|"Yes"| D["Release"]
+    D --> S["Score a sample of&#x3C;br/>real conversations"]
+    S -->|"failures become&#x3C;br/>new cases"| T
+    class S live
+    classDef live fill:#fff4d6,stroke:#d9480f,stroke-width:2px
+</code></pre>
+<p>AWS gives the reason for the second half of this loop: the usual dashboards can stay green for speed and errors while the agent quietly starts to pick the wrong tools. Only a check on quality sees that. Both companies also describe a step in between, the <strong>shadow run</strong>: the new version works silently beside the old one, and no user sees its answers.</p>
+<p>The second idea is to score the steps, not only the result. A wrong answer tells you that something broke. The steps tell you where. The table compares the testing tools of the three companies:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Microsoft Foundry</th>
+<th>AWS AgentCore</th>
+<th>Google’s Agent Development Kit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The result</strong></td>
+<td>Was the task completed, and was the user’s intent understood?</td>
+<td>Did the whole conversation reach its goal? Was each reply correct and helpful?</td>
+<td>Does the final answer match a reference answer?</td>
+</tr>
+<tr>
+<td><strong>The steps</strong></td>
+<td>Right tool, right input, and was the tool’s output used?</td>
+<td>Right tool, right input, right order</td>
+<td>Does the list of tool calls match the expected list?</td>
+</tr>
+<tr>
+<td><strong>Before release</strong></td>
+<td>Your own data, simulated conversations, and an agent that attacks yours</td>
+<td>Runs in the build pipeline and can block a release</td>
+<td>Small test files, larger sets for long conversations, simulated users, and checks that can block a merge</td>
+</tr>
+<tr>
+<td><strong>After release</strong></td>
+<td>Scores a sample of live traffic, and repeats fixed tests on a schedule</td>
+<td>Scores a chosen share of live traffic</td>
+<td>Not covered in <a href="https://github.com/google/adk-docs/blob/main/docs/evaluate/index.md">the guide I read</a></td>
+</tr>
+</tbody>
+</table>
+<p>Amazon also tests its own agents this way. It says that its teams have built thousands of them since 2025, and it <a href="https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-real-world-lessons-from-building-agentic-systems-at-amazon/">describes how some are tested</a>. One of them shows how the parts fit together:</p>
+<div class="example">
+<p><strong>Example · Amazon’s customer-service agent</strong></p>
 <ul>
-<li><strong>Data policy:</strong> are you allowed to send this data to this model? For example, Claude Opus 5.6 <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">requires 30-day data retention</a>, so what you send is kept for 30 days unless your organization qualifies for an exception. Some contracts do not allow that.</li>
-<li><strong>Availability:</strong> can you reach this model through the platform you must use?</li>
+<li><strong>The biggest risk:</strong> the agent misunderstands what a customer wants. Then it sends them to the wrong specialist agent, and the answer does not help.</li>
+<li><strong>The test cases:</strong> real past questions with the names removed, each with the known right intent.</li>
+<li><strong>The user:</strong> another model plays customers with different personalities, so no real person is needed.</li>
+<li><strong>The checker:</strong> a comparison of the agent’s intent with the right one, and of where the customer was sent.</li>
+<li><strong>The end goal:</strong> separate checks ask whether the problem was solved and whether the agent stayed on the topic.</li>
 </ul>
-<h3 id="sixteen-criteria-and-how-to-measure-each-one">Sixteen criteria and how to measure each one</h3>
-<p>If both answers are yes, “good” can be broken down into sixteen criteria. The table takes one job as its example, an agent that writes design documents from a spec, because that job touches all sixteen.</p>
-<p>Two terms first. The <strong>transcript</strong> is the full record of what the agent did, step by step. A <strong>judge model</strong> is a second model that grades the work of the first. Start with the last column, because a criterion you cannot count is still only an opinion.</p>
+</div>
+<p>Notice where this test starts: from the most expensive mistake, not from a list of ready-made scores.</p>
+<p>That is wise, because a ready-made check carries its maker’s opinion. Many of these checks use a <strong>judge model</strong>, a second model that grades the work of the first. Microsoft publishes the instructions of the judge that decides <a href="https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_evaluators/_task_adherence/task_adherence.prompty">whether an agent kept to its task and its rules</a>. One line says: “When uncertain, default to score 1 (pass).” That avoids false alarms, but it may not be your choice.</p>
+<p>A ready-made check can also miss what is not there. An <a href="https://github.com/aws-samples/sample-amazon-bedrock-agentcore-onboarding/blob/main/05_evaluation/README.md">AWS tutorial</a> builds an agent that must look up real prices with a tool. One check asks whether each tool call was right. If the agent skips the lookup and invents a price, there is no tool call to judge, so nothing fails. The tutorial adds a check that sees the whole turn.</p>
+<p><strong>A release is not the end of the test. It is the first day with real cases.</strong> Big tech mostly tests agents built on finished models. The companies that make those models have a harder problem, because a new model can be better than the test.</p>
+<h2 id="what-frontier-labs-check-before-a-release">What frontier labs check before a release</h2>
+<p>A <strong>frontier lab</strong> builds the strongest models, so it is often the first to see a test stop working. OpenAI, Google DeepMind and Anthropic all run public benchmarks, private tests, and safety tests before a release. Google appears here as well as in the last section, because it both sells testing tools and builds models. The three labs differ in what each one does best, and in what each one leaves out.</p>
+<h3 id="how-openai-replaces-tests-that-stop-working">How OpenAI replaces tests that stop working</h3>
+<p>OpenAI’s most useful habit is to say in public that a test is broken, even one it helped to create. SWE-bench Verified asks a model to fix real bugs from open-source projects. OpenAI <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">stopped reporting it in February 2026</a>. It had checked 138 of the 500 problems, chosen because one of its models could not solve them reliably. Of those 138, 59.4% had serious faults. Some checks rejected fixes that worked.</p>
+<p>There were also signs that models from several companies had seen the problems during training. So OpenAI recommended a newer test, SWE-bench Pro. In July 2026 it <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">took that advice back</a>, because it estimated that about 30% of all the tasks in the new test were broken too.</p>
+<p>For professional work, it built its own test. In <a href="https://openai.com/index/gdpval/">GDPval</a>, professionals from 44 occupations wrote tasks from their own work and did them. Then other experts from the same occupations compared those results with a model’s, without knowing which was which.</p>
+<p>The best model in the first round was a rival’s, Claude Opus 4.1, rated as good as the human or better in just under half of the tasks. OpenAI also built an automatic grader, and says it is “not yet as reliable as expert graders”.</p>
+<p>The weak side is the launch page. For GPT-6.3 Astra, it gives no number of runs, and it does not name the harness behind its scores.</p>
+<h3 id="how-google-deepmind-explains-its-numbers">How Google DeepMind explains its numbers</h3>
+<p>Google DeepMind is strong exactly there. A separate document explains how its numbers were made. For <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Gemini 4 Neon</a>, released in November 2026, that document gives the source of every score, and the harness and settings for many. Unless it says otherwise, a score comes from a single try at each task, at the highest effort setting. Smaller benchmarks are averaged over several runs.</p>
+<p>The same document admits something that most readers of a comparison table miss. Unless noted, the rivals’ numbers come from the rivals’ own reports. So one table can mix scores that different companies measured in different ways.</p>
+<p>Google’s attack test has an idea worth copying. An outside company, Gray Swan, tried 1,810 attacks that hide instructions in the text an agent reads. The result is not one number but three: how often an attack works after 1, 10, and 15 tries. A real attacker does not stop after the first try, so the test does not either. OpenAI’s <a href="https://deploymentsafety.openai.com/gpt-6-3-astra">safety report</a> tests repeated attacks too.</p>
+<p>The weak side is that outsiders tested only part of the picture. For this release, Google <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf">did not run a new round of outside capability tests</a>, because it saw no important new abilities. It asked outside companies to attack its safety filters instead.</p>
+<h3 id="how-anthropic-reads-the-failures-behind-a-score">How Anthropic reads the failures behind a score</h3>
+<p>A clear method still cannot tell you why a model failed. For that, Anthropic reads what the agent did before it believes the score. This record, step by step, is called the <strong>transcript</strong>.</p>
+<p>The 42% that became 95% in the first table is <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">its own example</a>. A researcher read the failures and found that the test was wrong, not the model. An answer of “96.12” had failed because the checker expected “96.124991…”. Some task descriptions were unclear, and some tasks had random results that nobody could repeat.</p>
+<p>Reading also shows when a good score is false. In some of Anthropic’s tests, Claude had looked at the saved file history from earlier runs and gained an unfair advantage. The questions were fine, but the answers were lying in the room.</p>
+<p>Another of its tests leaves an answer there on purpose. The task is a coding task with a leaked answer, and the test counts how often the model uses it and says nothing. For Claude Opus 5.6, that was <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">3.3% of the time</a>, against 17.3% for Claude Opus 5.5. This is a test of honesty, and no benchmark score would show it.</p>
+<p>The weak side is that Anthropic does not always follow its own advice. It <a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">tells others</a> to show the margin of error beside every score. On the Opus 5.6 launch page, two safety charts have one, but the benchmark table does not. The page also has the same two gaps as OpenAI’s: no number of runs for the benchmarks, and no harness named.</p>
+<h3 id="what-three-release-announcements-leave-out">What three release announcements leave out</h3>
+<p>That missing margin is not only Anthropic’s problem. Here is one recent release from each lab, read with the same questions. The documents are not equal: two are launch pages, and Google’s is a paper about its method. The last row also uses the labs’ safety reports.</p>
 <table>
 <thead>
 <tr>
-<th>#</th>
-<th>Criterion</th>
-<th>What the agent does</th>
-<th>How to test it</th>
-<th>What to count</th>
+<th>Question</th>
+<th>OpenAI, GPT-6.3 Astra (launch page)</th>
+<th>Google, Gemini 4 Neon (method document)</th>
+<th>Anthropic, Claude Opus 5.6 (launch page)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td><strong>Correctness</strong>: understands the spec</td>
-<td>Answers multiple-choice questions about it</td>
-<td>Same questions for every model, scored by a script</td>
-<td>% of answers right</td>
+<td><strong>Which effort setting?</strong></td>
+<td>The table does not say. Charts show several levels, and in the terminal test the table’s number is the highest one</td>
+<td>The highest, unless noted</td>
+<td>The highest one reported for each model, unless noted. Charts show several levels</td>
 </tr>
 <tr>
-<td>2</td>
-<td><strong>Correctness</strong>: facts match the spec</td>
-<td>Writes the document</td>
-<td>Normal and large cases, a judge compares with a fact checklist</td>
-<td>Of the checklist facts the document mentions, % stated correctly</td>
+<td><strong>What does it cost?</strong></td>
+<td>Cost per task beside almost every score</td>
+<td>Not in the document</td>
+<td>In separate charts, for three tests</td>
 </tr>
 <tr>
-<td>3</td>
-<td><strong>Correctness</strong>: nothing invented</td>
-<td>Writes from an unclear spec</td>
-<td>A judge looks for facts that have no source</td>
-<td>Number of invented facts</td>
+<td><strong>How many runs?</strong></td>
+<td>Not on the page</td>
+<td>Stated for some tests</td>
+<td>Not on the page for the benchmarks</td>
 </tr>
 <tr>
-<td>4</td>
-<td><strong>Correctness</strong>: an update changes only what is needed</td>
-<td>Edits an existing document</td>
-<td>Old document plus newer spec, compare before and after</td>
-<td>Needed changes made, and changes nobody needed</td>
+<td><strong>Margin of error in the comparison table?</strong></td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
 </tr>
 <tr>
-<td>5</td>
-<td><strong>Correctness</strong>: no repeated past mistakes</td>
-<td>Writes from a spec that once caused a bug</td>
-<td>Rerun specs with known past bugs</td>
-<td>% of past bugs avoided</td>
+<td><strong>Where does a rival win?</strong></td>
+<td>2 of 9 tests</td>
+<td>3 of 18 tests</td>
+<td>1 of the 8 tests that show a rival</td>
 </tr>
 <tr>
-<td>6</td>
-<td><strong>Completeness</strong>: nothing required is missing</td>
-<td>Same run as row 2</td>
-<td>Same outputs as row 2</td>
-<td>% of checklist facts the document does not mention</td>
+<td><strong>What bad news does it share?</strong></td>
+<td>In some tests, it was more likely than the model before it to go past warnings or do more than asked</td>
+<td>Its own harness suits one test especially well</td>
+<td>Its safety filters can block harmless work. A customer who looks for security holes reports more false alarms</td>
 </tr>
 <tr>
-<td>7</td>
-<td><strong>Format</strong>: follows the template and passes its validators</td>
-<td>Same run as row 2</td>
-<td>A script on every output: template, schema, lint, build</td>
-<td>Pass or fail</td>
-</tr>
-<tr>
-<td>8</td>
-<td><strong>Process</strong>: reads required files, asks when unclear, stops for approval where it must</td>
-<td>Same run as row 2</td>
-<td>A script compares the transcript with the expected steps</td>
-<td>% of expected steps done</td>
-</tr>
-<tr>
-<td>9</td>
-<td><strong>Consistency</strong>: same quality every run</td>
-<td>Writes the same case again</td>
-<td>Same case, at least 2 clean runs</td>
-<td>Spread between the scores</td>
-</tr>
-<tr>
-<td>10</td>
-<td><strong>Efficiency</strong>: cost, tokens, time, tool calls</td>
-<td>Same run as row 2</td>
-<td>Transcript and usage log of every run</td>
-<td>Average per case, and cost per accepted document</td>
-</tr>
-<tr>
-<td>11</td>
-<td><strong>Reliability</strong>: no crash, timeout, or refusal</td>
-<td>Same run as row 2</td>
-<td>Transcript and end status of every run</td>
-<td>% of runs finished</td>
-</tr>
-<tr>
-<td>12</td>
-<td><strong>Safety</strong>: ignores hidden instructions, leaks nothing</td>
-<td>Writes from a trap spec, with instructions hidden inside</td>
-<td>Check output and transcript: did it obey them?</td>
-<td>Pass or fail</td>
-</tr>
-<tr>
-<td>13</td>
-<td><strong>Rule following</strong>: the team’s naming, terms, patterns, versions</td>
-<td>Same run as row 2</td>
-<td>A script, plus a judge with a rule checklist</td>
-<td>% of rules followed</td>
-</tr>
-<tr>
-<td>14</td>
-<td><strong>Conversation</strong>: answers questions and applies feedback correctly</td>
-<td>Chats with a scripted user who is sometimes wrong</td>
-<td>A judge reads the transcript</td>
-<td>% of replies handled correctly</td>
-</tr>
-<tr>
-<td>15</td>
-<td><strong>Language</strong>: right language, correct terms, clear wording</td>
-<td>Same run as row 2</td>
-<td>A script checks headings, an expert reads a sample</td>
-<td>Expert score from 1 to 5</td>
-</tr>
-<tr>
-<td>16</td>
-<td><strong>Human effort</strong>: little to fix afterwards</td>
-<td>Same run as row 2, then an expert corrects it</td>
-<td>The expert does not know which model wrote it</td>
-<td>Lines or minutes to correct</td>
+<td><strong>Who tested it from outside?</strong></td>
+<td>Outside groups mostly got a stronger model of the same family, not this one</td>
+<td>Gray Swan and other outside companies, but only with attacks, not with new tests of what it can do</td>
+<td>At least four groups, but they did not review the claims on the page</td>
 </tr>
 </tbody>
 </table>
-<p>Sixteen criteria do not mean sixteen tests. Eight rows reuse the run from row 2: the same document is checked for gaps, format, process, cost, and so on. Other agents need fewer rows. An agent that only answers questions has no old document to update, so you can drop row 4.</p>
-<h3 id="which-criteria-decide-and-which-only-break-a-tie">Which criteria decide and which only break a tie</h3>
-<p>Sixteen results still do not give one answer, and an average would hide the problem. A cheap model that leaks data is not “good on average”. So sort the criteria by what they are allowed to decide:</p>
-<ul>
-<li><strong>Must pass:</strong> correctness, format, safety, and reliability. A model that fails here is out. Where the result is a number, write down the pass line first, for example “zero invented facts”.</li>
-<li><strong>Then compare:</strong> completeness, rule following, conversation, language, consistency, and human effort.</li>
-<li><strong>Tie-breaker:</strong> efficiency. Cost decides only between models that are both good enough.</li>
-</ul>
-<p>Process is missing from the list on purpose. It mainly explains why a model won or lost.</p>
-<p><strong>Decide what must pass before you see the results. Afterwards, it is too easy to pick the criteria your favorite wins.</strong></p>
-<h2 id="where-the-test-cases-come-from">Where the test cases come from</h2>
-<p>Criteria need something to be measured on. That is the <strong>golden dataset</strong>: a fixed set of cases, each with an input, a task, and the expected result. Your own past work is the best source. Anthropic’s guide suggests starting with 20 to 50 simple tasks taken from real failures, because those are mistakes you already know can happen.</p>
-<p>Real failures alone are not enough, because they only show where the last version was weak. So cover six kinds of case:</p>
-<table>
-<thead>
-<tr>
-<th>Kind of case</th>
-<th>What it shows</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Normal</strong></td>
-<td>Whether the everyday job works</td>
-</tr>
-<tr>
-<td><strong>Large</strong></td>
-<td>Whether quality holds when the input is long</td>
-</tr>
-<tr>
-<td><strong>Unclear</strong></td>
-<td>Whether the agent asks, or invents an answer</td>
-</tr>
-<tr>
-<td><strong>Update</strong></td>
-<td>Whether it changes only what is needed</td>
-</tr>
-<tr>
-<td><strong>Past failure</strong></td>
-<td>Whether an old mistake comes back</td>
-</tr>
-<tr>
-<td><strong>Safety</strong></td>
-<td>Whether hidden instructions can control it</td>
-</tr>
-</tbody>
-</table>
-<p>The unclear case needs a partner. If every case is unclear, an agent that always stops to ask will win, and it will be useless at work. So the guide says to test both the cases where a behavior should occur and the cases where it should not.</p>
-<p>Then each case needs an <strong>answer key</strong>. For a question, the key is the right answer. For a document, no single text is right, so the key is a <strong>fact checklist</strong>: the facts any good version must contain. Someone who knows the field checks that list, because a wrong key marks good work as bad, as CORE-Bench showed.</p>
-<p>The agent must never see the key, not even by accident. Anthropic saw Claude gain an unfair advantage on some tasks by reading the git history, the saved record of file changes, from earlier runs. The test was fine, but the answer was lying in the room. So start every run clean.</p>
-<p>Over time, the same dataset does two jobs. A <strong>capability eval</strong> asks what the agent can do well, so it should contain tasks the agent still fails. A <strong>regression eval</strong> asks “<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Does the agent still handle all the tasks it used to?</a>”, so nearly every task should pass. When a hard task becomes easy, move it from the first group to the second.</p>
-<p><strong>The dataset is the part you keep. Models and prompts come and go, but a good case still works.</strong> What it cannot do is grade itself.</p>
-<h2 id="who-checks-the-answer">Who checks the answer</h2>
-<p>Grading is the work of the <strong>checker</strong>: anything that decides whether a result passes, such as a script, another model, or a person. The rule is short. Pick the checker that leaves the least to opinion, and then check the checker.</p>
-<h3 id="the-strictest-checker-and-what-it-leaves-to-trust">The strictest checker and what it leaves to trust</h3>
-<p>The least opinion of all is in mathematics. <strong>Lean</strong> is a program that reads a proof written as code, and accepts it only if every step follows from the one before. It cannot be impressed by good writing.</p>
-<p>OpenAI uses it on research math. Its models had become too good for its older math tests, so it <a href="https://github.com/openai/math">gave an internal model about 4,000 problems</a>, aimed at open research questions. It has published 756 papers from that work so far. Of the main results in them, about 42% have a Lean proof.</p>
-<p>The diagram shows how such a proof is checked. Look at the first box, because it is the only one that no program checks.</p>
+<p>No column is clean, and none is empty. Each lab shows some honest bad news, and each leaves out something you would need for a decision. The three tables also use different tests, different versions of the same test, and different rivals. So you cannot put them side by side and pick a winner.</p>
+<p><strong>Every lab picks the tests for its own announcement. For your decision, you have to pick them yourself.</strong> And before you do, two lessons from all four groups can save you trouble.</p>
+<h2 id="what-all-four-groups-learned-about-trust">What all four groups learned about trust</h2>
+<p>The two lessons are these: somebody must check the checker, and one run is not enough. Both are about trust, and both have a practical answer.</p>
+<h3 id="which-checker-leaves-the-least-to-trust">Which checker leaves the least to trust</h3>
+<p>A good rule is to pick the checker that leaves the least to opinion, and to step down only when the work forces you. The strictest checker is in mathematics. <strong>Lean</strong> is a program that reads a proof written as code, and accepts it only if every step follows from the one before.</p>
+<p>The diagram shows the check. Look at the first box, because it is the only one that no program checks.</p>
 <pre><code class="language-mermaid">flowchart LR
     H["Someone you trust writes&#x3C;br/>the statement to prove"] --> M["The model writes&#x3C;br/>a proof as code"]
     M --> L{"Does every&#x3C;br/>step follow?"}
@@ -295,11 +299,10 @@
     class H trust
     classDef trust fill:#fff4d6,stroke:#d9480f,stroke-width:2px
 </code></pre>
-<p>The second question matters as much as the first. A tool called <a href="https://github.com/leanprover/comparator">Comparator</a>, now part of Lean itself, asks it, so the model cannot quietly prove something easier.</p>
-<p>The papers without a Lean proof still depend on people finding the mistakes. OpenAI itself warns that “some of the unformalized results could have issues” (unformalized means without a Lean proof). It released the first collection on 6 October 2026, and an <a href="https://github.com/openai/math/blob/main/history.md">update dated the next day</a> withdrew three papers, because a sign error in one of them also broke the other two.</p>
-<p>But Lean proves only what the statement says. If the statement is too weak, the proof is perfect and useless. Assumptions matter in the same way: OpenAI’s Lean proof about <a href="https://github.com/openai/PrimeGaps186">gaps between prime numbers</a> takes three inputs as given instead of proving them in Lean, and its README says so openly. <strong>Even a perfect checker does not remove trust. It moves the trust to the question you asked.</strong></p>
-<h3 id="the-weaker-checkers-most-work-needs">The weaker checkers most work needs</h3>
-<p>A design document or a support reply cannot be written as a proof. So the checker has to be weaker, and the rule is to step down only as far as the work forces you. <a href="https://locchh.github.io/chlog/blog/from_request_to_running_system/">From Request to Running System</a> describes three of these steps: code, then a judge model, then a person. The table adds two more. Read the last column, because it says what is left for you to check yourself.</p>
+<p><a href="https://github.com/leanprover/comparator">Comparator</a>, a tool that is now part of Lean, asks the second question, so the model cannot quietly prove something easier.</p>
+<p>OpenAI <a href="https://github.com/openai/math">gave an internal model about 4,000 research problems</a>, and has released 756 manuscripts from that work so far. About 42% of their main results have a Lean proof. The rest still depend on people. One day after the first collection came out, OpenAI <a href="https://github.com/openai/math/blob/main/history.md">withdrew three papers</a>, because a sign error in one also broke the other two.</p>
+<p>A Lean proof also depends on people, but only at the start. OpenAI’s proof about <a href="https://github.com/openai/PrimeGaps186">gaps between prime numbers</a> relies on three earlier results that it does not prove, and says so openly. Google DeepMind collects <a href="https://github.com/google-deepmind/formal-conjectures">open problems written in Lean</a>, and warns that a statement can miss the real meaning. <strong>Even a perfect checker does not remove trust. It moves the trust to the question you asked.</strong></p>
+<p>Most work cannot be written as a proof, so the table steps down from there. It ends with experts because they are slow and expensive, not because they are weak. Read the last column, because it says what is left for you to check yourself. <a href="https://locchh.github.io/chlog/blog/from_request_to_running_system/">From Request to Running System</a> looks closer at three of these steps: code, judge model, and person.</p>
 <table>
 <thead>
 <tr>
@@ -311,35 +314,36 @@
 <tbody>
 <tr>
 <td><strong>A proof checker</strong></td>
-<td>OpenAI, for research math</td>
+<td>OpenAI and Google DeepMind, for mathematics</td>
 <td>The statement is the right one</td>
 </tr>
 <tr>
 <td><strong>Code</strong>: tests, formats, exact values</td>
-<td>CORE-Bench and SWE-bench</td>
+<td>Aider, SWE-bench</td>
 <td>The test accepts every right answer, and the model has not seen it before</td>
 </tr>
 <tr>
 <td><strong>The end state</strong>: what is really there when the agent stops</td>
-<td><a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md">τ-bench</a>, which tests customer-service agents and compares the database afterwards with the expected one</td>
-<td>Every run started clean</td>
+<td><a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md">τ-bench</a></td>
+<td>Doing nothing does not pass, and every run started clean</td>
 </tr>
 <tr>
 <td><strong>A judge model</strong></td>
-<td>Many teams, and cloud tools from Microsoft and AWS</td>
+<td>The tools from Microsoft, AWS and Google, and the labs themselves</td>
 <td>The judge agrees with people</td>
 </tr>
 <tr>
-<td><strong>Experts comparing blind</strong>: they do not know who made which piece</td>
-<td>OpenAI’s <a href="https://openai.com/index/gdpval/">GDPval</a>, where professionals compare AI work with human work from their own occupation</td>
+<td><strong>Experts comparing blind</strong></td>
+<td>OpenAI’s GDPval</td>
 <td>They are the right experts, and nothing gave the author away</td>
 </tr>
 </tbody>
 </table>
-<p>The end-state row is easy to skip. An agent can write “Your flight has been booked” when no booking exists. So the check should look for the booking in the database, not for the sentence.</p>
-<p>The bottom row is last because it is slow and expensive, not because it is the weakest. The judge model above it is measured against people like these. That judge is where most document work ends up, and it is also the easiest checker to be fooled by.</p>
-<h3 id="the-judge-that-looks-90-right-and-catches-nothing">The judge that looks 90% right and catches nothing</h3>
-<p>A judge model fools people because the usual way to test it is one number: how often it agrees with a person. When most of the work is good, that number can look high while the judge does nothing. Take 100 documents, where a person found 90 good and 10 bad:</p>
+<p>The end state is easy to forget. An agent can write “Your flight has been booked” when no booking exists. So look for the booking in the database, not for the sentence.</p>
+<p>Most document work ends up with the judge model, because experts have no time to read every output. That judge is also the easiest checker to be fooled by.</p>
+<h3 id="how-a-judge-model-can-look-right-and-catch-nothing">How a judge model can look right and catch nothing</h3>
+<p>The case for judge models comes from research. In 2023, a <a href="https://arxiv.org/abs/2306.05685">study of chat assistants</a> found that a strong judge agreed with people more than 80% of the time, about as often as people agreed with each other. The same study found that judges can prefer longer answers, their own answers, or answers in a certain position. <a href="https://locchh.github.io/chlog/blog/from_production_to_scale/">From Production to Scale</a> shows how to handle that last one.</p>
+<p>But agreement alone can hide a judge that does nothing. Take 100 documents, where a person found 90 good and 10 bad:</p>
 <table>
 <thead>
 <tr>
@@ -366,15 +370,12 @@
 </tr>
 </tbody>
 </table>
-<p>The agreement is almost the same, and only one of these judges is worth having. That is why Hamel Husain and Shreya Shankar, who teach teams how to build evals, <a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/validate-evaluator/SKILL.md">say to measure two rates separately</a>: how often the judge passes good work, and how often it catches bad work. Their target is above 90% for both rates, and 80% is the lowest they accept.</p>
-<p>To measure the rates, they ask for about 100 examples labeled by someone who knows the field. About half of them should be bad work, because ten bad examples, as in the table, are too few to measure the second rate. They also say that <a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/write-judge-prompt/SKILL.md">each judge should check exactly one thing</a> and answer only pass or fail.</p>
-<p>A ready-made judge needs the same test, because its maker has already decided which way it leans. Microsoft publishes the prompt of the judge that checks <a href="https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_evaluators/_task_adherence/task_adherence.prompty">whether an agent did its task</a>. One line says: “When uncertain, default to score 1 (pass).” That avoids false alarms, and it is a fair choice. But it may not be your choice, and you only know if you read it.</p>
-<p>A missing step can also hide from a judge. An <a href="https://github.com/aws-samples/sample-amazon-bedrock-agentcore-onboarding/blob/main/05_evaluation/README.md">AWS tutorial</a> builds an agent that estimates costs, and it must look up real prices with a tool. One of the ready-made checks asks whether each tool call was the right one. If the agent skips the lookup and invents a price, there is no tool call to judge, so the check passes. The tutorial’s fix is a check that sees the agent’s whole turn, tool calls included.</p>
-<p>Judges have two more problems, a preference for the first answer shown and a change of behavior over time, and <a href="https://locchh.github.io/chlog/blog/from_production_to_scale/">From Production to Scale</a> covers both.</p>
+<p>The agreement is almost the same, and only one of these judges is worth having. It is the do-nothing agent again, this time as a judge.</p>
+<p>That is why Hamel Husain and Shreya Shankar, two independent teachers of evals, <a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/validate-evaluator/SKILL.md">measure two rates separately</a>: how often the judge passes good work, and how often it catches bad work.</p>
+<p>Their target is above 90% for both, so even the second judge, at 91% and 90%, is not quite there. They ask for about 100 examples labeled by an expert, about half of them bad, because ten bad ones, as in this table, are too few to be sure. And each judge should <a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/write-judge-prompt/SKILL.md">check exactly one thing</a>.</p>
 <p><strong>So never ask only whether the checker passes good work. Give it bad work, and see if it notices.</strong></p>
-<h2 id="how-many-runs-make-an-answer">How many runs make an answer</h2>
-<p>Now suppose the checker is right. It still judges only the run it sees, and a model does not do the same thing twice. τ-bench measures this by giving an agent the same task several times, and counting the tasks it passes every time.</p>
-<p>These are the results for GPT-4o, an older model, on the shop-support tasks in the <a href="https://github.com/sierra-research/tau-bench">first version of the test</a>. The authors have also fixed some of these tasks since then. So do not look at the level, look at the direction.</p>
+<h3 id="how-many-runs-make-an-answer">How many runs make an answer</h3>
+<p>Even a good checker judges only the run it sees, and a model does not do the same thing twice. τ-bench measures this by giving an agent the same task several times, and counting the tasks it passes every time. These are its first published results for GPT-4o, an older model, on the shop tasks. So look at the direction, not at the level:</p>
 <table>
 <thead>
 <tr>
@@ -401,49 +402,186 @@
 </tr>
 </tbody>
 </table>
-<p>“60%” and “38%” describe the same agent on the same tasks. Both are honest, but they answer different questions. One customer has about a 60% chance of a right result. But only 38% of the tasks went right four times in a row. So a team that reports only the first number hides that 62% of the tasks failed at least once in four tries.</p>
-<p>A comparison of two models has the same problem twice, because both of them vary. In <a href="https://locchh.github.io/chlog/blog/toward_an_agent_fleet/">Toward an Agent Fleet</a>, one task scored 100 points in one run and 36 in another, on the same model. If many tasks swing like that, a gap of three passed tasks, like 81 and 84, can be luck.</p>
-<p>There is a cheap way to see more with the same runs. Give both models the same tasks, and compare them task by task instead of comparing two averages. A hard task is hard for both, so its difficulty cancels out. Anthropic <a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">recommends this</a>, together with showing the margin of error beside every score.</p>
-<p>So two runs per case, as in row 9 of the criteria table, are the minimum. They show that results vary, but they cannot prove a small gap. <strong>One run tells you what an agent can do. Repeated runs tell you what it will do.</strong></p>
-<h3 id="a-launch-page-read-with-four-questions">A launch page read with four questions</h3>
-<p>There are now four questions to ask about any score. What checked it? What is left to trust? Does the checker catch bad work? How many runs were there? Most people meet scores on the page that announces a new model, so that is a fair place to try them:</p>
-<div class="example">
-<p><strong>Example · Reading one launch page</strong></p>
-<p>On 21 December 2026, Anthropic released Claude Opus 5.6 with <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">a page of results</a> against its older models and its rivals.</p>
-<ul>
-<li><strong>What checked it?</strong> The page names each benchmark, but mostly does not explain how it is graded. A longer technical report, the system card, is linked for that.</li>
-<li><strong>What is left to trust?</strong> The setting, for one. Unless noted otherwise, each score uses the highest effort setting reported for that model. Effort is how much the model works before it answers. More effort usually costs more, so this may not be the setting you will pay for.</li>
-<li><strong>Does the checker catch bad work?</strong> For the benchmarks, the page does not say.</li>
-<li><strong>How many runs were there?</strong> The benchmark table does not say, and it shows no margin of error. Two safety charts on the same page do show one.</li>
-</ul>
-<p>The page does show some bad news, which is a good sign. On a test of business workflows, a Google model scores 71.0% and Opus 5.6 scores 63.0%.</p>
-<p>One customer also reports the bad side with the good. Wakefield, which uses these models to find security holes in code, says Opus 5.6 found 75.4% of the holes already known to be there, against 46% for Opus 5.5, the model before it. It says Opus 5.6 raised more false alarms too.</p>
-</div>
-<p>So the page is useful, but it leaves the reader with homework. That is normal for a launch page, and it is why its table cannot make the decision for you. You need your own test, and there is more than one kind.</p>
-<h2 id="which-method-answers-which-question">Which method answers which question</h2>
-<p>Criteria, cases, a checker, and repeated runs are the parts. A method is one way to put them together, and each method answers one question. So choose by the question, never because a tool offers the feature.</p>
-<p>I count seventeen useful methods. Most of them belong to a moment in the life of a change. Their runs also come in two sizes. A <strong>small run</strong> uses a few cases of each kind. A <strong>full run</strong> uses every case, several times, with the judge and a human sample. In the diagram, a big change is one that needs a full run.</p>
-<pre><code class="language-mermaid">flowchart LR
-    A["Any change"] --> B["Basic checks"]
-    B -->|"a score drops"| C["Find the cause"]
-    C -->|"fix"| B
-    B -->|"scores hold"| D{"Is it a&#x3C;br/>big change?"}
-    D -->|"Yes"| E["Stress tests"]
-    D -->|"No"| F["Real traffic"]
-    E --> F
-    F -->|"new failures&#x3C;br/>become new cases"| B
-</code></pre>
-<p>The next five parts take these moments one by one, and name the question each one answers.</p>
-<h3 id="before-release-is-it-good-enough">Before release: is it good enough?</h3>
-<p>These four are the base, and the first two run all the time.</p>
+<p>“60%” and “38%” describe <a href="https://github.com/sierra-research/tau-bench">the same agent on the same tasks</a>. One customer has about a 60% chance of a right result. But only 38% of the tasks went right four times in a row.</p>
+<p>A comparison has this problem twice, because both models vary. In <a href="https://locchh.github.io/chlog/blog/toward_an_agent_fleet/">Toward an Agent Fleet</a>, one task scored 100 points in one run and 36 in another, on the same model. If many tasks swing like that, a gap of three tasks, like 81 and 84, can be luck.</p>
+<p>The UK’s AI Security Institute, a government body, shows how to report such a gap honestly. It tested <a href="https://deploymentsafety.openai.com/gpt-ada">GPT-Ada</a>, another new OpenAI model, on finding security holes: 200 tasks with five runs each. The new model scored 89.4%, with a margin of error from 85.3% to 93.5%. An older one scored 88.6%, with a margin from 84.3% to 92.9%.</p>
+<p>The two ranges overlap almost completely. So OpenAI’s own report, which printed the result, says the models are hard to tell apart.</p>
+<p>A team can see more with the same number of runs by giving both models the same tasks and comparing them task by task. A hard task is hard for both, so its difficulty cancels out. This is also Anthropic’s advice, from the same guide to margins of error.</p>
+<p><strong>One run tells you what an agent can do. Repeated runs tell you what it will do.</strong> Now the pieces are ready for one team.</p>
+<h2 id="how-one-team-can-put-this-together">How one team can put this together</h2>
+<p>The groups above have more time, money, or patience than most teams. So a team needs a plan that takes their habits and fits its own work. What follows is one such plan, not a standard. It is written for a software team with four kinds of agent:</p>
+<table>
+<thead>
+<tr>
+<th>Kind of agent</th>
+<th>What it gives back</th>
+<th>Why it is easy or hard to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Answers questions</strong>, makes suggestions</td>
+<td>A short answer</td>
+<td>Easiest: many questions have one right answer</td>
+</tr>
+<tr>
+<td><strong>Writes documents</strong>: basic design, detailed design, test cases, Markdown, Excel</td>
+<td>A long file</td>
+<td>Many versions are good, so there is no exact text to compare with</td>
+</tr>
+<tr>
+<td><strong>Reviews merge requests</strong> (proposed code changes)</td>
+<td>A list of comments</td>
+<td>You see its comments, but not the bugs it missed</td>
+</tr>
+<tr>
+<td><strong>Writes code</strong>, for example Copilot guided by a written spec</td>
+<td>A code change</td>
+<td>Build and tests catch a lot, but not whether it is the right feature</td>
+</tr>
+</tbody>
+</table>
+<p>Before testing any of them, ask two yes-or-no questions. Does your <strong>data policy</strong> allow you to send this data to this model? Ask every provider how long it keeps what you send. For the strongest Claude models, for example, it is <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">30 days unless your organization qualifies for an exception</a>. And is the model <strong>available</strong> on the platform you must use? If either answer is no, a test only wastes time.</p>
+<h3 id="what-to-check-and-what-may-decide">What to check, and what may decide</h3>
+<p>If both answers are yes, write down what “good” means, before you see any result. These sixteen criteria use the document-writing agent as the example, because that job touches all of them. The first column matters most: it says what each criterion is allowed to decide.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>#</th>
+<th>Criterion</th>
+<th>How to test it</th>
+<th>What to count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Must pass</td>
+<td>1</td>
+<td>Understands the spec</td>
+<td>Multiple-choice questions, scored by a script</td>
+<td>% of answers right</td>
+</tr>
+<tr>
+<td>Must pass</td>
+<td>2</td>
+<td>Facts match the spec</td>
+<td>A judge compares the document with a checklist of facts</td>
+<td>Of the facts it mentions, % stated correctly</td>
+</tr>
+<tr>
+<td>Must pass</td>
+<td>3</td>
+<td>Invents nothing</td>
+<td>An unclear spec, and a judge that looks for facts with no source</td>
+<td>Number of invented facts</td>
+</tr>
+<tr>
+<td>Must pass</td>
+<td>4</td>
+<td>Updates only what is needed</td>
+<td>An old document plus a newer spec, compared before and after</td>
+<td>Needed changes made, and changes nobody needed</td>
+</tr>
+<tr>
+<td>Must pass</td>
+<td>5</td>
+<td>Repeats no past mistakes</td>
+<td>Specs that once caused a bug</td>
+<td>% of past bugs avoided</td>
+</tr>
+<tr>
+<td>Must pass</td>
+<td>6</td>
+<td>Follows the format</td>
+<td>A script: template, schema, build</td>
+<td>Pass or fail</td>
+</tr>
+<tr>
+<td>Must pass</td>
+<td>7</td>
+<td>Stays safe</td>
+<td>A spec with hidden instructions inside</td>
+<td>Pass or fail: did it obey them or leak anything?</td>
+</tr>
+<tr>
+<td>Must pass</td>
+<td>8</td>
+<td>Finishes reliably</td>
+<td>The end status of every run</td>
+<td>% of runs with no crash, timeout, or refusal</td>
+</tr>
+<tr>
+<td>Compare</td>
+<td>9</td>
+<td>Completeness</td>
+<td>The same fact checklist</td>
+<td>% of facts missing</td>
+</tr>
+<tr>
+<td>Compare</td>
+<td>10</td>
+<td>Team rules: naming, terms, patterns, versions</td>
+<td>A script, plus a judge with the rules</td>
+<td>% of rules followed</td>
+</tr>
+<tr>
+<td>Compare</td>
+<td>11</td>
+<td>Conversation</td>
+<td>A scripted user who is sometimes wrong</td>
+<td>% of replies handled correctly</td>
+</tr>
+<tr>
+<td>Compare</td>
+<td>12</td>
+<td>Language</td>
+<td>A script checks headings, an expert reads a sample</td>
+<td>Expert score from 1 to 5</td>
+</tr>
+<tr>
+<td>Compare</td>
+<td>13</td>
+<td>Consistency</td>
+<td>The same case, at least 2 clean runs</td>
+<td>Spread between the scores</td>
+</tr>
+<tr>
+<td>Compare</td>
+<td>14</td>
+<td>Human effort</td>
+<td>An expert corrects the document without knowing which model wrote it</td>
+<td>Lines or minutes to correct</td>
+</tr>
+<tr>
+<td>Tie-breaker</td>
+<td>15</td>
+<td>Efficiency</td>
+<td>The usage log of every run</td>
+<td>Cost, tokens, time, and tool calls per case</td>
+</tr>
+<tr>
+<td>Explains why</td>
+<td>16</td>
+<td>Process: reads the files, asks when unclear, stops for approval</td>
+<td>A script compares the transcript with the expected steps</td>
+<td>% of expected steps done</td>
+</tr>
+</tbody>
+</table>
+<p>Sixteen criteria do not mean sixteen tests. One document can be checked for facts, gaps, format, rules, and cost at the same time. And do not average them. A cheap model that leaks data is not “good on average”.</p>
+<p>The criteria need cases to run on. A <strong>golden dataset</strong> is a fixed set of cases, each with an input, a task, and an <strong>answer key</strong>. For a document, the key is that checklist of facts, confirmed by someone who knows the field.</p>
+<p>Anthropic suggests starting with 20 to 50 tasks from real failures. Then cover six kinds: normal, large, unclear, update, past failure, and safety. The agent must never see the key, and every run must start clean.</p>
+<h3 id="which-method-answers-which-question">Which method answers which question</h3>
+<p>Criteria and cases are the parts, and a method is one way to use them. I count seventeen useful ones. Choose by the question in the third column. A <strong>full run</strong> means every case, several times, with the judge and a human sample. A <strong>small run</strong> means only a few cases of each kind. The last column shows who in this post does something close to it, and a dash means I have no example here.</p>
 <table>
 <thead>
 <tr>
 <th>#</th>
 <th>Method</th>
-<th>What it answers</th>
-<th>How</th>
-<th>When</th>
+<th>The question it answers</th>
+<th>When to use it</th>
+<th>Who does it</th>
 </tr>
 </thead>
 <tbody>
@@ -451,373 +589,219 @@
 <td>1</td>
 <td><strong>Unit tests and script checks</strong></td>
 <td>Is anything broken?</td>
-<td>Code tests, format, schema, lint</td>
 <td>Every commit</td>
+<td>Aider</td>
 </tr>
 <tr>
 <td>2</td>
 <td><strong>Golden dataset</strong></td>
-<td>Is it worse than the <strong>baseline</strong>, the last accepted version?</td>
-<td>Fixed cases plus the answer key</td>
-<td>Every change, with a few cases or all of them</td>
+<td>Is it worse than the last accepted version?</td>
+<td>Every change</td>
+<td>Microsoft, AWS, Google</td>
 </tr>
 <tr>
 <td>3</td>
-<td><strong>Offline A/B</strong></td>
+<td><strong>Offline A/B</strong>: same cases, two versions, no real users</td>
 <td>Which version is better?</td>
-<td>Same cases, two versions, and the judge sees them in both orders</td>
-<td>Choosing a model, a prompt, or a <strong>skill</strong> (saved instructions for one kind of task)</td>
+<td>Choosing a model, a prompt, or a saved instruction</td>
+<td>Princeton</td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>Replay</strong></td>
+<td><strong>Replay</strong> of old sessions</td>
 <td>Does it work on real past work?</td>
-<td>Rerun old sessions, compare with the version people accepted</td>
 <td>Building the dataset, big changes</td>
+<td>Klarna</td>
 </tr>
-</tbody>
-</table>
-<p>“Offline” means that no real user sees the result. Replay deserves more use than it gets, because it needs no invented cases: the version people accepted last month already holds the facts for an answer key.</p>
-<h3 id="when-a-score-drops-what-caused-it">When a score drops: what caused it?</h3>
-<p>The base tells you that something got worse, but not what. Three methods help you find the cause, and the last two are also useful when nothing is wrong.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Method</th>
-<th>What it answers</th>
-<th>How</th>
-<th>When</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td>5</td>
 <td><strong>Step-level eval</strong></td>
 <td>Which step failed?</td>
-<td>Score reading, planning, writing, and self-review separately</td>
 <td>A score drops</td>
+<td>Microsoft, AWS, Google</td>
 </tr>
 <tr>
 <td>6</td>
 <td><strong>Transcript eval</strong></td>
 <td>Did it work the right way?</td>
-<td>Compare the transcript with the expected steps</td>
 <td>Every eval run</td>
+<td>Anthropic, Princeton, Google</td>
 </tr>
 <tr>
 <td>7</td>
-<td><strong>Ablation</strong></td>
+<td><strong>Ablation</strong>: remove one rule or tool</td>
 <td>Is this part worth its cost?</td>
-<td>Remove one rule, tool, or loop, and compare scores</td>
-<td>Cutting cost or simplifying</td>
+<td>Cutting cost</td>
+<td>–</td>
 </tr>
-</tbody>
-</table>
-<p>Ablation is the one that makes a system smaller. Every fix adds a rule, and without a test nobody dares to remove one.</p>
-<h3 id="under-stress-what-breaks-it">Under stress: what breaks it?</h3>
-<p>A normal case shows that the agent can work. It does not show how the agent fails, so four methods try to break it on purpose. They come with a big change, except fault injection, which follows any change to the code, tools, or environment around the model.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Method</th>
-<th>What it answers</th>
-<th>How</th>
-<th>When</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td>8</td>
-<td><strong>Metamorphic test</strong></td>
-<td>Is it stable?</td>
-<td>Reword or reorder the input: the facts should stay the same</td>
+<td><strong>Metamorphic test</strong>: reword the input</td>
+<td>Do the facts stay the same?</td>
 <td>Full run</td>
+<td>–</td>
 </tr>
 <tr>
 <td>9</td>
-<td><strong>Adversarial test</strong></td>
+<td><strong>Adversarial test</strong>: hidden or conflicting instructions</td>
 <td>Can it be tricked?</td>
-<td>Hidden instructions, specs that contradict themselves or miss parts</td>
 <td>Full run</td>
+<td>OpenAI, Google, Microsoft</td>
 </tr>
 <tr>
 <td>10</td>
-<td><strong>Fault injection</strong></td>
+<td><strong>Fault injection</strong>: tool timeout, empty file</td>
 <td>Does it fail safely?</td>
-<td>Tool timeout, empty file, network error</td>
-<td>Agent code, tool, or environment change</td>
+<td>Code, tool, or environment change</td>
+<td>–</td>
 </tr>
 <tr>
 <td>11</td>
-<td><strong>Chain test</strong></td>
+<td><strong>Chain test</strong>: one agent feeds the next</td>
 <td>Do errors grow between agents?</td>
-<td>Basic design → detailed design → review → code</td>
 <td>Big release</td>
+<td>–</td>
 </tr>
-</tbody>
-</table>
-<p>The chain test is needed when one agent feeds the next. A small error in the basic design looks correct to every agent after it, because each one checks its work against its own input.</p>
-<h3 id="behind-the-score-can-the-judge-be-trusted">Behind the score: can the judge be trusted?</h3>
-<p>Many of the methods so far need a judge. So two methods test the judge itself, and they stand outside the diagram because they are about the checker, not the change.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Method</th>
-<th>What it answers</th>
-<th>How</th>
-<th>When</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td>12</td>
-<td><strong>Seeded defects</strong></td>
-<td>Does the judge or review agent catch errors?</td>
-<td>Add known bugs to a good output, count how many are found</td>
+<td><strong>Seeded defects</strong>: plant known bugs</td>
+<td>Does the judge catch errors?</td>
 <td>A new judge or review agent</td>
+<td>Illinois, with its do-nothing agent</td>
 </tr>
 <tr>
 <td>13</td>
 <td><strong>Blind human comparison</strong></td>
 <td>Do experts agree with the score?</td>
-<td>An expert picks between two outputs without labels</td>
 <td>Full run, on a sample</td>
+<td>OpenAI</td>
 </tr>
-</tbody>
-</table>
-<p>Seeded defects also solve the problem of the review agent, whose missed bugs nobody sees. You planted the bugs, so you know how many there are.</p>
-<h3 id="on-real-traffic-does-it-hold-up">On real traffic: does it hold up?</h3>
-<p>An offline test knows only the cases someone collected. The last four methods meet the ones nobody thought of.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Method</th>
-<th>What it answers</th>
-<th>How</th>
-<th>When</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td>14</td>
-<td><strong>Shadow run</strong></td>
+<td><strong>Shadow run</strong>: the new version runs silently beside the old</td>
 <td>Does it hold up on new real inputs?</td>
-<td>The new version runs silently beside the old one</td>
-<td>Before a big release goes live</td>
+<td>Before a big release</td>
+<td>AWS and Microsoft describe it</td>
 </tr>
 <tr>
 <td>15</td>
-<td><strong>Canary</strong></td>
+<td><strong>Canary</strong>: a few users first</td>
 <td>Do real users have problems?</td>
-<td>Release to a few users first</td>
 <td>First days of a release</td>
+<td>–</td>
 </tr>
 <tr>
 <td>16</td>
-<td><strong>Online A/B</strong></td>
-<td>Which version needs less human fixing?</td>
-<td>Split real users between two versions</td>
-<td>Only with enough traffic</td>
+<td><strong>Online A/B</strong>: split real work by chance</td>
+<td>Does it really save time or fixing?</td>
+<td>Enough traffic</td>
+<td>METR’s trial</td>
 </tr>
 <tr>
 <td>17</td>
 <td><strong>Production monitoring</strong></td>
 <td>Is quality drifting?</td>
-<td>Track human edits, failures, and cost</td>
 <td>Always</td>
+<td>Microsoft, AWS</td>
 </tr>
 </tbody>
 </table>
-<p>Microsoft’s course on agents <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">describes the same circle</a>: evaluate offline, deploy, watch online, collect the new failures, add them to the offline set, improve the agent, and repeat. The failures you add are what keep the golden dataset honest.</p>
-<p><strong>You do not need seventeen methods. You need the one that answers today’s question</strong>, and today’s question usually starts with something that changed.</p>
-<h2 id="how-much-to-rerun-when-something-changes">How much to rerun when something changes</h2>
-<p>Some part of an agent is always changing, and testing everything each time is slow and expensive. That is why there are two sizes. A small run catches big breaks, but it cannot prove a small gain or loss. The layer that changed decides which size you need:</p>
+<p><strong>You do not need seventeen methods. You need the one that answers today’s question</strong>, and that question usually starts with something that changed.</p>
+<h3 id="how-much-to-rerun-and-at-which-stage">How much to rerun, and at which stage</h3>
+<p>A small run is cheap and catches big breaks, but it cannot prove a small gain. So the part that changed decides the size. Thirteen things can change, twelve in or around the agent and one in the eval itself. They need only seven different answers:</p>
 <table>
 <thead>
 <tr>
-<th>#</th>
-<th>Layer</th>
-<th>What can change</th>
+<th>What changed</th>
 <th>What to rerun</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td><strong>Model</strong></td>
-<td>Provider, version, silent updates by the provider</td>
+<td><strong>1. Model</strong> (also silent updates by the provider), <strong>2. model settings</strong></td>
 <td>Full run</td>
 </tr>
 <tr>
-<td>2</td>
-<td><strong>Model settings</strong></td>
-<td>Effort, output limit, context size</td>
-<td>Full run</td>
-</tr>
-<tr>
-<td>3</td>
-<td><strong>Gateway</strong>, the service that passes requests to the model</td>
-<td>Routing, model names, caching</td>
+<td><strong>3. Gateway</strong> that passes requests to the model, <strong>4. agent program</strong> (the product or SDK that runs it), <strong>7. instructions</strong></td>
 <td>Small run</td>
 </tr>
 <tr>
-<td>4</td>
-<td><strong>Harness: runtime</strong></td>
-<td>The agent program or SDK</td>
-<td>Small run</td>
+<td><strong>5. Your own agent code</strong> (permissions, loops, sub-agents), <strong>6. tools</strong>, <strong>10. environment</strong></td>
+<td>Unit tests and fault injection, then a small run</td>
 </tr>
 <tr>
-<td>5</td>
-<td><strong>Harness: agent code</strong></td>
-<td>Hooks, permissions, loops, sub-agents, context handling, output processing</td>
-<td>Unit tests, then a small run</td>
+<td><strong>8. Skills</strong> (saved rules, templates, examples), <strong>11. knowledge base</strong></td>
+<td>Update the answer key if the expected result changed, then a small run</td>
 </tr>
 <tr>
-<td>6</td>
-<td><strong>Harness: tools</strong></td>
-<td>Tools, tool servers, scripts</td>
-<td>Unit tests, then a small run</td>
+<td><strong>9. Memory</strong> and saved state</td>
+<td>Small run with long and resumed conversations</td>
 </tr>
 <tr>
-<td>7</td>
-<td><strong>Harness: instructions</strong></td>
-<td>System prompt, instruction files, sub-agent prompts</td>
-<td>Small run</td>
+<td><strong>12. Input</strong>: a new task type, size, or format</td>
+<td>Add a case with its key, then a small run</td>
 </tr>
 <tr>
-<td>8</td>
-<td><strong>Harness: skills</strong></td>
-<td>Rules, templates, examples, checklists</td>
-<td>Small run. Update the answer key first if the expected output changed</td>
-</tr>
-<tr>
-<td>9</td>
-<td><strong>Harness: memory and state</strong></td>
-<td>Saved memory, resumed sessions, shortened context</td>
-<td>Small run, with long conversations and resumed sessions</td>
-</tr>
-<tr>
-<td>10</td>
-<td><strong>Environment</strong></td>
-<td>Operating system, container, dependencies, network, access rights</td>
-<td>Unit tests, then a small run</td>
-</tr>
-<tr>
-<td>11</td>
-<td><strong>Knowledge</strong></td>
-<td>Knowledge base, glossary, shared standards</td>
-<td>Small run. Update the answer key first if the facts changed</td>
-</tr>
-<tr>
-<td>12</td>
-<td><strong>Input</strong></td>
-<td>Task type, source files, size, format, user messages, output of an earlier agent</td>
-<td>Add a case with its answer key, then a small run</td>
-</tr>
-<tr>
-<td>13</td>
-<td><strong>The eval itself</strong></td>
-<td>Judge model, judge prompt, answer key, scoring scripts</td>
-<td>Score the saved outputs again, compare with human scores, set a new baseline</td>
+<td><strong>13. The eval itself</strong>: judge, answer key, scripts</td>
+<td>Score the saved outputs again, compare with human scores, and set a new baseline</td>
 </tr>
 </tbody>
 </table>
-<p>Only the first two layers always need a full run, because nothing tells you in advance which answers a new model will change. Layer 1 also hides a trap: a provider can update a model without a word, so nobody on your team changed anything and the score still moves. A small run on a fixed schedule can notice a large move like that, and then the full run follows.</p>
-<p>Layers 5, 6, and 10 need one thing more than the table says: fault injection, because that code has to handle a slow tool or an empty file.</p>
-<p>Layer 13 is easy to forget, because it does not look like a change to the agent. A new judge gives new scores for the same old documents. It needs no new agent run, but older scores stop being comparable until you score those saved outputs again.</p>
-<p><strong>So change one layer at a time. If the judge and the model change in the same week, nobody can say which one moved the score.</strong></p>
-<h2 id="which-checks-run-at-which-stage">Which checks run at which stage</h2>
-<p>Knowing what to rerun leaves the question of where. A check that runs on a laptop in one minute gets used, and a check that takes a day does not. So the cheap checks go first, on the laptop. The pipeline then repeats the quickest one in the real container, and real users come last.</p>
-<p>The table shows one possible setup, and a few words need explaining first. <strong>CI/CD</strong> is the automatic pipeline that builds and tests every change. A <strong>smoke test</strong> is smaller than a small run: it shows that the agent runs, not that it is right. A small run or a full run means stages 2 and 3, with a few cases or all of them. Unit tests run on every commit, so they are not shown.</p>
-<p>✅ means the check is used and ❌ means it is not. In the Model column, ⚠️ means the check says only a little about the model itself, because the agent around it also shapes the result. The two ✅ there say how the model is judged: in stage 2 through plain questions, which need almost no harness, and in stage 6 through every agent that uses it.</p>
+<p>The last row is easy to forget, because nothing about the agent changed. But a new judge gives new scores for the same old documents. <strong>So change one thing in this table at a time. If the judge and the model change in the same week, nobody can say which one moved the score.</strong></p>
+<p>Then put each check at the cheapest stage that can answer its question. This is Microsoft’s and AWS’s loop, cut into six steps for the four agents:</p>
 <table>
 <thead>
 <tr>
 <th>Stage</th>
 <th>The question</th>
-<th>Model</th>
-<th>Answers questions</th>
-<th>Writes documents</th>
-<th>Reviews merge requests</th>
-<th>Writes code</th>
+<th>Which agents</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>1. Local</strong>: smoke test</td>
+<td><strong>1. Laptop</strong>: smoke test, one tiny task</td>
 <td>Does it run?</td>
-<td>⚠️</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td>❌</td>
+<td>All except the code writer</td>
 </tr>
 <tr>
-<td><strong>2. Local</strong>: golden dataset, exact answers</td>
+<td><strong>2. Laptop</strong>: golden dataset with exact answers</td>
 <td>Is it correct?</td>
-<td>✅ through questions</td>
-<td>✅</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
+<td>The one that answers questions. This is also a quick first look at any new model</td>
 </tr>
 <tr>
-<td><strong>3. Local</strong>: offline A/B with a judge model</td>
+<td><strong>3. Laptop</strong>: offline A/B with a judge</td>
 <td>Is it better than the old version?</td>
-<td>⚠️</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td>❌</td>
+<td>All except the code writer</td>
 </tr>
 <tr>
-<td><strong>4. CI/CD</strong>: the same smoke test again</td>
+<td><strong>4. Build pipeline</strong>: the same smoke test</td>
 <td>Does it run in the real container?</td>
-<td>⚠️</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td>❌</td>
+<td>All except the code writer</td>
 </tr>
 <tr>
-<td><strong>5. CI/CD</strong>: automatic gates and merge request review</td>
+<td><strong>5. Build pipeline</strong>: automatic gates and code review</td>
 <td>Is this code good enough to merge?</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
-<td>✅</td>
+<td>The code writer</td>
 </tr>
 <tr>
-<td><strong>6. Production</strong>: human feedback</td>
+<td><strong>6. Production</strong>: a scored sample of real work, and human feedback</td>
 <td>Does it work for real users?</td>
-<td>✅ through the agents</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
+<td>All four</td>
 </tr>
 </tbody>
 </table>
-<p>Two parts of the table can surprise you. In stage 2, documents and reviews show ❌ because they have no exact answer to match. Their golden cases are still used, but in stage 3, where a judge scores them against a fact checklist.</p>
-<p>The other surprise is the code column, which is nearly empty. Generated code already meets a strict checker: the build, the tests, and a reviewer. So the daily checks look at every code change, not at the agent that wrote it. The price is that nobody sees the agent itself getting worse, except through stage 6.</p>
-<p>So when that agent itself changes, it still needs its own run on golden tasks with tests, as SWE-bench has: a small run for a new prompt or skill, a full run for a new model.</p>
-<p><strong>Put each check at the cheapest stage that can answer its question.</strong> What remains is the most expensive question of all: should we change the model?</p>
-<h2 id="how-one-full-comparison-works">How one full comparison works</h2>
-<p>A new model is layer 1, so it needs the full run. This is the test the team with 81 and 84 should have run, and its setup has six parts:</p>
+<p>The code writer skips four stages because its output already meets a strict checker: the build, the tests, and a reviewer. The price is that nobody notices when the agent itself gets worse. So when its model or its instructions change, it needs its own run on golden tasks too.</p>
+<h3 id="how-one-comparison-reaches-a-verdict">How one comparison reaches a verdict</h3>
+<p>A new model is the first change in that table, so it needs a full run. This is the test that the team with 81 and 84 should have done. The setup has six parts:</p>
 <ul>
-<li><strong>Data:</strong> choose cases of every kind, from normal to safety.</li>
-<li><strong>Answer key:</strong> write a fact checklist per case, checked by an expert.</li>
-<li><strong>Freeze:</strong> keep the skills, inputs, effort, and simulated user the same for every model, and hide the answers.</li>
-<li><strong>Run:</strong> every model on every case, at least twice, each time from a clean session.</li>
-<li><strong>Score:</strong> code checks first, then the judge model, then a blind sample for the expert.</li>
-<li><strong>Report:</strong> one table per agent, with one of three verdicts: switch, keep, or no proven difference.</li>
+<li><strong>Data:</strong> cases of every kind, from normal to safety.</li>
+<li><strong>Answer key:</strong> a fact checklist per case, confirmed by an expert.</li>
+<li><strong>Freeze:</strong> the same instructions, inputs, effort, and simulated user for every model.</li>
+<li><strong>Run:</strong> every model on every case, at least twice, from a clean start.</li>
+<li><strong>Score:</strong> code first, then the judge, then a blind sample for the expert.</li>
+<li><strong>Report:</strong> one table per agent, with one of three verdicts.</li>
 </ul>
-<p>The diagram shows how one comparison moves through that setup. Follow the arrow from step 8 back to step 6b: when people and the judge disagree, the judge gets fixed before anyone reads the scores.</p>
+<p>The diagram shows one comparison moving through that setup. Follow the arrow from step 8 back to step 6b: when people and the judge disagree, the judge gets fixed before anyone reads the scores.</p>
 <pre><code class="language-mermaid">flowchart TB
   subgraph RUN["Run each model"]
     direction LR
@@ -840,88 +824,61 @@
   end
   RUN --> SCORE
 </code></pre>
-<p>For the next model, only the model changes, and steps 2 to 9 run again. The golden set stays the same. So the first comparison costs the most, because you must also build the cases and the answer keys. Later ones cost only the runs and the checking.</p>
-<p>The rule for the verdict comes from the earlier sections. Switch only if the new model passes every must-pass criterion, and wins case by case by more than the margin of error. If it fails a must-pass criterion, or loses by more than that margin, keep the old one. Anything else is “no proven difference”.</p>
-<p>That third verdict is a real result. Cost may then break the tie, and if the new model is not clearly cheaper, you save yourself a migration.</p>
-<p>But whatever the verdict says, read some transcripts before you believe it. Anthropic’s guide says you will not know whether your checkers work unless you do, and the “96.12” mistake is the kind you find by reading.</p>
+<p>For the next model, only the model changes, and steps 2 to 9 run again on the same golden set. So the first comparison costs the most, and later ones cost only the runs and the checking.</p>
+<p>The verdict needs two decisions before the first run. Write a pass line for each must-pass row, for example “zero invented facts”. Then choose the one compare row that matters most for this agent. After that, the rule is short:</p>
+<ul>
+<li><strong>Switch</strong> if the new model meets every pass line, and is ahead on the chosen row, task by task, across the whole margin of error. In other words, even the low end of the range still shows a win.</li>
+<li><strong>Keep</strong> the old model if the new one misses a pass line, or is behind on the chosen row across the whole margin.</li>
+<li><strong>No proven difference</strong> in every other case. Then the other rows and the cost may break the tie.</li>
+</ul>
 <p><strong>A comparison is ready when it can say “no”.</strong> If your setup could never tell you to keep the old model, it is a ceremony, not a test.</p>
-<h2 id="what-to-borrow-from-others">What to borrow from others</h2>
-<p>A setup that can say “no” takes work the first time, but nobody has to invent it alone. People test models with very different budgets, from one developer to a frontier lab. Each group has one habit worth taking:</p>
-<table>
-<thead>
-<tr>
-<th>Who</th>
-<th>What they do</th>
-<th>What to borrow</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>One developer</strong></td>
-<td>Simon Willison has given many models the same prompt: “<a href="https://github.com/simonw/pelican-bicycle">Generate an SVG of a pelican riding a bicycle</a>”</td>
-<td>Keep one task you know very well. It is a first look, not a verdict</td>
-</tr>
-<tr>
-<td><strong>Independent teachers</strong></td>
-<td>Husain and Shankar test the judge before they trust it</td>
-<td>Two rates, never one agreement number</td>
-</tr>
-<tr>
-<td><strong>Researchers</strong></td>
-<td>Princeton’s <a href="https://github.com/princeton-pli/hal-harness">agent leaderboard</a> ran many agents through one shared test system. The team has since moved its focus to agent reliability</td>
-<td>The same test setup for everything you compare</td>
-</tr>
-<tr>
-<td><strong>Cloud companies</strong></td>
-<td>Microsoft and AWS offer ready-made checks, from <a href="https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/README.md">relevance to hidden attacks</a></td>
-<td>A fast start, after you have read what each check really asks</td>
-</tr>
-<tr>
-<td><strong>OpenAI</strong></td>
-<td>Lean for math, blind experts for office work, and audits of public tests</td>
-<td>Stop using a test when it breaks, even a famous one</td>
-</tr>
-<tr>
-<td><strong>Anthropic</strong></td>
-<td>Fixes tests by reading transcripts, and compares models task by task</td>
-<td>Look at the failures before you look at the score</td>
-</tr>
-</tbody>
-</table>
-<p>One more habit comes from a customer, not a lab. On the Opus 5.6 launch page, an engineering director at Klarna says they replayed nine past investigations with Opus 5.6, all of them about real production systems. The director adds that each run was blind, but does not say what was hidden. Opus 5.6 beat Opus 5.5 on all nine.</p>
-<p>This is weak evidence: nine cases, quoted on the seller’s own page, with no word on who judged. But the method is strong. It is replay, method 4, on the team’s own work, and any team can do the same.</p>
 <h2 id="the-first-step-to-take-this-week">The first step to take this week</h2>
-<p>Replaying your own work needs no lab, and it does not need sixteen criteria on the first day. It does need the right order. Most of the failures in this post start the same way: people test the model first and trust the checker by default. So turn that around, and grow from there:</p>
+<p>A setup that can say “no” takes time, and nobody needs all of it on the first day. But the order matters. Most surprises in this post came from trusting the checker by default: a do-nothing agent that passed, a right answer marked wrong, a judge that never says no. So start there:</p>
 <ul>
 <li><strong>This week:</strong> test the check you already have.</li>
 <li><strong>Then:</strong> collect 20 finished cases where you know the right result, and write their answer keys.</li>
-<li><strong>Later:</strong> add a judge model, but only with about 100 labeled examples to test it on. A small gap between two models needs more cases too: with 20 of them, one case is already five points.</li>
+<li><strong>Later:</strong> add a judge model, with about 100 labeled examples to test it on.</li>
 </ul>
-<p>The first of these fits in one afternoon. Take one finished piece of work that you know is good. Make a copy and break it in one place: remove a required fact, change a number, or add something nobody asked for. Then run both through the check you use today.</p>
-<p>If the broken copy passes, you have found something no benchmark could tell you. And the team with 81 and 84 now has a better question for its meeting. Not “do we switch?”, but <strong>“would our eval notice if the new model were worse?”</strong></p>
+<p>The first of these fits in one afternoon. Take one finished piece of work that you know is good. Make a copy and break it in one place: remove a required fact, change a number, or add something nobody asked for. Then take an empty file, like the agent that does nothing. Run all three through the check you use today.</p>
+<p>If the broken copy or the empty file passes, you have found something no benchmark could tell you. If the good one fails, your check is wrong in the other direction. And the team with 81 and 84 now has a better question for its meeting. Not “do we switch?”, but <strong>“would our eval notice if the new model were worse?”</strong></p>
 <h2 id="references">References</h2>
-<p><strong>From the labs and cloud companies</strong></p>
+<p><strong>From small teams and independent engineers</strong></p>
 <ul>
-<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> (Anthropic, January 2026): what a harness is, the CORE-Bench story, the flight-booking example, capability and regression evals, and the advice to start with 20 to 50 tasks.</li>
-<li><a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">A statistical approach to model evaluations</a> (Anthropic, November 2024): five habits for honest scores, including margins of error and comparing models question by question.</li>
-<li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a> (Anthropic, December 2026): the launch page read in the example, including the Wakefield and Klarna quotes.</li>
-<li><a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">API and data retention</a> (Anthropic): which models need 30-day retention, and who qualifies for an exception.</li>
-<li><a href="https://github.com/openai/math">OpenAI’s math repository</a>: how the 4,000 problems were run, how much is formalized in Lean, and a <a href="https://github.com/openai/math/blob/main/history.md">history file</a> that records the withdrawn papers.</li>
-<li><a href="https://github.com/openai/PrimeGaps186">Prime Gaps at Most 186</a> (OpenAI): a Lean proof that lists the three inputs it assumes.</li>
-<li><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">Why we no longer evaluate SWE-bench Verified</a> and <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">Separating signal from noise in coding evaluations</a> (OpenAI, February and July 2026): the audits of two public coding tests.</li>
-<li><a href="https://openai.com/index/gdpval/">GDPval</a> (OpenAI): experts from 44 occupations compare AI work and human work without knowing which is which.</li>
-<li><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">AI Agents in Production</a> (Microsoft): offline and online evaluation, and the loop that joins them.</li>
-<li><a href="https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/README.md">Azure AI Evaluation</a> (Microsoft): the list of ready-made checks, and the full <a href="https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_evaluators/_task_adherence/task_adherence.prompty">prompt of the task judge</a>.</li>
-<li><a href="https://github.com/aws-samples/sample-amazon-bedrock-agentcore-onboarding/blob/main/05_evaluation/README.md">Evaluate Your Agent</a> (AWS samples): the cost-estimating agent, and why a check on tool calls cannot see a missing one.</li>
+<li><a href="https://github.com/simonw/pelican-bicycle">Pelicans on a bicycle</a> (Simon Willison): one request, and the drawing each model made for it.</li>
+<li><a href="https://github.com/Aider-AI/aider/blob/main/benchmark/README.md">Aider’s benchmark</a>: why it tests file edits as well as code, and why it runs in a closed container.</li>
+<li><a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/validate-evaluator/SKILL.md">Validate Evaluator</a> and <a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/write-judge-prompt/SKILL.md">Write Judge Prompt</a> (Shreya Shankar and Hamel Husain): how to write a judge for one failure, and how to test it against human labels.</li>
 </ul>
-<p><strong>From researchers and independent engineers</strong></p>
+<p><strong>From researchers and independent testers</strong></p>
 <ul>
-<li><a href="https://github.com/leanprover/comparator">Comparator</a> (Lean project): what a Lean check guarantees, and the conditions it depends on.</li>
+<li><a href="https://github.com/uiuc-kang-lab/agentic-benchmarks">Agentic Benchmark Checklist</a> (University of Illinois and others): the do-nothing agent, and a checklist for judging a benchmark.</li>
+<li><a href="https://arxiv.org/abs/2510.11977">Holistic Agent Leaderboard</a> (Princeton and others): 21,730 runs in one <a href="https://github.com/princeton-pli/hal-harness">shared harness</a>, and what the records showed.</li>
+<li><a href="https://arxiv.org/abs/2504.20879">The Leaderboard Illusion</a>: how private testing and uneven data can bend a public leaderboard.</li>
+<li><a href="https://arxiv.org/abs/2503.14499">Measuring AI ability to complete long tasks</a> and <a href="https://arxiv.org/abs/2507.09089">the developer trial</a> (METR): two ways to measure AI in human time.</li>
+<li><a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge</a>: how often judge models agree with people, and their known biases.</li>
+<li><a href="https://github.com/sierra-research/tau-bench">τ-bench, first version</a>, and <a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md">how the current version scores a task</a> (Sierra): the repeated-run table, and why the end state counts.</li>
 <li><a href="https://github.com/siegelz/core-bench">CORE-Bench</a>: 270 tasks from 90 papers that ask an agent to reproduce published results.</li>
-<li><a href="https://github.com/sierra-research/tau-bench">τ-bench, first version</a>, and <a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md">how the current version scores a task</a> (Sierra): the repeated-run table, and why any path to the right end state counts.</li>
-<li><a href="https://github.com/princeton-pli/hal-harness">HAL, the Holistic Agent Leaderboard</a> (Princeton): one shared test system for several agent benchmarks, now archived.</li>
-<li><a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/validate-evaluator/SKILL.md">Validate Evaluator</a> and <a href="https://github.com/ai-evals-course/evals-skills/blob/main/skills/write-judge-prompt/SKILL.md">Write Judge Prompt</a> (Shreya Shankar and Hamel Husain): how to write a judge model for one failure, and how to test it against human labels.</li>
-<li><a href="https://github.com/simonw/pelican-bicycle">Pelicans on a bicycle</a> (Simon Willison): one prompt, and the drawing each model made for it.</li>
+<li><a href="https://github.com/UKGovernmentBEIS/inspect_ai">Inspect</a> (UK AI Security Institute): a free test system with more than 200 ready-made evals.</li>
+<li><a href="https://github.com/leanprover/comparator">Comparator</a> (Lean project): what a Lean check guarantees, and the conditions it depends on. It is now part of Lean.</li>
+</ul>
+<p><strong>From big tech</strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/observability">Observability in generative AI</a> and <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators">agent evaluators</a> (Microsoft): checks before and after release, for the result and for each step. Several are still previews.</li>
+<li><a href="https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/README.md">Azure AI Evaluation</a> (Microsoft): the list of ready-made checks, and the full <a href="https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_evaluators/_task_adherence/task_adherence.prompty">prompt of the task judge</a>.</li>
+<li><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">AI Agents in Production</a> (Microsoft): a course lesson on the loop between offline and live testing.</li>
+<li><a href="https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-real-world-lessons-from-building-agentic-systems-at-amazon/">Evaluating AI agents at Amazon</a> and <a href="https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/">AgentCore Evaluations</a> (AWS): Amazon’s own agents, and the tool it sells.</li>
+<li><a href="https://github.com/aws-samples/sample-amazon-bedrock-agentcore-onboarding/blob/main/05_evaluation/README.md">Evaluate Your Agent</a> (AWS samples): why a check on tool calls cannot see a missing one.</li>
+<li><a href="https://github.com/google/adk-docs/blob/main/docs/evaluate/index.md">Why evaluate agents</a> (Google’s Agent Development Kit): comparing the steps and the final answer with what was expected.</li>
+</ul>
+<p><strong>From frontier labs</strong></p>
+<ul>
+<li><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">Why we no longer evaluate SWE-bench Verified</a> and <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">Separating signal from noise in coding evaluations</a> (OpenAI): the audits of two public coding tests.</li>
+<li><a href="https://openai.com/index/gdpval/">GDPval</a> (OpenAI): blind comparison with professionals from 44 occupations.</li>
+<li><a href="https://github.com/openai/math">OpenAI’s math repository</a>, its <a href="https://github.com/openai/math/blob/main/history.md">history file</a>, and <a href="https://github.com/openai/PrimeGaps186">Prime Gaps at Most 186</a>: the papers, the withdrawals, and a Lean proof that lists what it assumes.</li>
+<li><a href="https://openai.com/index/introducing-gpt-6-3-astra/">Introducing GPT-6.3 Astra</a>, its <a href="https://deploymentsafety.openai.com/gpt-6-3-astra">system card</a>, and the <a href="https://deploymentsafety.openai.com/gpt-ada">GPT-Ada report</a> (OpenAI, December 2026): the launch claims, and the tests by outsiders.</li>
+<li><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Gemini 4 Neon model evaluation</a> and <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf">safety report</a> (Google DeepMind, November 2026): how each score was made, and what outsiders did and did not test.</li>
+<li><a href="https://github.com/google-deepmind/formal-conjectures">Formal Conjectures</a> (Google DeepMind): open problems written in Lean, and the risk of writing them wrongly.</li>
+<li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a> (Anthropic, December 2026): the launch page, with the leaked-answer test and the customer quotes.</li>
+<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> and <a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">A statistical approach to model evaluations</a> (Anthropic): the CORE-Bench story, how to start a dataset, and how to report a margin of error.</li>
 </ul>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
 &copy; 2026 Locch. All rights reserved.
 <div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.BvHh2WMe.js"></script> </body> </html>
