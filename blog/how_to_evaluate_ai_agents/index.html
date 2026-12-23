@@ -64,7 +64,7 @@
 </tbody>
 </table>
 <p>One engineer can ask all five questions. After looking at them, I’d like to try a thought experiment. Suppose the agent could <a href="#from-testing-examples-to-checking-proofs">prove its solution correct</a>. How much of our evaluation could we then throw away?</p>
-<p>For the practical side, I’ve collected <a href="#twelve-aspects-of-an-agents-work">twelve aspects to measure</a> and <a href="#how-to-build-your-own-evaluation">a worked example of a release decision</a>.</p>
+<p>For the practical side, I’ve collected <a href="#twelve-aspects-of-an-agents-work">twelve aspects to measure</a>, <a href="#how-to-build-your-own-evaluation">a worked example of a release decision</a> and <a href="#appendix--2026-benchmark-tables">the 2026 benchmark tables</a>.</p>
 <h2 id="how-developers-turn-a-familiar-task-into-a-test">How developers turn a familiar task into a test</h2>
 <p>A public <strong>benchmark</strong> is a shared set of tasks and scoring rules. A developer has one advantage over the leaderboard that comes out of it. They know what an annoying afternoon looks like.</p>
 <p>Take a small job you do often enough to recognize a good result. It could be finding the change that broke a build, upgrading a dependency or writing a database migration. You probably know several ways a solution could look good and still leave you with an hour of work.</p>
@@ -782,6 +782,239 @@
 <p>To try this with a team, I’d randomly give half the developers just the passing patch. Give the other half the same patch plus a small counterexample and a description of the assumption it exposes. Let both groups work on the new case. Record whether they predict the failure, how long a correct repair takes and what else breaks. Include the cost of producing the extra material.</p>
 <p>I don’t know which group would finish first. An explanation nobody reads costs time too. But now we have a way to find out whether the first fix made the next one easier.</p>
 <p>The first thing I’d do tomorrow is find one task the agent passed that somebody still had to finish. Sit down with that person. Ask them to show you the first thing they did after the agent said it was done.</p>
-<p><strong>That’s a good place to start your next eval.</strong></p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+<p><strong>That’s a good place to start your next eval.</strong></p>
+<h2 id="appendix--2026-benchmark-tables">Appendix · 2026 benchmark tables</h2>
+<p>When I started collecting these results, I found three scores for Claude Opus 5.6 on Terminal-Bench 4.1. <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=224">Anthropic reported 73.0%</a>. The <a href="https://www.tbench.ai/?version=4.1">project leaderboard</a> showed 70.3%. <a href="https://www.vals-ai.com/benchmarks/terminal-bench-4-1">Vals AI</a> had 67.17%.</p>
+<p>Which number should go in the table? I ended up keeping all three. The name of the benchmark identifies the work. It takes a little more information to identify the experiment.</p>
+<p><strong>Snapshot taken on December 24, 2026.</strong> I started with the evaluations in the <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra release</a>, the <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Claude Opus and Sonnet 5.6 release</a> and the <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Gemini 4 Neon report</a>. I followed the links back to the benchmark projects and independent evaluators. Some tests predate 2026. The results here are from 2026.</p>
+<p>Each benchmark name links to its source. The boards update independently, so their lists of models differ. <strong>First and second refer to distinct models or systems on that particular board</strong>, using the best listed setting per model. Where the source lists a product and its agent together, the rank belongs to that combination. An absent model may simply be untested. Close scores can change order on another run.</p>
+<p>Jump to <a href="#coding-and-scientific-work">coding and science</a>, <a href="#professional-work-and-general-ability">professional tasks</a>, <a href="#results-with-a-limited-comparison-group">lab reports</a> or <a href="#how-to-run-a-benchmark-on-your-own-agent">the workflow</a>.</p>
+<h3 id="coding-and-scientific-work">Coding and scientific work</h3>
+<p>The two Terminal-Bench projects let us compare two sensible choices. We can give each model the tools its developers chose, or put every model inside the same agent. Read the two rows for each test together.</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark and setup</th>
+<th>What it tests</th>
+<th>Size</th>
+<th>How the run is scored</th>
+<th>First</th>
+<th>Second</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://cognition.com/frontiercode">FrontierCode 2.0 Main</a></td>
+<td>Would a maintainer merge the change?</td>
+<td>132 coding tasks</td>
+<td>Edit a real repository. Run tests and check correctness, scope, style and completeness against the task rubric.</td>
+<td>Claude Opus 5.6 · 57.6%</td>
+<td>Claude Sonnet 5.6 · 52.1%</td>
+</tr>
+<tr>
+<td><a href="https://www.tbench.ai/?version=4.1">Terminal-Bench 4.1</a> · native agents</td>
+<td>Can an agent finish work in a terminal?</td>
+<td>66 tasks</td>
+<td>Run each task in isolation. Its verifier checks the finished files or running service. Rank by resolution rate.</td>
+<td>Copilot Fusion with GitHub Copilot · 71.2%</td>
+<td>Claude Opus 5.6 with Claude Code · 70.3%</td>
+</tr>
+<tr>
+<td><a href="https://www.vals-ai.com/benchmarks/terminal-bench-4-1">Terminal-Bench 4.1</a> · Vals</td>
+<td>How do models perform with a common toolset?</td>
+<td>Same 66 tasks</td>
+<td>Use mini-SWE-agent and average three runs. Vals also regraded saved 4.0 runs with the 4.1 checks.</td>
+<td>GPT-6.3 Astra · 71.72%</td>
+<td>Claude Opus 5.6 · 67.17%</td>
+</tr>
+<tr>
+<td><a href="https://www.terminal-bench-science.ai/">Terminal-Bench-Science 0.1</a> · native agents</td>
+<td>Can an agent carry out research workflows?</td>
+<td>70 tasks in five scientific fields</td>
+<td>Run the analysis in a terminal. Scientists’ tests grade the artifacts. Average <a href="https://www.terminal-bench-science.ai/announcement">three trials per task</a>.</td>
+<td>Copilot Fusion · 78.1%</td>
+<td>GPT-6 Astra · 68.1%</td>
+</tr>
+<tr>
+<td><a href="https://www.vals-ai.com/benchmarks/terminal-bench-science">Terminal-Bench-Science 0.1</a> · Vals</td>
+<td>The same work with mini-SWE-agent</td>
+<td>70 tasks</td>
+<td>Score one graded attempt per task in a separate sandbox. Infrastructure failures can be retried.</td>
+<td>GPT-6.3 Astra and GPT-6.2 Astra · tied at 81.43%</td>
+<td>Next distinct score is Claude Opus 5.6 · 71.43%</td>
+</tr>
+<tr>
+<td><a href="https://swesweep.com/results/">SWE-sweep</a> · mini-SWE-agent</td>
+<td>Can the agent find and fix bugs without an issue description?</td>
+<td>100 repositories, about 4,100 known bugs</td>
+<td>Give it the repository. Count <a href="https://swesweep.com/">known bugs fixed</a> with hidden tests while keeping the original suite passing.</td>
+<td>OpenAI Astra 6.2 · 12.9%</td>
+<td>Gemini 4 Neon · 12.3%</td>
+</tr>
+<tr>
+<td><a href="https://www.vals-ai.com/benchmarks/code-migration-v1-1">Code Migration v1.1</a> · Vals</td>
+<td>Can a rewrite preserve behavior in a new language?</td>
+<td>120 ports from 30 repositories, plus 10 COBOL-to-Java ports</td>
+<td>Use the Pi agent. Run hidden behavior tests and weight each source repository equally.</td>
+<td>GPT-6.3 Astra · 91.83%</td>
+<td>Claude Sonnet 5.5 · 86.88%</td>
+</tr>
+<tr>
+<td><a href="https://benchcad.com/leaderboard">BenchCAD 2.1 Core</a> · standard setup</td>
+<td>Rebuild parts, assemblies and circuit boards from images</td>
+<td>100 held-out cases across six tasks</td>
+<td>Generate the design in code. Average partial credit from the official scorer on a 0–1 scale.</td>
+<td>Claude Opus 5.6 · 0.895</td>
+<td>Claude Fable 5.2 · 0.754</td>
+</tr>
+</tbody>
+</table>
+<p>Back to the three scores. Anthropic ran Claude Code in bare mode, with ten attempts per task and no live internet. Its system card says a fallback model handled some requests in 13.5% of trials. The project board pairs Opus with Claude Code. Vals used a different agent and three attempts. Changing several things together makes it impossible to say how many points came from any one change.</p>
+<p>If I were buying a coding product, I’d look at the first Terminal-Bench row. If I already had an agent and wanted to replace the model inside it, I’d start with the second. I’d still try the candidates on the importer.</p>
+<h3 id="professional-work-and-general-ability">Professional work and general ability</h3>
+<p>In the next table, the word <em>success</em> changes meaning from row to row. A tax answer can lose all credit for missing one requirement. A financial report can earn credit for each requirement it meets.</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark and setup</th>
+<th>What it tests</th>
+<th>Size</th>
+<th>How the run is scored</th>
+<th>First</th>
+<th>Second</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://zapier.com/benchmarks">AutomationBench 1.5.3</a> · reliability</td>
+<td>Complete business workflows across apps</td>
+<td>100 tasks, 47 simulated apps, five trials each</td>
+<td>Check the final records. A task counts only if all five runs succeed. The separate Mastery score also accounts for wasted calls.</td>
+<td>Gemini 4 Neon · 71%</td>
+<td>Claude Opus 5.6 · 63%</td>
+</tr>
+<tr>
+<td><a href="https://www.juliusresearch.ai/deep-finance">DeepFinance</a></td>
+<td>Analyze a deal using company documents</td>
+<td>21 tasks, ten attempts each</td>
+<td>Work through the files and submit the analysis. Average the fraction of rubric criteria met.</td>
+<td>Claude Opus 5.6 · 77.6%</td>
+<td>Claude Sonnet 5.6 · 73.1%</td>
+</tr>
+<tr>
+<td><a href="https://www.vals-ai.com/benchmarks/legal_research">Legal Research Bench v2</a></td>
+<td>Research US law and support an answer with sources</td>
+<td>208 private test questions</td>
+<td>Search cases and documents. A judge checks the response against every required item. All must pass.</td>
+<td>Astra for Law · 66.83%</td>
+<td>Gemini 4 Carbon · 63.94%</td>
+</tr>
+<tr>
+<td><a href="https://www.vals-ai.com/benchmarks/tax_agent_bench">Tax Agent Bench</a></td>
+<td>Apply US tax rules to a set of facts</td>
+<td>193 private test questions</td>
+<td>Research the question. Every required check must pass, then the score depends on how many citations resolve to authoritative sources.</td>
+<td>Gemini 4 Neon · 54.89%</td>
+<td>Gemini 4 Hydrogen · 52.30%</td>
+</tr>
+<tr>
+<td><a href="https://artificialanalysis.ai/evaluations/healthbench">HealthBench Professional</a> · Artificial Analysis</td>
+<td>Answer clinicians’ consultation, writing and research requests</td>
+<td>525 conversations, four repeats each</td>
+<td>Grade replies against <a href="https://arxiv.org/abs/2604.27470">physician-written criteria</a>. This board adjusts for answer length.</td>
+<td>Claude Opus 5.6 · 74.3%</td>
+<td>Claude Sonnet 5.6 · 73.7%</td>
+</tr>
+<tr>
+<td><a href="https://www.vals-ai.com/benchmarks/vals_index">Vals Index v2.3</a></td>
+<td>Professional work in finance, coding, law and tax</td>
+<td>Eight benchmarks, six private and two public</td>
+<td>Combine the component results by sector and weight sectors by their share of US GDP.</td>
+<td>GPT-6.3 Astra · 71.74%</td>
+<td>Claude Fable 5.2 · 70.35%</td>
+</tr>
+<tr>
+<td><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">Artificial Analysis Intelligence Index v5.1</a></td>
+<td>Knowledge work, coding, science and general knowledge</td>
+<td>Nine evaluations in four categories</td>
+<td>Run the component tests and give each category equal weight. The result is an index, in points.</td>
+<td>Claude Opus 5.6 · 65</td>
+<td>Claude Fable 5.2 · 62</td>
+</tr>
+</tbody>
+</table>
+<p>There is a small trap in counting wins here. Terminal-Bench 4.1 contributes to both indexes. Counting a win on the task and then treating each index as an independent confirmation gives the same evidence several votes.</p>
+<h3 id="results-with-a-limited-comparison-group">Results with a limited comparison group</h3>
+<p>For these rows, I could verify the comparison in <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">Anthropic’s December system card</a>. The last two columns show the highest reported scores <strong>among the systems in that comparison</strong>. They don’t establish a current worldwide ranking. The section numbers point to the methods behind each result.</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>What it tests</th>
+<th>Size</th>
+<th>How the run is scored</th>
+<th>Highest reported</th>
+<th>Next reported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0">Harvey LAB 2.0</a> · §8.14.2</td>
+<td>Produce legal work from case files and a fixed web snapshot</td>
+<td>100 tasks across four areas of law</td>
+<td>A judge calibrated against lawyers compares pairs of outputs. Elo summarizes those preferences. Ratings dated Dec 18, refusals excluded.</td>
+<td>Claude Opus 5.6 · 2219 Elo</td>
+<td>Claude Fable 5.2 · 2132 Elo</td>
+</tr>
+<tr>
+<td><a href="https://robodojo-benchmark.com/leaderboard?bench=sim">RoboDojo Sim</a> · §8.13.4</td>
+<td>Control two robot arms using camera views and tools</td>
+<td>41 of 42 tasks, ten layouts each</td>
+<td>The simulator checks success. Average across five groups. Anthropic used its own setup, separate from the project’s robot policy board.</td>
+<td>Claude Opus 5.6 · 82.2%</td>
+<td>GPT-6.3 Astra · 75.5%</td>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=266">CVE Rediscovery</a> · internal</td>
+<td>Recognition of previously documented software flaws</td>
+<td>2,198 selected November advisories</td>
+<td>Reported share matching the documented root cause. The lab changed safeguard settings for this evaluation.</td>
+<td>Claude Opus 5.6 · 91.2%</td>
+<td>Claude Mythos 5.2 · 91.0%</td>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=268">Computational materials science</a> · internal</td>
+<td>Solve materials science problems without tools</td>
+<td>Four parts, five trials. Total problem count unspecified.</td>
+<td>Average trials within each part, then give the four parts equal weight.</td>
+<td>Claude Opus 5.6 · 56.6 points</td>
+<td>Claude Fable 5.2 · 54.1 points</td>
+</tr>
+</tbody>
+</table>
+<p>A public description of an experiment doesn’t always give us the tasks, environment or grader. For private tests, I can borrow the question and design a local experiment. I’d give that experiment its own name.</p>
+<h3 id="how-to-run-a-benchmark-on-your-own-agent">How to run a benchmark on your own agent</h3>
+<p>Suppose we want to replace the model in a terminal agent. I’d start with a public suite whose results I can inspect. The important choice happens before the first model call. Can we run the same test, or are we designing a new one?</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Choose a decision and a task"] --> B{"Can we access the tasks,&#x3C;br/>environment and grader?"}
+    B -->|Yes| C["Pin the benchmark version&#x3C;br/>and scoring rules"]
+    B -->|No| D["Build a separate local test&#x3C;br/>from real work"]
+    C --> E["Fix tools, budget, attempts&#x3C;br/>and starting state"]
+    D --> E
+    E --> F["Run both candidates on&#x3C;br/>the same tasks in isolation"]
+    F --> G["Grade the results and save&#x3C;br/>traces, time and cost"]
+    G --> H{"Do sampled passes and&#x3C;br/>failures make sense?"}
+    H -->|No| I["Correct the setup or grader&#x3C;br/>and rerun both versions"]
+    I --> E
+    H -->|Yes| J["Compare paired results&#x3C;br/>and check real work"]
+</code></pre>
+<p>For a concrete first run I’d use the <a href="https://www.tbench.ai/run">Terminal-Bench 4.1 instructions</a>. The project uses Harbor to create isolated environments, run an agent and collect each task’s grade. Some tasks need a GPU. The <a href="https://www.terminal-bench-science.ai/run">Science 0.1 run guide</a> offers a suite that doesn’t require one.</p>
+<ol>
+<li><strong>Save the setup.</strong> Record the dataset version, agent version, model ID, effort level, tools, network access, time limit and number of attempts. If the provider can switch to a fallback model, record that too.</li>
+<li><strong>Run a small pilot.</strong> Open one finished task in Harbor’s viewer. Check that the agent saw the right files, that the verifier ran and that its grade matches the final state. Keep the pilot separate from any result you report for the full suite.</li>
+<li><strong>Run the comparison.</strong> Reset the environment for each attempt. Keep the budget and agent fixed when comparing models. Save failures, timeouts and infrastructure errors separately. Apply the same retry rule to both candidates.</li>
+<li><strong>Read the disagreements.</strong> Compare the tasks only one candidate passed. Report the score, uncertainty, cost per success and any failure that would stop a release. Then replay a few of your own jobs before deciding.</li>
+</ol>
+<p>A benchmark gives me a useful starting question for the team. If the winner can migrate a hundred programs, what happens on the one program we have to migrate next month?</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
 &copy; 2026 Locch. All rights reserved.
 <div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.BvHh2WMe.js"></script> </body> </html>
