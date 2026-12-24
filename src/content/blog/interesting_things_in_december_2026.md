@@ -20,4 +20,5 @@ draft: true
 - Ways to give models access to external information. [RAG vs. CAG vs. KAG](https://www.linkedin.com/posts/%F0%9D%97%A5%F0%9D%97%94%F0%9D%97%9A-%F0%9D%98%83%F0%9D%98%80-%F0%9D%97%96%F0%9D%97%94%F0%9D%97%9A-%F0%9D%98%83%F0%9D%98%80-%F0%9D%97%9E%F0%9D%97%94%F0%9D%97%9A-every-knowledge-share-7532133490025316354-om62/).
 - Port an app in pieces and compare behavior with the original. [rust-anything](https://github.com/erkamyaman/rust-anything), [Go Anything](https://go-anything.com/), [Go Anything repository](https://github.com/boracomet/go-anything).
 - Native Rust UI with CPU rendering. [CPUI](https://cpui.io/).
-- AI in mathematics and machine-checked proofs. [Terence Tao's Math 2.0 slides](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf), [Lean](https://lean-lang.org/).
+- AI in mathematics and machine-checked proofs. [Terence Tao's Math 2.0 slides](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf).
+- Write a small program or theorem with a proof the computer checks. What was hard, and what did the proof not cover? [Lean](https://lean-lang.org/), [Rattle](https://github.com/anthropics/rattle/tree/main).
