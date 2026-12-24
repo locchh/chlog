@@ -53,84 +53,92 @@ That tells you when to test. What to test depends on who is asking.
 
 ## Who is asking?
 
-Everyone wants to know if the agent works. But a developer with one free evening can't run the test a frontier lab runs. What people can do depends on the time, money and users they have, and that decides what they can see:
+Picture one coding agent. It starts on one developer's laptop. A team picks it up, then a big project, then a company with millions of users. A scientist and a frontier lab get involved too. At every step somebody asks, "does it work?"
 
-| Level | What they can do | What they can see |
-|---|---|---|
-| Developer | A few tasks they know well | Mistakes in work they know well |
-| Software team | 20–50 simple tasks from real failures, the starting size [Anthropic suggests](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), and timing work with and without the agent | Old mistakes the agent still makes, and whether it saves time |
-| Big project | Quick test on every change, full test before a release | An old failure coming back, as soon as a change causes it |
-| Big tech | Real traffic in steps: a silent copy (shadow run), a few users (canary), two versions side by side (A/B test), then everyone | Failures that only real users cause |
-| AI scientist | Trying to break the test, and enough cases to tell a real gain from luck | When the test itself is wrong |
-| Frontier lab | Many models, many tasks, several runs each | Where even the best models still fail |
+They all use the same words, but each of them has something different to decide. They also have different amounts of time, money and users to find out with. So let's follow the agent from one to the next. The agent is made up. The cases with names are real.
 
-Each level sees something the others can miss. Here is the question each one asks, what they have to decide, and one real case.
+### A developer and a pelican
 
-### How a developer evaluates
+It's evening, and a developer has just tried the agent on a small job. It went well. They don't need a score. They only want to know if they would open it again tomorrow or try another one.
 
-**Question:** Would I use this agent again tomorrow?
+One good evening can't tell them that. The next agent will get a different job on a different day, so the two can't be compared. The job has to stay the same.
 
-**Decision:** Keep it or try another one.
+Simon Willison, a developer who writes about AI, does this with a joke. He asks new models to [draw a pelican riding a bicycle](https://github.com/simonw/pelican-bicycle), always in the same few words. Then he looks at the drawings together, and the difference is clear at a glance.
 
-**Case:** Simon Willison asks new models to [draw a pelican riding a bicycle](https://github.com/simonw/pelican-bicycle). It's the same small task every time, so he can see the difference at a glance. He is testing models, but the habit works for agents too: pick one small task you know well and use it every time.
+He is testing models, but the habit works for agents too. Our developer picks one small task they know well and gives it to every agent they try. They know that work so well that a mistake jumps out. After a few weeks they've chosen this agent, and they tell their team about it.
 
-A glance is enough for one person. A team that pays for an agent needs more than a glance.
+### A software team and a stopwatch
 
-### How a software team evaluates
+Now somebody has to pay. The team uses the agent for a month, and everyone says it feels faster. Is that enough to keep paying?
 
-**Question:** Does it really save us work?
+[METR](https://arxiv.org/abs/2507.09089), a research group that tests AI, measured how wrong that feeling can be. It followed 16 experienced developers through 246 tasks in projects they knew well, with the AI tools of early 2025. Chance decided which tasks they could use AI on.
 
-**Decision:** Keep paying for it or stop.
+Before they started, they expected AI to cut their time by 24%. Afterwards, they believed it had cut it by 20%. The clock said they had taken 19% longer.
 
-**Case:** [METR](https://arxiv.org/abs/2507.09089), a research group that tests AI, studied 16 experienced developers with the AI tools of early 2025. Chance decided which tasks they could use AI on. With AI they took 19% longer, but they thought it had cut their time by 20%.
+Today's agents may do better or worse than those tools. But our team has learned not to trust the feeling, so it times similar work with and without the agent. It also saves 20 to 50 simple tasks from real failures, the starting size [Anthropic suggests](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), and runs them again.
 
-Today's agents may do better or worse than those tools. The lesson is that a feeling can point the wrong way, so a team has to measure the time. And one good result doesn't last. The next change to the agent can break it.
+The agent does save time, so the team keeps it. Then somebody rewrites its instructions, and a task that worked last week fails.
 
-### How a big project evaluates
+### A big project and a nightly run
 
-**Question:** Did this change break something that worked?
+On a small team, somebody notices. In a big project, changes arrive all day from people who have never met. Nobody can remember everything the agent used to do well. So the question comes back with every change: did this break something that worked? If it did, the change has to be blocked.
 
-**Decision:** Accept the change or block it.
+[Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/evals/README.md), Google's open-source coding agent, lets its tests make that call. But a new test doesn't get that power on its first day. It starts in a group that runs every night, and it has to keep passing for at least seven nightly runs. Only then can it join the group that runs on every change and can block it.
 
-**Case:** [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/evals/README.md), Google's open-source coding agent, keeps two groups of tests. The ones that must always pass run on every change and can block it. The ones that only usually pass run every night. So a quick test works best with cases that a healthy agent passes every time.
+The wait has a reason. An agent can fail a test by bad luck, and a shaky test would block good changes too.
 
-These tests catch the failures somebody thought to write down. Real users find the others.
+Our project does the same, and before a release it runs every test, several times. Now an old failure can't come back without somebody seeing it. But each of those tests exists because somebody thought of it. Real users do things nobody thought of.
 
-### How big tech evaluates
+### Big tech and its own employees
 
-**Question:** What goes wrong with real users that our tests missed?
+At a big company, rare failures stop being rare. If something goes wrong once in ten thousand requests, it goes wrong a hundred times in every million. The company wants to know what real users will hit that its tests missed. Then it has to choose: release the change to everyone, or hold it back.
 
-**Decision:** Release it to everyone or hold it back.
+So it lets the change out in steps. In a shadow run, a silent copy handles real requests, and users never see its answers. In a canary, a few users get the new version. In an A/B test, users are split between the old version and the new one, and the results are compared.
 
-**Case:** Before a big change, [GitHub Copilot](https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/) switches some of its own employees to the new model first, much like a canary. Employees aren't customers, but they do real work with it, so this is the last step before real customers. GitHub also runs its tests on the live models every day, to catch a drop in quality.
+[GitHub Copilot](https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/) has a step before customers. When a big change is coming, it switches some of its own employees to the new model, much like a canary. It keeps watching after the release too. Its tests run on the live models every day, and when quality drops, the team looks for the cause and sometimes rewrites a prompt.
 
-So far, everyone trusts the test and doubts the agent. Someone also has to doubt the test.
+Our company's canary turns up a failure that no test had. The team fixes it, turns it into a new test and releases the agent to everyone. The announcement shows off a high score on a public test. Nobody has asked yet if that test measures the right thing.
 
-### How an AI scientist evaluates
+### An AI scientist and an agent that does nothing
 
-**Question:** Does this test measure what it claims to?
+A scientist reads the announcement and stops at the score. Everyone so far doubted the agent. The scientist doubts the test, and has to decide whether to trust it or fix it.
 
-**Decision:** Trust the test or fix it.
+One way to find out is to try to pass without doing the work. τ-bench tests agents on customer service, such as changing a flight. Researchers gave an early version of it [an agent that does nothing](https://github.com/uiuc-kang-lab/agentic-benchmarks). You'd expect it to score zero. It scored 38% on the airline tasks.
 
-**Case:** τ-bench tests agents on customer service. Researchers gave an early version [an agent that does nothing](https://github.com/uiuc-kang-lab/agentic-benchmarks). It scored 38% on the airline tasks. That share of the tasks was impossible on purpose, and the right ending was to change nothing. The test never checked if the agent knew why, so an agent that did nothing passed all of those.
+How? That share of the tasks was impossible on purpose, and the right ending was to change nothing. The test only looked at whether anything had changed. It never checked if the agent knew why. So an agent that did nothing passed all of those, and the researchers published a fix.
 
-That test was easy to fool from the start. Other tests teach us a lot at first, and less every year.
+The scientist has a second worry, which is luck. On a test with 20 tasks, one lucky pass moves the score by five points. So they want enough tasks, and enough runs of each, to tell a real gain from a lucky day.
 
-### How a frontier lab evaluates
+A test with a hole in it can be repaired. It's harder to see when a good test has slowly stopped being useful.
 
-**Question:** What can this test still teach us?
+### A frontier lab and a worn-out test
 
-**Decision:** Keep the test or replace it.
+The lab that makes the model inside our agent watches public tests too. It can run many models on many tasks, several times each. It's looking for the place where even the best models still fail, because that's where there is something left to learn.
 
-**Case:** On SWE-bench Verified, a well-known coding test, the best scores had almost stopped rising at about 80%. [OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) asked if the last failures were the models' fault. It checked 138 of the 500 tasks (27.6%), choosing ones that models often failed. At least 59.4% of those had tests that reject correct answers.
+For a while, SWE-bench Verified was that place. It's a well-known coding test with 500 tasks. Then the best scores almost stopped rising, at about 80%. [OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) wanted to know if the last failures were the models' fault or the test's. It checked 138 of the tasks that models often failed. At least 59.4% of those had tests that reject correct answers.
 
-The passes were in doubt too. Every top model OpenAI tested had seen some of the tasks or answers in training. So a higher score no longer meant a better model, and OpenAI stopped reporting it. The test I opened with has [some leaked answers too](#one-model-one-test-three-scores), though Anthropic estimates they changed its scores by about one point at most.
+Then it looked at the passes. Every top model it tried had seen some of the tasks or answers in training. OpenAI showed its own GPT-5.2 a short piece of one task, and the model wrote out the exact original fix.
 
-Six levels, six decisions, and a good answer to one doesn't settle the next. But almost all of them lean on examples: try the agent on some work and see how it goes. Some decisions can't be made that way.
+So a fail didn't prove a model was weak, and a pass didn't prove it was strong. The lab had to keep the test or replace it, and OpenAI stopped reporting the score. The test I opened with has [some leaked answers too](#one-model-one-test-three-scores), though Anthropic estimates they changed its scores by about one point at most.
+
+### What each of them can see
+
+Six people looked at our agent or at the tests behind it. Each had something different to decide, and each could see something the others would easily miss:
+
+| Level | What they decide | What they can do | What they can see |
+|---|---|---|---|
+| Developer | Keep it or try another one | A few tasks they know well | Mistakes in work they know well |
+| Software team | Keep paying or stop | 20–50 simple tasks from real failures, and timing work with and without the agent | Old mistakes the agent still makes, and whether it saves time |
+| Big project | Accept the change or block it | Quick test on every change, full test before a release | An old failure coming back, as soon as a change causes it |
+| Big tech | Release it or hold it back | Real traffic in steps: shadow run, canary, A/B test, then everyone | Failures that only real users cause |
+| AI scientist | Trust the test or fix it | Trying to break the test, and enough cases to tell a real gain from luck | When the test itself is wrong |
+| Frontier lab | Keep the test or replace it | Many models, many tasks, several runs each | Where even the best models still fail |
+
+A good answer to one of these doesn't settle the next. But almost all of them lean on examples: try the agent on some work and see how it goes. Some decisions can't be made that way.
 
 ## New ways to evaluate
 
-Trying some examples and counting how many pass needs two things: a right answer to compare with, and room for a few wrong ones. This year I kept reading about people who had to decide without one or the other. One had no right answer to compare with. One could not accept a single wrong case. And one had answers that nobody on Earth knew yet.
+Trying some examples and counting how many pass needs two things: a right answer to compare with, and room for a few wrong ones. This year I kept reading about people who had to decide without one or the other. One had no right answer to compare with. One could not accept a single wrong case. And one had answers that nobody on Earth knew yet. They weren't scoring a whole agent. They had to check one piece of its work.
 
 ### Judging a design
 
@@ -154,9 +162,9 @@ flowchart TB
  S -->|"5 to 15 rounds"| G
 ```
 
-One test was a website for an art museum. After nine rounds it was clean, dark and expected. In round ten, the agent threw it all away and built a 3D room with paintings on the walls, where you walk through doors instead of scrolling.
+One test was a website for an art museum. After nine rounds it was clean, dark and expected. In round ten, the agent threw it all away and built a 3D room with paintings on the walls, where you walk through doors instead of scrolling. The engineer hadn't seen a leap like that before.
 
-Scores mostly went up with each round, but the engineer often liked a middle version better than the last one. And the judge was already using the engineer's taste. They wrote the rules, and they showed it what a good score looks like.
+But higher scores didn't always mean a better page. Scores mostly went up with each round, and still the engineer often liked a middle version better than the last one. That happened even though the engineer had written the rules and shown the judge what a good score looks like.
 
 Another person might want something else. When [20 professional designers](https://arxiv.org/abs/2511.20513) compared screens in another study, their agreement was only 0.25, on a scale where 0 is chance and 1 is full agreement. So a design score tells you how close a page is to the taste somebody wrote down.
 
@@ -182,7 +190,7 @@ That only works if a person can read the promise, and the team lists this as an 
 
 With Rattle, a person at least knows what the code should do. Now the strangest case. The last one was OpenAI, with a pile of answers from its own model. How do you grade an answer when nobody knows it?
 
-On October 6, OpenAI put [722 math papers](https://www.science.org/content/article/openai-just-changed-math-forever-exactly-how-no-one-yet-knows) on [GitHub](https://github.com/openai/math), all written by a model. Its old math tests had become too easy, so it had tried about 4,000 open problems instead. Nobody could check that much by hand. The next day, OpenAI withdrew three papers, because a sign error in one broke the other two as well. It also revised 14.
+On October 6, OpenAI put [722 math papers](https://www.science.org/content/article/openai-just-changed-math-forever-exactly-how-no-one-yet-knows) on [GitHub](https://github.com/openai/math), all written by a model. Its old math tests had become too easy, so it had tried about 4,000 open problems instead and kept the results it found important enough. Nobody could check that much by hand. The next day, OpenAI withdrew three papers, because a sign error in one broke the other two as well. It also revised 14.
 
 The hope was **Lean**, a program that checks a proof step by step. By OpenAI's own count, 300 of the 719 papers left, about 42%, had their main result checked this way. The rest came out without that check.
 
@@ -205,7 +213,7 @@ Three researchers compared the two and found that [the Lean proof is not the pro
 
 ## Which of the three scores to use
 
-That brings me back to 73.0%, 70.3% and 67.17%. Each group had its own question, so use the one closest to yours:
+A Lean proof only covers the statement it was given. A score has the same limit, and that brings me back to 73.0%, 70.3% and 67.17%. Each group had its own question, so use the one closest to yours:
 
 | Your question | Where to look | What it shows |
 |---|---|---|
@@ -213,7 +221,9 @@ That brings me back to 73.0%, 70.3% and 67.17%. Each group had its own question,
 | Which full agent should I pick, model and harness together? | The project's whole board | Opus 5.6 with Claude Code got 70.3%, and the top entry got 71.2% |
 | Which model is best inside the same small agent? | The whole Vals AI board | Opus 5.6 got 67.17%, and the top model got 71.72% |
 
-None of them tells you how an agent will do on your own work. For that, you have to run your own test. The appendix lists [what to check](#seventeen-aspects-of-an-agents-work) and [how to check it](#twenty-one-ways-to-test-an-agent).
+Don't read too much into a small gap. With 66 tasks, one task is worth about 1.5 points, so 71.2% and 70.3% are less than one task apart.
+
+And none of these boards tells you how an agent will do on your own work. For that, you have to run your own test. The appendix lists [what to check](#seventeen-aspects-of-an-agents-work) and [how to check it](#twenty-one-ways-to-test-an-agent).
 
 A score answers whoever ran the test. A proof answers whoever wrote the statement. So before your next test, write down two things: who is asking, and what they will decide with the answer. **The machine can check the answer, but a person still has to ask the right question.**
 
