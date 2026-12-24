@@ -46,6 +46,7 @@ Look for opinions, trends and tools they are trying.
 - [Sean Goedecke](https://www.seangoedecke.com/rss.xml): software work inside large companies, and AI.
 - [Martin Fowler](https://martinfowler.com/feed.atom): software design and how teams use AI.
 - [Latent Space](https://www.latent.space/feed): interviews with people building AI products.
+- [Gao Dalie](https://gaodalie.substack.com/feed): new RAG, agent and model ideas, often within weeks. Headlines are bold, so check the original source.
 
 ## Launches and news
 
