@@ -5,6 +5,13 @@
 *Powered by [Astro](https://astro.build/) similar to [Docusaurus](https://docusaurus.io/) or [Mkdocs](https://www.mkdocs.org/) but with more features.*
 
 
+## TODO
+
+- [ ] **Tech scout:** an automated workflow that keeps track of what is happening in tech and reports new things early, ideally months before release (example: I found out about Rattle too late).
+  - Sources: [list of places to watch](assets/tech_scout_sources.md)
+
+- [x] ✅ **Chat to blog:** write a post by chatting in the ChatGPT or Claude app, then it deploys automatically.
+
 ## Setup
 
 ```sh
