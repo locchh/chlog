@@ -7,10 +7,15 @@ This is **locchh**'s personal technical blog, built with Astro. Posts live in `s
 A new reader should be able to follow one line of thought from the opening to the last sentence. Test this before polishing wording or adding material. A collection of accurate, well-written sections can still fail as a post.
 
 - **Start with a question the reader cares about.** Write down what they believe at the start and what they should understand or be able to do by the end.
+
 - **Follow the reader's path.** Organize the post in the order the reader encounters the work. Treat courses, documents and research notes as raw material. For each section, identify the question the last one left open, the evidence that changes the answer and what remains unresolved.
+
 - **Make the connections visible.** Open each section of the argument by picking up the previous point. State the useful insight plainly. Let the last paragraph give the reader a reason to continue. Each paragraph and sentence should follow from the one before it and serve the heading. Repair gaps in reasoning before adding transition words.
+
 - **Keep examples consistent.** Introduce the claim an example tests, then explain what the result changes. Keep the people, assumptions, units and timeline consistent. When a thought experiment changes one condition, say what changed and why it matters.
+
 - **Give each point one home.** Merge repeated explanations, definitions, stories and tables. Refer back when needed. Move useful reference material to the end and link to it where it first helps. Move unrelated material to a more suitable post.
+
 - **Finish the argument.** Answer the opening question, identify what remains uncertain and give the reader one concrete step they could take this week. A personal reflection may end with an open question.
 
 **Test the thread.** Read the headings alone. Then read the last and first paragraphs across each break. Try swapping three paragraphs. If the order makes no difference, reconsider what each paragraph contributes and where it belongs.
@@ -18,9 +23,13 @@ A new reader should be able to follow one line of thought from the opening to th
 ## Plan and edit the post
 
 1. For a new post or rewrite, outline the H2 and H3 headings with one line of purpose each. Mark personal reflections separately. For a rewrite, map cuts and moves from the original location to the new home so no idea disappears by accident.
+
 2. Use short titles. Avoid one-word labels, full sentences, numbered “Part 1” prefixes and subtitles after a colon. Section headings should say what the reader will learn. Prefer “Why a pilot fails without a named owner” to “Ownership”. Use parallel grammar for sibling headings.
+
 3. After drafting each section, have a subagent review it against this guide. Always follow section reviews with the independent whole-post read below.
+
 4. Respect the user's requested scope. When editing an existing post, preserve frontmatter, diagrams, code blocks, inline code, verbatim quotes, links and URLs, table rows and columns, and the placement of personal reflections unless the user requests changes to them. Simplify wording inside cells and reflections without losing ideas. Preserve examples, evidence and citations when shortening prose.
+
 5. For rewrites, run `python3 scripts/survive-check.py HEAD <post>` before committing. Use the original revision in place of `HEAD` if needed. Check the report against the move list, verify all original quotes and URLs, and resolve unintended losses.
 
 ### Voice and personal reflections
@@ -28,14 +37,19 @@ A new reader should be able to follow one line of thought from the opening to th
 Write for a wide audience in plain English. Preserve the author's direct, honest, slightly informal first-person voice, bold key terms, rhetorical questions and short lesson lines.
 
 - Use short sentences with one idea each. Break up chains of dashes. Prefer familiar words such as “essential”, “paid once and reused” and “broken down”. Explain necessary technical terms in one plain clause when readers first need them.
+
 - Use first person for opinions. Use composite third-person examples instead of anecdotes about the author.
+
 - Keep a personal reflection under its own clearly personal heading, usually after the main argument. It may stand alone. Never force a bridge, cut it, fold it into the argument or number it as a step. Review the flow *within* the reflection. See “My Thoughts” in `why_model_hallucinate.md` and “Two questions I cannot answer yet” in `when_code_is_cheap.md`.
 
 ### Evidence and numbers
 
 - Keep only names, versions, metrics and historical details that support the argument. Replace vague claims with observable actions, comparisons or examples. Distinguish measured results, assumptions and proposed experiments.
+
 - Explain what each source supports beside its Markdown link, including in reference lists. Avoid bare URLs and title-only entries. Verify dates, quotations and attributions against primary sources. Recheck sources that may have changed.
+
 - Recompute every derived figure. Name the baseline for percentages, ratios and multiples. State the unit, scope, run and whether a number is a total, average or median. Prefer a measure the reader can picture.
+
 - Explain why a comparison is fair and what else changed. Name the two systems or runs consistently. Resolve apparent contradictions. Two people working together for ten minutes spend twenty minutes of staff time while only ten minutes pass on the clock.
 
 ### Lists, diagrams and worked examples
@@ -43,8 +57,11 @@ Write for a wide audience in plain English. Preserve the author's direct, honest
 Keep each paragraph to one idea and about 80 words or fewer. Cut empty introductions, hedges and repeated summaries. Before review, count words and diagrams per section and check the longest paragraph. Break up long stretches of prose where a visual would help.
 
 - Introduce each list, table or diagram with what to look for. Follow it with what the reader can infer. Keep prose between adjacent visuals. Avoid repeating the same information in multiple formats.
+
 - Use lists or tables for parallel items, comparisons and mappings. Use Mermaid for processes, decisions, workflows, lifecycles and feedback loops. Aim for a diagram in each H2 that describes a process. If removing the arrows loses no meaning, use a table instead.
+
 - Box only a worked case that follows one situation through several decisions. Use these sparingly, inside the section they support. Keep the introduction above the box and the conclusion below. Keep Mermaid outside it. Leave short examples, hypotheticals, checklists and general descriptions in ordinary prose.
+
 - Preserve the blank lines in this Markdown template so the content renders with the `.example` style in `src/styles/global.css`.
 
 ```markdown
@@ -70,8 +87,14 @@ Compare the reader's account with the intended argument. Fix structural breaks f
 ## Publishing and commits
 
 - Keep unreviewed posts as `draft: true`. Drafts stay out of the site and RSS. The schema in `src/content.config.ts` requires `title`, `description` and `pubDate`. It ignores `author` and `tags`.
+
 - Use `dense: true` for tables with five or more columns or many long cells that would otherwise scroll sideways. This uses a 1040px text column, 16px body text and roughly 13px table text. See `src/styles/global.css` and `src/layouts/BlogPost.astro`.
-- Check links and rendering. Run `npm run build`. For posts with diagrams, also run `bash scripts/mermaid-check.sh <post>` and confirm every diagram parses and renders in headless Chrome. The Astro build cannot catch browser-side Mermaid errors.
+
+- Check links and rendering. Run `npm run build`. For posts with diagrams, also run `bash scripts/mermaid-check.sh <post>` and confirm every diagram 
+parses and renders in headless Chrome. The Astro build cannot catch browser-side Mermaid errors.
+
 - After the final review and fixes, run `scripts/clarity-stamp.sh <post>` on the exact file to commit. It records the content hash in `.claude/clarity/`. Any further edit requires another fresh read and a new stamp.
+
 - The Claude Code hook in `.claude/settings.json` runs `scripts/clarity-gate.sh` before commits. It blocks published Markdown posts with missing or stale stamps. Drafts are exempt. In a genuine emergency only, prefix the commit command with `CLARITY_SKIP=1` and do the review immediately afterward.
+
 - Keep distinct changes in separate commits. For posts use `docs(blog): <lowercase summary>` with a short body.
