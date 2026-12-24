@@ -1,3 +1,11 @@
+---
+title: "Donald Hebb and Hebbian theory"
+type: note
+checked: 2026-12-21
+sources:
+  - "Donald Hebb, The Organization of Behavior (1949)"
+---
+
 # Donald Hebb & Hebbian Theory
 
 This is the idea the whole project grows from. The note covers who Hebb was, his

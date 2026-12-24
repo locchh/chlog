@@ -1,3 +1,16 @@
+---
+title: "Agent memory tools compared"
+type: codebase
+checked: 2026-12-21
+sources:
+  - https://github.com/thedotmack/claude-mem
+  - https://github.com/mem0ai/mem0
+  - https://github.com/topoteretes/cognee
+  - https://github.com/getzep/zep
+  - https://github.com/letta-ai/letta
+  - https://github.com/Gentleman-Programming/engram
+---
+
 # Agent Memory Tools — Comparative Study
 
 A deep look at six persistent-memory frameworks for AI agents, with side-by-side

@@ -1,3 +1,13 @@
+---
+title: "Code graph tools compared"
+type: codebase
+checked: 2026-12-21
+sources:
+  - https://github.com/safishamsi/graphify
+  - https://github.com/Egonex-AI/Understand-Anything
+  - https://github.com/abhigyanpatwari/GitNexus
+---
+
 |                | graphify                                              | Understand-Anything                    | GitNexus                                     |
 |----------------|-------------------------------------------------------|----------------------------------------|----------------------------------------------|
 | Language       | Python lib + skill                                    | TypeScript monorepo (plugin)           | TypeScript monorepo (CLI/MCP + web)          |

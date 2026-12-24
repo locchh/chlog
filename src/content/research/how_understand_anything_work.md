@@ -1,3 +1,11 @@
+---
+title: "How /understand works"
+type: codebase
+checked: 2026-12-21
+sources:
+  - https://github.com/Egonex-AI/Understand-Anything
+---
+
 # How `/understand` Works — Pipeline Reference
 
 A general description of the `/understand` analysis pipeline. It runs the **same way for
