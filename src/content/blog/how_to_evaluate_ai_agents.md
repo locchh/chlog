@@ -19,11 +19,11 @@ My first question was which number is right. I think that's the wrong question. 
 
 Start with what was really tested. On its own, a model only writes text. An **agent** is the model plus the software around it, called the **harness**: the tools, the instructions and the memory.
 
-The three groups put the same model inside [different setups](#one-model-one-test-three-scores). Anthropic used a bare version of Claude Code, its own coding agent, with no live internet. Its safety filters passed some requests to a backup model, so 73.0% isn't purely Opus 5.6. The project's board lists the model with Claude Code too, but not that same run. Vals AI used mini-SWE-agent, a small agent that it gives to every model.
+The three groups put the same model inside [different setups](#one-model-one-test-three-scores). Anthropic used a bare version of Claude Code, its own coding agent, with no live internet. Its safety filters passed some requests to a backup model, so 73.0% isn't purely Opus 5.6. The project's board also shows Claude Code, but in a separate run with five attempts per task, not ten. Vals AI used mini-SWE-agent, a small agent that it gives to every model.
 
-That explains part of the gap, though I can't say how much comes from each difference. Some of it may also be luck, because an agent can pass a task once and fail the same task the next time. So all three numbers can be right. Each one describes a different setup.
+The different setups can explain part of the gap. Luck can explain some too, because an agent can pass a task once and fail the same task the next time. The board's 70.3% has a margin of about ±2.3 points. Anthropic's 73.0% has a margin too, so the gap between those two could be chance. All three numbers can be right, because each one describes a different setup.
 
-How much can the harness matter? SWE-sweep gives an agent a whole code repository and asks it to find and fix bugs that nobody has pointed out. [Google ran it twice](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf) with the same three models, including an older Claude, Opus 5.5. Each task is split into parts, and the score is the weighted share that the agent got right:
+How much can the harness matter? SWE-sweep gives an agent a whole code repository and asks it to find and fix bugs that nobody has pointed out. [Google ran it twice](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf) with the same three models, including an older Claude, Opus 5.5. Google splits each task into smaller ones, and the score is the weighted share that the agent got right:
 
 | Harness | Gemini 4 Neon | Claude Opus 5.5 | GPT-6.2 Sol |
 |---|---:|---:|---:|
@@ -32,7 +32,7 @@ How much can the harness matter? SWE-sweep gives an agent a whole code repositor
 
 With each company's own harness, Gemini is far ahead. With a shared one, Gemini and GPT are almost level, and Claude drops to last. The models didn't change. Google also says its own harness has a tool that suits this kind of bug hunting.
 
-So a score belongs to the whole agent. When any part changes, the old score is out of date and it's time to test again. How much to test depends on the part. I'd keep two sizes ready:
+So a score belongs to the whole agent. When any part of the agent changes, or the work or the test itself, the old score is out of date and it's time to test again. How much to test depends on what changed. I'd keep two sizes ready:
 
 - **Quick test:** a few important cases
 - **Full test:** every case, several times
@@ -40,7 +40,7 @@ So a score belongs to the whole agent. When any part changes, the old score is o
 | What changed | Example | Test again with |
 |---|---|---|
 | **The model** | A new version | Full test |
-| **The harness itself** | Moving from one coding agent to another | Full test |
+| **The whole harness** | Moving from one coding agent to another | Full test |
 | **Tools and code** | A new tool or permission | Unit tests, then quick test |
 | **Instructions** | A new prompt, skill or document | Quick test |
 | **Memory** | How it saves or shortens a long chat | Quick test with long chats |
@@ -53,96 +53,88 @@ That tells you when to test. What to test depends on who is asking.
 
 ## Who is asking?
 
-Picture one coding agent. It starts on one developer's laptop. A team picks it up, then a big project, then a company with millions of users. A scientist and a frontier lab get involved too. At every step somebody asks, "does it work?"
-
-They all use the same words, but each of them has something different to decide. They also have different amounts of time, money and users to find out with. So let's follow the agent from one to the next. The agent is made up. The cases with names are real.
-
-### A developer and a pelican
-
-It's evening, and a developer has just tried the agent on a small job. It went well. They don't need a score. They only want to know if they would open it again tomorrow or try another one.
-
-One good evening can't tell them that. The next agent will get a different job on a different day, so the two can't be compared. The job has to stay the same.
-
-Simon Willison, a developer who writes about AI, does this with a joke. He asks new models to [draw a pelican riding a bicycle](https://github.com/simonw/pelican-bicycle), always in the same few words. Then he looks at the drawings together, and the difference is clear at a glance.
-
-He is testing models, but the habit works for agents too. Our developer picks one small task they know well and gives it to every agent they try. They know that work so well that a mistake jumps out. After a few weeks they've chosen this agent, and they tell their team about it.
-
-### A software team and a stopwatch
-
-Now somebody has to pay. The team uses the agent for a month, and everyone says it feels faster. Is that enough to keep paying?
-
-[METR](https://arxiv.org/abs/2507.09089), a research group that tests AI, measured how wrong that feeling can be. It followed 16 experienced developers through 246 tasks in projects they knew well, with the AI tools of early 2025. Chance decided which tasks they could use AI on.
-
-Before they started, they expected AI to cut their time by 24%. Afterwards, they believed it had cut it by 20%. The clock said they had taken 19% longer.
-
-Today's agents may do better or worse than those tools. But our team has learned not to trust the feeling, so it times similar work with and without the agent. It also saves 20 to 50 simple tasks from real failures, the starting size [Anthropic suggests](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), and runs them again.
-
-The agent does save time, so the team keeps it. Then somebody rewrites its instructions, and a task that worked last week fails.
-
-### A big project and a nightly run
-
-On a small team, somebody notices. In a big project, changes arrive all day from people who have never met. Nobody can remember everything the agent used to do well. So the question comes back with every change: did this break something that worked? If it did, the change has to be blocked.
-
-[Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/evals/README.md), Google's open-source coding agent, lets its tests make that call. But a new test doesn't get that power on its first day. It starts in a group that runs every night, and it has to keep passing for at least seven nightly runs. Only then can it join the group that runs on every change and can block it.
-
-The wait has a reason. An agent can fail a test by bad luck, and a shaky test would block good changes too.
-
-Our project does the same, and before a release it runs every test, several times. Now an old failure can't come back without somebody seeing it. But each of those tests exists because somebody thought of it. Real users do things nobody thought of.
-
-### Big tech and its own employees
-
-At a big company, rare failures stop being rare. If something goes wrong once in ten thousand requests, it goes wrong a hundred times in every million. The company wants to know what real users will hit that its tests missed. Then it has to choose: release the change to everyone, or hold it back.
-
-So it lets the change out in steps. In a shadow run, a silent copy handles real requests, and users never see its answers. In a canary, a few users get the new version. In an A/B test, users are split between the old version and the new one, and the results are compared.
-
-[GitHub Copilot](https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/) has a step before customers. When a big change is coming, it switches some of its own employees to the new model, much like a canary. It keeps watching after the release too. Its tests run on the live models every day, and when quality drops, the team looks for the cause and sometimes rewrites a prompt.
-
-Our company's canary turns up a failure that no test had. The team fixes it, turns it into a new test and releases the agent to everyone. The announcement shows off a high score on a public test. Nobody has asked yet if that test measures the right thing.
-
-### An AI scientist and an agent that does nothing
-
-A scientist reads the announcement and stops at the score. Everyone so far doubted the agent. The scientist doubts the test, and has to decide whether to trust it or fix it.
-
-One way to find out is to try to pass without doing the work. τ-bench tests agents on customer service, such as changing a flight. Researchers gave an early version of it [an agent that does nothing](https://github.com/uiuc-kang-lab/agentic-benchmarks). You'd expect it to score zero. It scored 38% on the airline tasks.
-
-How? That share of the tasks was impossible on purpose, and the right ending was to change nothing. The test only looked at whether anything had changed. It never checked if the agent knew why. So an agent that did nothing passed all of those, and the researchers published a fix.
-
-The scientist has a second worry, which is luck. On a test with 20 tasks, one lucky pass moves the score by five points. So they want enough tasks, and enough runs of each, to tell a real gain from a lucky day.
-
-A test with a hole in it can be repaired. It's harder to see when a good test has slowly stopped being useful.
-
-### A frontier lab and a worn-out test
-
-The lab that makes the model inside our agent watches public tests too. It can run many models on many tasks, several times each. It's looking for the place where even the best models still fail, because that's where there is something left to learn.
-
-For a while, SWE-bench Verified was that place. It's a well-known coding test with 500 tasks. Then the best scores almost stopped rising, at about 80%. [OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) wanted to know if the last failures were the models' fault or the test's. It checked 138 of the tasks that models often failed. At least 59.4% of those had tests that reject correct answers.
-
-Then it looked at the passes. Every top model it tried had seen some of the tasks or answers in training. OpenAI showed its own GPT-5.2 a short piece of one task, and the model wrote out the exact original fix.
-
-So a fail didn't prove a model was weak, and a pass didn't prove it was strong. The lab had to keep the test or replace it, and OpenAI stopped reporting the score. The test I opened with has [some leaked answers too](#one-model-one-test-three-scores), though Anthropic estimates they changed its scores by about one point at most.
-
-### What each of them can see
-
-Six people looked at our agent or at the tests behind it. Each had something different to decide, and each could see something the others would easily miss:
+Everyone wants to know if the agent works. What they need to find out depends on what they have to decide. What they can find out depends on the time, money and users they have:
 
 | Level | What they decide | What they can do | What they can see |
 |---|---|---|---|
 | Developer | Keep it or try another one | A few tasks they know well | Mistakes in work they know well |
 | Software team | Keep paying or stop | 20–50 simple tasks from real failures, and timing work with and without the agent | Old mistakes the agent still makes, and whether it saves time |
 | Big project | Accept the change or block it | Quick test on every change, full test before a release | An old failure coming back, as soon as a change causes it |
-| Big tech | Release it or hold it back | Real traffic in steps: shadow run, canary, A/B test, then everyone | Failures that only real users cause |
+| Big tech | Release it or hold it back | Real traffic in steps: shadow run, canary, A/B test (explained below), then everyone | Failures that only real users cause |
 | AI scientist | Trust the test or fix it | Trying to break the test, and enough cases to tell a real gain from luck | When the test itself is wrong |
 | Frontier lab | Keep the test or replace it | Many models, many tasks, several runs each | Where even the best models still fail |
 
-A good answer to one of these doesn't settle the next. But almost all of them lean on examples: try the agent on some work and see how it goes. Some decisions can't be made that way.
+Each level sees something the others miss. Here is one real case for each.
+
+### How a developer evaluates
+
+A developer has to decide whether to keep an agent or try another one. That doesn't need a big test. A few small tasks are enough, as long as every agent gets the same ones and tries each more than once.
+
+Simon Willison does this with new models. He asks each one to [draw a pelican riding a bicycle](https://github.com/simonw/pelican-bicycle), always with the same short prompt, and compares the drawings. The difference is clear at a glance. The same habit works for agents: pick tasks you know well and reuse them.
+
+A glance is enough for one person. A team that pays for an agent needs stronger evidence.
+
+### How a software team evaluates
+
+A team has to decide if the agent is worth the money. Asking people if they feel faster isn't enough.
+
+[METR](https://arxiv.org/abs/2507.09089), a research group that tests AI, studied 16 experienced developers on 246 tasks, with the AI tools of early 2025. Chance decided which tasks they could use AI on. The developers believed AI had cut their time by 20%. In fact, they took 19% longer.
+
+Today's agents may do better or worse, but the lesson is the same: measure the time, with and without the agent. Also save 20 to 50 simple tasks from real failures, the starting size [Anthropic suggests](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). You'll need them again, because the next change to the agent can break what works today.
+
+### How a big project evaluates
+
+In a big project, many people change the agent. For each change, the project has to accept it or block it.
+
+[Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/evals/README.md), Google's open-source coding agent, lets its tests decide. A new test runs only at night at first. After it has kept passing for at least seven nightly runs, it can join the group that runs on every change and can block it. The wait matters, because an agent can fail by bad luck, and a shaky test would block good changes.
+
+These tests only catch failures that somebody thought of. Real users find the others.
+
+### How big tech evaluates
+
+With millions of users, rare failures happen all the time. One failure in ten thousand requests is a hundred failures in every million. So before a release, the company has to decide whether to give the change to everyone or hold it back.
+
+It decides in steps, with real traffic:
+
+- **Shadow run:** a silent copy handles real requests, and users never see its answers
+- **Canary:** a few users get the new version first
+- **A/B test:** users are split between the old and the new version, and the results are compared
+
+[GitHub Copilot](https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/) tries big changes on some of its own employees first, much like a canary. It also runs its tests on the live models every day. When quality drops, the team looks for the cause and sometimes changes a prompt.
+
+All of this assumes that the tests measure the right thing. Somebody has to check that too.
+
+### How an AI scientist evaluates
+
+A scientist has to decide if a test can be trusted. One way to check is to try to pass it without doing the work.
+
+τ-bench tests agents on customer service. Researchers gave an early version of it [an agent that does nothing](https://github.com/uiuc-kang-lab/agentic-benchmarks), and it scored 38% on the airline tasks. That share of the tasks was impossible on purpose, and the right ending was to change nothing. The test only checked if anything had changed, so doing nothing passed. The researchers published a fix.
+
+Luck is the other problem. On a test with 20 tasks, one lucky pass moves the score by five points. So a scientist also needs enough tasks, and several runs of each, to tell a real gain from luck.
+
+Some broken tests can be fixed. Others have to be replaced.
+
+### How a frontier lab evaluates
+
+A frontier lab needs tests that its best models still fail, because that's where there is something left to learn. When a test stops showing that, the lab has to keep it or replace it.
+
+SWE-bench Verified is a well-known coding test with 500 tasks. The best scores had almost stopped rising, at about 80%. [OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) checked 138 of the tasks that models often failed, and at least 59.4% of those had tests that reject correct answers.
+
+The passes were in doubt too. Every top model OpenAI tried had seen some of the tasks or answers in training. After seeing a short piece of one task, GPT-5.2 wrote out the exact original fix.
+
+So a fail didn't prove a model was weak, and a pass didn't prove it was strong. OpenAI stopped reporting the score. The test I opened with has [some leaked answers too](#one-model-one-test-three-scores), though Anthropic estimates they changed its scores by about one point at most.
+
+These are six different decisions, and a good answer to one doesn't settle the next. But almost all of them lean on examples: try the agent on some work and see how it goes. Some decisions can't be made that way.
 
 ## New ways to evaluate
 
-Trying some examples and counting how many pass needs two things: a right answer to compare with, and room for a few wrong ones. This year I kept reading about people who had to decide without one or the other. One had no right answer to compare with. One could not accept a single wrong case. And one had answers that nobody on Earth knew yet. They weren't scoring a whole agent. They had to check one piece of its work.
+Trying some examples and counting how many pass needs two things: a right answer to compare with, and room for a few wrong ones. This year I kept reading about people who had to decide without one or the other. One had no right answer to compare with: the look of a web page. One could not accept a single wrong case: code that has to be safe. And one had answers that nobody on Earth knew yet: new results in math.
+
+These three don't score a whole agent. They check one piece of its work.
 
 ### Judging a design
 
-The first one had to decide if a page looked good enough. Ask an agent to build a web page, then ask it if the page is good. It will probably say yes. An engineer at Anthropic [ran into this](https://www.anthropic.com/engineering/harness-design-long-running-apps): the agent praised its own work even when a person could see it was average.
+Ask an agent to build a web page, then ask it if the page is good. It will probably say yes. An engineer at Anthropic [ran into this](https://www.anthropic.com/engineering/harness-design-long-running-apps): the agent praised its own work even when a person could see it was average.
 
 They tried two things. First, they **turned taste into rules**. "Is it beautiful?" is hard to answer the same way twice, but these four are easier:
 
@@ -162,7 +154,7 @@ flowchart TB
  S -->|"5 to 15 rounds"| G
 ```
 
-One test was a website for an art museum. After nine rounds it was clean, dark and expected. In round ten, the agent threw it all away and built a 3D room with paintings on the walls, where you walk through doors instead of scrolling. The engineer hadn't seen a leap like that before.
+One test was a website for an art museum. After nine rounds it was clean, dark and expected. In round ten, the agent threw it all away and built a 3D room with paintings on the walls, where you walk through doors instead of scrolling.
 
 But higher scores didn't always mean a better page. Scores mostly went up with each round, and still the engineer often liked a middle version better than the last one. That happened even though the engineer had written the rules and shown the judge what a good score looks like.
 
@@ -170,9 +162,9 @@ Another person might want something else. When [20 professional designers](https
 
 ### Proving a program with Rattle
 
-With a design, "better than before" can be enough. The second group had to decide if code is safe to run, and there it isn't enough. If a thousand test payments work and the next real one fails, the thousand don't help that customer.
+With a design, "better than before" can be enough. For code that has to be safe, it isn't. If a thousand test payments work and the next real one fails, the thousand don't help that customer.
 
-On December 17, Anthropic released [Rattle](https://github.com/anthropics/rattle), a language where you don't just test a function on some inputs. You prove it for all of them. Each function carries a promise. One that reads an item from a list says: "give me a position that exists, and I'll give you the item there". Code that calls it must prove the position exists, or Rattle's checker rejects it.
+On December 17, Anthropic released [Rattle](https://github.com/anthropics/rattle), a language where you don't just test a function on some inputs. You prove it for all of them. Each function carries a promise. One that reads an item from a list says: "give me a position that exists, and I'll give you the item there". Code that calls it must prove the position exists, or Rattle's checker rejects it. The proof covers what the promise says and nothing else.
 
 ```mermaid
 flowchart TB
@@ -188,9 +180,9 @@ That only works if a person can read the promise, and the team lists this as an 
 
 ### Proving a result with Lean
 
-With Rattle, a person at least knows what the code should do. Now the strangest case. The last one was OpenAI, with a pile of answers from its own model. How do you grade an answer when nobody knows it?
+With Rattle, a person at least knows what the code should do. Now the strangest case. How do you grade an answer when nobody knows it?
 
-On October 6, OpenAI put [722 math papers](https://www.science.org/content/article/openai-just-changed-math-forever-exactly-how-no-one-yet-knows) on [GitHub](https://github.com/openai/math), all written by a model. Its old math tests had become too easy, so it had tried about 4,000 open problems instead and kept the results it found important enough. Nobody could check that much by hand. The next day, OpenAI withdrew three papers, because a sign error in one broke the other two as well. It also revised 14.
+On October 6, OpenAI put [722 math papers](https://www.science.org/content/article/openai-just-changed-math-forever-exactly-how-no-one-yet-knows) on [GitHub](https://github.com/openai/math), all written by a model. Its old math tests had become too easy, so it had tried about 4,000 open problems instead and kept the results it found important enough. Nobody could check that much by hand. The next day, OpenAI withdrew three papers, because a sign error in one broke the other two as well. It also revised 14. Its note doesn't say if a machine had checked those three.
 
 The hope was **Lean**, a program that checks a proof step by step. By OpenAI's own count, 300 of the 719 papers left, about 42%, had their main result checked this way. The rest came out without that check.
 
@@ -207,19 +199,19 @@ flowchart TB
 
 But look at the last question in the diagram. Lean can't answer it. It checks the statement it was given, and it can't know if that's the statement you meant. One mathematician told *Science* that, in some cases, what Lean checked was "something weaker" than what the paper claimed.
 
-A famous result had the same gap and a second one. In September, OpenAI had announced a result on the Navier–Stokes equations, which describe how fluids move. It says a smooth flow can break down in a finite time, and it came with a Lean proof.
+The same thing happened to a famous result. In September, OpenAI had announced a proof about the Navier–Stokes equations, which describe how fluids move. It says a smooth flow can break down in a finite time, and it came with a Lean version.
 
-Three researchers compared the two and found that [the Lean proof is not the proof in the paper](https://arxiv.org/abs/2610.08144), and that the paper claims more than Lean checked. The theorem in the Lean file can still be right. But Lean vouched only for that file, and people were reading a different proof.
+Three researchers compared the two. The paper claims more than Lean checked, and [the Lean proof is not the proof in the paper](https://arxiv.org/abs/2610.08144). The theorem in the Lean file can still be right. But Lean vouched only for that file, and people were reading a different proof.
 
 ## Which of the three scores to use
 
-A Lean proof only covers the statement it was given. A score has the same limit, and that brings me back to 73.0%, 70.3% and 67.17%. Each group had its own question, so use the one closest to yours:
+A Lean proof only covers the statement it was given. A score has the same limit, and that brings me back to 73.0%, 70.3% and 67.17%. So who is asking? Use the score whose question is closest to yours:
 
-| Your question | Where to look | What it shows |
-|---|---|---|
-| What can this model do in the setup its maker chose? | Anthropic's report | Opus 5.6 got 73.0%, with some help from a backup model |
-| Which full agent should I pick, model and harness together? | The project's whole board | Opus 5.6 with Claude Code got 70.3%, and the top entry got 71.2% |
-| Which model is best inside the same small agent? | The whole Vals AI board | Opus 5.6 got 67.17%, and the top model got 71.72% |
+| Who is asking | Question | Where to look | What it shows |
+|---|---|---|---|
+| Frontier lab | What can this model do in the setup its maker chose? | Anthropic's report | Opus 5.6 got 73.0%, with some help from a backup model |
+| Developer or team | Which full agent should I pick, model and harness together? | The project's whole board | Opus 5.6 with Claude Code got 70.3%, and the top entry got 71.2% |
+| Project with its own harness | Which model is best inside the same small agent? | The whole Vals AI board | Opus 5.6 got 67.17%, and the top model got 71.72% |
 
 Don't read too much into a small gap. With 66 tasks, one task is worth about 1.5 points, so 71.2% and 70.3% are less than one task apart.
 
@@ -305,7 +297,7 @@ Three of these sources are a good place to start:
 
 ### 2026 benchmark tables
 
-Every score here is one more answer to somebody's question. Read each one as "this setup, run by this group".
+Read each score as "this setup, run by this group".
 
 **Snapshot taken on December 24, 2026.** I started with the evaluations in the [GPT-6.3 Astra release](https://openai.com/index/introducing-gpt-6-3-astra/), the [Claude Opus and Sonnet 5.6 release](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) and the [Gemini 4 Neon report](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf). I followed the links back to the benchmark projects and independent evaluators. Some tests predate 2026. The results here are from 2026.
 
@@ -318,7 +310,7 @@ These are the three setups behind the scores at the top of the post.
 | Who ran it? | What they measured | Score |
 |---|---|---:|
 | [Anthropic](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=224) | Claude Code with its minimal configuration, with no live internet. Mean of ten trials per task. A backup model handled some requests in 13.5% of trials. | 73.0% |
-| [Terminal-Bench project](https://www.tbench.ai/?version=4.1) | The Opus and Claude Code combination on the project's own leaderboard | 70.3% |
+| [Terminal-Bench project](https://www.tbench.ai/?version=4.1) | Claude Code at its highest effort setting, on the project's own leaderboard. Mean of five trials per task. | 70.3% |
 | [Vals AI](https://www.vals-ai.com/benchmarks/terminal-bench-4-1) | A shared agent called mini-SWE-agent. Mean of three runs. | 67.17% |
 
 One more thing to know about this test: Anthropic says it found full solutions to 12 of the 66 tasks in its training data. It estimates the effect on its final scores at no more than about one percentage point.
