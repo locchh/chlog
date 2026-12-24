@@ -7,6 +7,7 @@ tags: ["ai-agents", "tooling", "security", "openai", "2026"]
 draft: true
 ---
 
+- Do LLMs lack structured thinking? They write neat structure but do not always stick to it. Should the structure live in the model or around it? Possible main thread: parser, proof checker, comparing a port with the original app.
 - AI contest → business. Credits, score, and time map to cost, quality, and speed. What goes to rules, tokens, or people?
 - Pair a parser with small model questions. Extract structure first, then ask Jev for a judgment. [System One Models & Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), [ANTLR](https://www.antlr.org/), [Tree-sitter](https://tree-sitter.github.io/tree-sitter/).
 - Defensive code review with a CLI and TypeScript SDK. Look at findings, evidence, and scan coverage. [Codex Security](https://github.com/openai/codex-security).
