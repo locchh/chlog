@@ -139,6 +139,31 @@ Browse the [Microsoft Research publications index](https://www.microsoft.com/en-
 
 [Anthropic jobs](https://job-boards.greenhouse.io/anthropic) and [OpenAI jobs](https://openai.com/careers/search/) can suggest what teams are hiring to build. A job listing alone gives me no release date.
 
+### Compare open and closed models
+
+Open here means the weights can be downloaded. Check the license before calling a model open source.
+
+- **Open models:** find new weights through the Hugging Face links [above](#ai-labs-and-model-releases), then compare results on [Artificial Analysis](https://artificialanalysis.ai/models/open-source), [BenchLM](https://benchlm.ai/best/open-source) or [LLM Stats](https://llm-stats.com/leaderboards/open-llm-leaderboard).
+- **Closed models:** start with the lab's announcement for access, price and limits. Then compare it with open models on the full [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) or [LLM Stats](https://llm-stats.com/leaderboards/llm-leaderboard) leaderboard.
+
+Rankings can disagree because each site builds its score differently. Record the index version, the date and who ran the test.
+
+- [Artificial Analysis](https://artificialanalysis.ai/) ([changelog](https://artificialanalysis.ai/changelog)) · Model quality, speed and cost · Checked 2026-12-26
+  - Active — yes · changelog entries on December 21 through 25
+  - Representative — yes · runs its own evaluations and publishes its [methodology](https://artificialanalysis.ai/methodology)
+  - Discoverable — unknown · lists models from many labs, but I haven't tested its search
+  - Use for news and reference · the index moved from v5.1 to v5.1.1 between December 18 and 23, so compare scores within one version
+- [BenchLM](https://benchlm.ai/) ([RSS](https://benchlm.ai/rss.xml)) · Where benchmark scores come from · Checked 2026-12-26
+  - Active — yes · articles on December 15, 16, 18 and 25
+  - Representative — no · collects other people's results and runs no tests, according to its [methodology](https://benchlm.ai/methodology)
+  - Discoverable — unknown · labels who ran each test, but I haven't followed a score back to its source
+  - Use for reference · some results come from Artificial Analysis, so agreement between the two may not be independent
+- [LLM Stats](https://llm-stats.com/) ([releases](https://llm-stats.com/llm-updates)) · Model prices and releases · Checked 2026-12-26
+  - Active — yes · releases listed for December 18 and 21
+  - Representative — no · its [composite score](https://llm-stats.com/methodology) can include results reported by the labs
+  - Discoverable — unknown · its news page mixes many outlets, and I haven't tested its search
+  - Use for discovery and quick price comparisons · confirm prices on the provider's page
+
 ## People
 
 Find new voices through paper authors, maintainers answering issues and speakers showing working systems. These writers are examples by subject. Some publish occasionally, so their archives can be more useful than their latest post.
@@ -151,6 +176,11 @@ Find new voices through paper authors, maintainers answering issues and speakers
 - [Julia Evans](https://jvns.ca/) ([Atom](https://jvns.ca/atom.xml)) explains debugging, networking and Git through small experiments.
 - [Gergely Orosz](https://newsletter.pragmaticengineer.com/) ([RSS](https://newsletter.pragmaticengineer.com/feed)) reports on how engineering teams work. [Sean Goedecke](https://www.seangoedecke.com/rss.xml) writes about building software inside large companies.
 - [Martin Fowler](https://martinfowler.com/feed.atom) covers software design. [Armin Ronacher](https://lucumr.pocoo.org/feed.atom) writes about developer tools and coding agents. [Mitchell Hashimoto](https://mitchellh.com/feed.xml) covers systems and terminals.
+- [Calvin French-Owen](https://calv.info/) ([Atom](https://calv.info/atom.xml)) · Coding agents and agent infrastructure · Checked 2026-12-26
+  - Active — unknown · five posts in 2026, one to four months apart, with the latest on August 26
+  - Representative — yes · [months of building on Cloudflare Durable Objects](https://calv.info/durable-objects-are-made-for-agents), with rough costs, blocked reads and migration problems
+  - Discoverable — unknown · the same post points to Restate and Rivet, but I haven't tested a topic search
+  - Use for reference · he co-founded Segment, worked on Codex at OpenAI, and discloses a Cloudflare holding and a Restate investment, so check product comparisons elsewhere
 
 ### Data engineering and distributed systems
 
