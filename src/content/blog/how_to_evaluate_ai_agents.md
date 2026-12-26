@@ -49,7 +49,42 @@ So a score belongs to the whole agent. When any part of the agent changes, or th
 
 This is a rule of thumb. The more of the agent a change can touch, the more I'd test again, and if a quick test looks odd, I'd run the full one. One change is out of your hands. A provider can update a model without telling you, so run the full test on a schedule too.
 
-That tells you when to test. What to test depends on who is asking.
+There's one change that table leaves out. Even with the same model and harness, whose work are we grading if a person fixes the agent's mistakes?
+
+## What changes when you remove the reviewer?
+
+Why can AI help write software and still struggle to take a drive-through order? That's the puzzle behind Diogo Almeida's talk, [*AI: too good to be true, too bad to be useful*](https://typesafe.ai/blog/ai-too-good-to-be-true-too-bad-to-be-useful-typesafe-ai). Surely taking an order is easier?
+
+Look at what happens when the agent gets it wrong. A developer can read a proposed change, run it and throw it away. That's why Almeida [counts coding agents as assistance](https://www.youtube.com/watch?v=o-y1HJ6buGQ&t=369s) when a developer checks their work.
+
+Now imagine a customer orders two burgers, then says “make that one.” The agent misses the correction. A cashier who heard the customer can check the order and fix it. That's **assistance**. If the agent sends the order straight to the kitchen, the cook starts on two burgers. That's **automation**. Same mistake, different cost.
+
+### Why a convincing answer can still be wrong
+
+If people prefer one model's answers, does that mean it gets more decisions right? Almeida's answer starts with what we train models to do.
+
+He worked on [InstructGPT](https://arxiv.org/abs/2203.02155), an early attempt to teach GPT-3 to follow instructions. People wrote sample answers, then ranked different answers to the same prompt. The team trained a second model to predict those preferences and used its scores to reward the first model. That's **reinforcement learning from human feedback**, or RLHF.
+
+Here's the “too good to be true” part. On prompts from OpenAI's users, reviewers preferred answers from a small InstructGPT model with 1.3 billion parameters to answers from GPT-3 with 175 billion. Parameters are the numbers a model learns during training. Changing what the team trained for mattered more in that comparison than the size of the model.
+
+But what if both answers are wrong? A reviewer can still prefer one. If both answers are pieces of code and the reviewer misses a bug, the ranking tells the model nothing about that bug.
+
+Almeida [argues that RLHF can favor a familiar, plausible answer](https://www.youtube.com/watch?v=o-y1HJ6buGQ&t=949s) even when the case calls for something unusual. That's how a helpful assistant could still be “too bad to be useful” on its own. The InstructGPT study shows how much training can change which answers people prefer. Whether that training causes the mistakes we see in automation is still an open question.
+
+### How to test what the reviewer caught
+
+For my own team, I'd start with a question I can test. **Which mistakes would have reached customers without review?**
+
+Suppose a customer orders a shirt and a hat, cancels the hat and gets no refund. A coding agent changes the shop's code to refund the whole order. All the tests pass. They only cover orders with one item. I'd save the agent's original change, or patch, before anyone edits it.
+
+A developer spots the mistake and changes the code again. Now cancelling the hat refunds just the price of the hat. The developer merges the change. Did the agent pass?
+
+I'd turn the customer's order into a test and run it on both versions. The agent's patch refunds the shirt too. Only the reviewed patch passes. What does that tell the team?
+
+- **Did the agent save us time?** We still don't know. I'd compare how long similar fixes take with and without the agent, including time spent on review and corrections.
+- **Could we have skipped review here?** No. The tests we had at the time would have let the agent's patch through.
+
+The same agent might be worth paying for and still need a reviewer.
 
 ## Who is asking?
 
