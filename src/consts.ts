@@ -3,3 +3,4 @@
 
 export const SITE_TITLE = 'Locch\'s Blog';
 export const SITE_DESCRIPTION = 'Welcome to my personal blog!';
+export const NEWS_CATEGORIES = ['seed', 'promising', 'trend', 'release'] as const;

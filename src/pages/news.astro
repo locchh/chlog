@@ -1,0 +1,168 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { NEWS_CATEGORIES, SITE_TITLE } from '../consts';
+
+const published = (await getCollection('news', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id),
+);
+const reports = await Promise.all(published.map(async (report) => ({
+	id: report.id,
+	...report.data,
+	Content: (await render(report)).Content,
+})));
+const items = reports.flatMap((report) => report.items);
+const categories = NEWS_CATEGORIES.filter((category) => items.some((item) => item.category === category));
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`News · ${SITE_TITLE}`} description="Short reports on emerging ideas, new tools and trends in software, data engineering and AI." />
+	</head>
+	<body>
+		<Header />
+		<main class="listing">
+			<div class="masthead">
+				<h1>Tech news</h1>
+				{categories.length > 1 && (
+					<div class="filters" role="group" aria-label="Filter news by category" hidden>
+						{['all', ...categories].map((filter) => (
+							<button type="button" data-filter={filter} aria-pressed={filter === 'all'}>
+								{filter}
+							</button>
+						))}
+					</div>
+				)}
+			</div>
+			<span class="sr-only" role="status" id="result-count"></span>
+			{!reports.length && <p>No reports published yet.</p>}
+			{reports.map(({ id, title, pubDate, items, Content }) => (
+				<section id={id} aria-labelledby={`title-${id}`}>
+					<div class="edition">
+						<FormattedDate date={pubDate} />
+						<h2 id={`title-${id}`}>{title}</h2>
+						<Content />
+					</div>
+					{items.map((item) => (
+						<article data-category={item.category}>
+							<div class="meta">
+								<strong>{item.category}</strong>
+								<span>{item.topic}</span>
+								<FormattedDate date={item.date} />
+							</div>
+							<div class="story">
+								<h3>{item.title}</h3>
+								<p>{item.summary}</p>
+								<p><b>What to watch</b> {item.next}</p>
+								<ul aria-label="Sources">
+									{item.sources.map(({ url, label }) => (
+										<li><a href={url}>{label} <span aria-hidden="true">↗</span></a></li>
+									))}
+								</ul>
+							</div>
+						</article>
+					))}
+				</section>
+			))}
+		</main>
+		<Footer />
+		<script>
+			const filters = document.querySelector<HTMLElement>('.filters');
+			if (filters) {
+				const buttons = filters.querySelectorAll('button');
+				const sections = document.querySelectorAll<HTMLElement>('main section');
+				for (const button of buttons) {
+					button.addEventListener('click', () => {
+						const filter = button.dataset.filter;
+						for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+						let count = 0;
+						for (const section of sections) {
+							const before = count;
+							for (const story of section.querySelectorAll('article')) {
+								story.hidden = filter !== 'all' && story.dataset.category !== filter;
+								if (!story.hidden) count++;
+							}
+							section.hidden = before === count;
+						}
+						document.getElementById('result-count')!.textContent = `${count} ${count === 1 ? 'story' : 'stories'} shown`;
+					});
+				}
+				filters.hidden = false;
+			}
+		</script>
+	</body>
+</html>
+
+<style>
+	.masthead, .filters, ul {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+	.masthead {
+		justify-content: space-between;
+		gap: 1rem;
+		border-bottom: 3px solid currentColor;
+		padding-bottom: 1rem;
+	}
+	h1, h2, h3 {
+		border: 0;
+		padding: 0;
+		margin: 0;
+	}
+	.filters, .meta, ul, .edition :global(time) {
+		font: 0.94rem/1.5 Atkinson, system-ui, sans-serif;
+	}
+	.filters[hidden], article[hidden] { display: none; }
+	.filters { gap: 0.25rem; }
+	button {
+		border: 0;
+		border-radius: 2rem;
+		font: inherit;
+		text-transform: capitalize;
+		background: transparent;
+		color: inherit;
+		padding: 0.55rem 0.9rem;
+		cursor: pointer;
+	}
+	button:hover { background: rgb(var(--gray-light)); }
+	button[aria-pressed='true'] { background: var(--accent); color: rgb(var(--surface)); }
+	button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	section + section { border-top: 2px solid currentColor; }
+	.edition { padding: 1.8rem 0; }
+	.edition :global(time), .meta { color: rgb(var(--gray)); }
+	h2 { margin-top: 0.25rem; }
+	article {
+		display: grid;
+		grid-template-columns: minmax(9rem, 1fr) 4fr;
+		gap: 1.5rem;
+		padding: 1.8rem 0;
+		border-top: 1px solid rgb(var(--border-color));
+	}
+	.meta { display: flex; flex-direction: column; gap: 0.3rem; }
+	.meta strong {
+		text-transform: uppercase;
+		font-size: 0.8rem;
+		letter-spacing: 0.1em;
+		color: var(--accent);
+	}
+	.story, .edition { overflow-wrap: anywhere; }
+	.story p, .edition :global(p) {
+		text-align: left;
+		margin: 0.65em 0 0;
+		line-height: 1.6;
+		font-size: 1em;
+		color: rgb(var(--gray-dark));
+	}
+	.story b { margin-right: 0.3em; color: rgb(var(--black)); }
+	ul { list-style: none; gap: 0.5rem 1.25rem; margin: 1rem 0 0; padding: 0; }
+	@media (max-width: 720px) {
+		article { grid-template-columns: 1fr; gap: 0.75rem; }
+		.meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.8rem; }
+		button { padding-inline: 0.55rem; }
+	}
+</style>
