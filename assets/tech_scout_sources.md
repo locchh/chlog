@@ -12,6 +12,7 @@ Search by date to catch early work. Then look for independent use to find what c
 
 | What to find | Where to search | What to try |
 | --- | --- | --- |
+| Breaking news | [GitHub incident history](https://www.githubstatus.com/history), [Google Cloud Service Health](https://status.cloud.google.com/), [OpenAI incident history](https://status.openai.com/history) and the [GitHub Advisory Database](https://github.com/advisories). | Follow the incident or advisory to its latest update. For sudden changes in pricing, access or policy, check the original announcement and effective date. |
 | Engineering posts and writers | [Engineering Blogs](https://engineeringblogs.xyz/) filters a week of posts. [Feedle](https://feedle.world/) searches blogs and podcasts. | Try `query planner` or `flaky tests`. Import the [Engineering Blogs subscription list](https://engineeringblogs.xyz/engblogs.opml) into a feed reader that supports OPML. |
 | Tools and frameworks | [GitHub advanced search](https://github.com/search/advanced) filters by keyword, language and date. [GitHub Topics](https://github.com/topics) suggests related terms. | Search descriptions for `test runner` and sort by recent updates. Compare with [trending projects](#github-projects-beyond-familiar-names). |
 | Data and infrastructure projects | [Apache's directory](https://projects.apache.org/) groups projects by use case. The [CNCF landscape](https://landscape.cncf.io/) maps cloud infrastructure tools by category. | Browse streaming or storage, then check release notes and design discussions. |

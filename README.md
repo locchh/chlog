@@ -7,7 +7,7 @@
 
 ## TODO
 
-- [x] **Tech scout** — [Scout](.claude/skills/scout/SKILL.md) creates on-demand news reports on software, data engineering and AI.
+- [x] ✅ **Tech scout** — [Scout](.claude/skills/scout/SKILL.md) creates on-demand news reports on software, data engineering and AI.
   - [Source directory](assets/tech_scout_sources.md) · [Try a GitHub search by topic](assets/tech_scout_sources.md#try-a-github-search-by-topic)
   - [Evaluate a source](assets/tech_scout_source_evaluation.md) · [Evaluate a seed](assets/tech_scout_seed_evaluation.md)
 
@@ -16,6 +16,8 @@
 ## Scout a story
 
 Ask “What’s new today?” from this repository for a mixed tech roundup in Vietnam time. For a focused search, try “Find promising database tools from the last two weeks and check what developers have tried.” Run `$scout` in Codex or `/scout` in Claude Code by itself for a short focus interview.
+
+Mixed roundups check for breaking news. Ask “Any breaking tech news today?” to focus on confirmed events with immediate consequences. Scout leads with those stories and uses `category: breaking`. The News page shows a **Breaking news** filter when published reports include both breaking news and other categories.
 
 Scout saves verified findings as dated Markdown reports in [src/content/new](src/content/new/) with `draft: false`. Reports appear at `/chlog/news/` locally and on the next deployment, newest first. Ask for a draft to keep a report hidden or a chat-only answer to skip writing a file. The Blog index and its RSS feed stay separate.
 
