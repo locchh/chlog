@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "When to queue a CSV import",
+    "output": "upload.html",
+    "visual_preset": "signal-flow"
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Browser",
+      "sublabel": "Order upload",
+      "pos": [50, 40],
+      "size": [152, 64]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Upload API",
+      "sublabel": "Issues a URL",
+      "pos": [372, 40],
+      "size": [152, 64]
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "File storage",
+      "sublabel": "Order files",
+      "pos": [50, 200],
+      "size": [152, 64]
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Import queue",
+      "sublabel": "Pending jobs",
+      "pos": [372, 200],
+      "size": [152, 64]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Import worker",
+      "sublabel": "Processes rows",
+      "pos": [50, 360],
+      "size": [152, 64]
+    }
+  ],
+  "connections": [
+    {
+      "id": "request-url",
+      "from": "browser",
+      "to": "api",
+      "label": "Get upload URL"
+    },
+    {
+      "id": "upload-file",
+      "from": "browser",
+      "to": "storage",
+      "label": "Upload CSV"
+    },
+    {
+      "id": "start-import",
+      "from": "api",
+      "to": "queue",
+      "label": "Queue import",
+      "variant": "emphasis"
+    },
+    {
+      "id": "process",
+      "from": "queue",
+      "to": "worker",
+      "label": "Import job",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "read-file",
+      "from": "worker",
+      "to": "storage",
+      "label": "Read CSV"
+    }
+  ]
+}
