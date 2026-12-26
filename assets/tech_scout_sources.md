@@ -47,6 +47,39 @@ Browse by topic first. Subscribe to a writer or team when several posts answer q
 - [PyTorch](https://pytorch.org/blog/) ([RSS](https://pytorch.org/feed/)) covers training and deployment. [NVIDIA Technical Blog](https://developer.nvidia.com/blog/) ([Atom](https://developer.nvidia.com/blog/feed/)) covers accelerated computing, simulation and robotics.
 - [Latent Space](https://www.latent.space/feed) interviews people building AI products. Check the linked demos and code for what is available today.
 
+### Policy and industry news
+
+Use these for leads, then find the original notice. Each one led to coverage of the MIT + NO CLAUDE license or the limits that prompted it.
+
+- [Lilting](https://lilting.ch/en) · AI tools and licensing · Checked 2026-12-26
+  - Active — yes · posts dated December 23, 24, 25 and 26
+  - Representative — yes · tested a speech model fine-tune on 160 blind-listened samples
+  - Discoverable — unknown · its license story links to the exact commits, but I haven't tested its search
+  - Use for news and reference
+- [ForkLog](https://forklog.com/en) ([RSS](https://forklog.com/en/feed/)) · Crypto and AI · Checked 2026-12-26
+  - Active — yes · several posts a day
+  - Representative — no · short news reports
+  - Discoverable — yes · its license story links to The Shop's repo and Anthropic's notice
+  - Use for discovery · expect mostly crypto news
+- [Digital Trends](https://www.digitaltrends.com/) ([RSS](https://www.digitaltrends.com/feed/)) · Consumer tech · Checked 2026-12-26
+  - Active — yes · several posts on December 25 and 26
+  - Representative — no · news and product reviews
+  - Discoverable — unknown · its Anthropic story had no link to the original notice that I could find
+  - Use for news · expect mostly product coverage
+- [Bloomberg Government](https://news.bgov.com/privacy-and-data-security) · Technology policy · Checked 2026-12-26
+  - Active — unknown · the section page showed no dates in my check
+  - Representative — no · policy news
+  - Discoverable — unknown · found through a search for Anthropic's cryptography limits
+  - Recheck · confirm how often it publishes and how much is behind a paywall
+- [AI Wiki](https://aiwiki.ai/) · AI reference · Checked 2026-12-26
+  - Active, Representative and Discoverable — unknown · the site blocked my automated check
+  - Recheck · open it in a browser and look for edit dates and sources
+- [RootData](https://www.rootdata.com/news) · Crypto and AI news · Checked 2026-12-26
+  - Active — yes · several posts a day
+  - Representative — no · reposts and short alerts
+  - Discoverable — no · its license story had no link to the repo or Anthropic's notice
+  - Use for leads only · its headline said "MIT banned Claude" about a license unrelated to the university
+
 ## Communities
 
 Read new submissions for early demos and the week's top discussions for projects that drew attention. Look for someone outside the team who tried the tool and shared a concrete result.
