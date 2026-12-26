@@ -1,5 +1,5 @@
 ---
-title: "Agent workflows and testing — July 2026"
+title: "Interesting Things in July 2026"
 description: "Fourteen open-source projects, two months on — from the model runtime up to a finished application. The theme isn't new capability; it's learning to operate the agent stack we already have."
 pubDate: "2026-07-19"
 author: "locchh"

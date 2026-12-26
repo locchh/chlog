@@ -1,5 +1,5 @@
 ---
-title: "Models, agents and proof checking — December 2026"
+title: "Interesting Things in December 2026"
 description: "Notes for this month: what credit, score and time in an AI contest teach a real business, small model questions paired with a parser, and a few new agent tools."
 pubDate: "2026-12-02"
 updatedDate: "2026-12-26"
@@ -110,7 +110,7 @@ A text search finds `test.skip` three times. I ran the JavaScript parser and fou
 
 The reason to split the job is that a very convincing explanation of a comment is still wasted work. I'd first check how many real calls the parser misses, including aliases. Then I'd check Jev's choices against a developer's labels for those calls. Combining the two scores would make it hard to tell which part to fix.
 
-[In September](/chlog/blog/new_things_sep_2026/) I was interested in how quickly these models could make a decision. This time I'm more interested in how much of the question I can settle with a parser first.
+[In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly these models could make a decision. This time I'm more interested in how much of the question I can settle with a parser first.
 
 Tree-sitter already knows JavaScript. What if I get to define the language myself?
 

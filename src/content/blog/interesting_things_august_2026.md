@@ -1,5 +1,5 @@
 ---
-title: "Infrastructure for coding agents — August 2026"
+title: "Interesting Things in August 2026"
 description: "Six finds this month — a computer made of state, a document intake, an agent-native QA, a self-updating wiki, a manager for agent fleets, and an agent that refines its own harness. Plus a late postscript: four tools from one vendor trying to staff the whole column at once. The theme: the org chart around the coding agent is filling in, seat by seat."
 pubDate: "2026-08-06"
 author: "locchh"

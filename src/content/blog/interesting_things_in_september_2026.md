@@ -1,5 +1,5 @@
 ---
-title: "Interesting Things I Found — Sep 2026"
+title: "Interesting Things in September 2026"
 description: "Twenty-one finds, and the biggest story is a new kind of model: one that doesn't talk, it decides. Several teams shipped the same idea at about the same time, the fast 'System One' brain beside the slow reasoning one. Plus a harness that learns, one that has grown into an operating system, a memory that forgets, a hub of reusable reference packs, models that read bytes, and the machines and teams around them. And a postscript: OpenSpec vs. Spec Kit, two ways to write the spec before the code."
 pubDate: "2026-10-18"
 updatedDate: "2026-10-28"

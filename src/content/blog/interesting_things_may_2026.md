@@ -1,5 +1,5 @@
 ---
-title: "Troubleshooting coding agents — May 2026"
+title: "Interesting Things in May 2026"
 description: "A tour through twelve open-source projects shaping how we build, route, and remember work with AI agents."
 pubDate: "2026-05-01"
 author: "locchh"
