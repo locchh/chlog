@@ -26,15 +26,18 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Claude config (the project hook settings are shared; worktrees and review stamps stay local)
+# Share Claude project settings, skills and subagents. Keep worktrees and review stamps local.
 .claude/*
 !.claude/settings.json
+!.claude/skills/
+!.claude/agents/
 .mcp.json
 .playwright-mcp
+.playwright-cli
 
 # Temporary files, folders
-*PLAN.md
-*PROMPT.md.mmcheck*
+*PLAN*.md
+*PROMPT*.md
 
 # Local source material, not for the repo
 tmp/
