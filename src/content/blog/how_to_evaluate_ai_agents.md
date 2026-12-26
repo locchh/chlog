@@ -250,7 +250,7 @@ A Lean proof only covers the statement it was given. A score has the same limit,
 
 Don't read too much into a small gap. With 66 tasks, one task is worth about 1.5 points, so 71.2% and 70.3% are less than one task apart.
 
-And none of these boards tells you how an agent will do on your own work. For that, you have to run your own test. The appendix lists [what to check](#seventeen-aspects-of-an-agents-work) and [how to check it](#twenty-one-ways-to-test-an-agent).
+To see how an agent does on your own work, start with a test like the [four-agent example](#how-id-evaluate-four-agents-on-my-project). The appendix also lists [what to check](#seventeen-aspects-of-an-agents-work) and [how to check it](#twenty-one-ways-to-test-an-agent).
 
 A score answers whoever ran the test. A proof answers whoever wrote the statement. So before your next test, write down two things: who is asking, and what they will decide with the answer. **The machine can check the answer, but a person still has to ask the right question.**
 
@@ -385,3 +385,78 @@ For these rows, I could only verify the comparison in [Anthropic's December syst
 | [RoboDojo Sim](https://robodojo-benchmark.com/leaderboard?bench=sim) · §8.13.4 | Control two robot arms using camera views and tools | 41 of 42 tasks, ten layouts each | The simulator checks success. Average across five groups. Anthropic used its own setup, separate from the project's robot policy board. | Claude Opus 5.6 · 82.2% | GPT-6.3 Astra · 75.5% |
 | [CVE Rediscovery](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=266) · internal | Find a publicly reported security flaw (a CVE) in old code, given the files the later fix changed | 2,198 selected November advisories | One attempt each. A judge model checks if a reported bug has the documented root cause. Anthropic turned off its cyber and biology safeguards for this test. | Claude Opus 5.6 · 91.2% | Claude Mythos 5.2 · 91.0% |
 | [Computational materials science](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=268) · internal | Solve materials science problems without tools | Four parts, five trials. Total problem count and maximum score not stated. | Average trials within each part, then give the four parts equal weight. | Claude Opus 5.6 · 56.6 points | Claude Fable 5.2 · 54.1 points |
+
+### How I'd evaluate four agents on my project
+
+Here's how I'd evaluate four agents in one example AI project. They answer questions and offer suggestions, generate documents, review merge requests (MRs), and write code. I'd pair Copilot with Spec Kit or BMAD to guide the coding work.
+
+#### What I'd save and how I'd grade it
+
+A **golden case** records the inputs and expected outcome. A **rubric** lists what earns credit.
+
+All four agents can use the same [refund case](#how-to-test-what-the-reviewer-caught). The customer paid $30 for a shirt and $10 for a hat, then cancelled the hat. They should get $10 back and keep the shirt. Here's what I'd ask each agent to do with that case.
+
+| Agent | What I'd give it | What I'd grade |
+| --- | --- | --- |
+| Q&A and suggestions | Order, refund question and policy access | Finds the policy, says $10 and explains that the shirt stays. |
+| Document generation | Approved policy and confirmed outcome | The note gives the correct refund and supports any promise about timing. |
+| MR review | Faulty and fixed changes, reviewed separately | **0** misses the bug. **1** explains the overpayment. **2** also locates the cause and shows how to reproduce it. Count false alarms separately. |
+| Code generation | Issue and repository before the fix | Hidden refund test and existing tests. Grade patch scope and whether the new regression test catches the bug. |
+
+For a direct model baseline, put the policy in the prompt. The Q&A agent has to find it. In GitLab, for example, I'd grade the exact **MR diff or commit** against its base revision or chosen parent. Keep the agent's original patch to measure its own work. The **MR review rubric** grades comments on that same change.
+
+#### Where each check belongs
+
+For A/B, give the current and candidate agents the same cases and rubric. For documents, check facts first, then compare drafts blind. Swap their order, allow ties and have a person check a sample of judgments.
+
+Run smoke tests and golden cases locally or in the build and deployment pipeline (CI/CD). For offline coding comparisons, generate the patches on a laptop or virtual private server (VPS).
+
+| Stage | Check | Question | Model alone | Q&A and suggestions | Document generation | MR review | Code generation |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 🧪 1. Local or CI/CD | Smoke test | Does it run? | One prompt | One question | One note | One review | Generate a sample locally or import it in CI/CD |
+| 🎯 2a. Local or CI/CD | **Golden cases** | Is it correct? | Answer key | Known facts and policy | Required facts | Known defect and its fix | Hidden tests on a fresh or saved patch |
+| 📋 2b. Local or CI/CD | **Rubric grading** | How well did it do? | — | Accuracy and sources | Clarity and completeness | Defect score and false alarms | Scope and regression test |
+| ⚖️ 3. Local or CI/CD | **Offline A/B** | Which version fares better? | Same questions | Same rubric | Blind draft comparison | Same MRs and rubric | Generate both patches on a laptop or VPS. Compare tests and rubric scores. |
+| ⚙️ 4. CI/CD | Before release | Do the packaged checks pass? | Smoke prompt | Selected cases | Selected briefs | Review fixed and faulty examples | Import, test and grade a saved patch |
+| 🚦 5. CI/CD | Merge gate | Can we merge? | — | — | — | A person reviews the findings | Required checks on the submitted patch |
+| 💬 6. Production | Human feedback | What needed correction? | Follow up on agent failures | Wrong answers | Corrected notes | Missed bugs and false alarms | Original patch and human edits |
+
+In CI/CD, I'd run smoke tests and a small golden set on changes, then the full set on a schedule or before release. I'd add confirmed production failures to the next dataset version.
+
+#### What the evaluation platform keeps
+
+Save the selected versions and link each grade to the original attempt.
+
+| Record | What I'd save |
+| --- | --- |
+| **Golden dataset** | Versioned tasks, inputs, starting revisions and expected outcomes. Only the grader gets the hidden checks. |
+| **Rubric** | Versioned criteria and scoring rules. |
+| **Agent configuration** | Model ID and version, prompts, tools, permissions and workflow. |
+| **Run and attempts** | Selected versions, cases, runner environment, status, time and cost. |
+| **Outputs and traces** | Original artifacts and code revisions. Tool calls, results and errors in order when available. |
+| **Grades** | Test results, rubric marks, evidence and grader. Keep prior grades when regrading. |
+
+The run plan pins the versions used for each comparison.
+
+```mermaid
+flowchart TB
+    subgraph Platform["Evaluation platform"]
+        D["Golden datasets"] --> P["Run plan"]
+        U["Rubrics"] --> P
+        C["Agent configurations"] --> P
+        T["Outputs and traces"]
+        H["Run history and grades"]
+    end
+    subgraph Worker["Runner · Laptop, VPS or CI/CD"]
+        R{"Import or replay?"}
+        R -->|Import| I["Saved output"]
+        R -->|Replay| A["Fresh attempt"]
+        I --> G["Separate grader"]
+        A --> G
+    end
+    P --> R
+    I --> T
+    A --> T
+    P -.->|"Rubric and hidden checks"| G
+    G --> H
+```
