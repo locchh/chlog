@@ -2,7 +2,6 @@
 	<style>
 		@media (prefers-color-scheme: dark) {
 			path { fill: #ece9e3; }
-			circle { fill: #272620; }
 		}
 	</style>
 	<path
@@ -18,9 +17,4 @@
 			Q23 59 8 60
 			Q15 54 16 48Z"
 	/>
-	<g fill="#fffcf4">
-		<circle cx="18" cy="34" r="3" />
-		<circle cx="32" cy="34" r="3" />
-		<circle cx="46" cy="34" r="3" />
-	</g>
 </svg>
