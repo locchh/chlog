@@ -3,7 +3,7 @@ title: "How Software Teams Change With AI"
 description: "How OpenAI and Anthropic divide the work of building software, and what a course from DeepLearning.AI and Microsoft taught me about deciding which responsibilities to hand over to AI."
 pubDate: "2026-12-26"
 author: "locchh"
-draft: true
+draft: false
 ---
 
 Someone showed me a big internal project. They were trying to build a whole software team out of AI agents. A business analyst (BA), a manager, a developer, a tester.
