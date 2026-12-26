@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Record that a blog post passed its clarity review (see "Test the whole post with a fresh reader"
-# in AGENTS.md). Run it only after the newcomer read is done and every finding is fixed.
+# in .claude/skills/review-blog/SKILL.md). Run it only after the newcomer read is done and every finding is fixed.
 # The stamp is the git blob hash of the post now; any later edit invalidates it, and the
 # clarity-gate hook then blocks the commit until the post is reviewed and stamped again.
 set -euo pipefail

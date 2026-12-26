@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Blog"
+  short_description: "Review chlog posts for clarity, evidence and flow"
+  default_prompt: "Use $review-blog to review this post and suggest fixes without editing it."

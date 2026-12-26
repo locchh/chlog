@@ -47,8 +47,8 @@ if [ "${#missing[@]}" -gt 0 ]; then
     echo "BLOCKED: clarity review missing or out of date for published post(s):"
     for f in "${missing[@]}"; do echo "  - $f"; done
     echo
-    echo "Follow 'Test the whole post with a fresh reader' in AGENTS.md: run a fresh newcomer read"
-    echo "of each post, fix every finding, then stamp it with:"
+    echo "Follow 'Test the whole post with a fresh reader' in .claude/skills/review-blog/SKILL.md."
+    echo "Run a fresh newcomer read of each post, fix every finding, then stamp it with:"
     for f in "${missing[@]}"; do echo "  scripts/clarity-stamp.sh $f"; done
     echo "(Stamps live in .claude/clarity/, which git ignores: they are local review records.)"
   } >&2
