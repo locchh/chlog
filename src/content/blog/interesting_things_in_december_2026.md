@@ -1,6 +1,6 @@
 ---
 title: "Interesting Things in December 2026"
-description: "Notes for this month: what credit, score and time in an AI contest teach a real business, small model questions paired with a parser, and a few new agent tools."
+description: "Notes for this month: projects to open first, three ideas for using a small decision model, and small tests for agent tools, slow jobs and proofs."
 pubDate: "2026-12-02"
 updatedDate: "2026-12-26"
 author: "locchh"
@@ -20,17 +20,17 @@ If you're looking for something specific, jump to [data and code](#models-for-da
 
 Open [CPUI](https://cpui.io/) and type into the little window at the top. That apparent screenshot is a working demo.
 
-CPUI is a Rust toolkit for native desktop apps. It draws the interface on the main processor and uses the operating system for things like file dialogs and the clipboard. In its **immediate-mode** interface, a function describes the window from the current application data whenever it needs drawing. An idle screen can stay idle.
+CPUI is a Rust toolkit for native desktop apps. It draws the interface on the main processor and uses the operating system for things like file dialogs and the clipboard. In its **immediate-mode** interface, a function describes the window from the current application data whenever it needs drawing. That means working out what to show again on each update. When nothing changes, it can skip the work.
 
 I'd try it on a log viewer. Keep the log and a filter in one Rust struct. On each update, show the matching rows and derive the count from that same result. Now there's no separate counter to remember to update when the filter changes.
 
-The trade is easy to see. Scanning a million lines every time I type a letter could make that simple function painfully slow. I'd time filtering separately from drawing, then check that I can select and copy a long line of Japanese text. Those two tests tell me more about a desktop toolkit than watching the row count change.
+Recomputing everything is simple, but it can be slow. Scanning a million lines every time I type a letter could make that simple function painfully slow. I'd time filtering separately from drawing, then check that I can select and copy a long line of Japanese text. Those two tests tell me more about a desktop toolkit than watching the row count change.
 
 ### <span id="go-anything-replays-a-javascript-search">Search scores in Go Anything</span>
 
-[Go Anything](https://go-anything.com/) lets you move one part of a program to Go at a time. It records what the original does on a set of inputs, then runs those inputs through the new code. The [repository](https://github.com/boracomet/go-anything) shows how to do this for a single function or a whole command-line app.
+[Go Anything](https://go-anything.com/) helps you or your coding agent move one part of a program to Go at a time. It records what the original does on a set of inputs, then runs those inputs through the new code. The [repository](https://github.com/boracomet/go-anything) shows how to do this for a single function or a whole command-line app.
 
-On the homepage, switch between **First port** and **After the fix**. Look at the last digit of one calculation from Fuse.js, a JavaScript library for fuzzy search.
+On the homepage, switch between **First port** and **After the fix**. Look at the last digit of one search score from Fuse.js, a JavaScript library for fuzzy search.
 
 ```text
 JavaScript    0.12011244339814311
@@ -41,7 +41,7 @@ In the project's [December 3 run with Fuse.js](https://github.com/boracomet/go-a
 
 With the fix in place, did whole searches agree too? The team ran 180 searches over 435 strings. The corrected version and Fuse.js ranked the results in the same order every time.
 
-I would decide which of those two tests matters **before** starting a port. A search box might only promise the same top ten results. An API that exports scores to another ranking service has customers for the numbers themselves. A rewrite can meet the first contract and break the second.
+I would decide which of those two tests matters **before** starting a port. A search box might only promise the same top ten results. An API that exports scores to another ranking service has users who depend on the exact numbers. A rewrite can meet the first contract and break the second.
 
 ### Test inputs for rust-anything
 
@@ -51,9 +51,9 @@ The original TypeScript function asks whether a string **contains** an `@`. The 
 
 I like this example because you can exercise every line of the original function and still miss the bug. The interesting part of these tools is seeing which inputs can tell two implementations apart.
 
-Once the answers agree, is the port any faster? In a [separate graphics benchmark](https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json), the team paired a JavaScript run with a Rust run on the same 600 curve samples on one Apple M4. They repeated the comparison 15 times per batch size. Rust won 0 of 15 pairs at one curve per call and 14 of 15 at 50 curves per call.
+Once the answers agree, is a port any faster? The team also ported a different function, the one that finds points along a curve in the Three.js graphics library. In [that benchmark](https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json), JavaScript called the Rust version on one Apple M4. When each call asked for one point, Rust was faster than the original in 0 of 15 runs. With 50 points per call, it was faster in 14 of 15.
 
-If I were porting a graphics editor, I'd benchmark a whole stroke. Crossing the language boundary for every point could eat the saving.
+If I were porting a graphics editor, I'd benchmark all the points in one brush stroke. Calling from JavaScript into Rust for every point could cancel the speed gain.
 
 ## Models for data and code
 
@@ -67,20 +67,20 @@ There are **two different scaling problems** here. A conventional model like XGB
 
 With XGBoost I can reuse the training code across shops. If each shop has its own table, I still fit a model per shop and have to refresh and check each one. I could pool the rows if the shops agreed on what the fields meant and could share data. That's a much bigger ask than uploading a spreadsheet.
 
-[TabPFN](https://github.com/PriorLabs/tabpfn) changes what gets reused. During [pretraining on synthetic tables](https://docs.priorlabs.ai/overview), the model learns to predict missing answers from examples. With **in-context learning**, I give it one shop's completed deliveries and the details of new parcels. For the next shop I change the examples. The pretrained weights stay the same.
+[TabPFN](https://github.com/PriorLabs/tabpfn) is a model for tables that comes already trained. It changes what gets reused. During [pretraining on synthetic tables](https://docs.priorlabs.ai/overview), the model learns to predict missing answers from examples. With **in-context learning**, I give it one shop's completed deliveries and the details of new parcels. For the next shop I change the examples. The pretrained weights stay the same.
 
-That's the product idea I'd try. Let a shop choose a target column and bring its own history. The shop can get a first prediction before anyone builds a training pipeline just for it. **The expensive work I can share is learning how to learn from a table.** I still have to find out whether each shop's data supports the prediction.
+That's the product idea I'd try. Let a shop choose a target column and bring its own history. The shop can get a first prediction before anyone builds a training pipeline just for it. **The expensive work I can share is learning how to learn from a table.** I still have to find out whether each shop's data supports the prediction. For a paid service I'd also need to sort out the license, which I come back to below.
 
 Here's how I'd compare the options, one shop at a time.
 
-1. Pick a test month. Use only deliveries completed before it as examples, with fields known at dispatch. Test on parcels dispatched during that month and wait for their outcomes. Otherwise the longest deliveries disappear from the test.
-2. Use the **regression** calls from [Prior Labs' notebook](https://colab.research.google.com/github/PriorLabs/TabPFN/blob/main/examples/notebooks/TabPFN_Demo_Local.ipynb) with the time split above. Fit the regressor with the earlier rows and delivery hours. Predict the held-out rows in one batch.
-3. Compare TabPFN with a separately fitted XGBoost model and a simple baseline that predicts the shop's pre-cutoff median delivery time for every parcel. On the same test parcels, measure each model's average absolute error in hours. Report it per shop so a busy shop can't hide poor results at a smaller one.
-4. Where shops can share data, try a pooled XGBoost model too. For this comparison, fit both pooled and per-shop XGBoost on the same columns, with the same cutoff and test parcels. Does the extra history help a new shop enough to justify agreeing on a common format?
+1. Pick a test month. Its first day is the cutoff. Use only deliveries completed before it as examples, with fields known at dispatch. Test on parcels dispatched during that month and wait for their outcomes. Otherwise the longest deliveries disappear from the test.
+2. Use the **regression** calls from [Prior Labs' notebook](https://colab.research.google.com/github/PriorLabs/TabPFN/blob/main/examples/notebooks/TabPFN_Demo_Local.ipynb) with the time split above. Regression here means predicting a number. Fit the regressor with the earlier rows and their delivery times in hours. For TabPFN, `fit` prepares the examples and leaves the pretrained weights alone. Predict the held-out rows in one batch.
+3. Compare TabPFN with a separately fitted XGBoost model and a simple baseline that predicts the shop's median delivery time from before the test month for every parcel. On the same test parcels, measure each model's average absolute error in hours. Report it per shop so a busy shop can't hide poor results at a smaller one.
+4. Where shops can share data, try a pooled XGBoost model too. For this comparison, fit both pooled and per-shop XGBoost on only the columns those shops share, with the same cutoff and test parcels. Does the extra history help a new shop enough to justify agreeing on a common format?
 
 If a shop only wants a late delivery warning, that's **classification**. Use the classifier with late or on-time labels and count missed delays and false alarms separately.
 
-There's a catch. In the standard in-context path, `fit` prepares the examples. Prediction still has to use them. The [project's performance notes](https://github.com/PriorLabs/TabPFN#usage-tips) explain how batching or caching can avoid repeated work. I'd keep each shop's examples and cache separate and refresh them as outcomes arrive.
+There's a catch. In the standard in-context path, the model has to go back through the examples when it predicts, and that takes computing time. The [project's performance notes](https://github.com/PriorLabs/TabPFN#usage-tips) explain how batching or caching can avoid repeated work. I'd keep each shop's examples and cache separate and refresh them as outcomes arrive.
 
 I'd also vary **which rows go into context**. Once the shop with route data has enough history, try the last 500 deliveries completed before the cutoff, then the last 2,000. Keep the test month fixed. Did the extra examples improve estimates for rare routes? Did they bring back old delivery times from before a carrier change?
 
@@ -90,11 +90,23 @@ I'd time how long it takes from upload to **beating the shop's median baseline**
 
 Those measures could favor different systems. I could start each shop on TabPFN and train a dedicated model only for shops with enough traffic to justify it.
 
-For a paid service I'd check the [weight licenses](https://github.com/PriorLabs/TabPFN#license) first. The Python code is Apache 2.0. The standard TabPFN 3.5 weights have noncommercial terms.
+Before charging anyone, I'd check the [weight licenses](https://github.com/PriorLabs/TabPFN#license). The Python code is Apache 2.0. The standard TabPFN 3.5 weights have noncommercial terms, so a paid service would need different terms or different weights.
 
-### Parsing and classification with Tree-sitter, Jev and ANTLR
+### Three ideas for using Jev
 
-Here's a small experiment you can repeat in [Tree-sitter's playground](https://tree-sitter.github.io/tree-sitter/7-playground.html). Choose JavaScript and paste these three lines.
+TabPFN predicts from examples. The next model picks from a list I write myself. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a small model that makes one kind of decision. I give it a question and a fixed list of choices. It returns a probability for each choice.
+
+[In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly small models like Jev could make a decision. This time I'm asking where in a program that decision belongs. I have three ideas of my own, and I haven't built any of them yet. In each one, exact rules do what they can and Jev gets the question that's left.
+
+| My idea | What the exact rules do | What Jev decides |
+| --- | --- | --- |
+| **Bug classifier** | Tree-sitter, a code parser, finds the real skipped tests | Why a test was failing |
+| **Parser helper** | ANTLR, a tool for building parsers, reads the filters it knows | What an unknown phrase means |
+| **Hybrid language** | The compiler checks that every choice is handled | Which branch to run |
+
+#### Jev as a bug classifier
+
+Which skipped tests are hiding a real bug? Before I ask a model, I want to know how many skipped tests there are. Here's a small experiment you can repeat in [Tree-sitter's playground](https://tree-sitter.github.io/tree-sitter/7-playground.html). Choose JavaScript and paste these three lines.
 
 ```js
 // test.skip("old import", () => {})
@@ -102,25 +114,91 @@ test.skip("handles a blank row", () => {})
 const note = 'test.skip("example")'
 ```
 
-A text search finds `test.skip` three times. I ran the JavaScript parser and found one `call_expression`. Click that node in the playground and it highlights the real call. The other two matches live in a comment and a string.
+A text search finds `test.skip` three times. I ran Tree-sitter's JavaScript parser and found one function call, which it labels `call_expression`. Click that label in the playground and it highlights the real call. The other two matches live in a comment and a string.
 
-[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) updates the syntax tree as you edit, even while the file is incomplete. I'd check the name being called before counting a match as a skipped test. Then, for one that failed before it was skipped, I'd ask what might have caused that failure.
+[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) turns code into a tree of its parts, so a call, a comment and a string look different. I'd check the name being called before counting a match as a skipped test. Then, for one that failed before it was skipped, I'd ask what might have caused that failure.
 
-[Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe takes a question with choices supplied by the developer and returns probabilities for those choices. For a real test, I'd give it the test body and the last failure log before the test was skipped. Does this look like a bad test setup, a product bug or too little evidence to tell?
+That second question goes to Jev. Now suppose the skipped test has a real body and a failure on record. I'd give Jev the test body and the last failure log before the test was skipped. The choices are a bad test setup, a product bug or too little evidence to tell. Follow the one real call through the diagram.
 
-The reason to split the job is that a very convincing explanation of a comment is still wasted work. I'd first check how many real calls the parser misses, including aliases. Then I'd check Jev's choices against a developer's labels for those calls. Combining the two scores would make it hard to tell which part to fix.
+```mermaid
+flowchart TD
+    A["Three text matches"] --> B{"Tree-sitter: is it a real test.skip call?"}
+    B -->|"No"| C["Ignore the comment and the string"]
+    B -->|"Yes, and it failed before the skip"| D["Test body and last failure log"]
+    D --> E{"Jev: what caused the failure?"}
+    E --> F["Bad test setup"]
+    E --> G["Product bug"]
+    E --> H["Too little evidence"]
+```
 
-[In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly these models could make a decision. This time I'm more interested in how much of the question I can settle with a parser first.
+A confident label for a comment is still wasted work, so the parser goes first. I'd check how many real skips it misses, including renamed calls such as `const t = test; t.skip(...)`. Then I'd check Jev's choices against a developer's labels for those calls. Combining the parser's misses and Jev's wrong labels into one score would make it hard to tell which part to fix.
+
+#### Jev as a parser helper
 
 Tree-sitter already knows JavaScript. What if I get to define the language myself?
 
-For a filter like `status = open AND age > 7`, I'd reach for [ANTLR](https://www.antlr.org/). Write the grammar and ANTLR generates the parser. Before wiring it to a database I'd test how it groups `A OR B AND C`. A model can suggest a filter, but the grammar gives every user the same answer about which conditions belong together.
+For a ticket filter like `status = open AND age > 7`, with age in days, I'd reach for [ANTLR](https://www.antlr.org/). I write the **grammar**, the rules for what counts as a valid filter, and ANTLR generates two parts. The **lexer** cuts the text into labeled pieces called tokens, such as a field name or a number. The **parser** fits those tokens to the grammar's rules.
 
-With A true and C false, `A OR (B AND C)` matches while `(A OR B) AND C` fails.
+The trouble starts when people type. One person writes `status = open`, another writes `status = pending`, a word my grammar doesn't know, and a third asks for `older than 7 days`. I can add a rule for every phrase I think of. Someone will type the next one.
+
+So I'd put Jev **inside the lexer and parser steps**, only where the grammar gets stuck. This is my own proposal. It isn't a feature of ANTLR or Jev. The wording is endless, but the tokens and rules it can mean are a short list. That's the kind of question Jev takes. Watch the two places where it steps in.
+
+```mermaid
+flowchart TD
+    A["Typed filter"] --> B{"Lexer: is each word known?"}
+    B -->|"Yes"| D{"Parser: does a rule fit?"}
+    B -->|"No, such as pending"| C["Jev picks a known token or leaves the words alone"]
+    C --> D
+    D -->|"Yes"| H["Show the finished filter"]
+    D -->|"No, such as older than 7 days"| E{"Jev: which rule is closest?"}
+    E -->|"Clear choice"| F["Rewrite it to fit that rule, such as age > 7"]
+    F -->|"Fits"| H
+    F -->|"Still does not fit"| G["Ask the user"]
+    E -->|"Unsure"| G
+```
+
+With `status = pending`, the lexer has no token for `pending`. Jev chooses between `open`, `closed` and no match. If nothing matches, the word stays as typed and the parser step deals with it. With `older than 7 days`, the 7 is a number token but none of the words match one, so the whole phrase goes on to the parser. No rule fits, so Jev chooses between a status filter, an age filter and unclear. Ordinary code copies the 7 and checks the unit. The parser then checks the rewritten filter once. If it still doesn't fit, I'd ask the user.
+
+Some questions should never reach Jev. Suppose the grammar also has the words `urgent` and `old`, and someone types `urgent OR open AND old`. For an urgent ticket that isn't old, `urgent OR (open AND old)` matches while `(urgent OR open) AND old` fails. The grammar should group those conditions the same way for every user.
+
+The technique underneath is known as **intent classification**, matching many phrasings to a fixed list of meanings. What I want to test is whether my way of using it is worth the trouble. A plain list of synonyms might be enough. I'd collect filters people really typed and have someone write down what each one meant. Then I'd compare the synonym list with Jev and count **wrong filters** separately from rejected ones. A rejected filter is annoying. A wrong one quietly hides tickets.
+
+#### Jev inside a hybrid language
+
+The parser helper only works out what someone typed. It has no say in what the program does next. What if the language itself could ask Jev a question **while the program runs**?
+
+I'm imagining a mostly ordinary language with one extra keyword, `decide`. Here's how a support inbox might use it. The syntax is made up, and `order` is the order the message is about.
+
+```text
+decide message as refund | bug | question {
+  refund   -> open_refund(order)
+  bug      -> create_ticket(message)
+  question -> send_to_support(message)
+  unsure   -> ask_person(message)
+}
+```
+
+Two parts of the language share the work. Before the program runs, the **compiler** checks that every choice has a branch, including `unsure`. While it runs, the **interpreter** asks Jev whenever it reaches a `decide`. If no choice passes a cutoff set by the programmer, the `unsure` branch runs. Every other line follows exact rules.
+
+```mermaid
+flowchart TD
+    A["Source code"] --> B{"Compiler: does every choice have a branch?"}
+    B -->|"No"| C["Stop with an error"]
+    B -->|"Yes"| D["Interpreter runs the next line"]
+    D --> E{"Is it a decide?"}
+    E -->|"No"| F["Follow the exact rules"]
+    E -->|"Yes"| G["Jev scores the choices"]
+    G -->|"One passes the cutoff"| H["Run that branch"]
+    G -->|"None does"| I["Run the unsure branch"]
+```
+
+I like this split now that LLMs write so much of our code. A large model could write the program once. A small one would make the narrow decisions each time it runs, and a reviewer could find every one of them by searching for `decide`.
+
+Why not call Jev from a library? For one program, I would. A new keyword has to earn its place by catching mistakes a library lets through, such as a forgotten `unsure` branch. I'd test that first. Take twenty small programs that call a model through a library and count how many never handle an unsure answer. If almost all of them handle it, I don't need a new language.
 
 ### Document updates in RAG, CAG and KAG
 
-A [comparison of three approaches](https://www.linkedin.com/posts/%F0%9D%97%A5%F0%9D%97%94%F0%9D%97%9A-%F0%9D%98%83%F0%9D%98%80-%F0%9D%97%96%F0%9D%97%94%F0%9D%97%9A-%F0%9D%98%83%F0%9D%98%80-%F0%9D%97%9E%F0%9D%97%94%F0%9D%97%9A-every-knowledge-share-7532133490025316354-om62/) made me go back to the papers. Say a developer asks, “Who approves a change to this service?” Here's what I'd try with three different sources of information.
+Jev needs a short list of choices. Many questions have no such list, and the answer sits somewhere in a pile of documents. A [comparison of three approaches](https://www.linkedin.com/posts/%F0%9D%97%A5%F0%9D%97%94%F0%9D%97%9A-%F0%9D%98%83%F0%9D%98%80-%F0%9D%97%96%F0%9D%97%94%F0%9D%97%9A-%F0%9D%98%83%F0%9D%98%80-%F0%9D%97%9E%F0%9D%97%94%F0%9D%97%9A-every-knowledge-share-7532133490025316354-om62/) made me go back to the papers. Say a developer asks, “Who approves a change to this service?” Here's what I'd try with three ways of getting documents to a model.
 
 - **[Retrieval-augmented generation (RAG)](https://arxiv.org/abs/2005.11401)** searches for relevant passages as the question comes in. A good starting point for a large collection of team handbooks.
 - **[Cache-augmented generation (CAG)](https://arxiv.org/abs/2412.15605)** loads the material in advance and reuses the model's saved calculations across questions. I'd try it with one short, stable release manual that fits in the model's context.
@@ -143,7 +221,7 @@ Two entries in the [OpenAI WebMCP Challenge](https://openai.com/vi-VN/webmcp-cha
 - **[JupyterLite WebMCP](https://jupyterlite-web-mcp.vercel.app/lab/index.html)** lets the agent work with the active cell, selected text and the running Python session in a notebook. You can review a proposed edit right where the code runs.
 - **[Aisle](https://devpost.com/software/aisle-ai-wedding-seating)** gives a host and an agent a shared wedding seating chart. The tools available to the agent change as you work. The action to finalize the chart appears only when everyone attending has a seat and all the rules are satisfied.
 
-What would a server reading yesterday's saved notebook miss? The formula I've highlighted, my unsaved edit and the variables I just created. The browser is the one place all three meet.
+What would a tool that only reads the saved notebook miss? The formula I've highlighted, my unsaved edit and the variables I just created. The browser is the one place all three meet.
 
 I'd start with a tool that previews a replacement for the selection. Give it the cell ID and revision. If I edit the cell while the agent is thinking, ask for a fresh preview. Aisle suggests a second useful trick. Only offer actions that make sense in the current state, then check the rules again when the action runs.
 
@@ -207,11 +285,11 @@ I'd verify the replay against the recorded lists before using it in a lesson. A 
 
 ### Comparing upload designs with Archify
 
-Beads told me when I could start on the upload test. What should it check? Say the browser asks the server for a temporary upload URL, then sends a CSV directly to file storage. If I close the tab after getting the URL, will a background worker still try to import the missing file?
+Beads told me when I could start on the upload test. What should it check? Say the browser asks the server for a temporary upload URL, then sends a CSV directly to file storage. If I close the tab after getting the URL, will a background worker still try to import the missing file? That depends on who queues the import.
 
 [Archify](https://github.com/tt-a1i/archify) is a skill for coding agents. The agent reads a design or a codebase and describes the components and connections in JSON. Archify checks that description and draws an interactive HTML diagram. In the [project's example](https://archify.si/cases/mco-runtime.architecture.html), click **Command Router** and follow the link to the Python code behind it.
 
-I wrote two versions of the upload in JSON. In the first, the API queues the import when it issues the URL. In the second, file storage queues it once the file arrives. Both diagrams have the same five components. One arrow starts in a different place.
+I wrote two versions of the upload in JSON. In the first, the API queues the import when it issues the URL, so the worker would go looking for a file that never came. In the second, file storage queues it once the file arrives, so there should be no job at all. Both diagrams have the same five components. One arrow starts in a different place.
 
 To try it, unzip `archify.zip` from [release 3.4.0](https://github.com/tt-a1i/archify/releases/tag/v3.4.0). Save [before.json](/chlog/december-2026/archify/before.json) and [after.json](/chlog/december-2026/archify/after.json) beside the extracted `archify` folder. Run this with Node.js 18 or newer.
 
@@ -219,15 +297,15 @@ To try it, unzip `archify.zip` from [release 3.4.0](https://github.com/tt-a1i/ar
 node archify/bin/archify.mjs compare architecture before.json after.json upload.html --json
 ```
 
-Open `upload.html` and switch between **Before**, **Delta** and **After**. Follow the arrow into the import queue. I ran that comparison first, then tried two smaller edits, each on a fresh copy of `before.json`.
+Open `upload.html` and switch between **Before**, **Delta** and **After**. Follow the arrow into the import queue. That comparison is the first result below. The other two are smaller edits I tried, each on a fresh copy of `before.json`.
 
-- I switched the sender from the API to storage. Archify reported **one changed connection**.
+- The second design switches the sender from the API to storage. Archify reported **one changed connection**.
 - I moved the API box down by changing its vertical position from 40 to 50. Archify reported **one moved component**.
-- I renamed `start-import` to `enqueue-import` and left the arrow alone. Archify reported **one connection removed and one added**.
+- I renamed the connection's ID from `start-import` to `enqueue-import` and left the arrow alone. Archify reported **one connection removed and one added**.
 
 That last result matters in a pull request. Archify **matches connections by ID**. I'd give the agent the previous JSON to edit. If it invents fresh IDs every time, a reviewer has to sort real changes from renames.
 
-The arrow tells me **who** should queue the job. I still need to test **when** it happens. For the second design, I'd log each queued job by file ID. Request one URL, close the tab and check that no job appears before the URL expires. Then request a fresh URL, upload the CSV and check that the worker can read it as soon as it gets the job.
+The arrow tells me **who** should queue the job. I still need to test **when** it happens. For the second design, I'd log each queued job by file ID. Request one URL, close the tab and check that no job appears, even after the URL expires. Then request a fresh URL, upload the CSV and check that the worker can read it as soon as it gets the job.
 
 ### Review coverage in Codex Security
 
@@ -235,7 +313,7 @@ The arrow tells me **who** should queue the job. I still need to test **when** i
 
 I'd start with the summary in `report.md`, open `findings.json` for the evidence, then read `scan-manifest.json` for the requested scope and exclusions. If a change touched an upload form and a background worker, I'd check that both were in scope. I'd still want evidence that the reviewer examined both.
 
-Why keep the manifest with each report? Suppose ten findings fall to two just as the worker directory drops out of scope. Are the two left over from the previous report, or are both new? I'd match the findings and check coverage before reporting any fixes.
+Why keep the manifest with each report? Suppose ten findings in one scan fall to two in the next, just as the worker directory drops out of scope. Were the other eight fixed, or just not scanned? I'd match the findings and check coverage before reporting any fixes.
 
 ## Backends for slow jobs
 
@@ -247,7 +325,7 @@ Suppose the file being uploaded is a CSV of orders. I'd need a way to queue the 
 
 The [PHP installation guide](https://laravel.com/php/docs/installation) gets the app running. The part I'd read next is [job batching](https://laravel.com/php/docs/queues#job-batching). Split a large import into jobs and the batch can tell the progress page how many have finished or failed.
 
-I would queue chunks of rows and keep the original order ID as a unique key. Kill a worker after it writes a chunk and retry it. If one order turns into two, the progress bar can reach 100% while the ledger is wrong. Smaller jobs reduce how much work has to be retried, at the cost of more queue traffic.
+I would queue chunks of rows and keep the original order ID as a unique key. Kill a worker after it writes a chunk and retry it, then check that each order is still there once. Without the key, one order could turn into two and the progress bar would still reach 100%. Smaller jobs reduce how much work has to be retried, at the cost of more queue traffic.
 
 ### Workflow recovery in Temporal
 
@@ -299,16 +377,18 @@ Look at the vector access example in the README. The caller proves the index is 
 
 Where does the proof start? At an intermediate form of the program inside the compiler. You still have to trust the first translation from source code into that form.
 
-For a decoder, I'd ask how a caller can prove the last byte exists if a message arrived incomplete. The caller needs a length check or a stronger guarantee about its input. A compiler can preserve the wrong promise just as faithfully as the right one. The team warns against production use.
+Now suppose I used it for a program that decodes messages. If a message arrives incomplete, what must the caller check before reading the last byte? It needs a length check or a stronger guarantee about its input. A compiler can preserve the wrong promise just as faithfully as the right one. The team warns against production use.
+
+So a proof can cover every input, which Go Anything's recorded examples can't. It covers only the claim I wrote down, and only as far as I trust the steps around it.
 
 ## My notes on Beads
 
-I'd start with **Beads**. In the [coding contest I joined this year](/chlog/blog/toward_an_agent_fleet/), I watched our score, how many credits we spent on model calls and how much time we had left. On a real project I'd track accepted work, cost including human review, and elapsed time.
+If I had only one afternoon, I'd start with **Beads**. The reason is time. In the [coding contest I joined this year](/chlog/blog/toward_an_agent_fleet/), I watched our score, how many credits we spent on model calls and how much time we had left. On a real project I'd track accepted work, cost including human review, and elapsed time.
 
-Beads is interesting to me because of that last number. How much time do workers spend waiting to find out what they can start?
+Beads is interesting to me because waiting is part of that elapsed time. How much of it do workers spend finding out what they can start?
 
 I keep wondering how much structure I should ask a language model to work out for itself. Here I'd let the tracker apply the dependency rules, spend model tokens on the job itself and leave the choice of which job matters to a person.
 
 This week I'd take four issues from a real backlog, record their dependencies and run `bd ready`. I'd compare the list with what my teammates say they can start and fix any missing dependencies.
 
-Then I'd ask two available teammates to find an unblocked task, one with the usual board and one with the ready list. Time how long each takes to pick a task they can actually start. Swap tools on a fresh set of issues. Does the list still save time?
+Then I'd ask two teammates who didn't help with that step to find an unblocked task, one with the usual board and one with the ready list. Time how long each takes to pick a task they can actually start. Swap tools on a fresh set of issues. Does the list still save time?
