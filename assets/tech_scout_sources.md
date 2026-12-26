@@ -143,7 +143,7 @@ Browse the [Microsoft Research publications index](https://www.microsoft.com/en-
 
 Open here means the weights can be downloaded. Check the license before calling a model open source.
 
-- **Open models:** find new weights through the Hugging Face links [above](#ai-labs-and-model-releases), then compare results on [Artificial Analysis](https://artificialanalysis.ai/models/open-source), [BenchLM](https://benchlm.ai/best/open-source) or [LLM Stats](https://llm-stats.com/leaderboards/open-llm-leaderboard).
+- **Open models:** find new weights on Hugging Face under [newest](https://huggingface.co/models?sort=created) or [trending](https://huggingface.co/models?sort=trending) models. Anyone can upload there, so check that the account belongs to the lab and read the model card. Then compare results on [Artificial Analysis](https://artificialanalysis.ai/models/open-source), [BenchLM](https://benchlm.ai/best/open-source) or [LLM Stats](https://llm-stats.com/leaderboards/open-llm-leaderboard).
 - **Closed models:** start with the lab's announcement for access, price and limits. Then compare it with open models on the full [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) or [LLM Stats](https://llm-stats.com/leaderboards/llm-leaderboard) leaderboard.
 
 Rankings can disagree because each site builds its score differently. Record the index version, the date and who ran the test.
