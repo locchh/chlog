@@ -305,7 +305,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </tbody>
 </table>
 <p>Don’t read too much into a small gap. With 66 tasks, one task is worth about 1.5 points, so 71.2% and 70.3% are less than one task apart.</p>
-<p>And none of these boards tells you how an agent will do on your own work. For that, you have to run your own test. The appendix lists <a href="#seventeen-aspects-of-an-agents-work">what to check</a> and <a href="#twenty-one-ways-to-test-an-agent">how to check it</a>.</p>
+<p>To see how an agent does on your own work, start with a test like the <a href="#how-id-evaluate-four-agents-on-my-project">four-agent example</a>. The appendix also lists <a href="#seventeen-aspects-of-an-agents-work">what to check</a> and <a href="#twenty-one-ways-to-test-an-agent">how to check it</a>.</p>
 <p>A score answers whoever ran the test. A proof answers whoever wrote the statement. So before your next test, write down two things: who is asking, and what they will decide with the answer. <strong>The machine can check the answer, but a person still has to ask the right question.</strong></p>
 <h2 id="appendix">Appendix</h2>
 <h3 id="seventeen-aspects-of-an-agents-work">Seventeen aspects of an agent’s work</h3>
@@ -981,6 +981,191 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <td>Claude Fable 5.2 · 54.1 points</td>
 </tr>
 </tbody>
-</table>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+</table>
+<h3 id="how-id-evaluate-four-agents-on-my-project">How I’d evaluate four agents on my project</h3>
+<p>Here’s how I’d evaluate four agents in one example AI project. They answer questions and offer suggestions, generate documents, review merge requests (MRs), and write code. I’d pair Copilot with Spec Kit or BMAD to guide the coding work.</p>
+<h4 id="what-id-save-and-how-id-grade-it">What I’d save and how I’d grade it</h4>
+<p>A <strong>golden case</strong> records the inputs and expected outcome. A <strong>rubric</strong> lists what earns credit.</p>
+<p>All four agents can use the same <a href="#how-to-test-what-the-reviewer-caught">refund case</a>. The customer paid $30 for a shirt and $10 for a hat, then cancelled the hat. They should get $10 back and keep the shirt. Here’s what I’d ask each agent to do with that case.</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>What I’d give it</th>
+<th>What I’d grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q&#x26;A and suggestions</td>
+<td>Order, refund question and policy access</td>
+<td>Finds the policy, says $10 and explains that the shirt stays.</td>
+</tr>
+<tr>
+<td>Document generation</td>
+<td>Approved policy and confirmed outcome</td>
+<td>The note gives the correct refund and supports any promise about timing.</td>
+</tr>
+<tr>
+<td>MR review</td>
+<td>Faulty and fixed changes, reviewed separately</td>
+<td><strong>0</strong> misses the bug. <strong>1</strong> explains the overpayment. <strong>2</strong> also locates the cause and shows how to reproduce it. Count false alarms separately.</td>
+</tr>
+<tr>
+<td>Code generation</td>
+<td>Issue and repository before the fix</td>
+<td>Hidden refund test and existing tests. Grade patch scope and whether the new regression test catches the bug.</td>
+</tr>
+</tbody>
+</table>
+<p>For a direct model baseline, put the policy in the prompt. The Q&#x26;A agent has to find it. In GitLab, for example, I’d grade the exact <strong>MR diff or commit</strong> against its base revision or chosen parent. Keep the agent’s original patch to measure its own work. The <strong>MR review rubric</strong> grades comments on that same change.</p>
+<h4 id="where-each-check-belongs">Where each check belongs</h4>
+<p>For A/B, give the current and candidate agents the same cases and rubric. For documents, check facts first, then compare drafts blind. Swap their order, allow ties and have a person check a sample of judgments.</p>
+<p>Run smoke tests and golden cases locally or in the build and deployment pipeline (CI/CD). For offline coding comparisons, generate the patches on a laptop or virtual private server (VPS).</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Check</th>
+<th>Question</th>
+<th>Model alone</th>
+<th>Q&#x26;A and suggestions</th>
+<th>Document generation</th>
+<th>MR review</th>
+<th>Code generation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧪 1. Local or CI/CD</td>
+<td>Smoke test</td>
+<td>Does it run?</td>
+<td>One prompt</td>
+<td>One question</td>
+<td>One note</td>
+<td>One review</td>
+<td>Generate a sample locally or import it in CI/CD</td>
+</tr>
+<tr>
+<td>🎯 2a. Local or CI/CD</td>
+<td><strong>Golden cases</strong></td>
+<td>Is it correct?</td>
+<td>Answer key</td>
+<td>Known facts and policy</td>
+<td>Required facts</td>
+<td>Known defect and its fix</td>
+<td>Hidden tests on a fresh or saved patch</td>
+</tr>
+<tr>
+<td>📋 2b. Local or CI/CD</td>
+<td><strong>Rubric grading</strong></td>
+<td>How well did it do?</td>
+<td>—</td>
+<td>Accuracy and sources</td>
+<td>Clarity and completeness</td>
+<td>Defect score and false alarms</td>
+<td>Scope and regression test</td>
+</tr>
+<tr>
+<td>⚖️ 3. Local or CI/CD</td>
+<td><strong>Offline A/B</strong></td>
+<td>Which version fares better?</td>
+<td>Same questions</td>
+<td>Same rubric</td>
+<td>Blind draft comparison</td>
+<td>Same MRs and rubric</td>
+<td>Generate both patches on a laptop or VPS. Compare tests and rubric scores.</td>
+</tr>
+<tr>
+<td>⚙️ 4. CI/CD</td>
+<td>Before release</td>
+<td>Do the packaged checks pass?</td>
+<td>Smoke prompt</td>
+<td>Selected cases</td>
+<td>Selected briefs</td>
+<td>Review fixed and faulty examples</td>
+<td>Import, test and grade a saved patch</td>
+</tr>
+<tr>
+<td>🚦 5. CI/CD</td>
+<td>Merge gate</td>
+<td>Can we merge?</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>A person reviews the findings</td>
+<td>Required checks on the submitted patch</td>
+</tr>
+<tr>
+<td>💬 6. Production</td>
+<td>Human feedback</td>
+<td>What needed correction?</td>
+<td>Follow up on agent failures</td>
+<td>Wrong answers</td>
+<td>Corrected notes</td>
+<td>Missed bugs and false alarms</td>
+<td>Original patch and human edits</td>
+</tr>
+</tbody>
+</table>
+<p>In CI/CD, I’d run smoke tests and a small golden set on changes, then the full set on a schedule or before release. I’d add confirmed production failures to the next dataset version.</p>
+<h4 id="what-the-evaluation-platform-keeps">What the evaluation platform keeps</h4>
+<p>Save the selected versions and link each grade to the original attempt.</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>What I’d save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Golden dataset</strong></td>
+<td>Versioned tasks, inputs, starting revisions and expected outcomes. Only the grader gets the hidden checks.</td>
+</tr>
+<tr>
+<td><strong>Rubric</strong></td>
+<td>Versioned criteria and scoring rules.</td>
+</tr>
+<tr>
+<td><strong>Agent configuration</strong></td>
+<td>Model ID and version, prompts, tools, permissions and workflow.</td>
+</tr>
+<tr>
+<td><strong>Run and attempts</strong></td>
+<td>Selected versions, cases, runner environment, status, time and cost.</td>
+</tr>
+<tr>
+<td><strong>Outputs and traces</strong></td>
+<td>Original artifacts and code revisions. Tool calls, results and errors in order when available.</td>
+</tr>
+<tr>
+<td><strong>Grades</strong></td>
+<td>Test results, rubric marks, evidence and grader. Keep prior grades when regrading.</td>
+</tr>
+</tbody>
+</table>
+<p>The run plan pins the versions used for each comparison.</p>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph Platform["Evaluation platform"]
+        D["Golden datasets"] --> P["Run plan"]
+        U["Rubrics"] --> P
+        C["Agent configurations"] --> P
+        T["Outputs and traces"]
+        H["Run history and grades"]
+    end
+    subgraph Worker["Runner · Laptop, VPS or CI/CD"]
+        R{"Import or replay?"}
+        R -->|Import| I["Saved output"]
+        R -->|Replay| A["Fresh attempt"]
+        I --> G["Separate grader"]
+        A --> G
+    end
+    P --> R
+    I --> T
+    A --> T
+    P -.->|"Rubric and hidden checks"| G
+    G --> H
+</code></pre>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
 &copy; 2026 Locch. All rights reserved.
 <div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.BvHh2WMe.js"></script> </body> </html>
