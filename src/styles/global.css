@@ -145,8 +145,13 @@ a:focus-visible {
 	background: var(--accent);
 	color: rgb(var(--surface));
 }
-:root[data-theme='reading'] main {
+main.listing {
+	width: min(calc(100% - 2rem), 1100px);
+}
+:root[data-theme='reading'] main:not(.listing, .dense) {
 	max-width: 820px;
+}
+:root[data-theme='reading'] main {
 	background-color: #f8edcf;
 	background-image:
 		radial-gradient(ellipse at top left, rgba(135, 93, 31, 0.1), transparent 65%),
@@ -282,7 +287,8 @@ date {
 	:root[data-theme='reading'] body {
 		font-size: 18px;
 	}
-	main {
+	main,
+	main.listing {
 		width: 100%;
 		padding: 2em 1.5em;
 		margin: 0;

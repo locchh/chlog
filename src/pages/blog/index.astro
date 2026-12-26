@@ -17,9 +17,6 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
-			main {
-				width: min(calc(100% - 2rem), 1100px);
-			}
 			ul {
 				display: flex;
 				flex-wrap: wrap;
@@ -60,6 +57,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 			}
 			.date {
 				margin: 0;
+				text-align: inherit;
 				color: rgb(var(--gray));
 			}
 			ul li a:hover h4,
@@ -68,11 +66,6 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 			}
 			ul a:hover img {
 				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 768px) {
-				main {
-					width: 100%;
-				}
 			}
 			@media (max-width: 720px) {
 				ul {
@@ -93,7 +86,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 	</head>
 	<body>
 		<Header />
-		<main>
+		<main class="listing">
 			<section>
 				<ul>
 					{
