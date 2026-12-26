@@ -2,7 +2,7 @@
 title: "Interesting Things in December 2026"
 description: "Notes for this month: projects to open first, three ideas for using a small decision model, and small tests for agent tools, slow jobs and proofs."
 pubDate: "2026-12-02"
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 author: "locchh"
 tags: ["ai-agents", "tooling", "security", "openai", "2026"]
 draft: false
@@ -10,7 +10,7 @@ draft: false
 
 Which of this month's projects would I open first? [CPUI](#cpui-draws-a-desktop-app-on-the-cpu) if I had a minute, [Go Anything](#go-anything-replays-a-javascript-search) if I had five, and [Beads](#gas-town-and-beads-coordinate-coding-agents) if I had an afternoon and a backlog.
 
-CPUI and Go Anything have demos on their homepages. For Beads, I put a [four-task replay](#a-beads-replay-in-four-tasks) here in the post. If you build software for several customers, I'd also make time for [TabPFN](#how-tabpfn-scales-across-custom-datasets). It made me reconsider which parts of a machine learning project I have to repeat for every customer.
+CPUI and Go Anything have demos on their homepages. The longest section is [three ideas of my own](#three-ideas-for-using-jev) for using a small decision model. For Beads, I put a [four-task replay](#a-beads-replay-in-four-tasks) here in the post. If you build software for several customers, I'd also make time for [TabPFN](#how-tabpfn-scales-across-custom-datasets). It made me reconsider which parts of a machine learning project I have to repeat for every customer.
 
 If you're looking for something specific, jump to [data and code](#models-for-data-and-code), [web apps for agents](#web-apps-for-agents), [coding agents](#a-toolkit-for-coding-agents), [backend infrastructure](#backends-for-slow-jobs) or [machine-checked proofs](#machine-checked-proofs).
 
@@ -51,13 +51,13 @@ The original TypeScript function asks whether a string **contains** an `@`. The 
 
 I like this example because you can exercise every line of the original function and still miss the bug. The interesting part of these tools is seeing which inputs can tell two implementations apart.
 
-Once the answers agree, is a port any faster? The team also ported a different function, the one that finds points along a curve in the Three.js graphics library. In [that benchmark](https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json), JavaScript called the Rust version on one Apple M4. When each call asked for one point, Rust was faster than the original in 0 of 15 runs. With 50 points per call, it was faster in 14 of 15.
+Once the answers agree, is a port any faster? The rust-anything team also ported a different function, the one that finds points along a curve in the Three.js graphics library. In [that benchmark](https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json), JavaScript called the Rust version on one Apple M4. When each call asked for one point, Rust was faster than the original in 0 of 15 runs. With 50 points per call, it was faster in 14 of 15.
 
 If I were porting a graphics editor, I'd benchmark all the points in one brush stroke. Calling from JavaScript into Rust for every point could cancel the speed gain.
 
 ## Models for data and code
 
-How much work can you do before you ask a model a question? My answer changes depending on whether I'm starting with a spreadsheet, a piece of code or a pile of documents.
+What do I have to prepare before a model can help? It depends on what I'm starting with: a table, a list of choices or a pile of documents.
 
 ### <span id="how-tabpfn-scales-across-custom-datasets">Reusing TabPFN across customer datasets</span>
 
@@ -80,13 +80,13 @@ Here's how I'd compare the options, one shop at a time.
 
 If a shop only wants a late delivery warning, that's **classification**. Use the classifier with late or on-time labels and count missed delays and false alarms separately.
 
-There's a catch. In the standard in-context path, the model has to go back through the examples when it predicts, and that takes computing time. The [project's performance notes](https://github.com/PriorLabs/TabPFN#usage-tips) explain how batching or caching can avoid repeated work. I'd keep each shop's examples and cache separate and refresh them as outcomes arrive.
+There's a catch. By default, TabPFN goes back through the example rows, its **context**, each time it predicts, and that takes computing time. The [project's performance notes](https://github.com/PriorLabs/TabPFN#usage-tips) explain how batching or caching can avoid repeated work. I'd keep each shop's examples and cache separate and refresh them as outcomes arrive.
 
 I'd also vary **which rows go into context**. Once the shop with route data has enough history, try the last 500 deliveries completed before the cutoff, then the last 2,000. Keep the test month fixed. Did the extra examples improve estimates for rare routes? Did they bring back old delivery times from before a carrier change?
 
 For a dashboard refreshed once a day, I'd try a batch. For a forecast at each dispatch, I'd time single requests too. A small fitted model may be cheaper to serve.
 
-I'd time how long it takes from upload to **beating the shop's median baseline** on a past month. Then I'd estimate **cost per thousand predictions** at that shop's expected volume, including cache refreshes or retraining.
+I'd time how long it takes from upload to a first result on a past month, and check whether it **beats the shop's median baseline**. Then I'd estimate **cost per thousand predictions** at that shop's expected volume, including cache refreshes or retraining.
 
 Those measures could favor different systems. I could start each shop on TabPFN and train a dedicated model only for shops with enough traffic to justify it.
 
@@ -100,13 +100,73 @@ TabPFN predicts from examples. The next model picks from a list I write myself. 
 
 | My idea | What the exact rules do | What Jev decides |
 | --- | --- | --- |
-| **Bug classifier** | Tree-sitter, a code parser, finds the real skipped tests | Why a test was failing |
-| **Parser helper** | ANTLR, a tool for building parsers, reads the filters it knows | What an unknown phrase means |
+| **General classifier** | Ordinary code collects the text and applies my cutoff, the lowest probability I'll accept | Which label from my list fits |
+| **Parser helper** | A parser built with ANTLR or Tree-sitter reads the text its rules cover | What the text it can't read means |
 | **Hybrid language** | The compiler checks that every choice is handled | Which branch to run |
 
-#### Jev as a bug classifier
+#### Jev as a general classifier
 
-Which skipped tests are hiding a real bug? Before I ask a model, I want to know how many skipped tests there are. Here's a small experiment you can repeat in [Tree-sitter's playground](https://tree-sitter.github.io/tree-sitter/7-playground.html). Choose JavaScript and paste these three lines.
+I first thought of Jev as a **bug classifier**. A test fails and I ask whether the cause is a bad test setup, a product bug or too little evidence to tell. Then I noticed that nothing in that question is special to tests. If I can write the list, I can swap in something else to sort.
+
+| What I give Jev | Choices I write |
+| --- | --- |
+| A failed test and its log | Bad test setup, product bug, too little evidence |
+| A customer message | Refund, bug, question, none of these |
+| A pull request description | Feature, fix, cleanup, none of these |
+| A line from a server log | Needs a person now, can wait, too little evidence |
+
+Every list has a way out. Without one, Jev can only choose between answers that may all be wrong. The rest of the job looks the same each time.
+
+```mermaid
+flowchart LR
+    A["Anything I can describe in text"] --> B{"Jev: which choice fits?"}
+    L["My list of choices"] --> B
+    B -->|"One passes my cutoff"| C["Use that label"]
+    B -->|"None does"| D["Ask a person"]
+```
+
+Before trusting a new list, I'd have a person label a hundred real examples and compare. I'd look at each label separately. Mixing up two kinds of cleanup costs little. Calling a product bug a bad test setup could hide it for months.
+
+#### Jev as a parser helper
+
+A classifier sorts a whole piece of text. A **parser** has to work out how the pieces fit together. What could Jev do in there?
+
+Take a ticket filter like `status = open AND age > 7`, with age in days. I write the **grammar**, the rules for what counts as a valid filter, and a tool generates the parser. The **lexer** part cuts the text into labeled pieces called tokens, such as a field name or a number. The rest fits those tokens to the rules.
+
+The trouble starts when people type. One person writes `status = open`, another writes `status = pending`, a word my grammar doesn't know, and a third asks for `older than 7 days`. I can add a rule for every phrase I think of. Someone will type the next one.
+
+So I'd let Jev help only where the grammar gets stuck. This is my own proposal and no parser I mention here does it. **Where Jev fits depends on which direction the parser works in.**
+
+- **[ANTLR](https://www.antlr.org/) works top-down.** It starts with the rule it wants, such as "a filter goes here", reads ahead and picks which kind of filter to expect.
+- **[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) works bottom-up.** It starts with the tokens and joins them into bigger and bigger pieces until they make a filter.
+
+Give both of them `older than 7 days`. Follow each side and compare the question Jev gets.
+
+```mermaid
+flowchart TD
+    A["older than 7 days"] --> B["ANTLR: I need a filter, but no kind of filter fits"]
+    A --> C["Tree-sitter: I have a 7 and some words I can't join"]
+    B --> D{"Jev: which kind of filter should I expect?"}
+    C --> E{"Jev: what do these pieces make together?"}
+    D -->|"Age filter"| F["Rewrite it as age > 7 and parse again"]
+    E -->|"Age filter"| F
+    F -->|"Fits"| G["Show the finished filter"]
+    F -->|"Does not fit"| H["Ask the user"]
+    D -->|"Unsure"| H
+    E -->|"Unsure"| H
+```
+
+Both can reach the same filter. ANTLR asks Jev for a **prediction** about what comes next. Tree-sitter asks for a **label** on what it already has. In either case ordinary code copies the 7 and checks the unit. The direction also matters in three places where a parser gets stuck.
+
+| Where it gets stuck | Jev in ANTLR, top-down | Jev in Tree-sitter, bottom-up |
+| --- | --- | --- |
+| **A word is unknown**, like `pending` | By default the lexer runs without knowing the current rule. If I call Jev there, it chooses from every status word and field name | The lexer [only tries tokens that are valid at that spot](https://tree-sitter.github.io/tree-sitter/creating-parsers/3-writing-the-grammar.html), so after `status =` Jev chooses from the status words |
+| **No rule fits** | Jev picks a rule inside a [custom error strategy](https://github.com/antlr/antlr4/blob/master/runtime/Java/src/org/antlr/v4/runtime/ANTLRErrorStrategy.java), the code ANTLR calls when it can't choose a path | Jev labels the [`ERROR` node](https://tree-sitter.github.io/tree-sitter/using-parsers/queries/1-syntax.html) that Tree-sitter leaves around text it doesn't recognize |
+| **Two readings fit** | ANTLR [takes the first one listed](https://github.com/antlr/antlr4/blob/master/doc/predicates.md), so Jev would have to choose before that | Tree-sitter can [follow both](https://tree-sitter.github.io/tree-sitter/creating-parsers/2-the-grammar-dsl.html) and rank them at the end, so Jev could compare finished readings |
+
+I'd try the `ERROR` node first. The parser has already finished, so I can add Jev afterward without changing it. Comparing two finished readings interests me more, but I'd expect to have to change Tree-sitter itself.
+
+Many questions should never reach Jev, whichever way the parser works. Leave the ticket filters for a moment and ask how many tests a JavaScript file skips. You can check this one in [Tree-sitter's playground](https://tree-sitter.github.io/tree-sitter/7-playground.html). Choose JavaScript and paste these three lines.
 
 ```js
 // test.skip("old import", () => {})
@@ -114,54 +174,11 @@ test.skip("handles a blank row", () => {})
 const note = 'test.skip("example")'
 ```
 
-A text search finds `test.skip` three times. I ran Tree-sitter's JavaScript parser and found one function call, which it labels `call_expression`. Click that label in the playground and it highlights the real call. The other two matches live in a comment and a string.
+A text search finds `test.skip` three times. I ran Tree-sitter's JavaScript parser and found one function call, which it labels `call_expression`. The other two matches live in a comment and a string. The rules settle that with no model at all.
 
-[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) turns code into a tree of its parts, so a call, a comment and a string look different. I'd check the name being called before counting a match as a skipped test. Then, for one that failed before it was skipped, I'd ask what might have caused that failure.
+The same goes for grouping conditions in a ticket filter. Suppose my grammar also has the words `urgent` and `old`, and someone types `urgent OR open AND old`. For an urgent ticket that isn't old, `urgent OR (open AND old)` matches while `(urgent OR open) AND old` fails. The grammar should group those conditions the same way for every user.
 
-That second question goes to Jev. Now suppose the skipped test has a real body and a failure on record. I'd give Jev the test body and the last failure log before the test was skipped. The choices are a bad test setup, a product bug or too little evidence to tell. Follow the one real call through the diagram.
-
-```mermaid
-flowchart TD
-    A["Three text matches"] --> B{"Tree-sitter: is it a real test.skip call?"}
-    B -->|"No"| C["Ignore the comment and the string"]
-    B -->|"Yes, and it failed before the skip"| D["Test body and last failure log"]
-    D --> E{"Jev: what caused the failure?"}
-    E --> F["Bad test setup"]
-    E --> G["Product bug"]
-    E --> H["Too little evidence"]
-```
-
-A confident label for a comment is still wasted work, so the parser goes first. I'd check how many real skips it misses, including renamed calls such as `const t = test; t.skip(...)`. Then I'd check Jev's choices against a developer's labels for those calls. Combining the parser's misses and Jev's wrong labels into one score would make it hard to tell which part to fix.
-
-#### Jev as a parser helper
-
-Tree-sitter already knows JavaScript. What if I get to define the language myself?
-
-For a ticket filter like `status = open AND age > 7`, with age in days, I'd reach for [ANTLR](https://www.antlr.org/). I write the **grammar**, the rules for what counts as a valid filter, and ANTLR generates two parts. The **lexer** cuts the text into labeled pieces called tokens, such as a field name or a number. The **parser** fits those tokens to the grammar's rules.
-
-The trouble starts when people type. One person writes `status = open`, another writes `status = pending`, a word my grammar doesn't know, and a third asks for `older than 7 days`. I can add a rule for every phrase I think of. Someone will type the next one.
-
-So I'd put Jev **inside the lexer and parser steps**, only where the grammar gets stuck. This is my own proposal. It isn't a feature of ANTLR or Jev. The wording is endless, but the tokens and rules it can mean are a short list. That's the kind of question Jev takes. Watch the two places where it steps in.
-
-```mermaid
-flowchart TD
-    A["Typed filter"] --> B{"Lexer: is each word known?"}
-    B -->|"Yes"| D{"Parser: does a rule fit?"}
-    B -->|"No, such as pending"| C["Jev picks a known token or leaves the words alone"]
-    C --> D
-    D -->|"Yes"| H["Show the finished filter"]
-    D -->|"No, such as older than 7 days"| E{"Jev: which rule is closest?"}
-    E -->|"Clear choice"| F["Rewrite it to fit that rule, such as age > 7"]
-    F -->|"Fits"| H
-    F -->|"Still does not fit"| G["Ask the user"]
-    E -->|"Unsure"| G
-```
-
-With `status = pending`, the lexer has no token for `pending`. Jev chooses between `open`, `closed` and no match. If nothing matches, the word stays as typed and the parser step deals with it. With `older than 7 days`, the 7 is a number token but none of the words match one, so the whole phrase goes on to the parser. No rule fits, so Jev chooses between a status filter, an age filter and unclear. Ordinary code copies the 7 and checks the unit. The parser then checks the rewritten filter once. If it still doesn't fit, I'd ask the user.
-
-Some questions should never reach Jev. Suppose the grammar also has the words `urgent` and `old`, and someone types `urgent OR open AND old`. For an urgent ticket that isn't old, `urgent OR (open AND old)` matches while `(urgent OR open) AND old` fails. The grammar should group those conditions the same way for every user.
-
-The technique underneath is known as **intent classification**, matching many phrasings to a fixed list of meanings. What I want to test is whether my way of using it is worth the trouble. A plain list of synonyms might be enough. I'd collect filters people really typed and have someone write down what each one meant. Then I'd compare the synonym list with Jev and count **wrong filters** separately from rejected ones. A rejected filter is annoying. A wrong one quietly hides tickets.
+Matching many phrasings to a fixed list of meanings is known as **intent classification**. What I want to test is whether putting it inside a parser is worth the trouble, when a plain list of synonyms might be enough. I'd collect filters people really typed and have someone write down what each one meant. Then I'd run the synonym list, Jev in ANTLR and Jev in Tree-sitter on the same filters. I'd count **wrong filters** separately from rejected ones. A rejected filter is annoying. A wrong one quietly hides tickets.
 
 #### Jev inside a hybrid language
 
@@ -170,15 +187,16 @@ The parser helper only works out what someone typed. It has no say in what the p
 I'm imagining a mostly ordinary language with one extra keyword, `decide`. Here's how a support inbox might use it. The syntax is made up, and `order` is the order the message is about.
 
 ```text
-decide message as refund | bug | question {
+decide message as refund | bug | question | none {
   refund   -> open_refund(order)
   bug      -> create_ticket(message)
   question -> send_to_support(message)
+  none     -> ask_person(message)
   unsure   -> ask_person(message)
 }
 ```
 
-Two parts of the language share the work. Before the program runs, the **compiler** checks that every choice has a branch, including `unsure`. While it runs, the **interpreter** asks Jev whenever it reaches a `decide`. If no choice passes a cutoff set by the programmer, the `unsure` branch runs. Every other line follows exact rules.
+Two parts of the language share the work. Before the program runs, the **compiler** checks that every choice has a branch, including `unsure`. While it runs, the **interpreter** asks Jev whenever it reaches a `decide`. `none` means Jev thinks the message is something else. `unsure` means no choice passed the cutoff set by the programmer. Every other line follows exact rules.
 
 ```mermaid
 flowchart TD
@@ -221,9 +239,9 @@ Two entries in the [OpenAI WebMCP Challenge](https://openai.com/vi-VN/webmcp-cha
 - **[JupyterLite WebMCP](https://jupyterlite-web-mcp.vercel.app/lab/index.html)** lets the agent work with the active cell, selected text and the running Python session in a notebook. You can review a proposed edit right where the code runs.
 - **[Aisle](https://devpost.com/software/aisle-ai-wedding-seating)** gives a host and an agent a shared wedding seating chart. The tools available to the agent change as you work. The action to finalize the chart appears only when everyone attending has a seat and all the rules are satisfied.
 
-What would a tool that only reads the saved notebook miss? The formula I've highlighted, my unsaved edit and the variables I just created. The browser is the one place all three meet.
+What would a tool that only reads the saved notebook miss? The code I've highlighted, my unsaved edit and the variables I just created. The browser is the one place all three meet.
 
-I'd start with a tool that previews a replacement for the selection. Give it the cell ID and revision. If I edit the cell while the agent is thinking, ask for a fresh preview. Aisle suggests a second useful trick. Only offer actions that make sense in the current state, then check the rules again when the action runs.
+I'd start with a tool that previews a replacement for the selection. Give it the cell ID and version number. If I edit the cell while the agent is thinking, ask for a fresh preview. Aisle suggests a second useful trick. Only offer actions that make sense in the current state, then check the rules again when the action runs.
 
 ### Website usability for agents with Ora
 
@@ -252,7 +270,7 @@ sequenceDiagram
 
 The server request to look up is `item/commandExecution/requestApproval`. When available, I'd put the proposed command and its working directory together in the approval panel. The same command can do very different things in two folders.
 
-What I'd build first is the **decline** path. Open two conversations, start a command in one and switch tabs before the approval arrives. Use the thread and turn IDs to place the prompt and return the decision with the original request ID. The developer should be able to decline it in the right conversation. That's why I'd use a protocol with explicit requests for an editor that handles several jobs at once.
+What I'd build first is the **decline** path. Open two conversations, start a command in one and switch tabs before the approval arrives. Use the thread and turn IDs to place the prompt and return the decision with the original request ID. The developer should be able to decline it in the right conversation. Because each request carries those IDs, I'd use App Server for an editor that handles several jobs at once.
 
 ## A toolkit for coding agents
 
@@ -262,7 +280,7 @@ Steve Yegge's [Welcome to Gas Town](https://steve-yegge.medium.com/welcome-to-ga
 
 In [Gas Town](https://github.com/gastownhall/gastown), a coordinator called the Mayor assigns issues to workers and tracks groups of issues. A separate worker manages the merge queue. [Beads](https://beads.gascity.com/) is the issue tracker underneath. It remembers dependencies across sessions. You can use it on its own.
 
-My favorite command is `bd ready`. It answers a question I ask every time I come back to a half-finished project. What can I start right now?
+My favorite command in Beads' `bd` tool is `bd ready`. It answers a question I ask every time I come back to a half-finished project. What can I start right now?
 
 ### A Beads replay in four tasks
 
@@ -275,13 +293,13 @@ Press **Step** twice in the replay below. Switch to **Server first** to restart,
 <beads-replay>Enable JavaScript to replay both runs. The results are described below.</beads-replay>
 <script type="module" src="/chlog/december-2026/beads.js"></script>
 
-After the first step, two people could work in parallel. Finishing either implementation left only the other one ready. The test appeared after both were done. A fresh agent could pick it up without reading either worker's conversation.
+After the first step, two people could work in parallel. Finishing either implementation left only the other one ready. The test appeared after both were done. A fresh agent could see it was ready without reading either worker's conversation.
 
 In this little project, **ten coding agents have exactly as much ready work as two** at the busiest point. The two branches set that limit. Before adding workers in Gas Town I'd look at how often `bd ready` shows unclaimed work while everyone is busy. If everyone waits on one decision, I'd put a person on that decision.
 
-I'd also use a replay like this to teach dependencies. [Claude Code desktop](https://code.claude.com/docs/en/desktop#preview-your-app) has a browser preview where you can try the controls as you build. Ask it to make a small JavaScript demo, pause it, step once and change an input. Here the input changes which implementation finishes first. The dependency stays the same.
+I'd also use a replay like this to teach dependencies. [Claude Code desktop](https://code.claude.com/docs/en/desktop#preview-your-app) has a browser preview where you can try the controls as you build. Ask it to make a small JavaScript demo with pause and step controls and an input you can change. In my replay the input changes which implementation finishes first. The dependency stays the same.
 
-I'd verify the replay against the recorded lists before using it in a lesson. A convincing animation can teach a rule the real tool never followed.
+I'd check a new demo against lists recorded from the real tool before using it in a lesson. A convincing animation can teach a rule the real tool never followed.
 
 ### Comparing upload designs with Archify
 
@@ -289,7 +307,7 @@ Beads told me when I could start on the upload test. What should it check? Say t
 
 [Archify](https://github.com/tt-a1i/archify) is a skill for coding agents. The agent reads a design or a codebase and describes the components and connections in JSON. Archify checks that description and draws an interactive HTML diagram. In the [project's example](https://archify.si/cases/mco-runtime.architecture.html), click **Command Router** and follow the link to the Python code behind it.
 
-I wrote two versions of the upload in JSON. In the first, the API queues the import when it issues the URL, so the worker would go looking for a file that never came. In the second, file storage queues it once the file arrives, so there should be no job at all. Both diagrams have the same five components. One arrow starts in a different place.
+I wrote two versions of the upload in JSON. In the first, the API queues the import when it issues the URL, so the worker would go looking for a file that never came. In the second, file storage queues it once the file arrives, so closing the tab early should leave no job. Both diagrams have the same five components. One arrow starts in a different place.
 
 To try it, unzip `archify.zip` from [release 3.4.0](https://github.com/tt-a1i/archify/releases/tag/v3.4.0). Save [before.json](/chlog/december-2026/archify/before.json) and [after.json](/chlog/december-2026/archify/after.json) beside the extracted `archify` folder. Run this with Node.js 18 or newer.
 
@@ -299,7 +317,7 @@ node archify/bin/archify.mjs compare architecture before.json after.json upload.
 
 Open `upload.html` and switch between **Before**, **Delta** and **After**. Follow the arrow into the import queue. That comparison is the first result below. The other two are smaller edits I tried, each on a fresh copy of `before.json`.
 
-- The second design switches the sender from the API to storage. Archify reported **one changed connection**.
+- Moving the sender from the API to storage is the whole difference between the two designs. Archify reported **one changed connection**.
 - I moved the API box down by changing its vertical position from 40 to 50. Archify reported **one moved component**.
 - I renamed the connection's ID from `start-import` to `enqueue-import` and left the arrow alone. Archify reported **one connection removed and one added**.
 
@@ -341,7 +359,7 @@ The useful distinction for me is **who remembers the next step**. With a short q
 
 Its [storage design](https://github.com/seaweedfs/seaweedfs) groups files into larger units called volumes. The master keeps track of where those volumes live. A volume server locates individual files inside them. That keeps the master's map small even as the file count grows. Individual files still need indexing on the servers that hold them.
 
-I'd point an existing Amazon S3 client at a test instance. Store the same screenshots twice, individually and as one archive per run. Measure bytes written and time to fetch one failed step. A fast archive upload is a poor bargain if a reviewer has to download the whole run to inspect one image.
+SeaweedFS accepts requests in the format Amazon S3 uses, so I'd point an existing S3 client at a test instance. Store the same screenshots twice, individually and as one archive per run. Measure bytes written and time to fetch one failed step. A fast archive upload is a poor bargain if a reviewer has to download the whole run to inspect one image.
 
 ## Machine-checked proofs
 
@@ -367,7 +385,7 @@ theorem headGoesLast (x : Nat) (xs : List Nat) :
 
 Lean accepted both proofs. Open [the example in Lean's playground](https://live.lean-lang.org/#code=def%20flipList%20%28xs%20%3A%20List%20Nat%29%20%3A%3D%20xs.reverse%0A%0Atheorem%20twice%20%28xs%20%3A%20List%20Nat%29%20%3A%0A%20%20%20%20flipList%20%28flipList%20xs%29%20%3D%20xs%20%3A%3D%20by%0A%20%20simp%20%5BflipList%5D%0A%0Atheorem%20headGoesLast%20%28x%20%3A%20Nat%29%20%28xs%20%3A%20List%20Nat%29%20%3A%0A%20%20%20%20flipList%20%28x%20%3A%3A%20xs%29%20%3D%20flipList%20xs%20%2B%2B%20%5Bx%5D%20%3A%3D%20by%0A%20%20simp%20%5BflipList%5D%0A) and replace `xs.reverse` on the first line with `xs`. The function returns its input unchanged. The first proof still passes.
 
-The second claim catches it. It says the first item must end up at the back. Returning `[1, 2]` unchanged leaves the 1 in front. Writing down what I actually wanted took more thought than the proof.
+The second proof now fails. Its claim says the first item must end up at the back. Returning `[1, 2]` unchanged leaves the 1 in front. Writing down what I actually wanted took more thought than the proof.
 
 ### Proofs and compilation in Rattle
 
@@ -391,4 +409,4 @@ I keep wondering how much structure I should ask a language model to work out fo
 
 This week I'd take four issues from a real backlog, record their dependencies and run `bd ready`. I'd compare the list with what my teammates say they can start and fix any missing dependencies.
 
-Then I'd ask two teammates who didn't help with that step to find an unblocked task, one with the usual board and one with the ready list. Time how long each takes to pick a task they can actually start. Swap tools on a fresh set of issues. Does the list still save time?
+Then I'd ask two teammates who didn't help with that step to find an unblocked task, one with the usual board and one with the ready list. Time how long each takes to pick a task they can actually start. Give both tools the same corrected dependencies. Swap tools on a fresh set of issues. Does the list save time in both rounds?
