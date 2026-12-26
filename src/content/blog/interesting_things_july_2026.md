@@ -1,94 +1,216 @@
 ---
-title: "Interesting Things I Found — July 2026"
+title: "Agent workflows and testing — July 2026"
 description: "Fourteen open-source projects, two months on — from the model runtime up to a finished application. The theme isn't new capability; it's learning to operate the agent stack we already have."
 pubDate: "2026-07-19"
 author: "locchh"
 tags: ["ai-agents", "claude-code", "tooling", "memory", "version-control", "inference", "observability", "2026"]
 ---
 
-[Two months ago](/chlog/blog/trending_tools_may_2026/) I walked through twelve projects and argued the agent stack was starting to look like the web stack circa 2012 — layers that only make sense once you've seen them all at once. Those layers haven't changed much. What I keep finding has: the May batch was about *new capability*; this batch is about **operating the stack once you have it** — running the model, restraining the agent, scheduling it, diffing and replaying what it did, letting a fleet share one graph without collisions, and letting the agent learn from its own logs.
+Your agent fixed a bug yesterday. Give it a similar one tomorrow. How much of yesterday's work can you count on it to repeat?
 
-Fourteen tools this time, in nine groups: frameworks, workflow, code intelligence, memory and coordination, observability, self-improvement, runtime, one full application built from all of it, and a testing-and-infrastructure coda with no AI in it at all. They're grouped by the job they do — where two tools do the same job, I end with a one-line **pick**. Not the loudest README; the one that fits the gap you're feeling.
+[In May](/chlog/blog/trending_tools_may_2026/) the agent stack reminded me of the web stack around 2012. I was trying to figure out which pieces belonged together. By July I had a more annoying question. If a run goes well, how do I find out *why*? Maybe the model made a good call. Maybe somebody left the right file open.
 
----
+These fourteen projects give me ways to investigate. I'll start inside one turn, follow the work across runs and finish with two tools that can check what the agent shipped without calling a model at all.
 
-## 1. Agent frameworks — the minimal and the ambient
+I've included two updates since July. Synap revised its benchmark and OpenTest was archived.
 
-*Two opposite answers to "what is an agent application?" — strip it to the studs, or wrap it around your whole day.*
+## Session history and project notes
 
-- **[tau](https://github.com/huggingface/tau)** — a terminal coding agent from Hugging Face that doubles as a *teaching tool*. It's a real TUI agent (read/write/edit/shell tools, sessions saved to disk, `AGENTS.md`, talks to OpenAI, Anthropic, OpenRouter, Hugging Face, or a local endpoint), but deliberately small and layered so you can read it end-to-end and finally see what a coding agent *is* underneath. *Best for:* learning how agents work, or a hackable provider-neutral shell.
-- **[rowboat](https://github.com/rowboatlabs/rowboat)** — a local-first desktop "AI coworker" that lives across your email, meetings, and chats and *remembers* them. The core is the **Brain**: an Obsidian-style, backlinked Markdown knowledge graph on your own machine — no cloud, no cold start. Bring your own model (hosted, or local through Ollama or LM Studio) and swap it without losing the memory. *Best for:* an always-on private assistant with durable memory.
+If you ask me "what is an agent application?" I'd open two projects and ask what I get to keep when a run ends. One lets you follow a tool call all the way back to the model. The other lets you close the app, switch models and see what the next one knows.
 
-**Pick:** tau to read and learn; rowboat to live in.
+### The tool loop in [Tau](https://github.com/huggingface/tau)
 
----
+Hugging Face's Tau is a terminal coding agent small enough to study. It reads project instructions from `AGENTS.md`, offers file and shell tools and saves sessions on disk. It can talk to OpenAI, Anthropic, OpenRouter, Hugging Face or a compatible local endpoint.
 
-## 2. Workflow and skill layer — the process the agent follows
+Try asking `tau` which command runs the tests in a small repo. Follow one read of the README through the [three Python packages](https://github.com/huggingface/tau/blob/c057eb78bdd15afff9b4042d2a77c00aa4a0b181/README.md). `tau_coding` provides the file tool and the terminal interface. `tau_agent` runs the loop and keeps the messages. `tau_ai` translates between those messages and a provider's stream of responses.
 
-*In May this was where methodology became installable (superpowers). Two months on it's splitting three ways — teach the agent to write less, make a single run repeatable, or design the loops that run it for you.*
+Open the saved session under `~/.tau/sessions/` and compare it with the answer on screen. Did the agent actually read the test instructions? If I were building a web client, that's the first thing I'd want to see. The terminal displays events. Another interface can listen to those events without implementing its own tool loop.
 
-- **[ponytail](https://github.com/DietrichGebert/ponytail)** — makes your agent "think like the laziest senior dev in the room." Before it writes anything, it walks a **decision ladder**: does this need to exist at all? Already in the codebase? In the standard library? A platform feature? A dependency? A one-liner? *Only then* — minimal code. Installs as a skill across roughly twenty agents, with strictness dials and diff audits; on their own benchmark it roughly halved the code written (take the number with salt). **The best code is the code you never wrote** — the first tool I've seen that makes an agent believe it. *Best for:* curbing over-engineering and token cost.
-- **[Archon](https://github.com/coleam00/Archon)** — a "harness builder" whose whole pitch is making AI coding **deterministic and repeatable**. Instead of hoping the agent remembers to plan, test, and review, you encode the process as a YAML workflow — planning → implementation → validation → review → PR — and the agent fills in the intelligence *inside* those guardrails. It ships close to twenty ready-made workflows (fix a GitHub issue, build a feature, review a PR, refactor), runs each in its own **git worktree** so several fixes go in parallel without colliding, and adds loop nodes and human approval gates so you can fire one off and come back to a finished, reviewed PR. TypeScript/Bun, SQLite or Postgres, a CLI and a web dashboard, driven mostly through Claude Code. *Best for:* turning ad-hoc agent coding into a process you can run the same way twice.
-- **[loop-engineering](https://github.com/cobusgreyling/loop-engineering)** — a toolkit for *not being in the loop at all*. The thesis, via Peter Steinberger: stop prompting agents, design the **loops** that prompt them — scheduled, stateful systems that trigger, orchestrate, remember, and re-run, with budget and safety baked in. Scaffold a pattern with one `npx` command; it ships seven named patterns (daily triage, a PR babysitter, a CI sweeper, and more), each tagged with cadence, autonomy, and cost. It's the [SDD idea](/chlog/blog/coding_today/) pushed up a level: not the process inside a task, but what decides when the agent runs at all. *Best for:* running agents on autopilot.
+### Local Markdown notes in [Rowboat](https://github.com/rowboatlabs/rowboat)
 
-**Pick:** ponytail to make one task *smaller*, Archon to make one run *repeatable*, loop-engineering to make many runs *scheduled*.
+A useful answer on Monday can get buried by Friday. Rowboat's desktop "AI coworker" builds a **Brain** from email, meetings, Slack and assistant conversations. It's a local collection of Markdown notes with links between people, projects and decisions. You can inspect those links outside the chat.
 
----
+Try it with a sample meeting and a follow-up email that moves a deadline. Find the note for the project and follow its links. Then switch from a hosted model to a local one through Ollama or LM Studio. Can it explain both dates and identify the later decision?
 
-## 3. Code intelligence — version control that speaks in functions
+The [desktop design](https://github.com/rowboatlabs/rowboat/blob/63a99e5fe4bf6349c6411f918be4b8836a72d802/README.md) lets you keep the notes when you change the model. That's a useful separation. If the email never made it into a note, changing models won't put it there. And a local vault still leaves you a choice about which excerpts a hosted model gets to read.
 
-*May indexed code into a graph (GitNexus, graphify). This month rebuilds git itself around meaning.*
+**My pick** is Tau to learn how a turn works and Rowboat to keep a project history I can inspect.
 
-- **[sem](https://github.com/ataraxy-labs/sem)** — semantic version control. Git diffs, blames, and greps in lines, but nobody thinks in lines. `sem` parses your code with tree-sitter (roughly two dozen-plus languages) and works at the *entity* level: `sem diff` shows which functions changed, `sem blame` blames a method, `sem impact` traces what a change ripples out to across files, and `sem context` hands an agent a token-budgeted slice instead of whole files. Fast Rust CLI plus an MCP server for Claude Code, Cursor, and others. The bet: line- and file-level views are the wrong resolution for an agent, and structure is the right one. *Best for:* agents (and humans) that need to reason about *change*, not text.
+## Automating a workflow
 
----
+A transcript tells me what happened. To repeat a good outcome, I need to decide which part to make routine. Should the agent choose a smaller change, follow a known sequence, or wake up every morning and find the next job?
 
-## 4. Memory and coordination — the shared graph
+### Code reuse with [Ponytail](https://github.com/DietrichGebert/ponytail)
 
-*May was single-agent memory (claude-mem, mem0, cognee). The new question is how MANY agents share one store without corrupting it — and who runs the infrastructure.*
+The pitch is to make an agent "think like the laziest senior dev in the room." Ponytail is a skill with a decision ladder. Can we skip the feature? Does the repo already have it? Check the standard library, the platform, existing dependencies and a one-line solution before writing anything larger.
 
-- **[omnigraph](https://github.com/ModernRelay/omnigraph)** — a graph database that borrows git. Every agent gets its own **branch**, works in isolation, and merges only after a three-way review, so hundreds can write in parallel with a full audit trail of who committed what. It runs directly on object storage (S3, R2, MinIO) with no server to babysit; graph, vector, and full-text search in a single call; reachable over MCP. Early (pre-1.0), but the clearest picture yet of what *multi-agent* memory infrastructure wants to be. *Best for:* governed memory shared by a fleet.
-- **[Synap](https://www.maximem.ai/)** (by Maximem) — the opposite deployment story: run nothing. A hosted long-term memory service behind an SDK — ingest conversations, it extracts structured knowledge, resolves entities, and hands back scoped, ranked context. Its framing is sharp: bigger context windows and plain vector search retrieve what's *similar*, not what's currently *true*. It leans hard on benchmark numbers (they cite around 92% on LongMemEval) — treat vendor benchmarks with the usual caution, but the bet is coherent. *Best for:* shipping production memory fast without running a vector DB.
+Try asking for a date picker twice from the same commit, once with the skill enabled. A browser already has `<input type="date">`. Test keyboard access, allowed dates and the submitted value on the browsers you support. If the product needs a range that crosses two months, ask both versions to handle that too.
 
-**Pick:** omnigraph if relationships and audit matter and you'll self-host; Synap if you just want your agent to stop forgetting this quarter. (Storage was never the hard part — see [the inference a real knowledge base needs](/chlog/blog/how_to_build_knowledgebase/).)
+In the [June benchmark](https://github.com/DietrichGebert/ponytail/blob/16f29800fd2681bdf24f3eb4ccffe38be3baec6b/benchmarks/results/2026-06-18-agentic.md), the team ran twelve feature tasks in a FastAPI and React repo, four times per task per setup. Claude Code with Haiku 4.5 and the skill averaged about 54% fewer added lines per task than the same setup without the skill. Deletions were excluded. The biggest cuts came when the platform already did the work.
 
----
+**The best code is the code you never wrote.** I'd still run Ponytail's diff review and check what disappeared. Avoiding an unnecessary dependency is a win. A missing validation rule is a bug. The project offered different strictness settings and installation instructions for about twenty agents.
 
-## 5. Observability — recording what the agent did
+### YAML workflows in [Archon](https://github.com/coleam00/Archon)
 
-*A layer May's stack didn't have at all, and its absence was a real gap.*
+If one run remembered to test the submitted date and the next one didn't, I'd try Archon. It's a "harness builder" for the steps surrounding a coding model. A YAML workflow can ask Claude Code to plan and implement a change, run a test command, request review and open a pull request.
 
-- **[kitaru](https://github.com/zenml-io/kitaru)** — record-replay-improve for agents, from the ZenML team. Decorate your Python functions with `@flow` and `@checkpoint` (no graph DSL, just normal control flow) and it records every step — model calls, tool calls, decisions — as typed, versioned, replayable checkpoints. When a run fails in production you don't guess: you **replay the actual run** against the actual code, swap a model or a parameter, and watch what changes before you ship. It'll even resume a crashed run from the last good checkpoint. Framework-agnostic, self-hosted with its own dashboard, and it has an MCP server. *Observe every execution from day one* — you can't improve a loop you can't see. *Best for:* debugging and safely iterating on agents in production.
+Use `archon workflow list` to find a starting point. The [July guide](https://github.com/coleam00/Archon/blob/6be6e6fd40abf3f272a691d12759d2f6cf798332/README.md) listed 19 defaults, including issue fixes, refactors and reviews. Copy a small one. Make the test command return a failure and check that the workflow stops before the pull request. Limit the repair loop and put human approval before publishing.
 
----
+The sequence is repeatable even if the patches differ. Each run gets a Git worktree, a separate checkout for its changes. Restore the real test command and try running two jobs at once. They can still collide if they reset the same test database.
 
-## 6. Self-improvement — learning from the agent's own logs
+Archon runs on TypeScript and Bun, with a CLI, a web dashboard and SQLite or PostgreSQL for state. If a job fails now, compare the run histories to see whether both jobs used the same database.
 
-*Observability records what the agent did. This is the layer that reads that record and changes the agent.*
+### Scheduled runs with [loop-engineering](https://github.com/cobusgreyling/loop-engineering)
 
-- **[evolver](https://github.com/EvoMap/evolver)** — a self-evolution engine for agents. It scans an agent's memory and session logs for patterns — repeated failures, fixes that worked — and turns them into **Genes**: small, reusable instruction changes that follow a strict protocol. Every evolution step is logged as an event that can never be changed, so you can audit the history and roll any step back through git. It is deliberately *not* a code patcher: it only writes the improvement prompt — your agent applies it — and it never edits your files or runs arbitrary commands. It works fully offline, and an optional hub adds a shared gene store. Run it once, add a review step with `--review`, or let `--loop` keep it running in the background, with strategy dials from "innovate" to "repair-only". Hooks plug it into Claude Code, Cursor, and others. Their own trials found that small Genes steer an agent better than long skill documents. That matches the ponytail lesson: smaller beats more. The idea is as old as machine learning itself. Samuel's 1959 checkers paper — the one that put "machine learning" in its title — described a program that got better by studying the records of its own games. This is that loop for agents, with an audit trail. Two honest notes. The core modules ship obfuscated, so you cannot read them — the tool that keeps an audit trail for your agent cannot itself be fully audited. And the license is moving from GPL toward source-available, so "open" here comes with conditions. *Best for:* turning the logs an agent has collected into lasting, reviewable improvements instead of one-off prompt tweaks.
+I don't want to open an issue every morning asking an agent to review yesterday's new issues. I also don't want thirty identical comments on a ticket nobody has touched. That's the problem behind Peter Steinberger's suggestion, discussed in the [project guide](https://github.com/cobusgreyling/loop-engineering/blob/1a10ca76586a4a92c990963ef8e59e1acc2f33d9/README.md), to design the loop that prompts the agent.
 
----
+The toolkit lists seven patterns, including daily triage, watching a pull request and checking failed builds. Each has a suggested schedule, level of independence and cost. In a scratch repo, use `npx` to try the daily triage template. Run `npx @cobusgreyling/loop init . --pattern daily-triage --tool claude`. Inspect the generated state and budget files before scheduling anything.
 
-## 7. Runtime — running the model at all
+Start in report-only mode. Save the issue ID and last update time, then run twice on the same issues. The second report should be empty. Edit one issue and expect exactly one entry. A schedule keeps time. **Saved state is what keeps a schedule from becoming a very punctual spammer.**
 
-*The floor under everything, the one May and this post kept skipping: not which model, but whether it runs on your hardware. MoE made frontier models huge in total size but sparse in what fires per token — and that fact turns out to be exploitable.*
+**My pick** is Ponytail to shrink one task, Archon to repeat the checks in a run and loop-engineering to schedule runs. That's one more decision beyond the [spec-driven workflow I wrote about earlier](/chlog/blog/coding_today/). Who starts the next task?
 
-- **[colibri](https://github.com/JustVugg/colibri)** — a pure-C inference engine (zero dependencies, CUDA or Apple Metal optional) that runs a 744B-parameter mixture-of-experts model on consumer hardware by **streaming experts from disk**. It treats VRAM, RAM, and disk as one memory hierarchy and *learns* which experts your workload routes to, pinning the hot ones to the fast tiers so it speeds up as you use it — the same inference path runs whether an expert loads from the GPU or off disk. `./coli chat`, or `./coli serve` for an OpenAI-compatible API. It's the MoE trick from [*What Comes After the Transformer?*](/chlog/blog/what_comes_after_transformer/) turned into a serving strategy: only a few experts fire per token, so the rest can wait on disk. Fractions of a token per second on a thin laptop, a few per second on a big multi-GPU box — the headline isn't speed, it's that a frontier-size model runs *at all*. *Best for:* running a huge MoE locally when you have more disk than VRAM.
+## Reviewing code changes
 
----
+Once jobs can run unattended, the review queue fills up. I'd like to know which behavior deserves attention before reading a few hundred changed lines.
 
-## 8. The application — the whole stack, pointed at one problem
+### Function-level diffs with [sem](https://github.com/ataraxy-labs/sem)
 
-*Every entry so far is a layer. This is what you get when one person stacks them into a single shipped tool — and it shows off half the themes in this post at once.*
+Move a function called `eligible` to the bottom of a file and change one comparison inside it from `<` to `<=`. Git may show a large deletion and addition. The one character that changes the result is easy to miss.
 
-- **[ai-job-search](https://github.com/MadsLorentzen/ai-job-search)** — a complete job-search assistant built entirely out of Claude Code slash commands and skills. Fork it, load your profile (`/setup`), search the boards (`/scrape`), then `/apply <url>` runs the pipeline: judge the fit, draft a tailored CV and cover letter in LaTeX, compile to PDF, and check the result against ATS parsing. The interesting part is *how* it drafts — a **drafter-reviewer** split: one agent writes, a second one with fresh context researches the employer and tears the draft apart, then the first revises, with a rule that every claim is checked against your real profile so it owns gaps instead of inventing them. That's the multi-agent coordination theme from below, wired into a real workflow. Two more notes: it runs entirely on your machine and treats job postings as **untrusted input** (no obeying instructions hidden in a posting, no fetching its links), and the author says he used it to land a job — 69 applications, 20 first interviews, a signed offer. Honest limits: those injection defenses are instruction-level, not sandboxed, and the search skills are tuned for the Danish market (swappable per board). *Best for:* job hunting — and as a worked example of a whole vertical app built from nothing but agent skills.
+The Rust CLI `sem` uses Tree-sitter to parse code into functions, classes and other named pieces. It compares those pieces across revisions on top of Git. The [July CLI guide](https://github.com/ataraxy-labs/sem/blob/488549b4f8ed13626814520a7fedefc824cfc095/README.md) describes support for more than two dozen languages and a server for the Model Context Protocol (MCP), so tools like Claude Code and Cursor can ask the same questions.
 
----
+Compare `git diff` with `sem diff` on that move. Use `sem blame` on the file to find who last edited each function and `sem log eligible` for its history.
 
-## 9. Testing and infrastructure — the parts with no AI in them
+Two commands help with the review. For `sem impact`, try `sem impact eligible --tests` to find related tests. For `sem context`, try `sem context eligible --budget 4000` to limit how much code goes to the agent. See whether the 4,000-token budget includes the caller that passes the exact cutoff value.
 
-*The last two have nothing to do with agents — no LLM, no MCP, no skills. I'm including them anyway; the title of this post is the excuse. The plumbing your agent's output runs on still matters — more now that an agent can generate ten times the code that has to be tested and run somewhere.*
+I'd add one test right at the boundary. The structure tells me **where to look**. Only the requirement can tell me whether an equal value should pass.
 
-- **[opentest](https://github.com/mcdcorp/opentest)** — a mature, open-source functional test-automation framework (McDonald's built it): keyword-driven YAML over Selenium, Appium, and HTTP, with a sync server running test actors across machines so a single test can span web, mobile, and API. Its last release was 2022 and there's no AI anywhere in it — yet it keeps surfacing on "agent" lists, because it marks a hole nobody has filled. Agents write unit tests all day, but end-to-end functional testing still has no agent-native shape. This is what that layer looked like *before* agents. *Best for:* seeing the empty seat at the table.
-- **[floci](https://github.com/floci-io/floci)** — a local AWS emulator: point your AWS SDKs, the AWS CLI, or Terraform at `localhost:4566` and it answers like the real thing, no account and no bill. It's the maintained, MIT-licensed replacement for LocalStack's now-frozen free edition — dozens of services, with real Docker containers behind the stateful ones. A native binary a fraction of LocalStack's size that starts in milliseconds, small enough to spin up fresh for every test run in CI. *Best for:* running the AWS-touching parts of an agent's output locally and free.
+## Changes to shared records
+
+Git gives us a place to review two edits to the same function. What happens when two agents edit the same customer's history? One problem happens during the write. Another shows up weeks later when somebody asks a question.
+
+### Graph branches in [Omnigraph](https://github.com/ModernRelay/omnigraph)
+
+Omnigraph stores entities and their relationships in a graph. Its schema declares what kinds of records and links are allowed. A writer can work on a branch. A reviewer can compare the proposed version, the current main branch and their common starting point in a **three-way merge**.
+
+Try the [local example](https://github.com/ModernRelay/omnigraph/blob/23e20e5ddbd8fd8a62d49b3c71c4e26585696314/README.md) with a customer linked to one account owner. Create two branches from the same version. On each branch, remove the old owner link and add a different replacement. Each branch now has exactly one owner.
+
+In a test graph, merge the first branch into main. Now try to merge the second. Does it report a conflict? If both new links survive, the changes may satisfy the database and still break the rule that a customer has one current owner.
+
+I'd check that rule before merging, then keep the commit history for whoever has to explain the change. That gets more valuable as more agents write to the graph.
+
+The [July CLI was pre-1.0](https://github.com/ModernRelay/omnigraph/blob/23e20e5ddbd8fd8a62d49b3c71c4e26585696314/crates/omnigraph-cli/Cargo.toml). You can try an embedded graph on disk without a server. The shared setup runs a server and can store data in S3, R2 or MinIO. Clients can combine graph traversal, vector similarity and text search, including through MCP.
+
+### Historical queries in [Synap](https://www.maximem.ai/)
+
+Now suppose the changes were approved a month apart. Lin took over on June 1 and Mai took over on July 1. The records start in June. A search for “account owner” could find two excellent matches. A larger context window would give the model both names. Which one do you want?
+
+Maximem's Synap takes conversations through an SDK, identifies entities and events and ranks the relevant facts for a given user. Try adding the two handovers in separate sessions for the same user. Ask who owned the account in July, in June and in May. The third answer should admit the dates don't go back far enough.
+
+Maximem reported [92% on LongMemEval in June](https://www.maximem.ai/blog/synap-benchmark-results/), a benchmark for questions about earlier conversations. An October update on that page puts the score at 95.6% on all 500 questions.
+
+I'd keep my three questions as a separate test. Two require different answers from the same history. The last one catches a system that always picks a name.
+
+**My pick** is Omnigraph to review proposed writes and hosted Synap to try recall without running a database. Maximem now also offers Synap Core for self-hosting. Both projects bring me back to [the inference a real knowledge base needs](/chlog/blog/how_to_build_knowledgebase/). Keeping two records is easy. Knowing how they relate takes work.
+
+## Replaying a failed run
+
+Suppose the assistant still picked Mai for June. Did it retrieve the wrong handover, or did it get both notes and ignore a date? Asking again could change both the search results and the answer.
+
+### Checkpoints in [Kitaru](https://github.com/zenml-io/kitaru)
+
+ZenML's [July Python example](https://github.com/zenml-io/kitaru/blob/fc90cb8b00da647c0fa4ddb80bfdacf1e9cbe483/README.md) uses `@flow` around the job and `@checkpoint` around steps whose inputs and outputs you want to save. Give retrieval and answer generation separate checkpoints. The dashboard can now show which notes went into the answer. A crashed run can reuse completed work.
+
+First replay the unchanged case. Then use the saved retrieval result to choose which step to change.
+
+```mermaid
+flowchart TD
+    A[Inspect the recorded notes] --> B{Do the dates establish who owned the account in June?}
+    B -->|Yes| C[Keep the notes and change the prompt]
+    B -->|No| D[Change the search and keep the prompt]
+    C --> E[Check the answers for June and May]
+    D --> E
+```
+
+A prompt that asks for dates might help when both notes were present. The May question checks whether that change also taught the agent to guess when evidence is missing.
+
+I'd use the self-hosted dashboard or MCP server to inspect the replay before turning on real tools. Replaying a recorded email receipt tells me how the next step handles it. Rerunning the send operation could mail the customer twice. The distinction matters as soon as an agent can change something outside its own process.
+
+## Learning from past runs
+
+A replay gives us a way to test an idea. Can we use a pile of failed runs to suggest which idea to try?
+
+### Reusable instructions in [Evolver](https://github.com/EvoMap/evolver)
+
+Evolver scans available session logs and memories for repeated failures and successful repairs. It looks for a matching **Gene** in its library. Each Gene pairs a small instruction with the conditions for using it. In the [July command-line workflow](https://github.com/EvoMap/evolver/blob/ea842c37feaec1bf11a9181b2d12b50e3896f3bd/README.md), it can propose a prompt for a host agent and write an event recording the attempt. What happens next depends on how the host is connected.
+
+I'd try `--review` on a copy of the project before considering `--loop`. Pick a strategy like "repair-only" for a recurring failure and save "innovate" for a separate experiment. The project supports local use, integrations including Claude Code and Cursor and an optional hub for sharing.
+
+Say several runs used today's owner for an older invoice. A proposed rule might ask the agent to compare the invoice date with the handover date. Keep one failed case out of the logs used to propose the rule. Replay it alongside a current invoice and a case with no handover date. A rule that always picks the older owner can fix yesterday's bug and make tomorrow's answer worse.
+
+The [research team](https://arxiv.org/abs/2604.15097) compared ways to reuse experience across 45 scientific coding scenarios. Models solved more problems on average with compact Genes than with excerpts from skills at roughly 230 tokens apiece. A short warning about a past failure helped more than appending the whole failure.
+
+That reminds me of [Arthur Samuel's 1959 checkers paper](https://www.cs.virginia.edu/~evans/greatworks/samuel1959.pdf), which put "machine learning" in its title. Samuel studied how a program could improve through play. Here the thing you can review and roll back in Git is an instruction.
+
+I have one reservation about the word "open" here. The maintainers describe obfuscated core modules and [announced plans](https://github.com/EvoMap/evolver/blob/ea842c37feaec1bf11a9181b2d12b50e3896f3bd/README.md) to move future releases from GPL to source-available terms. I can inspect a proposed instruction more easily than I can inspect the code that chose it.
+
+## Running a model locally
+
+Repeated trials can get expensive. Running them locally sounds appealing until you see how much memory the model needs.
+
+### Expert caching in [Colibri](https://github.com/JustVugg/colibri)
+
+A **mixture-of-experts** model has groups of weights called experts. A router picks a few for each token. That distinction between total size and active work, which I explored in [*What Comes After the Transformer?*](/chlog/blog/what_comes_after_transformer/), gives Colibri a way to run GLM-5.2, a model with 744 billion parameters, without fitting every weight in graphics memory.
+
+This C engine can stream experts from disk, cache frequently used ones in RAM and keep some in GPU memory. The CPU path has no external engine dependencies. CUDA and Apple's Metal add GPU options. You still need space for the weights. If each token needs different data from disk, you spend much of your time waiting for reads.
+
+With the weights prepared, try `./coli chat` or `./coli serve` for an OpenAI-compatible endpoint. Time a cold start, then try several similar coding prompts. Switch to another language or subject. Watch disk reads, time to the first token and tokens per second after that. **A warm cache can flatter a benchmark if real users change subjects more often.**
+
+The [July project notes](https://github.com/JustVugg/colibri/blob/570deac8554fa90be372c1846bb6368c53328686/README.md) report 0.05–0.1 tokens per second for GLM-5.2 cold on a laptop with 25 GB of RAM. At that speed I'd leave a batch overnight before I'd try to chat.
+
+A [test of the same model on one host with six RTX 5090s](https://github.com/JustVugg/colibri/blob/570deac8554fa90be372c1846bb6368c53328686/docs/experiments/glm52-6x5090-2026-07-12.md) shows why placement matters. With the same prompt and output length, Colibri generated 2.30 tokens per second while some experts still had to load from disk. Keeping all the experts in RAM and GPU memory eliminated disk waits and raised that to 5.77. Both rates exclude loading the model and processing the prompt.
+
+Back to the invoices. I'd time all three cases from a cold start and again with a warm cache. Would I run them after every prompt change at that speed?
+
+## A job application workflow
+
+Before paying for another model call, I'd ask what a second agent could catch and what ordinary software could check. This next project uses both.
+
+### Drafting and review in [ai-job-search](https://github.com/MadsLorentzen/ai-job-search)
+
+Fork the project and run `/setup` in Claude Code to build a profile from a CV or an interview. Use `/scrape` to find openings, then `/apply <url>` on a posting. The skills evaluate fit, draft a tailored CV and cover letter in LaTeX, compile the PDFs and check what an applicant tracking system can read.
+
+The interesting part is the **drafter and reviewer**. One agent writes. Another starts with a fresh conversation, checks the employer and challenges the draft. The first revises. Both can still repeat an invention if the reviewer treats the draft as evidence.
+
+I'd try a posting that asks for team leadership with a profile that says “mentored one intern.” Make the reviewer point to a source for every claim. If “managed a team” survives, a polished PDF just made the application worse.
+
+Use `pdftotext` to extract the final PDF text too. An accurate claim in a column a parser skips won't help.
+
+The [author's account](https://github.com/MadsLorentzen/ai-job-search/blob/7a753f3cd40ae8561cc13b2bbb5663fb06a121fb/README.md) reports 69 applications, 20 first interviews and a signed offer. That's one search with no control group. The job boards lean Danish and can be swapped. Files live locally, but the model may be remote. Instructions tell the agent to treat job ads as untrusted text and ignore embedded commands and links. I'd still review the application before sending it.
+
+## Testing across systems
+
+That PDF check is a good reminder. Some of the best feedback you can give an agent comes from running ordinary software. The last two projects cover a user journey and the services underneath it.
+
+### Cross-device tests with [OpenTest](https://github.com/mcdcorp/opentest)
+
+A shopper places an order on the web. The phone app should show it. A web test and a mobile test can both pass while looking at different orders.
+
+OpenTest, from McDonald's, describes test steps as keywords in YAML. A synchronization server directs workers called actors. One can drive a browser with Selenium, another can drive a phone with Appium and a third can query an HTTP API.
+
+I'd carry the order ID from the browser step to both other checks. Wait for that exact order to appear, with a timeout, and inspect which actor saw it first. A fixed sleep tells you much less when the test fails.
+
+The [last GitHub release](https://github.com/mcdcorp/opentest/releases) dates to 2022. An update since July made the choice easier. The repository was archived in August 2026. When it shows up on an "agent" list, I'd borrow the way it coordinates tests across clients. I'd want a maintained runner for a new suite.
+
+### AWS emulation with [Floci](https://github.com/floci-io/floci)
+
+If the phone also shows yesterday's order in a brand-new test account, check the test environment too. Floci emulates AWS services locally. Point the AWS SDK, CLI or Terraform at `localhost:4566` with test credentials. The application can use familiar storage and queue APIs without sharing a cloud account.
+
+I'd use the project's Docker Compose setup in a separate job for each test run. Create a queue, send an order ID, consume it and tear the environment down. Start fresh and verify the queue is gone. A persistent volume can quietly bring yesterday's state back.
+
+The [July project notes](https://github.com/floci-io/floci/blob/024d74e5c4e9f30472298b1c5342b340b3db8704/README.md) describe an MIT-licensed alternative to LocalStack with a small native binary and Docker containers for services such as PostgreSQL. I'd use it for quick feedback in continuous integration and keep a small check against the real services for permissions and delivery behavior.
+
+My answer to the question I started with is to **save the evidence, then repeat the check**. This week I'd save the input, the tool results and one check from a job that went well. Rerun the task a few times from the same clean checkout and apply the check to each result. If it fails, find the first place the runs differ. That's where I'd try one of these tools.
+
+Then try a second bug with the same underlying requirement. That's the run that tells me whether I can reuse yesterday's fix or just reproduce yesterday's answer.
