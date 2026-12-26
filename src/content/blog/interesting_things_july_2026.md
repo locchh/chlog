@@ -8,7 +8,7 @@ tags: ["ai-agents", "claude-code", "tooling", "memory", "version-control", "infe
 
 Your agent fixed a bug yesterday. Give it a similar one tomorrow. How much of yesterday's work can you count on it to repeat?
 
-[In May](/chlog/blog/trending_tools_may_2026/) the agent stack reminded me of the web stack around 2012. I was trying to figure out which pieces belonged together. By July I had a more annoying question. If a run goes well, how do I find out *why*? Maybe the model made a good call. Maybe somebody left the right file open.
+[In May](/chlog/blog/interesting_things_may_2026/) the agent stack reminded me of the web stack around 2012. I was trying to figure out which pieces belonged together. By July I had a more annoying question. If a run goes well, how do I find out *why*? Maybe the model made a good call. Maybe somebody left the right file open.
 
 These fourteen projects give me ways to investigate. I'll start inside one turn, follow the work across runs and finish with two tools that can check what the agent shipped without calling a model at all.
 
