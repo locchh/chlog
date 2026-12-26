@@ -16,12 +16,13 @@ const reports = await Promise.all(published.map(async (report) => ({
 })));
 const items = reports.flatMap((report) => report.items);
 const categories = NEWS_CATEGORIES.filter((category) => items.some((item) => item.category === category));
+const categoryLabel = (category: string) => category === 'breaking' ? 'Breaking news' : category;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`News · ${SITE_TITLE}`} description="Short reports on emerging ideas, new tools and trends in software, data engineering and AI." />
+		<BaseHead title={`News · ${SITE_TITLE}`} description="Breaking news, emerging ideas, new tools and trends in software, data engineering and AI." />
 	</head>
 	<body>
 		<Header />
@@ -32,7 +33,7 @@ const categories = NEWS_CATEGORIES.filter((category) => items.some((item) => ite
 					<div class="filters" role="group" aria-label="Filter news by category" hidden>
 						{['all', ...categories].map((filter) => (
 							<button type="button" data-filter={filter} aria-pressed={filter === 'all'}>
-								{filter}
+								{categoryLabel(filter)}
 							</button>
 						))}
 					</div>
@@ -50,7 +51,7 @@ const categories = NEWS_CATEGORIES.filter((category) => items.some((item) => ite
 					{items.map((item) => (
 						<article data-category={item.category}>
 							<div class="meta">
-								<strong>{item.category}</strong>
+								<strong>{categoryLabel(item.category)}</strong>
 								<span>{item.topic}</span>
 								<FormattedDate date={item.date} />
 							</div>
