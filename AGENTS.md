@@ -6,7 +6,7 @@ This is **locchh**’s personal technical blog, built with Astro. Claude Code re
 
 Match the user’s intent even when they use casual wording, typos or no command. Open the linked skill and follow it before searching the web or editing content.
 
-- **Tech news and discovery** → [scout](.claude/skills/scout/SKILL.md). “What’s new today?”, “hey what new todya”, “what’s trending on GitHub?” and requests for emerging tools, models or research all start a scout run. Use web search inside the skill to verify findings. Save verified roundups in `src/content/new/` with `draft: false` by default. Honor requests for a draft or a chat-only answer.
+- **Tech news and discovery** → [scout](.claude/skills/scout/SKILL.md). “What’s new today?”, “hey what new todya”, “what’s trending on GitHub?” and requests for emerging tools, models or research all start a scout run. Use web search inside the skill to verify findings. Show the shortlist and wait for confirmation before saving a roundup in `src/content/new/`, committing or pushing. Confirmed roundups use `draft: false` by default. Honor requests for a draft or a chat-only answer.
 - **Blog writing and review** → [review-blog](.claude/skills/review-blog/SKILL.md). Use it for feedback, drafting, rewriting and publication checks on posts in `src/content/blog/`. “Does this post flow?” calls for a read-only review. Keep new posts in draft until reviewed.
 
 Use context to distinguish tech news from project status. “What changed in this repo today?”, individual factual questions, site maintenance and edits to the skills themselves do not start a news report. When assigned a specific review or research subtask, complete only that part.

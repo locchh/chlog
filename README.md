@@ -19,7 +19,9 @@ Ask “What’s new today?” from this repository for a mixed tech roundup in V
 
 Mixed roundups check for breaking news. Ask “Any breaking tech news today?” to focus on confirmed events with immediate consequences. Scout leads with those stories and uses `category: breaking`. The News page shows a **Breaking news** filter when published reports include both breaking news and other categories.
 
-Scout saves verified findings as dated Markdown reports in [src/content/new](src/content/new/) with `draft: false`. Reports appear at `/chlog/news/` locally and on the next deployment, newest first. Ask for a draft to keep a report hidden or a chat-only answer to skip writing a file. The Blog index and its RSS feed stay separate.
+Scout also looks back two weeks for major stories the blog missed. It shows a shortlist and waits for your confirmation before it saves, commits and pushes anything. Each story shows the day it was published, separate from the day it was added here.
+
+Once confirmed, scout saves verified findings as dated Markdown reports in [src/content/new](src/content/new/) with `draft: false`. Reports appear at `/chlog/news/` locally and on the next deployment, newest first. Ask for a draft to keep a report hidden or a chat-only answer to skip writing a file. The Blog index and its RSS feed stay separate.
 
 ## Review a blog post
 
