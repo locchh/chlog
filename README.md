@@ -7,10 +7,21 @@
 
 ## TODO
 
-- [ ] **Tech scout:** an automated workflow that keeps track of what is happening in tech and reports new things early, ideally months before release (example: I found out about Rattle too late).
-  - Sources: [list of places to watch](assets/tech_scout_sources.md)
+- [x] **Tech scout** — [Scout](.claude/skills/scout/SKILL.md) creates on-demand news reports on software, data engineering and AI.
+  - [Source directory](assets/tech_scout_sources.md) · [Try a GitHub search by topic](assets/tech_scout_sources.md#try-a-github-search-by-topic)
+  - [Evaluate a source](assets/tech_scout_source_evaluation.md) · [Evaluate a seed](assets/tech_scout_seed_evaluation.md)
 
 - [x] ✅ **Chat to blog:** write a post by chatting in the ChatGPT or Claude app, then it deploys automatically.
+
+## Scout a story
+
+Ask “What’s new today?” from this repository for a mixed tech roundup in Vietnam time. For a focused search, try “Find promising database tools from the last two weeks and check what developers have tried.” Run `$scout` in Codex or `/scout` in Claude Code by itself for a short focus interview.
+
+Scout saves verified findings as dated Markdown reports in [src/content/new](src/content/new/) with `draft: false`. Reports appear at `/chlog/news/` locally and on the next deployment, newest first. Ask for a draft to keep a report hidden or a chat-only answer to skip writing a file. The Blog index and its RSS feed stay separate.
+
+## Review a blog post
+
+Ask “Does this post flow?” with a post path, or use `$review-blog` in Codex or `/review-blog` in Claude Code. The [shared review guide](.claude/skills/review-blog/SKILL.md) covers writing, editing and publication checks. Review requests leave the post unchanged.
 
 ## Setup
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tech Scout"
+  short_description: "Research and write verified tech news for chlog"
+  default_prompt: "Use $scout to help me choose a focus and write a tech news report."
