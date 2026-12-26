@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-bvzihdzo> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>
+	(() => {
+		let theme;
+		try {
+			theme = localStorage.getItem('blog-theme');
+		} catch {
+			// Storage can be blocked in private or restricted browser contexts.
+		}
+		if (!['light', 'dark', 'reading'].includes(theme)) {
+			theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		}
+		document.documentElement.dataset.theme = theme;
+	})();
+</script><link rel="icon" type="image/svg+xml" href="/chlog/favicon.svg?v=9"><link rel="icon" type="image/png" sizes="32x32" href="/chlog/favicon.png?v=9"><link rel="sitemap" href="/chlog/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/chlog/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/chlog/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/chlog/blog/interesting_things_may_2026/"><!-- Primary Meta Tags --><title>Troubleshooting coding agents — May 2026</title><meta name="title" content="Troubleshooting coding agents — May 2026"><meta name="description" content="A tour through twelve open-source projects shaping how we build, route, and remember work with AI agents."><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/chlog/blog/interesting_things_may_2026/"><meta property="og:title" content="Troubleshooting coding agents — May 2026"><meta property="og:description" content="A tour through twelve open-source projects shaping how we build, route, and remember work with AI agents."><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/chlog/blog/interesting_things_may_2026/"><meta property="twitter:title" content="Troubleshooting coding agents — May 2026"><meta property="twitter:description" content="A tour through twelve open-source projects shaping how we build, route, and remember work with AI agents."><link rel="stylesheet" href="/chlog/_astro/about.jlBk3gAB.css">
+<style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
+</style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" class="active" aria-current="location" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/news/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> News </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-05-01T00:00:00.000Z"> May 1, 2026 </time>  </div> <h1 data-astro-cid-bvzihdzo>Troubleshooting coding agents — May 2026</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>A coding agent takes three tries to fix a bug. Would you pay for a better model, give it a map of the repo, or teach it to run the failing test first?</p>
+<p>I’d open the transcript. Three rate limits, three edits to the wrong function and three sessions spent rediscovering the same workaround all look like a slow agent. Each calls for a different fix.</p>
+<p>Here’s how I’d try the twelve projects in my May notes. Follow a request from the model call to the next session, or jump to the place where yours went wrong.</p>
+<h2 id="model-routing">Model routing</h2>
+<p>Look at the first model call. Did you pay a premium for a routine summary, or did you spend most of the time waiting for quota? I’d try a different route for each. If the answer was quick and cheap and the edit was wrong, skip ahead to the tool calls.</p>
+<h3 id="model-selection-by-tier-in-free-claude-code">Model selection by tier in <a href="https://github.com/Alishahryar1/free-claude-code">free-claude-code</a></h3>
+<p>Suppose you like Claude Code’s editor and tools, but you make hundreds of small requests to summarize test output. This FastAPI proxy accepts the Anthropic Messages format and lets you map the Haiku, Sonnet and Opus slots to different backends. Those names become routing choices. An Opus request can end up at a local model.</p>
+<p>The <a href="https://github.com/Alishahryar1/free-claude-code/blob/135c2511152ffc9a8409e6b1a64d5498dab6ad5c/README.md">May setup</a> includes NVIDIA NIM, OpenRouter, DeepSeek, LM Studio, llama.cpp and Ollama. Point the client at the proxy. Have it request Haiku for summaries and Sonnet for edits. Set only <code>MODEL_HAIKU</code> to the cheaper backend. The <a href="https://github.com/Alishahryar1/free-claude-code/discussions/299">model picker instructions</a> cover opting into discovery through <code>/v1/models</code> in Claude Code 2.1.126+.</p>
+<p>I’d replay ten failed builds. Can the cheaper model name the first failed assertion and keep the file and line number? If it drops the line, the coding model may have to read the entire log again. <strong>Price the whole fix</strong>, including retries and extra reads. That’s how a free summary can cost money.</p>
+<h3 id="account-failover-with-ccflare">Account failover with <a href="https://github.com/snipeship/ccflare">ccflare</a></h3>
+<p>A team with several authorized accounts can have spare capacity while one account is rate limited. ccflare keeps each provider’s native request format. It routes <code>/v1/anthropic/*</code> and <code>/v1/openai/*</code> separately, balances accounts and can retry on another account when one hits its limit.</p>
+<p>Point one test client at the matching prefix. Send an ordinary request, then check which account handled it in the dashboard. During the next busy period, compare the time spent waiting for a response with the retry history. Are the other accounts idle, or are they all slowing down together?</p>
+<p>That distinction decides whether failover helps. Switching accounts can use spare quota. If every account relies on the same unavailable service, a retry adds another wait. I’d also decide who can see request history before routing a team’s prompts through one machine.</p>
+<p>Here’s the choice I’d make with a failed request in hand.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>free-claude-code</th>
+<th>ccflare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stack</td>
+<td>Python / FastAPI</td>
+<td>Bun / TypeScript</td>
+</tr>
+<tr>
+<td>Model translation</td>
+<td>Yes (NIM ↔ Anthropic)</td>
+<td>No (native passthrough)</td>
+</tr>
+<tr>
+<td>Main feature</td>
+<td>Per-tier provider routing</td>
+<td>Account failover + dashboard</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Cost optimization, local models</td>
+<td>Multi-account teams</td>
+</tr>
+</tbody>
+</table>
+<p>Both proxies can leave the interface looking familiar. Only the first experiment changes the model doing the work. If the model answers promptly and the agent still goes in circles, follow the tool calls.</p>
+<h2 id="agent-frameworks">Agent frameworks</h2>
+<p>An agent has to decide when to read a file, delegate a search, run a test and stop. When a framework promises an agent that’s “ready to run”, I want to know which of those decisions I can reuse.</p>
+<h3 id="delegating-tasks-with-deepagents">Delegating tasks with <a href="https://github.com/langchain-ai/deepagents">deepagents</a></h3>
+<p>Ask one agent to investigate a failure across three services and its conversation can fill up with logs before it makes a single edit. LangChain’s Deep Agents gives each helper its own conversation. The parent gets a result back and can keep working on the original problem.</p>
+<p>Try the <a href="https://github.com/langchain-ai/deepagents/blob/9dd15baddefab8a361c403f6f9f17fa91bae71e8/README.md">terminal coding agent</a> to see the loop, or build it into an app with the Python SDK. The agent can plan with <code>write_todos</code>, inspect and change files with <code>read_file</code>, <code>write_file</code> and <code>edit_file</code>, run shell commands and summarize long histories. LangGraph runs the steps as a graph and supports streaming and checkpoints for saving progress.</p>
+<p>I’d send a helper to each service and ask for a failing test, a file and a line number. Ask the parent to reproduce one failure before editing. A short summary saves space by leaving things out. <strong>A reference to the evidence lets the parent recover what the helper left out.</strong> If the parent has to repeat all three searches, delegation bought very little.</p>
+<h3 id="reusable-skills-in-hermes-agent">Reusable skills in <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></h3>
+<p>What if the same investigation comes back every release? Nous Research’s Hermes can turn the steps it used into a <strong>skill</strong>, a set of instructions it can read and revise on a later run. It also keeps memories and can search past conversations. The <a href="https://agentskills.io">Agent Skills format</a> makes the instructions portable across tools that understand it.</p>
+<p>I’d use Hermes for a weekly release report. Start in the terminal, give it last week’s tag and the current tag, then ask it to save a skill that accepts two tags. Does it use both inputs or hard-code last week’s tag? Run it again on a different pair. A perfectly accurate first report can leave behind a broken procedure.</p>
+<p>The <a href="https://github.com/nousresearch/hermes-agent/blob/51c68d4ab1a9e3c62fb1048fccb84144c409f0e7/README.md">May README</a> listed six terminal backends, including local execution, Docker and SSH, and 200+ models through OpenRouter. A gateway connects Telegram, Discord, Slack, WhatsApp, Signal and email. I’d budget separately for the machine running Hermes and for the provider running the model.</p>
+<p>Deep Agents lets a developer design the work inside a run. Hermes can carry a way of working from one run to another. Here’s what I’d build with each.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>deepagents</th>
+<th>hermes-agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provenance</td>
+<td>LangChain</td>
+<td>Nous Research</td>
+</tr>
+<tr>
+<td>Core stack</td>
+<td>Python + LangGraph</td>
+<td>Python + TypeScript</td>
+</tr>
+<tr>
+<td>Differentiator</td>
+<td>Compiled graph, sub-agent dispatch</td>
+<td>Skill self-improvement, multi-platform</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Building production agent apps</td>
+<td>Always-on personal/research agent</td>
+</tr>
+</tbody>
+</table>
+<p>In either case, who checks that the procedure is worth repeating?</p>
+<h2 id="development-workflows">Development workflows</h2>
+<p>Take a feature request like “add CSV export.” The agent could split it into tasks immediately. If nobody decided whether to export the visible page or every matching row, all those tasks share an expensive guess.</p>
+<h3 id="planning-and-testing-with-superpowers">Planning and testing with <a href="https://github.com/obra/superpowers">Superpowers</a></h3>
+<p>This is the failure I think of as “agent jumps straight to code, ships a mess.” Superpowers describes itself as “a complete software development methodology for your coding agents.” Its <a href="https://github.com/obra/superpowers/blob/f2cbfbefebbfef77321e4c9abc9e949826bea9d7/README.md">May workflow</a> packages the process into skills that activate as the work progresses.</p>
+<p>Watch where a wrong answer about pagination would first become visible.</p>
+<ol>
+<li><strong>Brainstorming</strong> asks which rows belong in the export and gets agreement on a design.</li>
+<li><strong>Git worktrees</strong> give the change its own working directory and branch.</li>
+<li><strong>Planning</strong> breaks the design into tasks the guide targets at 2–5 minutes each, with files and checks.</li>
+<li><strong>Subagent-driven development</strong> assigns a fresh agent to a task and reviews the result.</li>
+<li><strong>Test-driven development</strong> happens inside each task above. The helper starts with a failing test, makes it pass and cleans up the code.</li>
+<li><strong>Code review</strong> checks the combined change against the plan.</li>
+<li><strong>Branch completion</strong> offers ways to land the change and clean up the workspace.</li>
+</ol>
+<p>Say the user wants all matching rows. Give the test three matches and a page size of two. An export of two rows should fail. The test can now communicate the decision to every helper, even if none of them saw the design discussion.</p>
+<p>That’s the part of <a href="/chlog/blog/coding_today/">spec-driven development I wrote about earlier</a> I’d try first. The project has instructions for Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot. For a typo, I’d skip the ceremony.</p>
+<h3 id="hooks-and-commands-in-awesome-claude-code">Hooks and commands in <a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></h3>
+<p>Maybe your team already reviews designs. You just want to catch exports that fail on a comma inside a field. Before writing another <code>/review</code> command, look for a hook that runs tests in this curated list of skills, hooks, commands, plugins, integrations and orchestrators. Its <a href="https://github.com/hesreallyhim/awesome-claude-code/blob/main/THE_RESOURCES_TABLE_NEW.csv">resource table</a> lets you inspect individual entries as the directory changes.</p>
+<p>The distinction I’d look for is <strong>when the code runs</strong>. A command waits for someone to ask. A hook can run on every matching event. A useful two-minute check becomes painful if it runs on every file edit.</p>
+<p>Once you find a hook, read its script. Try it in a disposable repo with a test for a field like <code>"Paris, France"</code>. Check a broken export and a clean one before enabling it for the team.</p>
+<p>My May notes put Superpowers at 175k stars and the directory at 42k. Those counts told me where to look. The broken export tells me which check to keep.</p>
+<h2 id="code-and-documentation">Code and documentation</h2>
+<p>The test says what the export should do. To change it safely, the agent still needs to know who calls the exporter, where the requirement came from and which version of that requirement is current. Those are three different searches.</p>
+<h3 id="finding-callers-with-gitnexus">Finding callers with <a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a></h3>
+<p>When you rename a shared method, a text search will find its name in comments and unrelated classes. GitNexus parses code with Tree-sitter, connects symbols and calls, then groups related code and scores the connections. You can explore a repo or ZIP in the browser via WebAssembly, or build a local index with the CLI.</p>
+<p>The <a href="https://github.com/abhigyanpatwari/GitNexus/blob/66daf27910d2eb24c3c5050aa1d497b3b423729f/README.md">May implementation</a> covered 14+ languages and described 16 tools for the Model Context Protocol (MCP), the interface an agent uses to query the index. LadybugDB stores links and vectors, lists of numbers used to find similar items. Sigma.js draws the graph. Editors and agents including Cursor, Claude Code, Codex and Windsurf can ask for callers directly.</p>
+<p>Check the <a href="https://github.com/abhigyanpatwari/GitNexus#license">GitNexus license</a> before using it at work. The repository lists PolyForm Noncommercial and offers commercial licensing separately.</p>
+<p>Try the current CLI in a checkout with <code>npx gitnexus analyze --index-only</code>. Pick a symbol with a caller you already know. For a method called <code>exportRows</code>, run <code>npx gitnexus impact exportRows --direction upstream</code>. Check the first few callers against the source, then look for one reached through configuration. A missing edge there is a reason to run an integration test before renaming the method.</p>
+<h3 id="indexing-code-and-documents-with-graphify">Indexing code and documents with <a href="https://github.com/safishamsi/graphify">graphify</a></h3>
+<p>A call graph can tell you which code writes a CSV. Why does the first column have a strange name? The answer might be in a customer’s sample file, a design note or a recorded meeting.</p>
+<p>Graphify’s <a href="https://github.com/safishamsi/graphify/blob/3922235ebadb58afcd7436479ffb4bdae008133a/README.md">May pipeline</a> combined Tree-sitter parsing for 25 languages and a SQL parser with extraction from Markdown, PDFs and images. Whisper could transcribe audio and video locally. The Leiden algorithm groups closely connected items without needing a vector for every item. You get an interactive HTML graph, a <code>GRAPH_REPORT.md</code> highlighting the most connected concepts (“god nodes”) and surprising links, and <code>graph.json</code> for later queries.</p>
+<p>Try it on one module and its design notes. Follow an <code>INFERRED</code> connection back to the original paragraph before treating it like an <code>EXTRACTED</code> fact. Review <code>AMBIGUOUS</code> links with a human. The confidence score helps sort that queue. It can’t tell you whether the customer still needs the old column.</p>
+<p>The <a href="https://github.com/Graphify-Labs/graphify/blob/3922235ebadb58afcd7436479ffb4bdae008133a/docs/how-it-works.md">published benchmark</a> gives a good reason to measure your own searches. Reading all 52 files, including code, five papers and four images, took <strong>71.5x</strong> the tokens of a graph query. The comparison excludes building the graph. On six synthetic files the ratio was about one to one.</p>
+<p>Would your agent really read all 50+ files? Compare with its usual targeted search on questions it answers correctly. If indexing takes 50,000 tokens and each lookup saves 5,000, you break even after ten lookups. Rebuilding the index tomorrow could wipe out the gain.</p>
+<h3 id="decision-records-in-tolaria">Decision records in <a href="https://github.com/refactoringhq/tolaria">Tolaria</a></h3>
+<p>If two documents disagree, a better search may just surface both more quickly. Tolaria is a local Tauri and React desktop app for keeping a Markdown vault in Git. Notes carry YAML metadata and the app commits changes on save. You can work offline and let Claude Code, Codex CLI or Gemini CLI read the same files.</p>
+<p>Try keeping specs, project goals and architecture decisions together. Mark the old export spec as superseded, link to its replacement and inspect the Git diff. Ask a fresh agent which rule applies and have it cite the current note. Now you can review a change to the decision alongside a change to the tests.</p>
+<p>Tolaria’s types help you browse. They don’t require a status field. If the agent relies on that field, add a check for it when reviewing a spec.</p>
+<p>Here’s what each tool can give the next person who opens the project.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GitNexus</th>
+<th>graphify</th>
+<th>tolaria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Code repos</td>
+<td>Code + docs + media</td>
+<td>Hand-authored markdown</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Interactive graph + MCP tools</td>
+<td>HTML graph + report + JSON</td>
+<td>Vault of files + git history</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>LadybugDB (graph + vector)</td>
+<td>NetworkX + JSON cache</td>
+<td>Plain markdown files</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>“Understand this codebase”</td>
+<td>“Understand this folder of stuff”</td>
+<td>“Curate context for my agent”</td>
+</tr>
+</tbody>
+</table>
+<p>A durable decision belongs in that shared record. Yesterday’s debugging detour or one user’s preferred export format has a different audience. That’s where memory gets interesting.</p>
+<h2 id="memory-across-sessions">Memory across sessions</h2>
+<p>I <a href="/chlog/blog/coding_today/">wrote about agent memory</a> in more detail before. This time I’d try recovering three things in a new session. Can I get back a command I ran, a user’s latest preference and the owner of an account at a particular time?</p>
+<h3 id="session-history-in-claude-mem">Session history in <a href="https://github.com/thedotmack/claude-mem">claude-mem</a></h3>
+<p>Claude Code can lose the reason you ruled out a fix when its conversation ends. The <a href="https://github.com/thedotmack/claude-mem/blob/36b0929faef129157723682bafa3ab9e17b0695d/README.md">May version of claude-mem</a> used hooks including <code>SessionStart</code>, <code>UserPromptSubmit</code> and <code>PostToolUse</code> to collect and retrieve compressed observations with SQLite and Chroma.</p>
+<p>Try a second session after a failed migration. Search for the migration name, scan the compact index, open the timeline around the failed attempt and fetch the full detail for just that observation. This saves context when the useful clue is one command among hundreds.</p>
+<p>Check the recorded output too. The plugin supports <code>&#x3C;private></code> tags to exclude material from automatic capture. I’d verify what was stored with a harmless marker before using it on real logs. A record of last week’s failure is a clue to reproduce against today’s code.</p>
+<h3 id="per-user-preferences-in-mem0">Per-user preferences in <a href="https://github.com/mem0ai/mem0">mem0</a></h3>
+<p>An export assistant serves many shops. Here each shop has one shared account and one export preference. One shop wants dates in local time, another wants UTC. Both preferences look equally relevant to a search for “date format.” The application knows which customer is asking. Pass that identity into retrieval.</p>
+<p>With the Python SDK, add a preference using <code>memory.add("Use UTC for exports", user_id="shop-a")</code>. Query with <code>memory.search("export time zone", filters={"user_id": "shop-a"})</code>. Take the ID from the signed-in session.</p>
+<p>Give shop B a preference for Tokyo time. Now change A to Paris time. Check every result for a leak from the other shop. The April version can keep both the old and new preferences, so check which one ranks first. Does A still get UTC?</p>
+<p>Mem0 supports user, session and agent memory. It combines semantic similarity, keyword ranking with BM25 and entity matches.</p>
+<p>Its <a href="https://github.com/mem0ai/mem0/blob/79793b0d2e14bb0d01a00c41d2744edc9b152f57/README.md">April single-pass extraction results</a> put <a href="https://mem0.ai/library/context-engineering/context-window-is-ram-not-storage-why-most-agent-failures-happen-how-to-fix-them-in-2026">accuracy on LoCoMo conversation questions</a> at 91.6%, up from 71.4% for the earlier algorithm. The team reported about 7K tokens on average per retrieval and 0.88s median retrieval time. The two-shop test checks something the score can’t settle.</p>
+<h3 id="relationships-between-records-in-cognee">Relationships between records in <a href="https://github.com/topoteretes/cognee">Cognee</a></h3>
+<p>Who owned the account when the format change was approved? The most similar note might be today’s account page. To answer correctly you need the earlier owner, the approval and their dates together.</p>
+<p>Cognee links entities in a graph and can select between graph and vector search. Its API offers <code>remember</code>, <code>recall</code>, <code>forget</code> and <code>improve</code>. Try <code>await cognee.remember(...)</code> on two dated handover notes and an approval, then ask <code>await cognee.recall(...)</code> who owned the account on the approval date. Check the source notes.</p>
+<p>Now add a second customer with the same display name. A mistaken link can make a convincing history out of two unrelated accounts. This is where defining entity types and stable IDs earns its keep. For a shared deployment I’d also check whether each customer sees only their own records and what the audit trail shows.</p>
+<p>Here’s how each May project finds a memory.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>How it retrieves</th>
+<th>Works with</th>
+<th>Strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>claude-mem</td>
+<td>Index, timeline, details</td>
+<td>Claude Code</td>
+<td>Resume an investigation</td>
+</tr>
+<tr>
+<td>mem0</td>
+<td>Vectors, BM25, entities</td>
+<td>Multiple models</td>
+<td>User preferences</td>
+</tr>
+<tr>
+<td>cognee</td>
+<td>Vector and graph search</td>
+<td>Multiple models</td>
+<td>Linked records</td>
+</tr>
+</tbody>
+</table>
+<p>Pick the smallest unit you need to recover. A command, a preference and a dated relationship need different tests for a correct answer.</p>
+<h2 id="how-the-layers-fit-together">How the layers fit together</h2>
+<p>The storage box stands for all the places the tools keep data. They can use separate databases, and some combinations need integration work. I left awesome-claude-code out because you consult the directory before a run.</p>
+<p>Trace one request through the diagram. The agent can ask for prior work, look up code or call a model. Each branch is a separate place to look for wasted work.</p>
+<div align="center">
+<pre><code class="language-mermaid">graph TD
+    User[Developer]
+    User --> WF[Workflow layer&#x3C;br/>superpowers]
+    WF --> Agent[Agent framework&#x3C;br/>deepagents / hermes-agent / Claude Code]
+    Agent --> Mem[Memory layer&#x3C;br/>claude-mem / mem0 / cognee]
+    Agent --> KG[Codebase intelligence&#x3C;br/>GitNexus / graphify / tolaria]
+    Agent --> Route[Routing layer&#x3C;br/>free-claude-code / ccflare]
+    Route --> Models[(LLM providers)]
+    Mem --> Storage[(Persistent store)]
+    KG --> Storage
+</code></pre>
+</div>
+<p>I’d start with one of two setups and add a piece only when a transcript gives me a reason.</p>
+<ul>
+<li><strong>Working in Claude Code?</strong> Try Superpowers on a feature with an unclear spec. Add claude-mem for repeated investigations, GitNexus for callers or graphify for mixed documents. Try ccflare if you’re waiting on one of several accounts.</li>
+<li><strong>Building an agent?</strong> Start with Deep Agents. Test mem0 for preferences or Cognee for linked histories. Add graphify for recurring document searches and routing like free-claude-code’s when a second provider can handle a particular task.</li>
+</ul>
+<p>In both setups, save the original failure. You need it to see whether the next attempt got any better.</p>
+<h2 id="my-open-questions">My open questions</h2>
+<p>This reminds me of the web stack around 2012. I could understand each tool on its own long before I could explain where the work went. Four changes in particular have my attention.</p>
+<ul>
+<li><strong>Indexing.</strong> How often can an agent reuse a graph before the next change makes it stale?</li>
+<li><strong>Memory.</strong> When is following a relationship worth the effort of keeping identities and dates straight?</li>
+<li><strong>Routing.</strong> Will teams want price comparisons and account failover in the same product?</li>
+<li><strong>Workflow.</strong> Superpowers, Spec Kit and BMAD turn development advice into something you can install. Which habits still help on the tenth small change?</li>
+</ul>
+<p>This week I’d take one bug that needed three tries and replay it from the same commit with one change to the setup. Did the test pass? Compare elapsed time, total cost and retries. If an extra check prevented two more attempts, I can point to the step in the transcript that earned its keep.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+&copy; 2026 Locch. All rights reserved.
+<div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.BvHh2WMe.js"></script> </body> </html>

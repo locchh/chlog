@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-bvzihdzo> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>
+	(() => {
+		let theme;
+		try {
+			theme = localStorage.getItem('blog-theme');
+		} catch {
+			// Storage can be blocked in private or restricted browser contexts.
+		}
+		if (!['light', 'dark', 'reading'].includes(theme)) {
+			theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		}
+		document.documentElement.dataset.theme = theme;
+	})();
+</script><link rel="icon" type="image/svg+xml" href="/chlog/favicon.svg?v=9"><link rel="icon" type="image/png" sizes="32x32" href="/chlog/favicon.png?v=9"><link rel="sitemap" href="/chlog/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/chlog/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/chlog/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/chlog/blog/when_a_smaller_model_wins/"><!-- Primary Meta Tags --><title>When a Smaller Model Wins</title><meta name="title" content="When a Smaller Model Wins"><meta name="description" content="A small model beat a larger one on 500 math problems. In the appendix it lost. What changed, what a looped transformer saves, and what you still pay for."><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/chlog/blog/when_a_smaller_model_wins/"><meta property="og:title" content="When a Smaller Model Wins"><meta property="og:description" content="A small model beat a larger one on 500 math problems. In the appendix it lost. What changed, what a looped transformer saves, and what you still pay for."><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/chlog/blog/when_a_smaller_model_wins/"><meta property="twitter:title" content="When a Smaller Model Wins"><meta property="twitter:description" content="A small model beat a larger one on 500 math problems. In the appendix it lost. What changed, what a looped transformer saves, and what you still pay for."><link rel="stylesheet" href="/chlog/_astro/about.jlBk3gAB.css">
+<style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
+</style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" class="active" aria-current="location" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/news/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> News </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-12-26T00:00:00.000Z"> Dec 26, 2026 </time>  </div> <h1 data-astro-cid-bvzihdzo>When a Smaller Model Wins</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>A small language model beat a larger one on 500 math problems. Then I got to the appendix and found a result where it lost.</p>
+<p>Same 500 problems. Same small model. Nobody trained it again.</p>
+<p>I wanted to know what changed. Whenever I see a smaller model win, my first question is always the same. Can I run it for less?</p>
+<p>I’m used to asking how many parameters a model has, how much data it saw and how much computing power went into training it. This year’s papers keep making me ask one more question. <strong>How many times does it use what it learned to answer one question?</strong></p>
+<p>Before I could price that math result, I had to ask what counted as a win. Another paper I read this month, about photo captions, made me realize how easily I get that wrong.</p>
+<h2 id="what-did-the-smaller-model-learn">What did the smaller model learn?</h2>
+<p>In <a href="https://arxiv.org/pdf/2610.39302#page=1">the caption study’s first figure</a>, a text model with 109 million parameters beat Qwen2.5 with 72 billion. Parameters are the numbers a model learns during training. What could the little one do better?</p>
+<p>Imagine two captions for the same photo.</p>
+<ul>
+<li>A boy in a yellow coat jumps over a puddle.</li>
+<li>A child lifts both feet off the ground on a wet street.</li>
+</ul>
+<p>Stop the first sentence after “yellow” and a model trained to predict the next <strong>token</strong>, a word or piece of a word, has a good reason to care about “coat”. The second writer didn’t even mention it. What would a model learn if you gave it both captions and asked it to find what they have in common?</p>
+<p>That’s roughly what <a href="https://arxiv.org/abs/2610.39302">Randall Balestriero and Yann LeCun tried</a>. Their <strong>JEPA</strong>, short for Joint-Embedding Predictive Architecture, turns each caption into a list of numbers. Training pushes the lists for different descriptions of the same photo close together while keeping the model from giving everything the same list.</p>
+<p>The text model never sees the photos. Someone still has to describe them. For the large run, each photo came with its original web description and two more written by a model that did see it.</p>
+<p>So how do you tell if it learned anything about the scene? Bring the photos back for the test.</p>
+<p>Take one photo out of a collection of 1,024. Ask a vision model called DINOv2 to pick the ten other photos most like it. Give a text model the corresponding caption and ask it to pick the ten closest captions. How many of those captions belong to the photos DINOv2 picked?</p>
+<p>For each row in <a href="https://arxiv.org/pdf/2610.39302#page=12">Table 3 of the paper</a>, the authors picked the pair of layers, one in each model, where the two models agreed most. I’ve converted the scores to the average number of matching picks per photo. All three small models trained on 900 million examples each from the same collection.</p>
+<table>
+<thead>
+<tr>
+<th>Text model</th>
+<th align="right">Average matches out of ten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>109 million parameters, trained on different descriptions of the same photo</td>
+<td align="right">1.84</td>
+</tr>
+<tr>
+<td>Qwen2.5, 72 billion parameters</td>
+<td align="right">1.54</td>
+</tr>
+<tr>
+<td>109 million parameters, trained to predict the next token</td>
+<td align="right">1.11</td>
+</tr>
+<tr>
+<td>109 million parameters, trained on masked copies of one description</td>
+<td align="right">0.88</td>
+</tr>
+</tbody>
+</table>
+<p>The row I like is the last one. Train another JEPA of the same size, but give it different pieces of <strong>one caption</strong> instead of different accounts of <strong>one scene</strong>. Now it comes last. The choice of what to pair mattered enough to reverse the result.</p>
+<h3 id="where-the-factor-of-42-came-from">Where the factor of 42 came from</h3>
+<p>The paper also reports a big saving in training examples. It’s easy to read that as the cost of beating Qwen. It’s a separate comparison between two models of the same size.</p>
+<p>In <a href="https://arxiv.org/pdf/2610.39302#page=11">section 4.2</a>, the small JEPA averaged 1.09 matching picks after 21.6 million training examples. The small next-token model averaged 1.11 after 900 million. Divide 900 by 21.6 and you get about 42.</p>
+<p>Two details change what I’d put in a budget. Each JEPA example used three texts. The authors report that the next-token run read about 14 times as many tokens as the JEPA run. And they didn’t score an earlier version of that next-token model. We don’t know when it first reached the same level.</p>
+<p>For a photo search project, I’d want to try that little model. I’d still have to test whether people found the photos they wanted. Agreeing with another model on fewer than two picks out of ten leaves a lot of room for questions.</p>
+<p>Back to the 500 math problems. At least here we know what a correct answer looks like.</p>
+<h2 id="how-the-same-model-won-and-lost">How the same model won and lost</h2>
+<p>The model that won and lost was <a href="https://arxiv.org/abs/2612.03907">Recurloop-1.3B</a>, a language model with 1.3 billion parameters. On MATH-500, a set of 500 math problems, it beat Qwen3.5-2B-Base, a model with about 2 billion.</p>
+<p><a href="https://arxiv.org/pdf/2612.03907#page=11">Wenjun Feng and colleagues</a> gave each model the same prompts, four worked examples and room to write up to 1,024 new tokens per problem. Each got one attempt. Their main comparison used two passes for Recurloop. <a href="https://arxiv.org/pdf/2612.03907#page=27">Table F.1 in the appendix</a> shows what happened with one and three.</p>
+<table>
+<thead>
+<tr>
+<th>Model and setting</th>
+<th align="right">Correct out of 500</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.5-2B-Base</td>
+<td align="right">175 (35.0%)</td>
+</tr>
+<tr>
+<td>Recurloop, one pass</td>
+<td align="right">168 (33.6%)</td>
+</tr>
+<tr>
+<td>Recurloop, two full passes</td>
+<td align="right">206 (41.2%)</td>
+</tr>
+<tr>
+<td>Recurloop, three full passes</td>
+<td align="right">176 (35.2%)</td>
+</tr>
+</tbody>
+</table>
+<p>With one pass, Recurloop got seven fewer right than Qwen. With two, it got 31 more. With three, it finished one problem ahead.</p>
+<p>I wouldn’t pick a winner on one problem. And the two teams trained their models on different data. Qwen’s training budget wasn’t available to the Recurloop authors. The comparison I trust more is between the last three rows. <strong>What does it mean to give the same model another pass?</strong></p>
+<h2 id="how-22-blocks-do-44-steps">How 22 blocks do 44 steps</h2>
+<p>In Recurloop, a pass is one run through the model at a token position. <strong>Inside every pass</strong>, it runs its middle blocks eight times. That stayed the same in all three math runs. What changed was how many passes it made and what it carried from one token to the next.</p>
+<p>To see how a model can reuse its blocks, start with a simpler design. In July 2026, the Nanbeige team <a href="https://huggingface.co/Nanbeige/Nanbeige4.2-3B">released the weights of Nanbeige4.2-3B</a>. Its <a href="https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/config.json">configuration</a> shows that it runs all 22 of its layers twice.</p>
+<p>The model splits the text into tokens and looks up a list of numbers for each one, its <strong>embedding</strong>. Each layer, also called a <strong>transformer block</strong>, updates those numbers. The learned numbers that tell the block how to do this are its <strong>weights</strong>. The changing numbers that describe the text so far are its <strong>hidden state</strong>.</p>
+<p>What’s inside a block? Go back to the boy jumping over a puddle. When the model gets to “jumps”, <strong>attention</strong> lets it draw on earlier words like “boy”. A <strong>feed-forward network</strong> then works on the updated numbers for each token separately.</p>
+<p>Two other parts help those updates accumulate. <strong>Normalization</strong> keeps the numbers on a manageable scale. A <strong>residual connection</strong> adds each update to what was there before. You can see both additions in <a href="https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/modeling_nanbeige.py#L1914">Nanbeige’s code</a>.</p>
+<h3 id="where-the-weights-get-reused">Where the weights get reused</h3>
+<p>Line up 22 blocks and you have a <strong>stack</strong>. To make it twice as deep, you could add 22 new blocks, each with its own weights. Nanbeige sends the hidden state back to the start instead.</p>
+<p>Follow the arrow back to the first block. The model gets all the way around twice before it picks a single new token.</p>
+<pre><code class="language-mermaid">flowchart TB
+    A["Input as numbers"] --> B["Run blocks 1 to 22"]
+    B --> C{"Done twice?"}
+    C -->|"No, loop back"| B
+    C -->|"Yes"| D["Score possible next tokens"]
+    D --> E["Choose one token"]
+</code></pre>
+<p>Step 23 uses block 1 again. The weights are the same, but the input has already been through 22 blocks. Think of applying the same function twice. If it adds one, starting from three gives you four the first time and five the next.</p>
+<p>The model normalizes the state after each trip. After the second, the output layer scores the possible next tokens. Those scores turn into probabilities. Only then does the model pick a token.</p>
+<p>That’s a <strong>looped transformer</strong>. Reusing the weights to go deeper is called <strong>recurrent depth</strong>. The <a href="https://arxiv.org/abs/1807.03819">Universal Transformer</a> explored the idea with one repeated block back in 2018.</p>
+<p>Compared with 44 separate blocks of the same size, Nanbeige stores half as many block weights. The “3B” counts about 3 billion parameters outside the embeddings. <a href="#whats-inside-nanbeige42-3b">Count everything</a> and you get about 4 billion. The model still runs 44 block calculations for each prediction. There’s no reason to expect training or answering to take half the time or cost half as much.</p>
+<p>As it writes, a language model saves information about earlier tokens so it can look back at them cheaply. This working memory is the <strong>key-value cache</strong>, or KV cache. Block 1 saw a different input on its second visit, so it has different information to save. The <a href="https://arxiv.org/pdf/2607.22083#page=3">Nanbeige team</a> tried sharing one cache across both trips. That halved the cache, but the model did worse. They kept separate entries.</p>
+<h3 id="when-extra-steps-help">When extra steps help</h3>
+<p>The Nanbeige team <a href="https://arxiv.org/abs/2607.22083">trained the model from scratch on 28 trillion tokens</a>. In their experiments, going beyond two trips bought little extra performance, slowed training and made it less stable. They settled on two for every question.</p>
+<p>What if you could decide how much work to do when the question arrives? That’s <strong>test-time compute scaling</strong>. I’d spend very little on a simple lookup. For a coding task I’d allow time to run tests and fix failures. For a research question I’d want the agent to compare several sources.</p>
+<p>Inside the model, one way to spend that time is to write intermediate steps, a <strong>chain of thought</strong>. A model can break a problem down, try a solution, check it, catch a mistake and try again. Each extra token gives it another round of computation.</p>
+<p>How do you teach it which attempts worked? In <a href="https://arxiv.org/pdf/2411.15124#page=30">reinforcement learning with verifiable rewards</a>, or <strong>RLVR</strong>, a program can check a final answer and reward a correct one during training. For a math problem, the program can compare the answer with a known result. It doesn’t need an answer key for every intermediate step.</p>
+<p>That’s the part I find most interesting. If we can check the result, how much of the work needs to be written out at all?</p>
+<p>With <strong>latent reasoning</strong>, the model can do extra work directly on the lists of numbers in its hidden state before writing the next token. It can still write intermediate steps. The two ways of spending compute can work together.</p>
+<p><a href="https://arxiv.org/abs/2502.05171">Jonas Geiping and colleagues</a> trained a model called Huginn to run its middle blocks a variable number of times. It had 3.5 billion parameters and trained on 800 billion tokens. They could give the same trained model more steps at test time.</p>
+<p>In <a href="https://arxiv.org/pdf/2502.05171#page=7">their first table</a>, Huginn scored 27.99% on ARC-Challenge, a set of science questions, with four repetitions. With 16 it reached 37.71%. Doubling that to 32 only took it to 38.23%. On SciQ, another science test, the same doubling took it from 93.90% to 93.50%.</p>
+<p>I’d like to spend those extra steps only on questions that benefit. Before I pay for them, I’d want to know what kind of mistake I’m trying to fix.</p>
+<h2 id="what-a-model-remembers-and-what-it-can-work-out">What a model remembers and what it can work out</h2>
+<p>Those science scores leave me with a question. When the model gets an extra answer right, did it remember a fact or get better at using the facts it had?</p>
+<p>Suppose a warehouse packs 24 mugs in a carton. Ask a model that studied the warehouse manual how many mugs go in a carton. Now give it the packing rule in the question and ask how many cartons it needs for 250 mugs. Ten cartons hold 240. The last ten mugs need an eleventh carton.</p>
+<p>The first question tests <strong>recall</strong>. The second tests <strong>reasoning</strong>. A model could forget the packing rule and still get the second answer right.</p>
+<p><a href="https://arxiv.org/abs/2506.18233">Ruike Zhu and colleagues</a> separated those abilities in two experiments. They called their way of reusing layers <strong>virtual logic depth</strong>. Unlike the Huginn test, they trained separate models from scratch with different amounts of repetition.</p>
+<p><strong>How much could the weights store?</strong> The team trained models on random sequences of tokens. There’s no rule for working out what comes next, so they used the drop in uncertainty on those same sequences to estimate <strong>knowledge capacity</strong> in bits per token. This is different from the KV cache, which holds information about the current request.</p>
+<p>In <a href="https://arxiv.org/pdf/2506.18233#page=9">Figure 4</a>, models with more parameters stored more. When the team held the size at 5 million or 20 million parameters and repeated layers, the estimate barely moved.</p>
+<p><strong>What could the model work out?</strong> The team trained four-layer models with about 50 million parameters each on math word problems. They tested them on a different set of 500 computer-generated problems called iGSM. Each took 15 arithmetic operations to solve.</p>
+<p><a href="https://arxiv.org/pdf/2506.18233#page=7">Table 1</a> reports 46.3% correct for the ordinary model and 70.7% for the version that cycled through the layers the most. That’s a gain of <strong>24.4 percentage points</strong>. Each score averages two or three saved versions of the model near the end of training.</p>
+<p>The memory test used random tokens, and the math test used different models. We can’t tell from this how many facts about a warehouse the math models would remember. But the distinction changes what I’d pay for. If the model forgets the carton size, I’d give it the manual. If it knows the size and still orders ten cartons, I’d test whether more steps help.</p>
+<p>And once the model has worked out that ten mugs are left, how much of that work can it carry into the next token?</p>
+<h2 id="what-reaches-the-next-token">What reaches the next token?</h2>
+<p>An ordinary transformer already has the KV cache. The interesting part of Recurloop is what it carries <strong>in addition</strong> to that cache. It can feed the final state from one position directly into the work at the next position.</p>
+<p>The <a href="https://arxiv.org/pdf/2612.03907#page=4">first attempt</a> at mixing that state into the new token did worse than a plain looped model at the same training budget. The old information made it harder to tell which new token had just arrived. The researchers kept one copy of the new token’s numbers untouched and mixed a filtered share of the old state into a second copy.</p>
+<p>That’s where Recurloop’s <a href="https://arxiv.org/pdf/2612.03907#page=8">second loop</a> comes in. It changes which state the next token gets. Oddly enough, one pass gives you the longest chain.</p>
+<ul>
+<li><strong>One pass.</strong> After reading the prompt once, the model gives each new token the previous token’s final state. The chain can keep going for the whole answer.</li>
+<li><strong>Two full passes.</strong> At each position, the first pass starts without that extra feedback. The second takes the state saved by the previous token’s first pass. That state crosses just one gap between tokens.</li>
+<li><strong>Three full passes.</strong> The third takes the state saved by the previous token’s second pass. Now the information can cross two gaps directly.</li>
+</ul>
+<p>Those limits apply only to the extra feedback. Each pass can still look further back through its cache.</p>
+<p>Here’s the trick in the two-pass version. By the time the model gets to the current token, the information it needs for the second pass is already there. Follow the solid arrow between the tokens.</p>
+<pre><code class="language-mermaid">flowchart TB
+    P1["Previous token&#x3C;br/>Pass 1"]
+    P2["Previous token&#x3C;br/>Pass 2"]
+    C1["Current token&#x3C;br/>Pass 1"]
+    C2["Current token&#x3C;br/>Pass 2"]
+    P1 -->|"Saved state"| C2
+    P1 -.->|"Cache 1"| C1
+    P2 -.->|"Cache 2"| C2
+    C2 --> D["Next token"]
+</code></pre>
+<p>Both passes for the current token can run together. Each keeps its own cache. The team trained mostly with two passes, so this also gets closer to how the model learned. That makes the fall from 206 correct answers to 176 with a third pass less surprising to me.</p>
+<h3 id="how-much-more-would-i-pay">How much more would I pay?</h3>
+<p>The two-pass run solved 206 problems against 168 for one pass. If every correct answer is worth the same, the break-even point is 206 divided by 168, about 1.226. <strong>Two passes could cost 22.6% more in total and still cost the same per correct answer.</strong></p>
+<p>Did they? The paper doesn’t give the bill for those 500 problems. <a href="https://arxiv.org/pdf/2612.03907#page=14">Table 5</a> gives us a separate speed test on one Nvidia H100. The team used prompts of median length from four tasks, one request at a time. After a warm-up, they timed three runs of 128 new tokens each.</p>
+<p>The paper doesn’t say how it combined those timings. Watch what happens before the first token and after it.</p>
+<table>
+<thead>
+<tr>
+<th>Recurloop 1.3B and KV cache</th>
+<th>First token, then speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One pass, 1× cache</td>
+<td>111.4 ms, then 159.5 tokens/s</td>
+</tr>
+<tr>
+<td>Two full passes, 2× cache</td>
+<td>220.1 ms, then 148.1 tokens/s</td>
+</tr>
+<tr>
+<td>Three full passes, 3× cache</td>
+<td>329.9 ms, then 146.1 tokens/s</td>
+</tr>
+</tbody>
+</table>
+<p>With two passes I’d wait about twice as long for the first token. Once the text started coming out, I’d get about 93% of the one-pass speed. I could easily miss the difference watching it type. I’d notice the doubled cache if I were trying to fit a second request on the same machine.</p>
+<h3 id="what-smelt-estimated-for-training">What SMELT estimated for training</h3>
+<p>A team training a model has a different bill. In a separate study, the <a href="https://arxiv.org/abs/2609.01343">SMELT researchers</a> compared a looped model with one that ran each layer once. They kept three things about equal. Both models did similar work per token, needed similar cache space and had about the same number of weights outside the embeddings, the lists of numbers each token starts with.</p>
+<p>They used a <strong>mixture of experts</strong>, where each token goes through only some of the available networks. To pay for running the middle half of the layers twice, they made the layers narrower. They added more experts to bring the total number of weights back up.</p>
+<p>In their September 2026 paper, the researchers <a href="https://arxiv.org/pdf/2609.01343#page=11">fitted curves to their training runs</a>. Within the range they studied, they estimated that the looped design needed 6.8% to 18% fewer floating-point operations (FLOPs) than their unlooped design to reach the same loss, a measure of prediction error on text kept out of training. The saving varied with the training budget and the number of available experts.</p>
+<p>That’s an estimate of training work. It leaves me with the same question about what I’d pay per request.</p>
+<h2 id="what-a-shorter-reasoning-trace-can-tell-us">What a shorter reasoning trace can tell us</h2>
+<p>With Recurloop I can read the code and count the passes. With GPT-6 Astra I can’t. Can I work backwards from the number of tokens it writes?</p>
+<p><a href="https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and">Sebastian Raschka examined the idea that Astra uses a looped transformer</a>. On the tests he showed, Astra could reach a given accuracy with fewer output tokens than GPT-5.6 Sol. His charts don’t break that count down into private reasoning and the final answer.</p>
+<p>Maybe Astra did more work inside each token. Maybe it made fewer mistakes and spent less time correcting them. OpenAI hadn’t confirmed the architecture when he wrote the article. I couldn’t verify which blocks, if any, Astra repeats.</p>
+<p>I think three questions get mixed up here.</p>
+<ul>
+<li><strong>What do I see?</strong> A one-word answer can follow pages of intermediate steps. <a href="https://openai.com/index/learning-to-reason-with-llms/">OpenAI already kept the raw chain of thought private with o1</a>.</li>
+<li><strong>How much did the model write?</strong> Fewer tokens for the same accuracy can mean the model used text more efficiently. The token count leaves out the work inside each token.</li>
+<li><strong>What influenced the answer?</strong> Even a full transcript can leave something out. In <a href="https://www.anthropic.com/research/reasoning-models-dont-say-think">Anthropic’s experiments</a>, a hint sometimes changed a model’s answer without the model mentioning the hint in its reasoning.</li>
+</ul>
+<p>That last question matters if a team relies on another model to read the intermediate steps and flag a problem.</p>
+<p>In <a href="https://deploymentsafety.openai.com/gpt-6-astra/takeaways-for-monitorability-under-non-adversarial-conditions">OpenAI’s tests without deliberate attempts to evade monitoring</a>, a monitor reading the chain of thought generally had a harder time spotting concerning behavior in Astra than in Sol. Astra’s shorter traces often left out useful clues. A monitor looking at actions and outputs instead did better with Astra than with Sol.</p>
+<p>That comparison can’t tell us whether Astra repeats any layers. It does make me wonder which actions I’d want to record, and which ones I’d want someone to approve.</p>
+<h2 id="what-changes-when-the-model-can-act">What changes when the model can act?</h2>
+<p>Go back to the 250 mugs. If the model answers “11”, I can check the arithmetic. Now suppose the warehouse asks an agent to update the packing plan and prepare the dispatch slides. What counts as a correct answer now?</p>
+<p><a href="https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and">Raschka’s account of computer use</a> explains how a model can learn to operate software. It sees a screenshot and chooses an action, such as clicking a cell or typing a number. The software around the model, the <strong>agent harness</strong>, performs the action and shows it what changed. During training, a check on the finished task can supply the reward.</p>
+<p>The harness also decides what the agent can open, what information it sees and when to stop for approval. Those choices matter as soon as the right number has to land in the right place.</p>
+<div class="example">
+<p><strong>Example · The warehouse dispatch plan</strong></p>
+<p>The agent opens the order in a browser and checks the packing manual. It finds the rule of 24 mugs per carton and enters 11 in the dispatch spreadsheet.</p>
+<p>The sheet now shows capacity for 264 mugs. The agent copies 264 into the slide labelled “Mugs to ship”. The arithmetic is fine. Anyone packing from that slide would send 14 extra mugs.</p>
+<p>Before anyone shares the slides, the harness asks the agent to compare the quantities on the slide with the original order. The agent catches the mismatch, changes the slide to 250 mugs in 11 cartons and opens the saved file to check the correction. A dispatcher approves it.</p>
+</div>
+<p>I’d keep the original files, compare the changed cells and check the slide against the order. I’d also count how long the dispatcher spent reviewing it. That’s why I want to <a href="/chlog/blog/how_to_evaluate_ai_agents/">test the whole agent</a>, including the tools and the person who signs off.</p>
+<h2 id="what-id-pay-for-a-finished-job">What I’d pay for a finished job</h2>
+<p>The caption model got more out of its training data by learning from different descriptions of one scene. Nanbeige reused weights. Recurloop did more work per token. In the warehouse, the extra work worth paying for might be opening the slide one last time.</p>
+<p>So would I run the smaller model? With two passes, Recurloop solved 31 more math problems than Qwen and <strong>38 more than it solved with one pass</strong>. That second comparison changed what I’d test first.</p>
+<p>This week, take one job you already pay for. Run the same cases with two settings, keep the tools and checks the same, and record the bill, review time and how long people waited. For each setting, add the cost of review to the bill for all attempts, including the failures. Divide by the number of jobs that passed your checks.</p>
+<p>That’s the number I wanted when I first saw the smaller model win.</p>
+<h2 id="whats-inside-nanbeige42-3b">What’s inside Nanbeige4.2-3B</h2>
+<p>Here are the details I’d check if I wanted to run the model. The <a href="https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/config.json">configuration file</a> gives the sizes. The <a href="https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/modeling_nanbeige.py">implementation</a> shows how the blocks use them.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vocabulary</td>
+<td>166,144 possible token IDs.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Up to 262,144 token positions in one sequence.</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>Each token starts as a vector of 3,072 numbers.</td>
+</tr>
+<tr>
+<td>Feed-forward network (FFN)</td>
+<td>The intermediate projections expand to 10,752 numbers. A gate uses the SiLU activation function to control how much of each signal gets through.</td>
+</tr>
+<tr>
+<td>Grouped-query attention (GQA)</td>
+<td>48 query heads share eight sets of keys and values. Six queries can look up information in the same set. Each head uses 128 numbers.</td>
+</tr>
+<tr>
+<td>Rotary position embeddings (RoPE)</td>
+<td>The model rotates queries and keys according to token position so attention can use the distance between tokens.</td>
+</tr>
+<tr>
+<td>Normalization (RMSNorm)</td>
+<td>The model uses the root mean square of the numbers in a vector to rescale it.</td>
+</tr>
+<tr>
+<td>Recurrent depth</td>
+<td>22 blocks with distinct weights run twice, for 44 block applications.</td>
+</tr>
+</tbody>
+</table>
+<p>One detail explains the name. The model uses separate sets of weights to turn tokens into numbers and turn numbers back into token scores. Each has 166,144 × 3,072 weights. Together that’s just over a billion of the <a href="https://huggingface.co/Nanbeige/Nanbeige4.2-3B">4.17 billion parameters in the released model</a>. Leave those out and you get about 3.15 billion.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+&copy; 2026 Locch. All rights reserved.
+<div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.BvHh2WMe.js"></script> </body> </html>

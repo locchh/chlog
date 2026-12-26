@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 566" width="720" height="566" role="img" aria-labelledby="name info">
+  <title id="name">Where time goes across seven stages</title>
+  <desc id="info">A schematic Gantt chart. Before AI, implementation is the longest stage. With AI the surrounding steps dominate. Reorganizing the work can shorten those steps too. No measured durations.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; font-size: 21px; fill: #1e354b; font-weight: 550; }
+    .small { font-size: 20px; font-weight: 500; }
+  </style>
+  <rect width="720" height="566" rx="16" fill="#f5f7fa"/>
+  <g transform="translate(20 15)">
+    <rect width="19" height="14" y="5" rx="3" fill="#39546e"/><text x="29" y="20" class="small">Before AI</text>
+    <rect x="150" width="19" height="14" y="5" rx="3" fill="#b24f18"/><text x="179" y="20" class="small">AI, same workflow</text>
+    <rect x="405" width="19" height="14" y="5" rx="3" fill="#027565"/><text x="434" y="20" class="small">AI, revised workflow</text>
+  </g>
+  <path d="M168 57V504" stroke="#bbc9d5" stroke-width="2"/>
+  <g transform="translate(0 55)">
+    <path d="M20 0H698" stroke="#d5dfe8"/>
+    <text x="20" y="40">Plan</text>
+    <rect x="168" y="10" width="50" height="13" rx="3" fill="#39546e"/>
+    <rect x="168" y="26" width="40" height="13" rx="3" fill="#b24f18"/>
+    <rect x="168" y="42" width="11.25" height="13" rx="3" fill="#027565"/>
+  </g>
+  <g transform="translate(0 120)">
+    <path d="M20 0H698" stroke="#d5dfe8"/>
+    <text x="20" y="40">Analyze</text>
+    <rect x="218" y="10" width="50" height="13" rx="3" fill="#39546e"/>
+    <rect x="208" y="26" width="50" height="13" rx="3" fill="#b24f18"/>
+    <rect x="179.25" y="42" width="11.25" height="13" rx="3" fill="#027565"/>
+  </g>
+  <g transform="translate(0 185)">
+    <path d="M20 0H698" stroke="#d5dfe8"/>
+    <text x="20" y="40">Design</text>
+    <rect x="268" y="10" width="50" height="13" rx="3" fill="#39546e"/>
+    <rect x="258" y="26" width="55" height="13" rx="3" fill="#b24f18"/>
+    <rect x="190.5" y="42" width="11.25" height="13" rx="3" fill="#027565"/>
+  </g>
+  <g transform="translate(0 250)">
+    <path d="M20 0H698" stroke="#d5dfe8"/>
+    <text x="20" y="40">Implement</text>
+    <rect x="318" y="10" width="225" height="13" rx="3" fill="#39546e"/>
+    <rect x="313" y="26" width="10" height="13" rx="3" fill="#b24f18"/>
+    <rect x="201.75" y="42" width="10" height="13" rx="3" fill="#027565"/>
+  </g>
+  <g transform="translate(0 315)">
+    <path d="M20 0H698" stroke="#d5dfe8"/>
+    <text x="20" y="40">Test</text>
+    <rect x="543" y="10" width="50" height="13" rx="3" fill="#39546e"/>
+    <rect x="323" y="26" width="55" height="13" rx="3" fill="#b24f18"/>
+    <rect x="211.75" y="42" width="11.25" height="13" rx="3" fill="#027565"/>
+  </g>
+  <g transform="translate(0 380)">
+    <path d="M20 0H698" stroke="#d5dfe8"/>
+    <text x="20" y="40">Deploy</text>
+    <rect x="593" y="10" width="50" height="13" rx="3" fill="#39546e"/>
+    <rect x="378" y="26" width="55" height="13" rx="3" fill="#b24f18"/>
+    <rect x="223" y="42" width="11.25" height="13" rx="3" fill="#027565"/>
+  </g>
+  <g transform="translate(0 445)">
+    <path d="M20 0H698" stroke="#d5dfe8"/>
+    <text x="20" y="40">Maintain</text>
+    <rect x="643" y="10" width="50" height="13" rx="3" fill="#39546e"/>
+    <rect x="433" y="26" width="55" height="13" rx="3" fill="#b24f18"/>
+    <rect x="234.25" y="42" width="11.25" height="13" rx="3" fill="#027565"/>
+  </g>
+  <path d="M693 455V524" stroke="#39546e" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M488 471V524" stroke="#b24f18" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M245.5 487V524" stroke="#027565" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M168 524H698L690 518M698 524L690 530" stroke="#60768a" stroke-width="2" fill="none"/>
+  <text x="168" y="551" class="small">Elapsed time · illustrative scale</text>
+</svg>
