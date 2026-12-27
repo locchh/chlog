@@ -97,11 +97,11 @@ These are illustrative figures. The case doesn't specify whether review time is 
 
 ### Where the time goes
 
-How can one change take less time to code while the review queue grows? I put the course's three scenarios on one Gantt chart. Follow each color down the seven stages. The bars illustrate relative time. ACME didn't report durations for these stages.
+How can one change take less time to code while the review queue grows? The chart below follows **one change** through seven stages in the course's three scenarios. Follow each color down. The bars show relative time, because ACME didn't report durations for these stages. They leave out time spent waiting for review.
 
 ![Schematic Gantt chart. Implementation takes the longest before AI. With the same workflow, AI shortens implementation while testing and deployment still take time. In the third scenario the team shortens the surrounding stages too.](./how-software-teams-change-with-ai/lifecycle.svg)
 
-The orange bars show AI with the original workflow. The engineer finishes coding much earlier. Someone still has to check the change and get it into production. If the same reviewers have almost twice as many changes to check, I can see why the queue might grow.
+The orange bars show AI with the original workflow. Coding takes far less time, but testing and deployment take at least as long as before. That's only one change. The same reviewers now have almost twice as many to check, so each one can wait longer. That wait is the queue, and this chart doesn't show it.
 
 The green bars show what the team hopes to achieve by changing how it works. Whose job would have to change to get there?
 
@@ -215,15 +215,23 @@ That might shorten the wait. It won't tell us why the team keeps redoing work. F
 
 The last two rows call for almost opposite advice. One team needs to stop talking and try something. The other needs a conversation before it writes another line of code.
 
+### What ACME shipped by month twelve
+
+ACME did more than move the review limit. The team named decision owners, recorded decisions, made smaller changes and used AI to help with reviews. Look at what happened between months six and twelve in the fictional case.
+
+![ACME before AI, at six months and at twelve months. Pull requests per sprint went from 34 to 66 to 78. Average features per sprint went from 8 to 9 to 14. Review wait went from 4 to 12 to 6 hours. Rework went from 8% to 19% to 9%.](./how-software-teams-change-with-ai/acme-results.svg)
+
+The team shipped **five more features per sprint** on average than at month six. The wait for a first review fell by half, although it was still two hours longer than before AI. Rework fell by ten percentage points. Several things changed together, so I can't tell you how much credit the review limit deserves.
+
 ## How much would I delegate?
 
-That's why I wouldn't pick one way of working for the whole company. I'd take six questions into planning and ask them about **one feature at a time**. Two come up twice. See how often the answers depend on what happens if we're wrong.
+Different problems needed different fixes, so I wouldn't pick one way of working for the whole company. I'd take six questions into planning and ask them about **one feature at a time**. Two come up twice. See how often the answers depend on what happens if we're wrong.
 
 | Decision | Two questions that guide it |
 | --- | --- |
 | Who should be on the team? | How much harm could a mistake cause? How many roles can the available people cover? |
 | How should they collaborate? | Can we split the work into independent pieces? How urgent is it? |
-| What should guide implementation? | How clearly can we describe success? How easy is a mistake to undo? |
+| What should guide implementation? | How uncertain are the requirements? How easy is a mistake to undo? |
 | Which decisions can AI make? | How much harm could a mistake cause? How easy is it to undo? |
 
 There's no total score. The same question can affect two different decisions. Take **reversibility**. It changes both what I'd ask an agent to start from and how far I'd let it go on its own.
@@ -236,7 +244,7 @@ Here are the scores the course gives ACME's three projects. Each row runs from 1
 | Team breadth, specialists to generalists | 5 | 3 | 1 |
 | Coupling, independent to tightly linked | 1 | 3 | 2 |
 | Urgency, low to high | 3 | 5 | 1 |
-| Requirements, clear to uncertain | 5 | 4 | 1 |
+| Requirements uncertainty, low to high | 5 | 4 | 1 |
 | Reversibility, hard to easy | 5 | 3 | 1 |
 
 Smart Categories has the tightest deadline but only a middling score for how easily the work can be undone. The PM and engineer need to reach decisions quickly. That deadline doesn't give the agent any more authority.
@@ -245,7 +253,7 @@ I entered those scores in the course's interactive tool. Here's what it recommen
 
 | Feature | Who works together | Starting point | Decision authority |
 | --- | --- | --- | --- |
-| Internal sandbox | Generalists in parallel | Prompts | AI within the sandbox |
+| Insights Sandbox | Generalists in parallel | Prompts | AI within the sandbox |
 | Category suggestions | PM and engineer writing together | Shared specification | AI proposes a suggestion rule, a person approves |
 | Tax filing | Specialists working in stages | Tests written first | People |
 
@@ -272,13 +280,13 @@ Move tax filing's urgency from 1 to 3 and keep coupling at 2. The tool suggests 
 <details>
 <summary>When to start with a mockup, a prompt, a scenario, a spec or a test</summary>
 
-![Starting point matrix. Clear requirements favor tests or mockups. Moderate uncertainty favors behavior scenarios. High uncertainty favors a written specification or prompts, depending on reversibility.](./how-software-teams-change-with-ai/starting-point.svg)
+![Starting point matrix. Low requirements uncertainty favors tests or mockups. A middle score favors behavior scenarios. High uncertainty favors a written specification or prompts. Reversibility decides between the two.](./how-software-teams-change-with-ai/starting-point.svg)
 
-Start at the tax filing cell. Keep uncertainty at 1 and raise reversibility from 1 to 5. The suggested starting point moves from a test to a mockup.
+Start at the tax filing cell. Keep requirements uncertainty at 1 and raise reversibility from 1 to 5. The suggested starting point moves from a test to a mockup.
 
 </details>
 
-Now suppose we're preparing the Smart Categories conference demo in the sandbox. The agent wants to replace our list of sample categories. Before I let it, I'd want to know one thing. Can we get the old list back?
+Go back to the Smart Categories demo. I said I'd let the agent pick the sample categories. Now it wants to replace the list we already have. Before I let it, I'd want to know one thing. Can we get the old list back?
 
 ### What a backup changes
 
@@ -293,14 +301,6 @@ Read across for increasing harm. Read up for changes that are easier to undo. **
 Look down the first column. The potential harm stays low. With the backup, I'd score reversibility at 5 and let the agent decide. If I could reconstruct the list by hand, I'd give it a 3. The tool recommends human approval. At 1, with no way to restore the list, it leaves the decision to a person.
 
 I like that distinction even more for a live product. **Can we revert the code? Can we undo what it did to a customer?**
-
-### What ACME shipped by month twelve
-
-ACME did more than move the review limit. The team named decision owners, recorded decisions, made smaller changes and used AI to help with reviews. Look at what happened between months six and twelve in the fictional case.
-
-![ACME before AI, at six months and at twelve months. Pull requests per sprint went from 34 to 66 to 78. Average features per sprint went from 8 to 9 to 14. Review wait went from 4 to 12 to 6 hours. Rework went from 8% to 19% to 9%.](./how-software-teams-change-with-ai/acme-results.svg)
-
-The team shipped **five more features per sprint** on average than at month six. The wait for a first review fell by half, although it was still two hours longer than before AI. Rework fell by ten percentage points. Several things changed together, so I can't tell you how much credit the review limit deserves.
 
 ### What I'd try this week
 

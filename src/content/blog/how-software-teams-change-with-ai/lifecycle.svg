@@ -65,5 +65,5 @@
   <path d="M488 471V524" stroke="#b24f18" stroke-width="2" stroke-dasharray="4 3"/>
   <path d="M245.5 487V524" stroke="#027565" stroke-width="2" stroke-dasharray="4 3"/>
   <path d="M168 524H698L690 518M698 524L690 530" stroke="#60768a" stroke-width="2" fill="none"/>
-  <text x="168" y="551" class="small">Elapsed time · illustrative scale</text>
+  <text x="168" y="551" class="small">Relative time · waiting not shown</text>
 </svg>
