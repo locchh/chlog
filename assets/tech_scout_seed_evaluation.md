@@ -17,6 +17,7 @@ For each question, link to evidence, label the team's claims and leave gaps as *
 | Does the advantage hold up? | Compare with a strong alternative on the same task. Record quality, time, hardware and setup costs. Name a case where the alternative still wins. |
 | Could it spread? | Identify a second use case and what switching would take. Check compatibility, data requirements, licensing and operating costs. |
 | What has someone else verified? | Separate an independent reproduction from a team using it repeatedly. Different teams pursuing the same idea strengthen the case for the category. |
+| Is the project still alive? | Check the last code update, whether the repo is archived and what the team says about maintenance. Label it active, quiet or one-time release. The idea can be worth a test even when the project has stopped. |
 | Is use growing? | Compare new integrations, returning contributors or deployments over equal periods. Keep stars, citations and reposts as separate measures of attention. |
 
 Judge **originality** and **usefulness** separately. A familiar idea can become important when someone makes it cheap enough to use. A surprising idea with no obvious users can still suggest an experiment. If the search turns up no predecessor, record where you looked and leave originality open.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hunt Stopped Projects"
+  short_description: "Find stopped projects with ideas worth reusing"
+  default_prompt: "Use $hunt-stopped-projects to find projects that companies started and then stopped."
