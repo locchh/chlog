@@ -12,7 +12,7 @@ Which of this month's projects would I open first? [CPUI](#cpui-draws-a-desktop-
 
 CPUI and Go Anything have demos on their homepages. The longest section is [three ideas of my own](#three-ideas-for-using-jev) for using a small decision model. For Beads, I put a [four-task replay](#a-beads-replay-in-four-tasks) here in the post. If you build software for several customers, I'd also make time for [TabPFN](#how-tabpfn-scales-across-custom-datasets). It made me reconsider which parts of a machine learning project I have to repeat for every customer.
 
-If you're looking for something specific, jump to [data and code](#models-for-data-and-code), [everyday sensors](#everyday-devices-as-sensors), [web apps for agents](#web-apps-for-agents), [coding agents](#a-toolkit-for-coding-agents), [backend infrastructure](#backends-for-slow-jobs) or [machine-checked proofs](#machine-checked-proofs).
+If you're looking for something specific, jump to [data and code](#models-for-data-and-code), [everyday sensors](#everyday-devices-as-sensors), [voice, video and music tools](#open-tools-for-voice-video-animation-and-music), [web apps for agents](#web-apps-for-agents), [coding agents](#a-toolkit-for-coding-agents), [backend infrastructure](#backends-for-slow-jobs) or [machine-checked proofs](#machine-checked-proofs).
 
 ## Desktop interfaces and code ports
 
@@ -278,9 +278,89 @@ It did worse in a room layout it hadn't seen before. To try the idea at home, I'
 
 **In all four ideas, the signal was already there. Someone had to find a way to read it.** I'd start with phyphox, because it needs only a phone and a laptop.
 
+## Open tools for voice, video, animation and music
+
+The sensors in the last section turn the real world into signals a program can read. Most of the tools here go the other way. I give them some text, and they give back a voice, a video, a moving picture or a song.
+
+I read the page of every project in the tables below on December 27. I haven't installed any of them yet, so these are notes on what to try and how to start.
+
+### Where the tools are
+
+I searched GitHub for public projects that started since December 27, 2025 and have at least 1,000 stars. A **star** is a bookmark that a GitHub user gives a project. I kept the 249 that make or edit voice, video, animation, music or sound. Music players, downloaders and lists of prompts are out. I sorted the tools by hand, and some could fit in two groups.
+
+![A dot chart of 249 projects by number of GitHub stars. Video has 118 tools, animation has 64, voice has 46, and music and sound has 21. Most have fewer than 5,000 stars. HyperFrames and VoiceStudio have more than 100,000. ACE Music leads music with about 8,300.](./interesting-things-in-december-2026/creative-tools.svg)
+
+**Video has almost half of the tools. Music and sound has the fewest, and none of them has reached 10,000 stars.** In every group, most projects have fewer than 5,000.
+
+Stars show attention. They don't show that a tool works well. I picked three from each group: the one with the most stars, then two that work in a different way.
+
+### Voices from text
+
+All three tools can copy a voice. The third is the easiest to try.
+
+| Tool | What it does | How to start | Learn more |
+| --- | --- | --- | --- |
+| **[VoiceStudio](https://github.com/debpalash/VoiceStudio)** | Copies a voice, reads text aloud, dubs videos and types what I say | Install the desktop app | [Windows guide](https://github.com/debpalash/VoiceStudio/blob/main/docs/install/windows.md) |
+| **[Mimvox](https://github.com/tarpetos/mimvox)** | Copies my own voice, then reads any text with it in 70 languages | Install the app, press **Run setup** and add a recording. It needs about 13 GB of disk, and a graphics card with 8 GB of memory or an Apple Silicon Mac is recommended | [Usage guide](https://github.com/tarpetos/mimvox/blob/master/docs/usage.md) |
+| **[Pocket TTS](https://github.com/kyutai-labs/pocket-tts)** | Reads text aloud and copies a voice on a normal computer, with no graphics card | Try the demo in a browser. Then run `uvx pocket-tts generate`, which needs [uv](https://docs.astral.sh/uv/), a tool for running Python programs | [Demo](https://kyutai.org/pocket-tts) |
+
+**Copy only your own voice, or a voice whose owner has said yes.** Check the terms before paid work too. Mimvox is free for personal use and sells a license for paid work. VoiceStudio's app is free, but its default voice model is for noncommercial use.
+
+### Videos from a prompt
+
+These three make a whole video. The first two can work with a **coding agent**, a program such as Claude Code or Codex that writes and runs code for me.
+
+| Tool | What it does | How to start | Learn more |
+| --- | --- | --- | --- |
+| **[HyperFrames](https://github.com/heygen-com/hyperframes)** | An agent writes a web page, and the tool turns it into a video | Use the [browser version](https://hyperframes.studio/agent) with a free account, or run `npx skills add heygen-com/hyperframes` | [Quickstart](https://hyperframes.heygen.com/quickstart), [examples](https://hyperframes.heygen.com/examples) |
+| **[OpenMontage](https://github.com/OpenMontageInc/OpenMontage)** | Plans the video, writes the script, makes the pictures and adds a voice and music | Download the Studio app, or open the code in a coding agent and describe the video | [Project site](https://openmontage.video/) |
+| **[LumReels](https://github.com/lumtekvn/lumreels)** | Turns a short text into a video in one of 160+ styles, with an English or Vietnamese voice | Run the installer from the project page, then connect an AI model such as Claude, or a free one with Ollama, which runs models on my own computer | [Project page](https://github.com/lumtekvn/lumreels#readme) |
+
+The command `npx skills add` needs Node.js. It gives my agent the tool's instructions, which are called a **skill**. After that I can ask for a video in plain words.
+
+### Motion from code
+
+The next three also use a coding agent. Each one makes something different.
+
+| Tool | What it does | How to start | Learn more |
+| --- | --- | --- | --- |
+| **[img2threejs](https://github.com/img2threejs/img2threejs)** | Builds a 3D model from one photo, ready to animate on a web page | Paste its setup prompt into the agent, then add a photo | [Install guide](https://github.com/img2threejs/img2threejs/blob/main/docs/INSTALL.md) |
+| **[Explainer Video](https://github.com/doorlessai/explainer-video)** | Makes short explainers in the styles of popular YouTube channels | Run `npx skills add doorlessai/explainer-video`, then name a style from the gallery | [Style gallery](https://doorlessai.github.io/explainer-video/) |
+| **[Text-to-Lottie](https://github.com/diffusionstudio/lottie)** | Makes small moving pictures for apps and websites | Run `npx skills add diffusionstudio/lottie`, then give the agent an SVG picture | [Prompt guide](https://github.com/diffusionstudio/lottie#prompt-guide) |
+
+With Explainer Video, I'd change the style enough that nobody thinks a real channel made my video. Text-to-Lottie has had no update since July 25, so I'd check that it still works before using it in a product.
+
+### Songs and sheet music
+
+These three do very different jobs. One writes a song, one listens to a song, and one lets me build a song in code.
+
+| Tool | What it does | How to start | Learn more |
+| --- | --- | --- | --- |
+| **[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash)** | Writes a whole song, with singing, from a short description | Install the desktop app. It needs about 13 GB of disk, and a graphics card with 8 GB of memory is enough | [Samples](https://ace-music.github.io/ACE-Music-V1-Flash/), [install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) |
+| **[MuScriptor](https://github.com/muscriptor/muscriptor)** | Listens to a recording and writes the sheet music | Use the [web version](https://muscriptor.kyutai.org) and add a recording | [Paper](https://arxiv.org/abs/2607.08168) |
+| **[Walzer](https://github.com/DominikScholz/walzer)** | Plays a song written in a few lines of JavaScript | Open the [browser editor](https://dominikscholz.github.io/walzer/), change a note and listen | [Language guide](https://github.com/DominikScholz/walzer/blob/main/docs/API.md) |
+
+MuScriptor's model is for noncommercial use. Walzer is new, and its team says the language may still change.
+
+### A first video with three tools
+
+Three of these groups fit together well. To try that, I'd make one short video from a paragraph I've already written.
+
+```mermaid
+flowchart TD
+    A["One paragraph"] --> B["Pocket TTS reads it aloud"]
+    B --> C["The voice sets the length"]
+    C --> D["HyperFrames makes the pictures"]
+    C --> E["ACE Music makes a tune without singing"]
+    D --> F["HyperFrames joins them into one short video"]
+    E --> F
+```
+
+I'd make the voice first, because the pictures and the music have to match its length. Then I'd watch for wrong numbers and names on the screen. HyperFrames builds the video from code, so I could fix one word without making everything again.
+
 ## Web apps for agents
 
-Finding the right answer is one job. Letting an agent work in the same window as you is another.
+The tools above hand back a finished file. Letting an agent work in the same window as you is a different job.
 
 ### Browser tools with WebMCP
 
