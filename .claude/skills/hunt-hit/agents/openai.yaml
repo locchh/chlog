@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hunt Hit"
+  short_description: "Find hit projects, both growing and stopped"
+  default_prompt: "Use $hunt-hit to find hit projects on a topic, both growing and stopped."
