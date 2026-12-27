@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="528" viewBox="0 0 720 528" role="img" aria-labelledby="title detail">
-  <title id="title">Reversibility versus spec ambiguity</title>
-  <desc id="detail">From low to high spec ambiguity, at each score for reversibility. 5: Mockup, Mockup, Behavior, Prompt, Prompt. 4: Mockup, Mockup, Behavior, Prompt, Prompt. 3: Test, Test, Behavior, Spec, Spec. 2: Test, Test, Behavior, Spec, Spec. 1: Test, Test, Behavior, Spec, Spec.</desc>
+  <title id="title">Reversibility versus requirements uncertainty</title>
+  <desc id="detail">From low to high requirements uncertainty, at each score for reversibility. 5: Mockup, Mockup, Behavior, Prompt, Prompt. 4: Mockup, Mockup, Behavior, Prompt, Prompt. 3: Test, Test, Behavior, Spec, Spec. 2: Test, Test, Behavior, Spec, Spec. 1: Test, Test, Behavior, Spec, Spec.</desc>
   <style>
     text { font-family: system-ui, sans-serif; font-size: 20px; text-anchor: middle; fill: #253c51; font-weight: 600; }
     .axis { font-size: 24px; font-weight: 700; }
@@ -12,7 +12,7 @@
     .c4 { fill: #fac9bb; }
   </style>
   <rect width="720" height="528" fill="#f5f7fa" rx="14"/>
-  <text x="399" y="39" class="axis">Spec ambiguity</text>
+  <text x="399" y="39" class="axis">Requirements uncertainty</text>
   <text x="34" y="276" class="axis" transform="rotate(-90 34 276)">Reversibility</text>
   <text x="169" y="82">1</text>
   <text x="285" y="82">2</text>

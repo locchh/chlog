@@ -89,9 +89,9 @@
 <p>ACME opened almost twice as many pull requests and shipped one more feature per sprint on average. A pull request can be a one-line fix or a big change. The last two rows tell me where to look. The wait for review tripled, and a larger share of the work came back.</p>
 <p>These are illustrative figures. The case doesn’t specify whether review time is a mean or a median, or how it counts a unit of rework.</p>
 <h3 id="where-the-time-goes">Where the time goes</h3>
-<p>How can one change take less time to code while the review queue grows? I put the course’s three scenarios on one Gantt chart. Follow each color down the seven stages. The bars illustrate relative time. ACME didn’t report durations for these stages.</p>
-<p><img alt="Schematic Gantt chart. Implementation takes the longest before AI. With the same workflow, AI shortens implementation while testing and deployment still take time. In the third scenario the team shortens the surrounding stages too." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="566" src="/chlog/_astro/lifecycle.Jre-byjW_Z2l9GYd.svg" ></p>
-<p>The orange bars show AI with the original workflow. The engineer finishes coding much earlier. Someone still has to check the change and get it into production. If the same reviewers have almost twice as many changes to check, I can see why the queue might grow.</p>
+<p>How can one change take less time to code while the review queue grows? The chart below follows <strong>one change</strong> through seven stages in the course’s three scenarios. Follow each color down. The bars show relative time, because ACME didn’t report durations for these stages. They leave out time spent waiting for review.</p>
+<p><img alt="Schematic Gantt chart. Implementation takes the longest before AI. With the same workflow, AI shortens implementation while testing and deployment still take time. In the third scenario the team shortens the surrounding stages too." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="566" src="/chlog/_astro/lifecycle.B1SKQvSO_Z2l9GYd.svg" ></p>
+<p>The orange bars show AI with the original workflow. Coding takes far less time, but testing and deployment take at least as long as before. That’s only one change. The same reviewers now have almost twice as many to check, so each one can wait longer. That wait is the queue, and this chart doesn’t show it.</p>
 <p>The green bars show what the team hopes to achieve by changing how it works. Whose job would have to change to get there?</p>
 <p>I’d start with the work people had to do twice. Take Smart Categories, a feature that suggests spending categories for card payments. Suppose the specification says every payment must get a suggestion. An agent implements the rule and writes tests to check it. They all pass. Then a customer signs up with no spending history. What if the best answer is to suggest nothing?</p>
 <h3 id="who-would-catch-that-mistake">Who would catch that mistake?</h3>
@@ -290,8 +290,12 @@
 </tbody>
 </table>
 <p>The last two rows call for almost opposite advice. One team needs to stop talking and try something. The other needs a conversation before it writes another line of code.</p>
+<h3 id="what-acme-shipped-by-month-twelve">What ACME shipped by month twelve</h3>
+<p>ACME did more than move the review limit. The team named decision owners, recorded decisions, made smaller changes and used AI to help with reviews. Look at what happened between months six and twelve in the fictional case.</p>
+<p><img alt="ACME before AI, at six months and at twelve months. Pull requests per sprint went from 34 to 66 to 78. Average features per sprint went from 8 to 9 to 14. Review wait went from 4 to 12 to 6 hours. Rework went from 8% to 19% to 9%." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="584" src="/chlog/_astro/acme-results.CSao7gRA_ZuMYSX.svg" ></p>
+<p>The team shipped <strong>five more features per sprint</strong> on average than at month six. The wait for a first review fell by half, although it was still two hours longer than before AI. Rework fell by ten percentage points. Several things changed together, so I can’t tell you how much credit the review limit deserves.</p>
 <h2 id="how-much-would-i-delegate">How much would I delegate?</h2>
-<p>That’s why I wouldn’t pick one way of working for the whole company. I’d take six questions into planning and ask them about <strong>one feature at a time</strong>. Two come up twice. See how often the answers depend on what happens if we’re wrong.</p>
+<p>Different problems needed different fixes, so I wouldn’t pick one way of working for the whole company. I’d take six questions into planning and ask them about <strong>one feature at a time</strong>. Two come up twice. See how often the answers depend on what happens if we’re wrong.</p>
 <table>
 <thead>
 <tr>
@@ -310,7 +314,7 @@
 </tr>
 <tr>
 <td>What should guide implementation?</td>
-<td>How clearly can we describe success? How easy is a mistake to undo?</td>
+<td>How uncertain are the requirements? How easy is a mistake to undo?</td>
 </tr>
 <tr>
 <td>Which decisions can AI make?</td>
@@ -355,7 +359,7 @@
 <td align="right">1</td>
 </tr>
 <tr>
-<td>Requirements, clear to uncertain</td>
+<td>Requirements uncertainty, low to high</td>
 <td align="right">5</td>
 <td align="right">4</td>
 <td align="right">1</td>
@@ -381,7 +385,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Internal sandbox</td>
+<td>Insights Sandbox</td>
 <td>Generalists in parallel</td>
 <td>Prompts</td>
 <td>AI within the sandbox</td>
@@ -413,10 +417,10 @@
 </details>
 <details>
 <summary>When to start with a mockup, a prompt, a scenario, a spec or a test</summary>
-<p><img alt="Starting point matrix. Clear requirements favor tests or mockups. Moderate uncertainty favors behavior scenarios. High uncertainty favors a written specification or prompts, depending on reversibility." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="528" src="/chlog/_astro/starting-point.JW1H0TGA_ZP4Gb9.svg" ></p>
-<p>Start at the tax filing cell. Keep uncertainty at 1 and raise reversibility from 1 to 5. The suggested starting point moves from a test to a mockup.</p>
+<p><img alt="Starting point matrix. Low requirements uncertainty favors tests or mockups. A middle score favors behavior scenarios. High uncertainty favors a written specification or prompts. Reversibility decides between the two." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="528" src="/chlog/_astro/starting-point.DyqbsP6d_ZP4Gb9.svg" ></p>
+<p>Start at the tax filing cell. Keep requirements uncertainty at 1 and raise reversibility from 1 to 5. The suggested starting point moves from a test to a mockup.</p>
 </details>
-<p>Now suppose we’re preparing the Smart Categories conference demo in the sandbox. The agent wants to replace our list of sample categories. Before I let it, I’d want to know one thing. Can we get the old list back?</p>
+<p>Go back to the Smart Categories demo. I said I’d let the agent pick the sample categories. Now it wants to replace the list we already have. Before I let it, I’d want to know one thing. Can we get the old list back?</p>
 <h3 id="what-a-backup-changes">What a backup changes</h3>
 <p>With a backup, restoring the old list takes one click. Without one, the original list could be lost. The potential harm is small either way. Only <strong>reversibility</strong> changes.</p>
 <p>I’m scoring just the edit to the demo list here. I’d give it a 1 for potential harm, compared with 3 for the live feature. To see where the advice changes, I tried all 25 combinations of potential harm and reversibility. I kept the other four scores at the Smart Categories values.</p>
@@ -424,10 +428,6 @@
 <p><img alt="AI decides at harm scores 1–2 and reversibility scores 4–5. A person decides at harm scores 4–5 or reversibility scores 1–2. In the other cells a person approves an AI proposal." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="502" src="/chlog/_astro/delegation.DWQKzaHA_Z2f3gCT.svg" ></p>
 <p>Look down the first column. The potential harm stays low. With the backup, I’d score reversibility at 5 and let the agent decide. If I could reconstruct the list by hand, I’d give it a 3. The tool recommends human approval. At 1, with no way to restore the list, it leaves the decision to a person.</p>
 <p>I like that distinction even more for a live product. <strong>Can we revert the code? Can we undo what it did to a customer?</strong></p>
-<h3 id="what-acme-shipped-by-month-twelve">What ACME shipped by month twelve</h3>
-<p>ACME did more than move the review limit. The team named decision owners, recorded decisions, made smaller changes and used AI to help with reviews. Look at what happened between months six and twelve in the fictional case.</p>
-<p><img alt="ACME before AI, at six months and at twelve months. Pull requests per sprint went from 34 to 66 to 78. Average features per sprint went from 8 to 9 to 14. Review wait went from 4 to 12 to 6 hours. Rework went from 8% to 19% to 9%." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="584" src="/chlog/_astro/acme-results.CSao7gRA_ZuMYSX.svg" ></p>
-<p>The team shipped <strong>five more features per sprint</strong> on average than at month six. The wait for a first review fell by half, although it was still two hours longer than before AI. Rework fell by ten percentage points. Several things changed together, so I can’t tell you how much credit the review limit deserves.</p>
 <h3 id="what-id-try-this-week">What I’d try this week</h3>
 <p>Pick a feature you shipped last month. Ask two teammates separately <strong>who can roll it back at 3 a.m. without asking permission, and what would justify it?</strong> If the answers differ, there’s a decision to make while everyone’s awake. Even if they agree, I’d ask what we’d still need to fix for customers afterward.</p>
 <p>If reviews are piling up, pick a limit that fits your team. ACME used five. Try it for one sprint and compare it with the previous one. Did the median wait for a first review fall? Did more features ship? How much work did the team have to redo?</p>
