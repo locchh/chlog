@@ -11,7 +11,7 @@ Run from the repository root. This is research only. Answer in chat, and create,
 
 ## Find them
 
-1. Pick the topic or company from the request. For a topic, use three to six search words, because people name the same thing differently.
+1. Pick the topic or company from the request. For a topic, use three to six search words, because people name the same thing differently. Always include the plain word, such as `voice`. Then run a second search with the jobs people do, such as `subtitles`, `dictation` or `transcription`.
 
    ```bash
    python3 scripts/hunt-hit.py voice tts text-to-speech speech "voice cloning"
@@ -19,10 +19,12 @@ Run from the repository root. This is research only. Answer in chat, and create,
    ```
 
 2. Read every list, including the names after “Found but not listed above”. A topic search prints these:
-   - **Growing** projects started in the last year, ordered by stars per day.
+   - **Growing** projects started in the last year, strongest first. The rank uses stars per day but holds back projects that are only days old. Each line shows how many people worked on it in the last 30 days.
+   - **Trend** groups new projects that follow the same product. Only the two strongest are ranked with the rest.
+   - **Mentions the topic only in passing** holds projects that don't put the topic in their name or first line.
    - **Stopped** projects started 6 to 12 months ago with no push for 90 days.
    - **Active projects whose README names a stopped one**. This shows who continues the work.
-   - **Check by hand** holds projects that started together with nearly the same stars. The stars may be bought. Don't recommend one without checking its owner and history.
+   - **Check by hand** holds projects with many stars but almost no forks, and groups that started together with nearly the same stars. The stars may be bought. Don't recommend one without checking its owner and history.
 3. Add `--also <name>` to trace an older stopped project that the dates miss. Use `--help` for other dates and limits.
 4. Search the web for the same topic. The script sees only GitHub, only the last year and only the words you gave it.
 5. If a search failed, say so. Do not report it as finding nothing.
@@ -69,7 +71,11 @@ Check the license before suggesting that anyone reuse the code. No license means
 
 ## Report
 
-Show three to five picks in chat, most useful first, and mix growing and stopped projects when both have something good. For each one give:
+Start from the top ten growing projects. Pick from them, or give the reason for each one you skip.
+
+Never leave out a hit because it was shown before. A repeated search must keep it in its place, marked “shown before”. Being new to the user is not the same as being a hit.
+
+Show three to seven picks in chat, most useful first, and mix growing and stopped projects when both have something good. For each one give:
 
 - the project, its link, the date of the last update, and **active**, **quiet** or **one-time release**
 - the idea in one plain sentence

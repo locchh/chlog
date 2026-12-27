@@ -4,12 +4,12 @@
   python3 scripts/hunt-hit.py voice tts "voice cloning"     search by topic
   python3 scripts/hunt-hit.py --company NVlabs openai       search by company
 
-A topic search lists fast-growing projects, popular stopped ones and active projects
-whose README names a stopped one. Stopped means archived, or no code pushed for
+A topic search ranks growing projects, then lists popular stopped ones and active projects
+whose README names a stopped one. It needs git to count recent work. Stopped means archived, or no code pushed for
 --quiet-days. The pattern in brackets is a guess from the README. Open a project before
 repeating it. Set GITHUB_TOKEN for a higher search limit. Exits 1 if a search failed.
 """
-import argparse, datetime as dt, json, os, re, sys, time
+import argparse, datetime as dt, json, os, re, subprocess, sys, tempfile, time
 import urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -79,6 +79,45 @@ def rate(r):
     return r["stargazers_count"] / max(1, (NOW - when(r["created_at"])).days)
 
 
+def pace(r):
+    """Stars per day with 30 days added, so a launch-week spike doesn't bury steady hits."""
+    return r["stargazers_count"] / ((NOW - when(r["created_at"])).days + 30)
+
+
+def team(r):
+    """Count commits and authors in the last 30 days, without downloading files."""
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            subprocess.run(["git", "clone", "-q", "--filter=tree:0", "--no-checkout", "--single-branch",
+                            r["clone_url"], d], check=True, capture_output=True, timeout=25,
+                           env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+            log = subprocess.run(["git", "-C", d, "log", f"--since={ago(30)}", "--format=%ae"],
+                                 check=True, capture_output=True, text=True, timeout=10).stdout.split()
+        except (subprocess.SubprocessError, OSError):
+            return "work not checked"
+    return f"{len(log)} commits, {len(set(log))} authors in 30 days"
+
+
+def on_topic(r, words):
+    """True when the name or the start of the description uses a search word."""
+    text = re.sub(r"[-_]", " ", f"{r['name']} {(r['description'] or '')[:120]}").lower()
+    return any(re.sub(r"[-_]", " ", w).lower() in text for w in words)
+
+
+def trends(repos):
+    """Group recent projects that follow the same product, such as many alternatives to one app."""
+    makers = {"openai", "chatgpt", "google", "anthropic", "claude", "microsoft", "apple", "the"}
+    recent = [r for r in repos if (NOW - when(r["created_at"])).days <= 45]
+    text = {r["full_name"]: f"{r['name']} {r['description'] or ''}".lower() for r in recent}
+    said = {}
+    for r in recent:
+        for phrase in re.findall(r"alternative to ((?:[A-Z]\w+ ?){1,3})", r["description"] or ""):
+            for product in set(phrase.lower().split()) - makers:
+                said.setdefault(product, set()).add(r["full_name"])
+    groups = {n: [r for r in recent if n in text[r["full_name"]]] for n, names in said.items() if len(names) >= 3}
+    return {n: g for n, g in groups.items() if len(g) >= 5}
+
+
 def readme(repo):
     for name in ("README.md", "Readme.md", "readme.md", "README.rst", "README"):
         try:
@@ -93,8 +132,8 @@ def each(work, items):
         return list(pool.map(work, items))
 
 
-def show(r, extra=""):
-    print(f"- {r['html_url']} · {r['stargazers_count']} stars, {rate(r):.0f} a day · started {r['created_at'][:10]}"
+def show(r, extra="", mark="-"):
+    print(f"{mark} {r['html_url']} · {r['stargazers_count']} stars, {rate(r):.0f} a day · {r['forks_count']} forks · started {r['created_at'][:10]}"
           f" · last push {r['pushed_at'][:10]}{extra}\n  {(r['description'] or 'No description')[:200]}")
 
 
@@ -113,13 +152,13 @@ def left_out(repos):
               + ", ".join(f"{r['full_name']} {r['stargazers_count']}" for r in repos[:40]) + more)
 
 
-def lookalikes(repos):
-    """Projects started within two days of five others with nearly the same stars."""
+def suspicious(repos):
+    """Projects with almost no forks, or started within two days of five others with nearly the same stars."""
     def twin(r, o):
         return (r["owner"]["login"] != o["owner"]["login"]
                 and abs((when(r["created_at"]) - when(o["created_at"])).total_seconds()) < 172800
                 and abs(r["stargazers_count"] - o["stargazers_count"]) <= 12)
-    return [r for r in repos if sum(twin(r, o) for o in repos) >= 5]
+    return [r for r in repos if r["forks_count"] < r["stargazers_count"] / 200 or sum(twin(r, o) for o in repos) >= 5]
 
 
 def by_topic(a):
@@ -135,12 +174,24 @@ def by_topic(a):
     fields = "name,description,topics"
     alive = {r["full_name"]: r for days in (30, 90, 365)
              for r in find(a.words, fields, f"created:>={ago(days)} pushed:>={ago(30)}")}
-    odd = lookalikes(list(alive.values()))
-    hits = sorted((r for r in alive.values() if r not in odd), key=rate, reverse=True)
-    print("\n## Growing: started in the last year, fastest first")
-    for r in hits[:a.show * 2]:
-        show(r)
-    left_out(hits[a.show * 2:])
+    odd = suspicious(list(alive.values()))
+    real = sorted((r for r in alive.values() if r not in odd), key=pace, reverse=True)
+    hits, aside = [r for r in real if on_topic(r, a.words)], [r for r in real if not on_topic(r, a.words)]
+    copies = {}
+    for name, group in trends(hits).items():
+        for r in group[2:]:
+            copies.setdefault(r["full_name"], name)
+    print("\n## Growing: started in the last year, strongest first")
+    main = [r for r in hits if r["full_name"] not in copies]
+    top = main[:a.show * 2]
+    for i, (r, work) in enumerate(zip(top, each(team, top)), 1):
+        show(r, f" · {work}", f"{i}.")
+    left_out(main[a.show * 2:])
+    for name in sorted(set(copies.values())):
+        print(f"\nTrend, {name}: several new projects follow it. The two strongest are ranked with the rest. Others: "
+              + ", ".join(f"{r['full_name']} {r['stargazers_count']}" for r in hits if copies.get(r["full_name"]) == name))
+    if aside:
+        print("\nMentions the topic only in passing: " + ", ".join(f"{r['full_name']} {r['stargazers_count']}" for r in aside[:25]))
 
     stopped = sorted(find(a.words, fields, f"created:{a.start}..{a.end} pushed:<{ago(a.quiet_days)}"),
                      key=lambda r: -r["stargazers_count"])
@@ -160,7 +211,7 @@ def by_topic(a):
     left_out(heirs[a.show:])
 
     if odd:
-        print(f"\n## Check by hand: {len(odd)} projects started together with nearly the same stars")
+        print(f"\n## Check by hand: {len(odd)} projects have almost no forks, or started together with nearly the same stars")
         print(", ".join(r["full_name"] for r in odd[:40]) + (f", and {len(odd) - 40} more" if len(odd) > 40 else ""))
 
 
@@ -173,10 +224,10 @@ def by_company(owner, a):
     part = f", read only the {len(repos)} with most stars" if len(repos) < total else ""
     print(f"\n## {owner}: {total} started from {a.start} to {a.end}{part}, "
           f"{len(quiet)} stopped ({share}), {early} within 30 days")
-    print("### Growing: started in the last year, fastest first")
-    hits = sorted(search(f"org:{owner} created:>={ago(365)} pushed:>={ago(30)} stars:>={a.min_stars}")[0], key=rate, reverse=True)
-    for r in hits[:a.show]:
-        show(r)
+    print("### Growing: started in the last year, strongest first")
+    hits = sorted(search(f"org:{owner} created:>={ago(365)} pushed:>={ago(30)} stars:>={a.min_stars}")[0], key=pace, reverse=True)
+    for r, work in zip(hits, each(team, hits[:a.show])):
+        show(r, f" · {work}")
     left_out(hits[a.show:])
     print("### Stopped, most stars first")
     top = [r for r in quiet if r["stargazers_count"] >= a.min_stars]
