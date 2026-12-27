@@ -12,7 +12,7 @@ Which of this month's projects would I open first? [CPUI](#cpui-draws-a-desktop-
 
 CPUI and Go Anything have demos on their homepages. The longest section is [three ideas of my own](#three-ideas-for-using-jev) for using a small decision model. For Beads, I put a [four-task replay](#a-beads-replay-in-four-tasks) here in the post. If you build software for several customers, I'd also make time for [TabPFN](#how-tabpfn-scales-across-custom-datasets). It made me reconsider which parts of a machine learning project I have to repeat for every customer.
 
-If you're looking for something specific, jump to [data and code](#models-for-data-and-code), [web apps for agents](#web-apps-for-agents), [coding agents](#a-toolkit-for-coding-agents), [backend infrastructure](#backends-for-slow-jobs) or [machine-checked proofs](#machine-checked-proofs).
+If you're looking for something specific, jump to [data and code](#models-for-data-and-code), [everyday sensors](#everyday-devices-as-sensors), [web apps for agents](#web-apps-for-agents), [coding agents](#a-toolkit-for-coding-agents), [backend infrastructure](#backends-for-slow-jobs) or [machine-checked proofs](#machine-checked-proofs).
 
 ## Desktop interfaces and code ports
 
@@ -225,6 +225,58 @@ Jev needs a short list of choices. Many questions have no such list, and the ans
 Now transfer the service to another team. What needs updating before the next developer gets the right answer? I'd check the search index for RAG, rebuild the saved context for CAG and update the ownership link and supporting text for KAG.
 
 There's a fourth option I'd try first if the company already keeps an ownership register. Look up the team by service ID and use the model to explain the policy. That way a transfer only has to change one record. The best place to put a fact can depend on who is responsible for changing it.
+
+## Everyday devices as sensors
+
+A table or a document is something I prepare in advance. A phone or a Wi-Fi router can pick up what's happening right now. Here are four ideas, from one phone to a whole room.
+
+### Movement from one phone
+
+[phyphox](https://phyphox.org/) is a free app from RWTH Aachen University that uses the sensors in a phone for physics experiments. It can measure things like motion, sound, light and magnetic field.
+
+It also has a remote access mode. A computer on the same network can ask the phone for its latest values. The app warns you to turn this on only on a trusted network.
+
+**What if a small script passed those values to ChatGPT or Claude?** The script would do the math, and the model would say what the numbers mean. Here's the idea with three movements. The values are made up.
+
+![Three made-up motion readings over two seconds, each with what a model could say. A tap is one short spike, "One quick tap." A shake goes up and down many times, "Someone is shaking it." A drop falls to zero for 0.4 seconds and then spikes, "It fell about 80 cm."](./interesting-things-in-december-2026/phone-sensors.svg)
+
+A phone lying still feels gravity. While it falls it feels almost none, so the line drops. The script measures how long that lasts and works out how far the phone fell. The model puts that into words.
+
+[GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) can also take sound and video directly, so I could give it a recording along with the numbers. I haven't built any of this. Here's what else I'd try:
+
+- **Machines.** Is the washing machine shaking more than usual?
+- **Dice.** Can it guess the number from the sound and movement of the roll?
+- **Lips.** Can it tell what I'm saying in a video with no sound? This one needs only the camera.
+
+### Earthquakes from many phones
+
+One phone can't tell an earthquake from a passing truck. Many phones together can.
+
+[Android's earthquake alerts](https://www.science.org/doi/10.1126/science.ads4779) use this idea, and so does [MyShake](https://arxiv.org/abs/1909.08136) from UC Berkeley. Each phone notices shaking by itself. A server then checks whether other phones nearby felt it too.
+
+![Two maps of the same phones. When one phone feels shaking, the answer is "Probably a passing truck." When many phones around one point feel it, the answer is "Probably an earthquake."](./interesting-things-in-december-2026/many-phones.svg)
+
+**The answer comes from comparing the phones.** I'd try a small version with phyphox on three phones at home. Could it tell a slammed door from someone walking past?
+
+### Sound from a silent video
+
+A phone camera reads each picture one line at a time. If a loudspeaker on the same table shakes the phone during that time, each line lands in a slightly different place.
+
+[Side Eye](https://arxiv.org/abs/2301.10056), a research project, used those tiny shifts to recognize spoken digits played by a loudspeaker. The camera only needed to film a ceiling.
+
+![With no sound, straight lines in the picture stay straight. When sound plays, the lines bend. Reading the bend from top to bottom gives the sound wave.](./interesting-things-in-december-2026/silent-video.svg)
+
+This is a privacy lesson too. Removing the sound from a video may not remove all of it.
+
+### Body poses from Wi-Fi
+
+Wi-Fi fills a room with radio waves, and people change those waves when they move. [Researchers trained a model](https://arxiv.org/abs/2301.00250) to turn the changes into body poses. It learned from video and Wi-Fi together. After that, it needed only the Wi-Fi.
+
+![Three made-up Wi-Fi signals. A flat signal means nobody is there. A signal that goes up and down means someone is walking. A signal that moves to a new level means someone raised both arms.](./interesting-things-in-december-2026/wifi-pose.svg)
+
+It did worse in a room layout it hadn't seen before. To try the idea at home, I'd look at [RuView](https://github.com/ruvnet/RuView), an open-source project that uses small Wi-Fi boards.
+
+**In all four ideas, the signal was already there. Someone had to find a way to read it.** I'd start with phyphox, because it needs only a phone and a laptop.
 
 ## Web apps for agents
 
