@@ -94,7 +94,7 @@ Before charging anyone, I'd check the [weight licenses](https://github.com/Prior
 
 ### Three ideas for using Jev
 
-TabPFN predicts from examples. The next model picks from a list I write myself. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a small model that makes one kind of decision. I give it a question and a fixed list of choices. It returns a probability for each choice.
+TabPFN predicts from examples. The next model picks from a list I write myself. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a small model that makes decisions. It can choose from a list, answer yes or no, or give a score. Here I only need the first kind. I give it a question and a fixed list of choices. It returns a probability for each choice.
 
 [In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly small models like Jev could make a decision. This time I'm asking where in a program that decision belongs. I have three ideas of my own, and I haven't built any of them yet. In each one, exact rules do what they can and Jev gets the question that's left.
 
@@ -162,7 +162,7 @@ Both can reach the same filter. ANTLR asks Jev for a **prediction** about what c
 | --- | --- | --- |
 | **A word is unknown**, like `pending` | By default the lexer runs without knowing the current rule. If I call Jev there, it chooses from every status word and field name | The lexer [only tries tokens that are valid at that spot](https://tree-sitter.github.io/tree-sitter/creating-parsers/3-writing-the-grammar.html), so after `status =` Jev chooses from the status words |
 | **No rule fits** | Jev picks a rule inside a [custom error strategy](https://github.com/antlr/antlr4/blob/master/runtime/Java/src/org/antlr/v4/runtime/ANTLRErrorStrategy.java), the code ANTLR calls when it can't choose a path | Jev labels the [`ERROR` node](https://tree-sitter.github.io/tree-sitter/using-parsers/queries/1-syntax.html) that Tree-sitter leaves around text it doesn't recognize |
-| **Two readings fit** | ANTLR [takes the first one listed](https://github.com/antlr/antlr4/blob/master/doc/predicates.md), so Jev would have to choose before that | Tree-sitter can [follow both](https://tree-sitter.github.io/tree-sitter/creating-parsers/2-the-grammar-dsl.html) and rank them at the end, so Jev could compare finished readings |
+| **Two readings fit**, like `open last week`, which could mean opened last week or still open last week | ANTLR [takes the first one listed](https://github.com/antlr/antlr4/blob/master/doc/predicates.md), so Jev would have to choose before that | Tree-sitter can [follow both](https://tree-sitter.github.io/tree-sitter/creating-parsers/2-the-grammar-dsl.html) and rank them at the end, so Jev could compare finished readings |
 
 I'd try the `ERROR` node first. The parser has already finished, so I can add Jev afterward without changing it. Comparing two finished readings interests me more, but I'd expect to have to change Tree-sitter itself.
 
@@ -176,7 +176,7 @@ const note = 'test.skip("example")'
 
 A text search finds `test.skip` three times. I ran Tree-sitter's JavaScript parser and found one function call, which it labels `call_expression`. The other two matches live in a comment and a string. The rules settle that with no model at all.
 
-The same goes for grouping conditions in a ticket filter. Suppose my grammar also has the words `urgent` and `old`, and someone types `urgent OR open AND old`. For an urgent ticket that isn't old, `urgent OR (open AND old)` matches while `(urgent OR open) AND old` fails. The grammar should group those conditions the same way for every user.
+The same goes for grouping conditions in a ticket filter. Suppose my grammar also accepts the single words `urgent`, `open` and `old`, and someone types `urgent OR open AND old`. For an urgent ticket that isn't old, `urgent OR (open AND old)` matches while `(urgent OR open) AND old` fails. The grammar should group those conditions the same way for every user, so this question never goes to Jev. `open last week` is different, because no grammar rule can tell me what the person meant.
 
 Matching many phrasings to a fixed list of meanings is known as **intent classification**. What I want to test is whether putting it inside a parser is worth the trouble, when a plain list of synonyms might be enough. I'd collect filters people really typed and have someone write down what each one meant. Then I'd run the synonym list, Jev in ANTLR and Jev in Tree-sitter on the same filters. I'd count **wrong filters** separately from rejected ones. A rejected filter is annoying. A wrong one quietly hides tickets.
 
@@ -366,7 +366,7 @@ The tools above hand back a finished file. Letting an agent work in the same win
 
 [WebMCP](https://github.com/webmachinelearning/webmcp) is an experimental browser API. A site can describe a JavaScript function, declare the inputs it takes and make it available to an agent. The site's own code performs the action and updates the page.
 
-Two entries in the [OpenAI WebMCP Challenge](https://openai.com/vi-VN/webmcp-challenge/) made this click for me.
+Two entries in the [OpenAI WebMCP Challenge](https://openai.com/webmcp-challenge/) made this click for me.
 
 - **[JupyterLite WebMCP](https://jupyterlite-web-mcp.vercel.app/lab/index.html)** lets the agent work with the active cell, selected text and the running Python session in a notebook. You can review a proposed edit right where the code runs.
 - **[Aisle](https://devpost.com/software/aisle-ai-wedding-seating)** gives a host and an agent a shared wedding seating chart. The tools available to the agent change as you work. The action to finalize the chart appears only when everyone attending has a seat and all the rules are satisfied.
@@ -379,7 +379,7 @@ I'd start with a tool that previews a replacement for the selection. Give it the
 
 [Ora](https://ora.ai/) studies how agents discover and use web services. Its DeepLearning.AI course, [Adapting Web Applications for AI Agents](https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/ldoxcw/introduction), goes from scoring a real site to changing it and testing the result. The [course preview](https://www.youtube.com/watch?v=P63uTynf5kA) gives a quick tour.
 
-I'd start by scanning my own domain on Ora's homepage. Then I'd try a task that depends on a page it flags. Ask an agent to find and select the cheapest plan that includes data export, then stop before purchase. Can it find the pricing page? Can it see which plan includes the feature? Can it select that plan? Each failure points to a different change in the site.
+Say I run a site that sells software plans. I'd start by scanning it on Ora's homepage. Then I'd try a task that depends on a page it flags, such as the pricing page. Ask an agent to find and select the cheapest plan that includes data export, then stop before purchase. Can it find the pricing page? Can it see which plan includes the feature? Can it select that plan? Each failure points to a different change in the site.
 
 Run it again with the pricing page already open. If that fixes the failure, I'd work on discovery. If the agent can quote the right price and still chooses the wrong plan, I'd inspect the labels on the purchase controls. Keep the model and account the same. Repeat both runs several times. If the same gap keeps appearing, I have a change to try on the site itself.
 
