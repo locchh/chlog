@@ -248,9 +248,17 @@ Use these organizations as examples after searching across all owners. Check new
 - [anthropics](https://github.com/anthropics): Claude tools, SDKs and experiments such as Rattle.
 - [openai](https://github.com/openai): Codex, SDKs and open models.
 - [google-deepmind](https://github.com/google-deepmind) and [google-gemini](https://github.com/google-gemini): research code and Gemini tools.
+- [google-research](https://github.com/google-research) and [google-ai-edge](https://github.com/google-ai-edge): Google's wider research code, and tools for running models on phones and other devices.
 - [facebookresearch](https://github.com/facebookresearch): Meta's research code.
+- [NVIDIA](https://github.com/NVIDIA), [NVlabs](https://github.com/NVlabs) and [NVIDIA-NeMo](https://github.com/NVIDIA-NeMo): training and agent tools, research code, and speech and language models. NVlabs is a good place to look for new research projects.
+- [huggingface](https://github.com/huggingface): Transformers, Diffusers and small agent tools.
+- [awslabs](https://github.com/awslabs): Amazon's MCP servers, storage clients and agent workflows.
+- [apple](https://github.com/apple): container tools, the Pkl configuration language and FoundationDB.
 - [deepseek-ai](https://github.com/deepseek-ai), [QwenLM](https://github.com/QwenLM) and [MoonshotAI](https://github.com/MoonshotAI): open models from Chinese labs.
+- [zai-org](https://github.com/zai-org), [MiniMax-AI](https://github.com/MiniMax-AI) and [Tencent-Hunyuan](https://github.com/Tencent-Hunyuan): GLM, MiniMax and Hunyuan models and tools. Check the exact account name before downloading, because lookalike projects exist.
 - [mistralai](https://github.com/mistralai): open models and tools from Mistral.
+- [allenai](https://github.com/allenai) and [SakanaAI](https://github.com/SakanaAI): Olmo models with their training code, and AI tools for research and coding.
+- [ggml-org](https://github.com/ggml-org) and [vllm-project](https://github.com/vllm-project): llama.cpp and vLLM, for running models yourself.
 - [microsoft](https://github.com/microsoft): languages, editors and agent frameworks. Filter by topic when the list gets busy.
 - [modelcontextprotocol](https://github.com/modelcontextprotocol): the MCP specification and its SDKs.
 - [astral-sh](https://github.com/astral-sh): Python tools such as uv and Ruff.
