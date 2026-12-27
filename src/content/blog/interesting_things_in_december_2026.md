@@ -51,9 +51,9 @@ The original TypeScript function asks whether a string **contains** an `@`. The 
 
 I like this example because you can exercise every line of the original function and still miss the bug. The interesting part of these tools is seeing which inputs can tell two implementations apart.
 
-Once the answers agree, is a port any faster? The rust-anything team also ported a different function, the one that finds points along a curve in the Three.js graphics library. In [that benchmark](https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json), JavaScript called the Rust version on one Apple M4. When each call asked for one point, Rust was faster than the original in 0 of 15 runs. With 50 points per call, it was faster in 14 of 15.
+Once the answers agree, is a port any faster? The rust-anything team also ported a different function, the one that finds points along a curve in the Three.js graphics library. In [that benchmark](https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json), JavaScript called the Rust version on one Apple M4. The team timed each batch size 15 times. When each call asked for one point, Rust was faster than the original in 0 of 15 runs, and it typically took almost five times as long. With 50 points per call, it was faster in 14 of 15, but it typically took only about 10% less time. With 600 points per call, it was faster in all 15 and typically took about 18% less time.
 
-If I were porting a graphics editor, I'd benchmark all the points in one brush stroke. Calling from JavaScript into Rust for every point could cancel the speed gain.
+If I were porting a graphics editor, I'd benchmark all the points in one brush stroke. Calling from JavaScript into Rust for every point could make the port slower than the original.
 
 ## Models for data and code
 
@@ -336,7 +336,7 @@ These three do very different jobs. One writes a song, one listens to a song, an
 
 | Tool | What it does | How to start | Learn more |
 | --- | --- | --- | --- |
-| **[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash)** | Writes a whole song, with singing, from a short description | Install the desktop app. It needs about 13 GB of disk, and a graphics card with 8 GB of memory is enough | [Samples](https://ace-music.github.io/ACE-Music-V1-Flash/), [install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) |
+| **[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash)** | Writes a whole song, with or without singing, from a short description | Install the desktop app. It needs about 13 GB of disk, and a graphics card with 8 GB of memory is enough | [Samples](https://ace-music.github.io/ACE-Music-V1-Flash/), [install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) |
 | **[MuScriptor](https://github.com/muscriptor/muscriptor)** | Listens to a recording and writes the sheet music | Use the [web version](https://muscriptor.kyutai.org) and add a recording | [Paper](https://arxiv.org/abs/2607.08168) |
 | **[Walzer](https://github.com/DominikScholz/walzer)** | Plays a song written in a few lines of JavaScript | Open the [browser editor](https://dominikscholz.github.io/walzer/), change a note and listen | [Language guide](https://github.com/DominikScholz/walzer/blob/main/docs/API.md) |
 
