@@ -35,8 +35,8 @@ Last updated on <time datetime="2026-12-27T00:00:00.000Z"> Dec 27, 2026 </time> 
 <p>Here’s the part that made me smile. Go Anything is itself a Go port of <a href="https://github.com/erkamyaman/rust-anything">rust-anything</a>, a tool for moving code to Rust. Its <a href="https://github.com/erkamyaman/rust-anything/blob/main/docs/examples/first-port.md">first port tutorial</a> gives you a bug you can find by eye.</p>
 <p>The original TypeScript function asks whether a string <strong>contains</strong> an <code>@</code>. The first Rust version asks whether it <strong>starts with</strong> one. Imagine testing <code>plain</code> and <code>@ab</code>. Both programs agree twice. Now try <code>a@b</code>. TypeScript says yes. Rust says no.</p>
 <p>I like this example because you can exercise every line of the original function and still miss the bug. The interesting part of these tools is seeing which inputs can tell two implementations apart.</p>
-<p>Once the answers agree, is a port any faster? The rust-anything team also ported a different function, the one that finds points along a curve in the Three.js graphics library. In <a href="https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json">that benchmark</a>, JavaScript called the Rust version on one Apple M4. When each call asked for one point, Rust was faster than the original in 0 of 15 runs. With 50 points per call, it was faster in 14 of 15.</p>
-<p>If I were porting a graphics editor, I’d benchmark all the points in one brush stroke. Calling from JavaScript into Rust for every point could cancel the speed gain.</p>
+<p>Once the answers agree, is a port any faster? The rust-anything team also ported a different function, the one that finds points along a curve in the Three.js graphics library. In <a href="https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json">that benchmark</a>, JavaScript called the Rust version on one Apple M4. The team timed each batch size 15 times. When each call asked for one point, Rust was faster than the original in 0 of 15 runs, and it typically took almost five times as long. With 50 points per call, it was faster in 14 of 15, but it typically took only about 10% less time. With 600 points per call, it was faster in all 15 and typically took about 18% less time.</p>
+<p>If I were porting a graphics editor, I’d benchmark all the points in one brush stroke. Calling from JavaScript into Rust for every point could make the port slower than the original.</p>
 <h2 id="models-for-data-and-code">Models for data and code</h2>
 <p>What do I have to prepare before a model can help? It depends on what I’m starting with: a table, a list of choices or a pile of documents.</p>
 <h3 id="reusing-tabpfn-across-customer-datasets"><span id="how-tabpfn-scales-across-custom-datasets">Reusing TabPFN across customer datasets</span></h3>
@@ -363,7 +363,7 @@ Last updated on <time datetime="2026-12-27T00:00:00.000Z"> Dec 27, 2026 </time> 
 <tbody>
 <tr>
 <td><strong><a href="https://github.com/ACE-Music/ACE-Music-V1-Flash">ACE Music V1 Flash</a></strong></td>
-<td>Writes a whole song, with singing, from a short description</td>
+<td>Writes a whole song, with or without singing, from a short description</td>
 <td>Install the desktop app. It needs about 13 GB of disk, and a graphics card with 8 GB of memory is enough</td>
 <td><a href="https://ace-music.github.io/ACE-Music-V1-Flash/">Samples</a>, <a href="https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md">install guide</a></td>
 </tr>
