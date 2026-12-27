@@ -12,7 +12,7 @@ It made me wonder. When I work with AI, why do I need to tell it to act as a BA?
 
 People split this work because one person can't do everything. An agent can write the requirements, the code and the tests.
 
-Two things don't go away. Someone still has to talk to people and help them agree. And the work still needs a separate check, because an agent that misunderstands a rule can write the wrong code and a test that passes.
+Two things don't go away. Someone still has to talk to people and help them agree. And the work still needs a separate check, because an agent can misread a rule, or follow a bad one, and still write a test that passes.
 
 **So I don't need a team of agents with job titles. I need to know which parts still need a person.** What does that change for the people on the team?
 
