@@ -8,15 +8,17 @@ draft: false
 
 Someone showed me a big internal project. They were trying to build a whole software team out of AI agents. A business analyst (BA), a manager, a developer, a tester.
 
-It made me wonder. When I work with AI, why do I need to tell it to act as a BA? Why can't I just give it my meeting notes and ask, **“Where do these two people disagree?”**
+It made me wonder. When I work with AI, why do I need to tell it to act as a BA? And why do I need a separate developer and tester when one agent can do both?
 
-A job title can be useful shorthand. But once an agent can spot the disagreement and draft the requirements, I'd much rather have the BA get those two people in a room and settle it.
+People split this work because one person can't do everything. An agent can write the requirements, the code and the tests.
 
-**I think we have to redesign the human job every time we hand a meaningful part of it to AI.** What can that person take on now that they couldn't get to before? And what has to change for the rest of the team?
+Two things don't go away. Someone still has to talk to people and help them agree. And the work still needs a separate check, because an agent that misunderstands a rule can write the wrong code and a test that passes.
+
+**So I don't need a team of agents with job titles. I need to know which parts still need a person.** What does that change for the people on the team?
 
 ## How teams at OpenAI and Anthropic organize the work
 
-I wanted to see who gets to try an idea, make a decision and ship it. These are stories from particular teams. I wouldn't assume everyone at either company works this way.
+If agents can write the code and the tests, someone still has to choose what to try and what to ship. I wanted to see who makes those choices. These are stories from particular teams. I wouldn't assume everyone at either company works this way.
 
 ### How OpenAI staffed the Codex launch
 
@@ -317,5 +319,7 @@ I keep coming back to that BA. Suppose an agent can turn my meeting notes into a
 I'd take one transaction back to the customer. Say they use the category to decide which budget pays for each expense. Someone buys dinner on a business trip. The traveler calls it a meal. Finance calls it travel. **Whose budget should it come out of?**
 
 The agent could have spotted that ambiguity. It could even have suggested a sensible rule. Somebody still has to get the people who own those budgets to agree.
+
+It's similar for the developer and the tester. One agent can write the code and the tests. Someone still has to ask whether the rule itself is right.
 
 That's what I mean by a role changing. If the agent can draft the document, I'd spend the time it saves me in the conversation that changes what's in it.
