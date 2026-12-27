@@ -48,21 +48,37 @@ That's a change in the developer's job I can picture. I can spend this afternoon
 
 Even a change that passes every check can be a bad product decision. Who makes that call?
 
-[Cat Wu describes several groups of PMs at Anthropic](https://www.youtube.com/watch?v=PplmzlgE0kg&t=856s). Research PMs bring customer feedback to the researchers who can act on it. Other groups look after the developer platform, enterprise customers and growth. Wu's own group works on Claude Code and Cowork.
+[Cat Wu, then Claude Code's product lead at Anthropic, described several groups of PMs there](https://www.youtube.com/watch?v=PplmzlgE0kg&t=856s). Research PMs brought customer feedback to the researchers who could act on it. Other groups looked after the developer platform, enterprise customers and growth. Wu's own group worked on Claude Code and Cowork.
 
-[Her team hires engineers for their product judgment](https://www.youtube.com/watch?v=PplmzlgE0kg&t=973s). An engineer might see a user's complaint and ship a fix that week with very little PM involvement. PMs also do some engineering, and designers contribute code.
+[Wu's team hired engineers for their product judgment](https://www.youtube.com/watch?v=PplmzlgE0kg&t=973s). An engineer might see a user's complaint and ship a fix that week with very little PM involvement. PMs also did some engineering, and designers contributed code.
 
-If AI saved me a few hours as a PM, I'd spend them figuring out why engineers keep waiting for me. Wu describes two ways her team cuts that wait.
+If AI saved me a few hours as a PM, I'd spend them figuring out why engineers keep waiting for me. Wu described two ways the team cut that wait.
 
-First, [the team reviews product metrics together every week](https://www.youtube.com/watch?v=PplmzlgE0kg&t=547s). They write down who they're building for and which trade-offs they're willing to make. For an ambiguous feature they may still write a one-page brief. A months-long infrastructure project can call for a full requirements document.
+First, [the team reviewed product metrics together every week](https://www.youtube.com/watch?v=PplmzlgE0kg&t=547s). They wrote down who they were building for and which trade-offs they were willing to make. For an ambiguous feature they might still write a one-page brief. A months-long infrastructure project could call for a full requirements document.
 
-Second, [they agree on how to launch a feature](https://www.youtube.com/watch?v=PplmzlgE0kg&t=497s). Once the team has tried it internally, the engineer posts it in a shared channel. The documentation, marketing and developer relations teams can have the announcement ready the next day.
+Second, [they agreed on how to launch a feature](https://www.youtube.com/watch?v=PplmzlgE0kg&t=497s). Once the team had tried it internally, the engineer posted it in a shared channel. The documentation, marketing and developer relations teams could have the announcement ready the next day.
 
 I like the parallel with code review. An engineer can turn a recurring review comment into a check. A PM can turn a recurring negotiation into an agreement the next engineer can use.
 
+### How a team forms around an idea
+
+With Codex, several small groups tried their own version of the idea before two teams merged to launch it. **The prototypes came first and the launch team formed around them.**
+
+Anthropic describes a similar path [in its post about Labs](https://www.anthropic.com/news/introducing-anthropic-labs), its team for experimental products. People try an idea, test a rough version with early users and grow what works. On the Claude Code team, [people can move to where the work is](https://claude.com/resources/articles/running-an-ai-native-engineering-org).
+
+### How roles blur
+
+The team I saw at the start gave the BA, the manager, the developer and the tester one part each. The Claude Code team says it moved [from fixed roles to roles that blur](https://claude.com/resources/articles/running-an-ai-native-engineering-org). PMs build prototypes. Engineers take on some design and content. When the team hires engineers, it looks for creative builders with product sense and for people with deep systems knowledge.
+
+On one OpenAI team, the product manager and designer can [send a feature request straight to AI agents](https://openai.com/index/open-source-codex-orchestration-symphony/). They get back a video of the feature working in the real product.
+
+**The job titles still exist. What changed is who can start the work.** The Claude Code team still wants people to review legal risk, security-sensitive code and product decisions.
+
+So I wouldn't copy the old team and give each job to an agent. I'd let a few people who care about the same problem build a first version. Then I'd ask which decisions need a person.
+
 ## Why more pull requests barely changed what shipped
 
-Which would I try on my own team first? Automate more reviews, or make it easier for engineers to decide what to ship?
+Where would I start on my own team? Automate more reviews, like that OpenAI project, or make it easier for engineers to decide what to ship, like Wu's team?
 
 I found a useful way to think about that in [Adapting Teamwork for AI-Assisted Software Development](https://www.deeplearning.ai/courses/adapting-teamwork-for-ai-assisted-software-development/), a course from DeepLearning.AI and Microsoft. Adrián González Sánchez follows **ACME FinTech**, a fictional company that helps businesses track spending.
 
