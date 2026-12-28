@@ -7,7 +7,7 @@ items:
     date: 2026-12-24
     category: breaking
     topic: "Linux security"
-    summary: "Google's security team found code in anacron 2.3-46 through 2.3-53 that runs one specific hidden payload as root. An attacker first needs a way to place a file in /tmp, so this is not a remote attack by itself. Nobody has said what the payload does. Debian testing and unstable, plus Ubuntu 26.10, shipped affected versions. Debian 13 and Ubuntu 26.04 LTS did not. Debian fixed it in 2.3-53.1. Ubuntu 26.10 got 2.3-50ubuntu1.1 on December 25 at 17:51 Vietnam time."
+    summary: "Google's security team found code in anacron 2.3-46 through 2.3-53 that runs a file from /tmp as root if the file matches one specific hash. An attacker first needs a way to place that file there, so this is not a remote attack by itself. Nobody has said publicly what the file does. Debian testing and unstable, plus Ubuntu 26.10, shipped affected versions. Debian 13 and Ubuntu 26.04 LTS did not. Debian fixed it in 2.3-53.1. Ubuntu 26.10 got 2.3-50ubuntu1.1 on December 25 at 17:51 Vietnam time."
     next: "On Debian testing, unstable or Ubuntu 26.10, run `dpkg -l anacron` and update. A clean /tmp does not prove the backdoor was never used."
     sources:
       - label: "Google's disclosure on oss-security"
@@ -20,7 +20,7 @@ items:
     date: 2026-12-24
     category: breaking
     topic: "Privacy"
-    summary: "An Amsterdam court banned the sale of Meta's smart glasses in the Netherlands. It also barred Meta from processing recordings of people living there or training AI on them. The judges said the glasses can record people without their knowledge. Penalties of €100,000 a day can start on January 18, up to €10 million. The German news agency dpa reports that Meta has appealed. This is a preliminary ruling and covers one country."
+    summary: "An Amsterdam court banned the sale of Meta's smart glasses in the Netherlands. It also barred Meta from processing recordings of people living there, or training AI on them, without a legal basis. The judges said the glasses can record people without their knowledge. Penalties of €100,000 a day can start on January 18, up to €10 million. The German news agency dpa reports that Meta has appealed. This is a preliminary ruling and covers one country."
     next: "Watch the appeal and whether sales stop before January 18. If you build a wearable camera, check how bystanders learn they are being recorded."
     sources:
       - label: "The Firewall, one of the groups that sued"
@@ -38,12 +38,12 @@ items:
         url: "https://github.com/the-shop/mitnc/blob/v1.1/LICENSE"
       - label: "What changed from version 1.0"
         url: "https://github.com/the-shop/mitnc"
-  - title: "Claude now blocks research on pretraining language models"
+  - title: "Claude Opus 5.6 blocks research on pretraining language models"
     date: 2026-12-18
     category: breaking
     topic: "AI access"
-    summary: "This is a catch-up on Anthropic's December 18 announcement. The block went live with Claude Opus 5.6 on December 21. It covers pretraining data, tokenizers, architectures, optimizers and scaling for language models of any size. Blocked work moves to Opus 5.5 with a notice in the apps, while API developers must opt in to that fallback. Anthropic says the aim is to slow the spread of risky AI advances and estimates that fewer than 0.1% of sessions are affected. Its internal research models do not have these limits, which drew much of the criticism."
-    next: "If you train language models, run your usual tasks and record which ones switch models. Anthropic says it may block more areas in future models, possibly including reinforcement learning."
+    summary: "This is a catch-up on Anthropic's December 18 announcement. The block went live with Claude Opus 5.6 on December 21. It covers pretraining data, tokenizers, architectures, optimizers and scaling for language models of any size. Blocked work moves to Opus 5.5 with a notice in the apps, while API developers must opt in to that fallback. Anthropic says the aim is to slow the spread of risky AI advances and estimates that fewer than 0.1% of sessions are affected. Opus 5.6, Sonnet 5.6 and Fable 5.2 are also trained to know less about this work, and no notice tells you when that matters. Anthropic's internal research models do not have these limits, which some people criticized."
+    next: "If you train language models, run your usual tasks. Record which ones switch models and which answers get worse. Anthropic says it may block more areas in future models, possibly including reinforcement learning."
     sources:
       - label: "Anthropic's announcement and reasons"
         url: "https://www.anthropic.com/news/expanding-safeguards-ai-research"
