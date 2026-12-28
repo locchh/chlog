@@ -143,7 +143,7 @@ In practice the two ways work together. A design system gives a team two of the 
 
 But even a perfect match only covers what was drawn: one screen, at one size, with sample content, in a still state. A screen can match the mockup pixel for pixel and still fail goal 3. And a version that is a few pixels off but handles every state well is often the better product.
 
-**The real target is a product that works the way the designer meant, for real users.** That gap, between matching the mockup and working for real users, is also where designers and front-end developers need to talk the most. So how close do today's tools get to these four goals? First, it helps to see what kinds of tools there are and which one fits which project. Then one test run gives part of the answer.
+**The real target is a product that works the way the designer meant, for real users.** That gap, between matching the mockup and working for real users, is also where designers and front-end developers need to talk the most. So how close do today's tools get to these four goals? First, it helps to see what kinds of tools there are. Then one test run gives part of the answer.
 
 ## Today's tools split into four camps
 
@@ -193,43 +193,6 @@ Camp D is not a tool but a file, and it is the trend most worth watching. Accord
 - One file works for Claude Design, Stitch, v0, Claude Code, and others.
 - It targets the "two Claudes disagree" gap that the Agent-Driven Design post found: the Claude inside Open Design and the Claude in the user's own chat shared no context, so they can make different taste choices. Instead of leaving the design's DNA (its look and rules) in a chat's context, you store it in a file such as `DESIGN.md` or `dna.yaml` and give it to every agent. The 150 design systems that ship with Open Design are also `DESIGN.md` files in this nine-section shape.
 
-### Pick the camp by the project's size and lifetime
-
-Before judging how close they get, there is a practical question: which camp fits which project? The four camps are not ranked; each fits a different one. [When Code Is Cheap](https://locchh.github.io/chlog/blog/when_code_is_cheap/) quotes Microsoft's AI Decision Framework in two short sentences:
-
-> "Building got cheap. Owning didn't."
-
-So the real choice is between a path that is cheap to build and a path that is cheap to own. The project's size decides which one wins, and lifetime matters most. Here size means five things: how long the project lives, how many screens repeat, how often the design changes, how many people edit it, and where the output is handed over and reviewed. This table maps size to a path:
-
-| Project | Path | Why |
-|---|---|---|
-| Small and short-lived (a landing page, a demo, a prototype) | Generate a draft or code directly (camp A or C), then throw it away | There is no maintenance phase, so this is the cheapest |
-| Medium, with an unknown lifetime | Generate directly first. When screens start to repeat, pull them into design tokens, components, and a `DESIGN.md` (camp D) | You pay for structure only once you see the need |
-| Large, long-lived, with many people | The AI writes into a design file (camp B), goes through the design system (camp D), and only then becomes code | The design file is the hand-off product: it is measured, and it is where users and stakeholders review, comment, and keep versions. Going straight to code skips that place. The last step is still weak, though: code that models write from a design file is hard to maintain ([Figma2Code](https://arxiv.org/abs/2604.13648)) |
-
-The large-project row holds the main point for big companies. **"Done" is decided by whoever receives the output**, as the tenth of the eleven questions in When Code Is Cheap puts it. In a large company, the receiver is the person who reviews in a design tool such as Figma, not the person who reads code. **So for large companies that review this way, camp B is the one that must mature, not camp C.**
-
-Keeping the design file as the hand-off has a price, because the translation step stays. The measured run in the next section shows the same kind of cost in the other direction, from code into a design file: calls that failed and pieces that went missing. Two rules from earlier posts help keep that price down:
-
-- **Let the agent do the cheap, throwaway parts** (screen drafts, prototypes), and **keep people on the parts that are hard to reverse** (design tokens, components, conventions). This follows the fourth question in When Code Is Cheap.
-- **Present every choice with its reversal cost**: if we pick this path now and must change it later, what will that cost? This frame comes from [From Request to Running System](https://locchh.github.io/chlog/blog/from_request_to_running_system/).
-
-Once the camp is chosen, a specific tool still has to be picked.
-
-### Then pick a tool inside the camp
-
-Inside a camp, the tool depends on what the team already uses and needs. Some answers span two camps. This table maps a need to a tool:
-
-| Need | Use |
-|---|---|
-| Self-hosted and fully open source | Open Design → Penpot MCP (as in the Agent-Driven Design post) |
-| Developers work in an IDE and want the design in Git | **Pencil (pen.dev)**, because it needs no Docker server to run (self-hosted Penpot does) and `.pen` files can be diffed |
-| Design directly on the real codebase | **Onlook** |
-| The team already uses Figma | Figma Make + Figma MCP |
-| Explore ideas quickly, for free | Google Stitch |
-
-> Note: of the tools above, only Open Design and Penpot MCP have been run by hand (in the Agent-Driven Design post). The others were not installed. Licenses, versions, and star counts were checked against GitHub and official pages on 2026-12-21. Most judgments about quality come from blogs and comparison pages.
-
 A list of camps says what exists, not how well it works. For that, we need a measured run.
 
 ## One measured run shows where pixels leak
@@ -275,7 +238,7 @@ So pieces went missing at the one translation that was tried, and the run says n
   - Write a script that makes the software draw. Penpot MCP goes model output → JavaScript → plugin API → shapes, and that chain is where three calls failed.
   - Write the design file itself as text (Pencil's `.pen`, OP Studio's `.op`, both JSON). The run did not try it, but it is closest to how coding agents work.
 - **Looking back is not the default.** The tools have screenshot tools (`export_shape` in Penpot, `get_screenshot` in Figma). But nothing forces the agent to look at the image before it says it is done.
-- **Measures are thin and not built into the workflow.** Some machine checks exist (OpenPencil's `lint`, screenshot comparison, the benchmarks in the next sections). But I found no tool here that requires passing them before saying "done", the way a coding agent must pass tests.
+- **Measures are thin and not built into the workflow.** Some machine checks exist (OpenPencil's `lint`, screenshot comparison, the benchmarks in the model section below). But I found no tool here that requires passing them before saying "done", the way a coding agent must pass tests.
 - **Rules live mostly in the prompt.** Skills and design systems are advice, not rules enforced by code.
 - **State lives in the chat's context.** The design's DNA is lost when the session ends, and two different agents can disagree about taste.
 - **The projects are very new and change fast.** Open Design, Open CoDesign, and OpenPencil all launched in 2026. Open Design went from v0.8 to v0.27 in seven months. A workflow built today may need rebuilding in a few months.
@@ -289,7 +252,50 @@ Held against the four goals, the picture looks like this:
 | Right where the mockup is silent | Not measured in this run, and it leans toward "not yet". The Agent-Driven Design post notes that AI rarely designs for long content, right-to-left languages, or accessibility. Yet in the same run, Open Design added a loading state and a success screen on its own |
 | Less work reaches people | Not measured in this run. An inference from Little's Law in [Through a Senior's Eyes](https://locchh.github.io/chlog/blog/through_a_seniors_eyes/): **Little's Law** says the work waiting in a queue equals how fast work arrives times how long each item waits. So if drafts are made faster while reviews stay as slow as before, the queue grows longer |
 
-No goal has been shown to be reached. The run gives only a hint about pixels, and it did not measure the last two goals at all. It is tempting to fix that by adding more agents and more automation, the way coding did. But coding's own outer layers are not finished either.
+No goal has been shown to be reached. The run gives only a hint about pixels, and it did not measure the last two goals at all.
+
+## Different projects fit different camps
+
+No tool here has been shown to reach all four goals, but a team still has to choose one. The four camps are not ranked, so the choice depends on the project.
+
+### Pick the camp by the project's size and lifetime
+
+Start with what each path costs over time. [When Code Is Cheap](https://locchh.github.io/chlog/blog/when_code_is_cheap/) quotes Microsoft's AI Decision Framework in two short sentences:
+
+> "Building got cheap. Owning didn't."
+
+So the real choice is between a path that is cheap to build and a path that is cheap to own. The project's size decides which one wins, and lifetime matters most. Here size means five things: how long the project lives, how many screens repeat, how often the design changes, how many people edit it, and where the output is handed over and reviewed. This table maps size to a path:
+
+| Project | Path | Why |
+|---|---|---|
+| Small and short-lived (a landing page, a demo, a prototype) | Generate a draft or code directly (camp A or C), then throw it away | There is no maintenance phase, so this is the cheapest |
+| Medium, with an unknown lifetime | Generate directly first. When screens start to repeat, pull them into design tokens, components, and a `DESIGN.md` (camp D) | You pay for structure only once you see the need |
+| Large, long-lived, with many people | The AI writes into a design file (camp B), goes through the design system (camp D), and only then becomes code | The design file is the hand-off product: it is measured, and it is where users and stakeholders review, comment, and keep versions. Going straight to code skips that place. The last step is still weak, though: code that models write from a design file is hard to maintain ([Figma2Code](https://arxiv.org/abs/2604.13648)) |
+
+The large-project row holds the main point for big companies. **"Done" is decided by whoever receives the output**, as the tenth of the eleven questions in When Code Is Cheap puts it. In a large company, the receiver is the person who reviews in a design tool such as Figma, not the person who reads code. **So for large companies that review this way, camp B is the one that must mature, not camp C.**
+
+Keeping the design file as the hand-off has a price, because the translation step stays. The sign-up card run showed the same kind of cost in the other direction, from code into a design file: calls that failed and pieces that went missing. Two rules from earlier posts help keep that price down:
+
+- **Let the agent do the cheap, throwaway parts** (screen drafts, prototypes), and **keep people on the parts that are hard to reverse** (design tokens, components, conventions). This follows the fourth question in When Code Is Cheap.
+- **Present every choice with its reversal cost**: if we pick this path now and must change it later, what will that cost? This frame comes from [From Request to Running System](https://locchh.github.io/chlog/blog/from_request_to_running_system/).
+
+Once the camp is chosen, a specific tool still has to be picked.
+
+### Then pick a tool inside the camp
+
+Inside a camp, the tool depends on what the team already uses and needs. Some answers span two camps. This table maps a need to a tool:
+
+| Need | Use |
+|---|---|
+| Self-hosted and fully open source | Open Design → Penpot MCP (as in the Agent-Driven Design post) |
+| Developers work in an IDE and want the design in Git | **Pencil (pen.dev)**, because it needs no Docker server to run (self-hosted Penpot does) and `.pen` files can be diffed |
+| Design directly on the real codebase | **Onlook** |
+| The team already uses Figma | Figma Make + Figma MCP |
+| Explore ideas quickly, for free | Google Stitch |
+
+> Note: of the tools named in this post, only Open Design and Penpot MCP have been run by hand (in the Agent-Driven Design post). The others were not installed. Licenses, versions, and star counts were checked against GitHub and official pages on 2026-12-21. Most judgments about quality come from blogs and comparison pages.
+
+Whichever tool a team picks, those four goals stay open. It is tempting to close them by adding more agents and more automation, the way coding did. But coding's own outer layers are not finished either.
 
 ## Coding is not finished either
 
@@ -483,7 +489,7 @@ Some parts of this post are inference from principles, not results from real des
 **Earlier posts on this blog**
 
 - [Agent-Driven Design](https://locchh.github.io/chlog/blog/agent_driven_design/). The measured run from Open Design to Penpot MCP used in this post, and the "two Claudes disagree" gap.
-- [Toward an Agent Fleet](https://locchh.github.io/chlog/blog/toward_an_agent_fleet/). A contest of coding-agent teams: full marks on code checks, most lost points from the wrapping, and a second same-model agent that never fixed a wrong answer.
+- [Toward an Agent Fleet](https://locchh.github.io/chlog/blog/toward_an_agent_fleet/). A contest of coding-agent teams: full marks on code checks, most lost points from the wrapping, and a second same-model agent that never fixed a wrong answer in the records we could read.
 - [Through a Senior's Eyes](https://locchh.github.io/chlog/blog/through_a_seniors_eyes/). Uses Little's Law to show that faster output with the same review speed makes the queue longer.
 - [When Code Is Cheap](https://locchh.github.io/chlog/blog/when_code_is_cheap/). Quotes "Building got cheap. Owning didn't."; question 4 says to spend people on what is hard to reverse, and question 10 says "done" is decided by whoever receives the output.
 - [From Request to Running System](https://locchh.github.io/chlog/blog/from_request_to_running_system/). Presents every design choice with its reversal cost.
