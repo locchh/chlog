@@ -115,15 +115,15 @@ So a proof can cover every input, which recorded examples can't. It covers only 
 
 ## <span id="models-for-data-and-code">Models for tables, choices and documents</span>
 
-With ports and proofs, an answer is right or wrong, and a computer can check it. The next tools are models. They make predictions, and a prediction can be wrong, so I need a way to check what comes back. Which model I'd use depends on what I'm starting with: a table, a list of choices or a pile of documents.
+With ports and proofs, an answer is right or wrong, and a computer can check it. The next tools are models. They make predictions, and no computer can tell me on the spot whether a prediction is right, so I need my own way to check what comes back. Which model I'd use depends on what I'm starting with: a table, a list of choices or a pile of documents.
 
 ### <span id="how-tabpfn-scales-across-custom-datasets">Predicting from a table with TabPFN</span>
 
 I'll start with the table. TabPFN is a model for tables that is already trained. Give it rows with known answers, such as past deliveries and how long each one took, and it predicts the answer for a new row. So when would I use it instead of training my own model?
 
-It works on a single table, and the current version takes up to a million rows. I think it helps most when I'd otherwise have to train many models. Here's an example of my own. Imagine my delivery software serves a hundred shops. One shop records the carrier, route and parcel weight. Another has a warehouse code, dispatch hour and delivery zone. Both want to predict how long a parcel will take. Do I want to run a hundred model training pipelines?
+I think it helps most when I'd otherwise have to train many models. Here's an example of my own. Imagine my delivery software serves a hundred shops. One shop records the carrier, route and parcel weight. Another has a warehouse code, dispatch hour and delivery zone. Both want to predict how long a parcel will take. Do I want to run a hundred model training pipelines?
 
-There are **two different scaling problems** here. The first is one table that's too big for a single machine. A conventional model like XGBoost, which combines many small decision trees, can [spread training across machines](https://xgboost.readthedocs.io/en/latest/tutorials/dask.html) for that. The second is the cost of taking on the *next table*, and that's my problem. Each new shop has different columns and only a little history.
+There are **two different scaling problems** here. The first is one very big table. TabPFN 3.5, the newest version you can download, takes up to a million rows. [TabPFN-4](https://docs.priorlabs.ai/changelog/tabpfn-4), released on December 1, takes up to ten million, but for now it only runs on the servers of Prior Labs, the company behind it. For a table too big for one machine, a conventional model like XGBoost, which combines many small decision trees, can [spread training across machines](https://xgboost.readthedocs.io/en/latest/tutorials/dask.html). The second is the cost of taking on the *next table*, and that's my problem. Each new shop has different columns and only a little history.
 
 XGBoost helps less with the second one. I can reuse the training code across shops. But if each shop has its own table, I still fit a model per shop and have to refresh and check each one. I could pool the rows if the shops agreed on what the fields meant and could share data. That's a much bigger ask than having each shop send its own spreadsheet.
 
@@ -146,15 +146,15 @@ More rows take more time, so I'd check that they earn it by testing **how many r
 
 The cost also depends on how often the shop needs an answer. For a dashboard refreshed once a day, I'd try a batch. For a forecast at each dispatch, I'd time single requests too, because a small XGBoost model may be cheaper to serve.
 
-To see how fast a shop can start, whether its data is good enough and what each prediction costs, I'd compare TabPFN and XGBoost on three results for each shop. How long does it take from getting the shop's data to a first result on the test month? Does that result **beat the shop's median baseline**? And how much money do a **thousand predictions** cost at that shop's expected volume, including cache refreshes or retraining?
+So for each shop I'd write down three numbers for TabPFN and for XGBoost. The first is the average error, next to the error of the shop's **median baseline**. The second is what a **thousand predictions** cost at that shop's expected volume, including cache refreshes or retraining. The third is the time from getting the shop's data to a first result, because a quick start is the reason I'd try TabPFN at all.
 
-Those results could favor different systems. I could start each shop on TabPFN and keep a dedicated XGBoost model only where this test shows it winning and the shop has enough traffic to justify it.
+Those numbers could favor different systems. I could start each shop on TabPFN and keep a dedicated XGBoost model only where this test shows it winning and the shop has enough traffic to justify it.
 
-That leaves the last question, the license. Before using it for real work, I'd check the [weight licenses](https://github.com/PriorLabs/TabPFN#license). The Python code is Apache 2.0. A company can test the standard TabPFN 3.5 weights, but it can't use them for commercial or production work. So a paid service would need different terms or different weights.
+That leaves the last question, the license. Before using it for real work, I'd check the [weight licenses](https://github.com/PriorLabs/TabPFN#license). The Python code is Apache 2.0. A company can test the standard TabPFN 3.5 weights, but it can't use them for commercial or production work. So a paid service would need a commercial license, an agreement to use Prior Labs' servers, or the older TabPFN-2 weights, which have a more open license.
 
 ### Three ideas for using Jev
 
-TabPFN needs a table of examples. Sometimes I have no table, only a list of possible answers. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a model made for that kind of decision. You call it over the internet with an API key. It can choose from a list, answer yes or no, give a score or find something in an image. Here I only need the first kind. I give it a question and a fixed list of choices, and it returns a probability for each choice.
+TabPFN needs a table of examples. Sometimes I have no table, only a list of possible answers. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a model made for that kind of decision. Prior Labs [draws the line the same way](https://docs.priorlabs.ai/compare/tabpfn-vs-jev): TabPFN for a table with known answers, Jev for text and a fixed list of answers. You call Jev over the internet with an API key. It can choose from a list, answer yes or no, give a score or find something in an image. Here I only need the first kind. I give it a question and a fixed list of choices, and it returns a probability for each choice.
 
 [In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly models like Jev could make a decision. This time I'm asking where in a program that decision belongs. I have three ideas, and I haven't built any of them yet. The first is what Jev is made for, and the other two are my own. In each one, exact rules do what they can and Jev gets the question that's left.
 
@@ -242,7 +242,7 @@ const note = 'test.skip("example")'
 
 A text search finds `test.skip` three times. I ran Tree-sitter's JavaScript parser and found one function call, which it labels `call_expression`. The other two matches live in a comment and a string. So the file skips one test, and the rules settle that with no model at all. You can check it in [Tree-sitter's playground](https://tree-sitter.github.io/tree-sitter/7-playground.html). Choose JavaScript and paste the three lines.
 
-Grouping the conditions in a ticket filter is another job for the rules. Suppose my grammar also accepts the single words `urgent`, `open` and `old`, and someone types `urgent OR open AND old`. For an urgent ticket that isn't old, `urgent OR (open AND old)` matches while `(urgent OR open) AND old` fails. The grammar should group those conditions the same way for every user, so this question never goes to Jev. People can learn that rule and add brackets when they mean something else. Nobody adds brackets to `open last week`, so a rule could pick the wrong reading without anyone noticing. Jev can make a guess, and if it isn't sure, I'd ask the person.
+Back in the ticket filter, grouping the conditions is another job for the rules. Suppose my grammar also accepts the single words `urgent`, `open` and `old`, and someone types `urgent OR open AND old`. For an urgent ticket that isn't old, `urgent OR (open AND old)` matches while `(urgent OR open) AND old` fails. The grammar should group those conditions the same way for every user, so this question never goes to Jev. People can learn that rule and add brackets when they mean something else. The phrase `open last week` is different. Brackets don't help there, so a rule could pick the wrong reading without anyone noticing. That question can go to Jev, and if it isn't sure, I'd ask the person.
 
 Is Jev worth adding for the questions that are left? Matching many phrasings to a fixed list of meanings is known as **intent classification**, and a plain list of synonyms might be enough. To find out, I'd collect filters people really typed and have someone write down what each one meant. Then I'd run the synonym list, Jev in ANTLR and Jev in Tree-sitter on the same filters. I'd count **wrong filters** separately from rejected ones. A rejected filter is annoying. A wrong one quietly hides tickets.
 
@@ -408,7 +408,7 @@ Music and sound is the smallest group in the chart, and the three I picked do ve
 | **[MuScriptor](https://github.com/muscriptor/muscriptor)** | Listens to a recording and writes the sheet music | Use the [web version](https://muscriptor.kyutai.org) and add a recording | [Paper](https://arxiv.org/abs/2607.08168) |
 | **[Walzer](https://github.com/DominikScholz/walzer)** | Plays a song written in a few lines of JavaScript, in the browser or inside your own app | Open the [browser editor](https://dominikscholz.github.io/walzer/), change a note and listen | [Language guide](https://github.com/DominikScholz/walzer/blob/main/docs/API.md) |
 
-Some notes before using them. MuScriptor's model is for noncommercial use, and ACE Music's model has its own license, so I'd read both before paid work. Walzer is new, and its team says the language may still change.
+Some notes before using them. MuScriptor's model is for noncommercial use. ACE Music's [license](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE) allows paid work, but you need a separate one once your yearly revenue passes $500,000, or if you sell music generation as a service. Walzer is new, and its team says the language may still change.
 
 ### A first video with three tools
 
