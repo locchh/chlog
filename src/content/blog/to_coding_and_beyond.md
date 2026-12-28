@@ -40,7 +40,7 @@ In every row, the agent does not click or drag. **It writes code or commands, an
 So only in coding does the check grade the product itself. This diagram shows where a check sits in these fields, when a field has one:
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Agent writes code<br/>or commands"] --> B["The software draws<br/>Blender, Fusion, KiCad, Excel"]
     B --> C{"Machine checker<br/>such as ERC/DRC"}
     C -->|"fails"| A
@@ -73,7 +73,7 @@ Coding has got furthest past these barriers, though not all the way. The last on
 
 ## Why coding matured first
 
-Coding went that far because of one simple core action. Strip away the wrapping and a coding agent does one thing: it **turns model tokens** (the small pieces of text a model outputs) **into code**. That is, it writes or edits a text file. Everything else (tools, hooks, many agents) is a layer wrapped around that action.
+Coding went that far because of one simple core action. Strip away everything else and a coding agent does one thing: it **turns model tokens** (the small pieces of text a model outputs) **into code**. That is, it writes or edits a text file. The rest (tools, hooks, many agents) is built around that action.
 
 Coding got ahead because that core action was already solid, for three reasons:
 
@@ -114,7 +114,7 @@ My argument is that most pixel differences are born in the translation from desi
 **Way 1, measure and fix.** The difference between two images can be measured. So take a screenshot of the product, lay it over the mockup, find the differences, fix them, and repeat. This diagram shows that loop:
 
 ```mermaid
-flowchart LR
+flowchart TB
     M["Mockup in a<br/>design tool"] --> T["Translate:<br/>rebuild it in code"]
     T --> P["Product code"]
     P --> S["Screenshot and<br/>overlay on mockup"]
@@ -129,7 +129,7 @@ The loop costs effort, and it must be redone after every change.
 **Way 2, remove the translation.** Design and code share one set of design tokens, one set of components, and are drawn by the same rendering engine (the software that turns them into pixels, such as the browser). This diagram shows the path without a translate step. There is no mockup to rebuild and no screenshot to compare:
 
 ```mermaid
-flowchart LR
+flowchart TB
     G["Shared design tokens<br/>+ shared components"] --> E["Design directly on code,<br/>drawn by the same rendering engine"]
     E --> P["Product code"]
     P --> X["The design is the product:<br/>nothing to compare"]
@@ -222,7 +222,7 @@ By that post's own eyeball estimate, the Penpot version was missing roughly 3% o
 This diagram follows the card along the run. The dotted step at the end is the one nobody measured:
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["Brief:<br/>a sign-up card"] --> OD["Open Design<br/>writes HTML"]
     OD --> PM["Agent rebuilds it<br/>in Penpot over MCP"]
     PM --> E{"execute_code<br/>runs?"}
@@ -313,12 +313,12 @@ So even in coding, the setup around the agents brings its own faults, and it doe
 
 ## Maturity grows from the inside out
 
-That order runs from the inside out, across three layers: the **model**, the **harness** (the code and tools wrapped around one agent), and **automation** (the system that runs many harnesses). At best, automation **multiplies** what is inside it. If the inside is right, you get more right results. If it is still wrong, you get more wrong results, faster. The harness is different. It can correct the model, most reliably when its checks do not depend on the model's own eye. This diagram shows the nesting:
+That order runs from the inside out, across three layers: the **model**, the **harness** (everything that turns the model into one working agent), and **automation** (the system that runs many harnesses). At best, automation **multiplies** what is inside it. If the inside is right, you get more right results. If it is still wrong, you get more wrong results, faster. The harness is different. It can correct the model, most reliably when its checks do not depend on the model's own eye. This diagram shows the nesting:
 
 ```mermaid
-flowchart LR
-    M["Model<br/>writes text,<br/>reads images"] --> H["Harness<br/>wraps one agent:<br/>action, loop, context, hooks"]
-    H --> A["Automation<br/>wraps many harnesses:<br/>queue, isolation, watchers"]
+flowchart TB
+    M["Model<br/>writes text,<br/>reads images"] --> H["Harness<br/>makes one working agent:<br/>action, loop, context, hooks"]
+    H --> A["Automation<br/>runs many harnesses:<br/>queue, isolation, watchers"]
     A --> O["Results, multiplied:<br/>right or wrong"]
 ```
 
@@ -372,13 +372,13 @@ Five lessons follow from this research:
 - **Style must come from outside the model.** Give it a `DESIGN.md` or skills, or every screen drifts toward the same average look.
 - **Today the fix for seeing lives in the harness:** render the output, then show the image to the model. It works, but it is costly and has a ceiling.
 - **The checker should differ from the maker.** This matches the Toward an Agent Fleet result above: agents with the same model tend to make the same mistakes. The supervisor there used the same model as the workers, and it almost never sent anything back.
-- **Design needs both a better model and a better harness.** In the fleet contest, the strongest model was open to every team, and the lost points came mostly from the wrapping (see "Coding is not finished either"). In design, the model still limits seeing, so both must improve.
+- **Design needs both a better model and a better harness.** In the fleet contest, the strongest model was open to every team, and the lost points came mostly from the setup around the agents (see "Coding is not finished either"). In design, the model still limits seeing, so both must improve.
 
 Since the model will not see perfectly soon, the next layer out has to make up for it.
 
 ### The harness has to close the loop
 
-That next layer is the **harness**, the wrapping around one agent. In coding it has six parts:
+That next layer is the **harness**, everything that turns the model into one working agent. In coding it has six parts:
 
 | Part | In coding |
 |---|---|
@@ -399,7 +399,7 @@ The two weak foundations from the start of this post, the core action and the ch
 This diagram puts those parts into one loop. Each check that fails sends the work back to the agent before a person ever sees it:
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["Agent writes the design as text,<br/>with shared design tokens and components"] --> R["Render to an image"]
     R --> C{"Machine checks:<br/>pixel diff, off-token values,<br/>missing states, contrast, breakpoints"}
     C -->|"fail"| W
@@ -412,7 +412,7 @@ Once one agent works inside a loop like this, it is natural to want many of them
 
 ### Automation can wait
 
-Automation, as defined above, wraps many harnesses. In coding it has eight parts:
+Automation, as defined above, runs many harnesses. In coding it has eight parts:
 
 | Part | In coding |
 |---|---|
@@ -451,12 +451,12 @@ A good harness does not replace a person in this work. **It only makes sure that
 
 | Layer | Job | Suggested part | Could be replaced by |
 |---|---|---|---|
-| **Automation layer** | Task queue, dispatch, a check gate (a step that accepts or rejects a result before it moves on), escalation to a person | A small custom TUI (a text-based app in the terminal) | [Gas Town](https://github.com/gastownhall/gastown) |
+| **Automation layer** | Task queue, dispatch, a check gate (a step that accepts or rejects a result before it moves on), handing passed work and stuck work to a person | A small custom TUI (a text-based app in the terminal) | [Gas Town](https://github.com/gastownhall/gastown) |
 | **Worker** (one agent in its harness) | Takes one task and does it over MCP | Claude Code | Codex (OpenAI's coding agent) |
 | **Model** | Produces the tokens inside the worker | Claude | GPT |
 | **Runtime** (the design canvas) | Where the design file lives | [Penpot](https://penpot.app/penpot-mcp-server), because it is open, self-hosted and already tried in the earlier run, not because its core action is settled | [Figma](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/), [pen.dev](https://www.pencil.dev/) |
 
-Each part can be swapped; the flow between them is what matters. This diagram shows how one task would move between the parts in the full version. A first demo needs only the worker, the check gate and the design canvas:
+Each part can be swapped; the flow between them is what matters. This diagram shows how one task would move between the parts in the full version. A first demo needs only the worker, the check gate, the design canvas and a person to review:
 
 ```mermaid
 graph TB
@@ -469,10 +469,10 @@ graph TB
     W --> M
     M ~~~ R
     W -->|"MCP"| R
-    A -->|"escalates"| P["A person"]
+    A -->|"passed work,<br/>or stuck work"| P["A person reviews<br/>intent and taste"]
 ```
 
-The worker sends back a screenshot with every result, so the check gate can run the machine checks from the harness diagram on the design file and the image, not on the agent's word. Work the gate cannot settle is escalated to a person. The demo stops at the design file, so the step from there to product code is still open. You do not need any of this to begin. The first step is much smaller, and it works on code you already have.
+The worker sends back a screenshot with every result, so the check gate can run the machine checks from the harness diagram on the design file and the image, not on the agent's word. Work that passes still goes to a person, who reviews intent and taste. Work the gate cannot settle goes to that person too. The demo stops at the design file, so the step from there to product code is still open. You do not need any of this to begin. The first step is much smaller, and it works on code you already have.
 
 ## A first step this week
 
@@ -489,7 +489,7 @@ Some parts of this post are inference from principles, not results from real des
 **Earlier posts on this blog**
 
 - [Agent-Driven Design](https://locchh.github.io/chlog/blog/agent_driven_design/). The measured run from Open Design to Penpot MCP used in this post, and the "two Claudes disagree" gap.
-- [Toward an Agent Fleet](https://locchh.github.io/chlog/blog/toward_an_agent_fleet/). A contest of coding-agent teams: full marks on code checks, most lost points from the wrapping, and a second same-model agent that never fixed a wrong answer in the records we could read.
+- [Toward an Agent Fleet](https://locchh.github.io/chlog/blog/toward_an_agent_fleet/). A contest of coding-agent teams: full marks on code checks, most lost points from the setup around the agents, and a second same-model agent that never fixed a wrong answer in the records we could read.
 - [Through a Senior's Eyes](https://locchh.github.io/chlog/blog/through_a_seniors_eyes/). Uses Little's Law to show that faster output with the same review speed makes the queue longer.
 - [When Code Is Cheap](https://locchh.github.io/chlog/blog/when_code_is_cheap/). Quotes "Building got cheap. Owning didn't."; question 4 says to spend people on what is hard to reverse, and question 10 says "done" is decided by whoever receives the output.
 - [From Request to Running System](https://locchh.github.io/chlog/blog/from_request_to_running_system/). Presents every design choice with its reversal cost.
