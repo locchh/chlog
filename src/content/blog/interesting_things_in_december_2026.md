@@ -1,6 +1,6 @@
 ---
 title: "Interesting Things in December 2026"
-description: "Notes for this month: projects to open first, three ideas for using a small decision model, and small tests for agent tools, slow jobs and proofs."
+description: "Notes for this month: projects to open first, three ideas for using a decision model, and small tests for agent tools, slow jobs and proofs."
 pubDate: "2026-12-02"
 updatedDate: "2026-12-28"
 author: "locchh"
@@ -14,13 +14,13 @@ Which of this month's projects would I open first? It depends on how much time I
 - **Five minutes:** [Go Anything](#go-anything-replays-a-javascript-search), a tool for moving code to the Go language. Its homepage shows one small mistake and the fix.
 - **An afternoon:** [Beads](#gas-town-and-beads-coordinate-coding-agents), a task list for coding agents, the AI programs that write and run code. You can try a [four-task replay](#a-beads-replay-in-four-tasks) in this post first.
 
-If you build software for several customers, I'd also make time for [TabPFN](#how-tabpfn-scales-across-custom-datasets). It made me reconsider which parts of a machine learning project I have to repeat for every customer.
+If you build models that make predictions from tables, I'd also make time for [TabPFN](#how-tabpfn-scales-across-custom-datasets). It's a model that is already trained. You give it rows with known answers, and it predicts the answers for new rows without a new training run. It made me ask when I still need to train a model of my own.
 
-The post starts with code: drawing a desktop app, moving code to another language and [proving that it's right](#machine-checked-proofs). Next come [models for tables, choices and documents](#models-for-data-and-code), with [three ideas of my own](#three-ideas-for-using-jev) for a small decision model. After that I look at what models and apps can do with [everyday sensors](#everyday-devices-as-sensors) and with [voice, video and music](#open-tools-for-voice-video-animation-and-music). The last part covers [web apps that agents can use](#web-apps-for-agents), [tools for coding agents](#a-toolkit-for-coding-agents) and the [backends](#backends-for-slow-jobs) behind slow jobs.
+The post starts with code: building a desktop app, moving code to another language and [proving that it's right](#machine-checked-proofs). Next come [models for tables, choices and documents](#models-for-data-and-code), with [three ideas](#three-ideas-for-using-jev) for a decision model. After that I look at what models and apps can do with [everyday sensors](#everyday-devices-as-sensors) and with [voice, video and music](#open-tools-for-voice-video-animation-and-music). The last part covers [web apps that agents can use](#web-apps-for-agents), [tools for coding agents](#a-toolkit-for-coding-agents) and the [backends](#backends-for-slow-jobs) behind slow jobs.
 
 ## Desktop interfaces and code ports
 
-The first project here draws a desktop app. The next two help you move part of a program to another language and check that it still works.
+The first project here is a toolkit for building desktop apps. The next two help you move code to another language and check that it still works.
 
 ### <span id="cpui-draws-a-desktop-app-on-the-cpu">Window updates in CPUI</span>
 
@@ -36,9 +36,9 @@ The cost is speed. If the log has a million lines, the function could scan all o
 
 ### <span id="go-anything-replays-a-javascript-search">Search scores in Go Anything</span>
 
-That kind of timing test works for any program. Suppose it finds one slow part in a JavaScript program. You can move only that part to another language and leave the rest alone. [Go Anything](https://go-anything.com/) helps you or your coding agent do this with Go.
+That kind of timing test works for any program. Suppose it finds one slow part. You can move only that part to another language and leave the rest alone. [Go Anything](https://go-anything.com/) helps you or your coding agent do this with Go. It works with JavaScript, Python, Java, PHP and other languages, and it can move a whole app too.
 
-How do you know the new code still does the same thing? The tool records what the original returns for a set of inputs. Then it runs the same inputs through the Go version and compares the answers. The new version is called a **port**, and it's done only when every answer matches. The [repository](https://github.com/boracomet/go-anything) shows how to do this for a single function or a whole command-line app.
+How do you know the new code still does the same thing? The tool records what the original returns for a set of inputs. Then it runs the same inputs through the Go version and compares the answers. The new version is called a **port**, and it's done only when every answer matches. The [repository](https://github.com/boracomet/go-anything) shows how to do this for a single function, a whole command-line app or a server.
 
 Here's a real example. Fuse.js is a JavaScript library for fuzzy search, which finds a word even when you misspell it. It gives each result a score for how well it matches, and 0 is a perfect match. The Go Anything team moved that scoring code to Go, and their first version gave this:
 
@@ -53,33 +53,33 @@ This wasn't the only score with the problem. In the project's [December 3 run wi
 
 A score is only one step of a search, so the team also checked whole searches. They ran 180 searches over 435 strings. The corrected version and Fuse.js ranked the results in the same order every time.
 
-That gives two different tests: the same scores, and the same order. Go Anything asks for the same scores. For my own port, I would decide which one matters **before** starting. A search box might only promise the same top ten results. But if another service uses the scores, it depends on the exact numbers. A port can pass the order test and still fail the score test.
+That gives two different tests: the same scores, and the same order. By default, Go Anything asks for the same scores. For my own port, I would decide which one matters **before** starting. A search box might only promise the same top ten results. But if another service uses the scores, it depends on the exact numbers. A port can pass the order test and still fail the score test.
 
 ### Test inputs and speed in rust-anything
 
-Both tests are only as good as their inputs. If no input shows the mistake, the two versions look the same. You can see this in [rust-anything](https://github.com/erkamyaman/rust-anything), a tool for moving code to Rust. (Go Anything is itself a Go version of this tool.) The rust-anything [first port tutorial](https://github.com/erkamyaman/rust-anything/blob/main/docs/examples/first-port.md) includes a wrong version on purpose, with a bug you can find by eye.
+Both tests are only as good as their inputs. If no input shows the mistake, the two versions look the same. You can see this in [rust-anything](https://github.com/erkamyaman/rust-anything), a tool that helps you move code to Rust and checks it against the original. (Go Anything is itself a Go version of this tool.) The rust-anything [first port tutorial](https://github.com/erkamyaman/rust-anything/blob/main/docs/examples/first-port.md) includes a wrong version on purpose, with a bug you can find by eye.
 
 The original TypeScript function checks whether a string **contains** an `@`. The first Rust version checks whether it **starts with** one. Test `plain` and `@ab`, and both versions give the same answers. Now try `a@b`. TypeScript says yes, and Rust says no.
 
 Testing `plain` and `@ab` already runs every line of the original function, and it still misses the bug. What matters is finding the inputs that can tell the two versions apart.
 
-Once the answers agree, is the port any faster? Not always. The rust-anything team measured this with a different function, one that finds points along a curve in the Three.js graphics library. In [that benchmark](https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json), JavaScript called the Rust version on one Apple M4. The team changed how many points each call asked for, and timed each size 15 times. The median is the middle one of those 15 times.
+Once the answers agree, is the port any faster? Not always. The rust-anything team measured this with a different function, one that works out where an animation curve is at a given moment, from the Three.js graphics library. In [that benchmark](https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json), JavaScript called the Rust version on one Apple M4. The team changed how many curves each call handled, and compared the two versions 15 times at each size. The last column shows the middle one of those 15 results.
 
-| Points in one call | Runs where Rust was faster | Median time for Rust |
+| Curves in one call | Runs where Rust was faster | Time for Rust, middle result |
 | --- | --- | --- |
 | 1 | 0 of 15 | Almost five times as long as the original |
 | 50 | 14 of 15 | About 10% less than the original |
 | 600 | 15 of 15 | About 18% less than the original |
 
-Rust did better when each call had more work to do. If I were porting a graphics editor, I'd benchmark all the points in one brush stroke together. Calling from JavaScript into Rust for every point could make the port slower than the original.
+Rust did better when each call had more work to do. If I were porting an animation tool, I'd benchmark all the curves in one frame together. Calling from JavaScript into Rust for every curve could make the port slower than the original.
 
 ## Machine-checked proofs
 
-Go Anything and rust-anything compare recorded examples, and `a@b` showed how one missing example can hide a bug. What would it take to check a claim about **every** input? It takes a proof, and a computer can check the proof for you.
+Go Anything and rust-anything can only check the inputs they run, and `a@b` showed how one missing input can hide a bug. What would it take to check a claim about **every** input? It takes a proof, and a computer can check the proof for you.
 
 ### List reversal in Lean
 
-[Lean](https://lean-lang.org/) is a language for writing such proofs. You write a claim precisely enough for a computer to check it. Checking matters more as AI makes proofs easier to produce. In [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf), the mathematician Terence Tao asks what happens to mathematical understanding when proofs become easy.
+[Lean](https://lean-lang.org/) is a programming language where you can also write such proofs. You write a claim precisely enough for a computer to check it. Checking matters more as AI makes proofs easier to produce. In [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf), the mathematician Terence Tao asks what happens to mathematical understanding when proofs become easy.
 
 If AI can write the proof and Lean can check it, what's left for me to do? I tried a small example in Lean 4, with two claims about reversing a list of natural numbers. The first says that reversing the list twice gives back the original. The second says that reversing a list gives the same result as reversing everything after the first item, then adding the first item at the end.
 
@@ -117,11 +117,13 @@ So a proof can cover every input, which recorded examples can't. It covers only 
 
 With ports and proofs, an answer is right or wrong, and a computer can check it. The next tools are models. They make predictions, and a prediction can be wrong, so I need a way to check what comes back. Which model I'd use depends on what I'm starting with: a table, a list of choices or a pile of documents.
 
-### <span id="how-tabpfn-scales-across-custom-datasets">Reusing TabPFN across customer datasets</span>
+### <span id="how-tabpfn-scales-across-custom-datasets">Predicting from a table with TabPFN</span>
 
-I'll start with the table. Imagine my delivery software serves a hundred shops. One shop records the carrier, route and parcel weight. Another has a warehouse code, dispatch hour and delivery zone. Both want to predict how long a parcel will take. Do I want to run a hundred model training pipelines?
+I'll start with the table. TabPFN is a model for tables that is already trained. Give it rows with known answers, such as past deliveries and how long each one took, and it predicts the answer for a new row. So when would I use it instead of training my own model?
 
-There are **two different scaling problems** here. The first is one huge table. A conventional model like XGBoost, which combines many small decision trees, can [spread training across machines](https://xgboost.readthedocs.io/en/latest/tutorials/dask.html) for that. The second is the cost of taking on the *next table*, and that's my problem. Each new shop has different columns and only a little history.
+It works on a single table, and the current version takes up to a million rows. I think it helps most when I'd otherwise have to train many models. Here's an example of my own. Imagine my delivery software serves a hundred shops. One shop records the carrier, route and parcel weight. Another has a warehouse code, dispatch hour and delivery zone. Both want to predict how long a parcel will take. Do I want to run a hundred model training pipelines?
+
+There are **two different scaling problems** here. The first is one table that's too big for a single machine. A conventional model like XGBoost, which combines many small decision trees, can [spread training across machines](https://xgboost.readthedocs.io/en/latest/tutorials/dask.html) for that. The second is the cost of taking on the *next table*, and that's my problem. Each new shop has different columns and only a little history.
 
 XGBoost helps less with the second one. I can reuse the training code across shops. But if each shop has its own table, I still fit a model per shop and have to refresh and check each one. I could pool the rows if the shops agreed on what the fields meant and could share data. That's a much bigger ask than having each shop send its own spreadsheet.
 
@@ -148,15 +150,15 @@ To see how fast a shop can start, whether its data is good enough and what each 
 
 Those results could favor different systems. I could start each shop on TabPFN and keep a dedicated XGBoost model only where this test shows it winning and the shop has enough traffic to justify it.
 
-That leaves the last question, the license. Before charging anyone, I'd check the [weight licenses](https://github.com/PriorLabs/TabPFN#license). The Python code is Apache 2.0. The standard TabPFN 3.5 weights have noncommercial terms, so a paid service would need different terms or different weights.
+That leaves the last question, the license. Before using it for real work, I'd check the [weight licenses](https://github.com/PriorLabs/TabPFN#license). The Python code is Apache 2.0. A company can test the standard TabPFN 3.5 weights, but it can't use them for commercial or production work. So a paid service would need different terms or different weights.
 
 ### Three ideas for using Jev
 
-TabPFN needs a table of examples. Sometimes I have no table, only a list of possible answers. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a small model for that kind of decision. It can choose from a list, answer yes or no, or give a score. Here I only need the first kind. I give it a question and a fixed list of choices, and it returns a probability for each choice.
+TabPFN needs a table of examples. Sometimes I have no table, only a list of possible answers. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a model made for that kind of decision. You call it over the internet with an API key. It can choose from a list, answer yes or no, give a score or find something in an image. Here I only need the first kind. I give it a question and a fixed list of choices, and it returns a probability for each choice.
 
-[In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly small models like Jev could make a decision. This time I'm asking where in a program that decision belongs. I have three ideas of my own, and I haven't built any of them yet. In each one, exact rules do what they can and Jev gets the question that's left.
+[In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly models like Jev could make a decision. This time I'm asking where in a program that decision belongs. I have three ideas, and I haven't built any of them yet. The first is what Jev is made for, and the other two are my own. In each one, exact rules do what they can and Jev gets the question that's left.
 
-| My idea | What the exact rules do | What Jev decides |
+| Idea | What the exact rules do | What Jev decides |
 | --- | --- | --- |
 | **General classifier** | Ordinary code collects the text and applies my cutoff, the lowest probability I'll accept | Which label from my list fits |
 | **Parser helper** | A **parser**, which works out how a text is structured, reads the text its rules cover | What the text the parser can't read means |
@@ -166,7 +168,7 @@ Each idea puts Jev deeper inside the program, so I'll take them in this order.
 
 #### Jev as a general classifier
 
-I first thought of Jev as a **bug classifier**. A test fails and I ask whether the cause is a bad test setup, a product bug or too little evidence to tell. Then I noticed that nothing in that question is special to tests. If I can write the list, I can swap in something else to sort.
+I first thought of Jev as a **bug classifier**. A test fails and I ask whether the cause is a bad test setup, a product bug or too little evidence to tell. Then I noticed that nothing in that question is special to tests. If I can write the list, I can swap in something else to sort. That's what Jev is made for. TypeSafe's [own first example](https://pypi.org/project/typesafe-sdk/) sorts a support ticket.
 
 | What I give Jev | Choices I write |
 | --- | --- |
@@ -175,7 +177,7 @@ I first thought of Jev as a **bug classifier**. A test fails and I ask whether t
 | A pull request description | Feature, fix, cleanup, none of these |
 | A line from a server log | Needs a person now, can wait, too little evidence |
 
-Every list has a way out, such as "none of these" or "too little evidence". Without one, Jev can only choose between answers that may all be wrong.
+Every list has a way out, such as "none of these" or "too little evidence". Without one, Jev can only choose between answers that may all be wrong. [TypeSafe's guide](https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md) says a separate yes or no question, such as "does any of these fit?", usually works even better.
 
 From row to row, only the text and the list change. The steps stay the same each time.
 
@@ -276,7 +278,7 @@ flowchart TD
     G -->|"None does"| I["Run the unsure branch"]
 ```
 
-Keeping these decisions in `decide` could also help when a large language model (LLM) writes the code. The large model could write the program once. A small one would make the narrow decisions each time it runs, and a reviewer could find every one of them by searching for `decide`.
+Keeping these decisions in `decide` could also help when a large language model (LLM) writes the code. The large model could write the program once. Jev would make the narrow decisions each time it runs, and a reviewer could find every one of them by searching for `decide`.
 
 Why not just call Jev from a library? For one program, I would. A new keyword has to earn its place by catching mistakes a library lets through, such as a forgotten `unsure` branch. I'd test that first. Take twenty small programs that call a model through a library and count how many never handle an unsure answer. If almost all of them handle it, I don't need a new language.
 
@@ -298,7 +300,7 @@ A table or a document is something I prepare in advance. A phone or a Wi-Fi rout
 
 ### Movement from one phone
 
-The sensors are already in your phone. [phyphox](https://phyphox.org/) is a free app from RWTH Aachen University that uses them for physics experiments. It can measure things like motion, sound, light and magnetic field.
+The sensors are already in your phone. [phyphox](https://phyphox.org/) is a free app from RWTH Aachen University that uses them for physics experiments. It can measure things like motion, sound and magnetic field.
 
 Those values don't have to stay on the phone. With remote access turned on, a computer on the same network can ask the app for its latest values. The app warns you to do this only on a trusted network.
 
@@ -316,7 +318,7 @@ A model doesn't have to work from numbers alone. [GPT-6.3 Astra](https://openai.
 
 ### Earthquakes from many phones
 
-In all of these, one phone is enough. An earthquake is different, because one phone can't tell it from a passing truck. Many phones together can.
+In all of these, one phone is enough. An earthquake is different, because one phone can't be sure it isn't a passing truck. Many phones together can check.
 
 [Android's earthquake alerts](https://www.science.org/doi/10.1126/science.ads4779) use this idea, and so does [MyShake](https://arxiv.org/abs/1909.08136) from UC Berkeley. Each phone notices shaking by itself. A server then checks whether other phones nearby felt it too.
 
@@ -326,11 +328,11 @@ In all of these, one phone is enough. An earthquake is different, because one ph
 
 ### Sound from a silent video
 
-Those phones feel shaking with a motion sensor. A phone's camera can pick it up too, because it reads each picture one line at a time. Sound is a vibration, so if a loudspeaker on the same table shakes the phone during that time, each line lands in a slightly different place.
+Those phones feel shaking with a motion sensor. A phone's camera can pick it up too, because it reads each picture one line at a time. Sound is a vibration, so if a loudspeaker on the same table shakes the camera's movable lens during that time, each line lands in a slightly different place.
 
 [Side Eye](https://arxiv.org/abs/2301.10056), a research project, used those tiny shifts to recognize spoken digits played by a loudspeaker. The camera only needed to film a ceiling.
 
-![With no sound, straight lines in the picture stay straight. When sound plays, the lines bend. Reading the bend from top to bottom gives the sound wave.](./interesting-things-in-december-2026/silent-video.svg)
+![With no sound, straight lines in the picture stay straight. When sound plays, the lines bend. Reading the bend from top to bottom gives part of the sound.](./interesting-things-in-december-2026/silent-video.svg)
 
 This is a privacy lesson too. Removing the sound from a video may not remove all of it.
 
@@ -340,7 +342,7 @@ The last idea works without a phone. Wi-Fi fills a room with radio waves, and pe
 
 ![Three made-up Wi-Fi signals. A flat signal means nobody is there. A signal that goes up and down means someone is walking. A signal that moves to a new level means someone raised both arms.](./interesting-things-in-december-2026/wifi-pose.svg)
 
-The model has a limit. It did worse in a room layout it hadn't seen before, so your own room would be a real test. To try the idea at home, I'd look at [RuView](https://github.com/ruvnet/RuView), an open-source project that uses small Wi-Fi boards.
+The model has a limit. It did worse in a room layout it hadn't seen before, so your own room would be a real test. To try Wi-Fi sensing at home, I'd look at [RuView](https://github.com/ruvnet/RuView), an open-source project that uses small Wi-Fi boards to detect people, movement and breathing. Its README says that body poses from a single board don't work well yet.
 
 **In all four ideas, the signal was already there. Someone had to find a way to read it.** I'd start with phyphox, because it needs only a phone and a laptop.
 
@@ -374,7 +376,7 @@ Because all three can copy a voice, permission matters. **Copy only your own voi
 
 ### Videos from a prompt
 
-A voice is often one part of a video. The next three tools make the whole video. The first two can work with a **coding agent**, such as Claude Code or Codex.
+A voice is often one part of a video. The next three tools make the whole video. All three can work with a **coding agent**, such as Claude Code or Codex.
 
 | Tool | What it does | How to start | Learn more |
 | --- | --- | --- | --- |
@@ -390,9 +392,9 @@ The next three are from the animation group, and they also use a coding agent. E
 
 | Tool | What it does | How to start | Learn more |
 | --- | --- | --- | --- |
-| **[img2threejs](https://github.com/img2threejs/img2threejs)** | Builds a 3D model from one photo, ready to animate on a web page | Paste its setup prompt into the agent, then add a photo | [Install guide](https://github.com/img2threejs/img2threejs/blob/main/docs/INSTALL.md) |
+| **[img2threejs](https://github.com/img2threejs/img2threejs)** | Builds a 3D model from one photo, ready to animate on a web page | On macOS or Linux, paste its setup prompt into the agent, then add a photo | [Install guide](https://github.com/img2threejs/img2threejs/blob/main/docs/INSTALL.md) |
 | **[Explainer Video](https://github.com/doorlessai/explainer-video)** | Makes short explainers in the styles of popular YouTube channels | Run `npx skills add doorlessai/explainer-video`, then name a style from the gallery | [Style gallery](https://doorlessai.github.io/explainer-video/) |
-| **[Text-to-Lottie](https://github.com/diffusionstudio/lottie)** | Makes small moving pictures for apps and websites | Run `npx skills add diffusionstudio/lottie`, then give the agent an SVG picture | [Prompt guide](https://github.com/diffusionstudio/lottie#prompt-guide) |
+| **[Text-to-Lottie](https://github.com/diffusionstudio/lottie)** | Makes small moving pictures for apps and websites | Run `npx skills add diffusionstudio/lottie`, then describe the animation. Adding an SVG picture gives better results | [Prompt guide](https://github.com/diffusionstudio/lottie#prompt-guide) |
 
 Two of these need some care. With Explainer Video, I'd change the style enough that nobody thinks a real channel made my video. Text-to-Lottie has had no update since July 25, so I'd check that it still works before using it in a product.
 
@@ -404,9 +406,9 @@ Music and sound is the smallest group in the chart, and the three I picked do ve
 | --- | --- | --- | --- |
 | **[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash)** | Writes a whole song, with or without singing, from a short description | Install the desktop app. It needs about 13 GB of disk, and a graphics card with 8 GB of memory is enough | [Samples](https://ace-music.github.io/ACE-Music-V1-Flash/), [install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) |
 | **[MuScriptor](https://github.com/muscriptor/muscriptor)** | Listens to a recording and writes the sheet music | Use the [web version](https://muscriptor.kyutai.org) and add a recording | [Paper](https://arxiv.org/abs/2607.08168) |
-| **[Walzer](https://github.com/DominikScholz/walzer)** | Plays a song written in a few lines of JavaScript | Open the [browser editor](https://dominikscholz.github.io/walzer/), change a note and listen | [Language guide](https://github.com/DominikScholz/walzer/blob/main/docs/API.md) |
+| **[Walzer](https://github.com/DominikScholz/walzer)** | Plays a song written in a few lines of JavaScript, in the browser or inside your own app | Open the [browser editor](https://dominikscholz.github.io/walzer/), change a note and listen | [Language guide](https://github.com/DominikScholz/walzer/blob/main/docs/API.md) |
 
-Two notes before using them. MuScriptor's model is for noncommercial use. Walzer is new, and its team says the language may still change.
+Some notes before using them. MuScriptor's model is for noncommercial use, and ACE Music's model has its own license, so I'd read both before paid work. Walzer is new, and its team says the language may still change.
 
 ### A first video with three tools
 
@@ -478,7 +480,7 @@ An editor like that can keep several jobs apart. It doesn't say which job should
 
 Steve Yegge's [Welcome to Gas Town](https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04) is a tour of what happens when you have more coding agents than you can comfortably follow in terminal tabs.
 
-[Gas Town](https://github.com/gastownhall/gastown) is the tool he describes there. Underneath it is [Beads](https://beads.gascity.com/), an issue tracker that remembers dependencies across sessions. In Beads, each task is called an **issue**. A **dependency** means that one task has to wait for another. In Gas Town, a coordinator called the Mayor assigns issues to workers and tracks groups of issues. A separate worker manages the merge queue, the finished changes waiting to be combined. You can also use Beads on its own.
+[Gas Town](https://github.com/gastownhall/gastown) is the tool he describes there. It coordinates many coding agents and keeps track of their work, even when an agent restarts. Underneath it is [Beads](https://beads.gascity.com/), an issue tracker for coding agents that remembers dependencies across sessions. In Beads, each task is called an **issue**. A **dependency** means that one task has to wait for another. In Gas Town, a coordinator called the Mayor assigns issues to workers and tracks groups of issues. A separate worker manages the merge queue, the finished changes waiting to be combined. The team now recommends running Gas Town as part of its newer tool, [Gas City](https://github.com/gastownhall/gascity). You can also use Beads on its own.
 
 My favorite command in Beads' `bd` tool is `bd ready`. It uses those dependencies to answer a question I ask every time I come back to a half-finished project. What can I start right now?
 
@@ -503,7 +505,7 @@ You can make a replay like this for your own project with a coding agent. [Claud
 
 Beads told me when I could start on the upload test. What should the test check? Say the browser asks the server for a temporary upload URL, then sends a CSV directly to file storage. If I close the tab after getting the URL, will a background worker, the program that imports files later, still try to import the missing one? That depends on who queues the import.
 
-A diagram can show the two possible answers side by side. [Archify](https://github.com/tt-a1i/archify) is a skill for coding agents that draws one. The agent reads a design or a codebase and describes the components and connections in JSON. Archify checks that description and draws an interactive HTML diagram. In the [project's example](https://archify.si/cases/mco-runtime.architecture.html), click **Command Router** and follow the link to the Python code behind it.
+A diagram can show the two possible answers side by side. [Archify](https://github.com/tt-a1i/archify) is a skill for coding agents that turns an idea, a document or a codebase into an interactive diagram. It draws ten kinds, such as sequence, timeline and architecture diagrams. It can also compare two versions of an architecture diagram, which is what I need here. The agent describes the diagram in JSON. Archify checks that description and draws an HTML page. In the [project's example](https://archify.si/cases/mco-runtime.architecture.html), click **Command Router** and follow the link to the Python code behind it.
 
 I wrote both versions of the upload in JSON. In the first, the server's upload API queues the import when it issues the URL, so the worker would go looking for a file that never came. In the second, file storage queues it once the file arrives, so closing the tab early should leave no job. Both diagrams have the same five components. One arrow starts in a different place.
 
@@ -525,7 +527,7 @@ The diagram answers part of the question. The arrow tells me **who** should queu
 
 ### Review coverage in Codex Security
 
-An upload that works can still be unsafe. [Codex Security](https://github.com/openai/codex-security) reviews code for security issues. You can use it from the command line or through a TypeScript library. Its [guide to the results](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#understand-scan-scope-and-follow-up-work) points to three useful files.
+An upload that works can still be unsafe. [Codex Security](https://github.com/openai/codex-security) finds security problems in code, checks that they're real and helps fix them. You can use it inside Codex, from the command line or through a TypeScript library. Its [guide to the results](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#understand-scan-scope-and-follow-up-work) points to three useful files.
 
 I'd start with the summary in `report.md`, open `findings.json` for the evidence, then read `scan-manifest.json` for the requested scope and exclusions. The scope matters, because a review can only find problems in the code it looks at. For the upload, I'd check that both the upload API and the background worker were in scope. I'd still want evidence that the reviewer examined both.
 
@@ -537,7 +539,7 @@ The previous section planned and reviewed the upload. Now the background worker 
 
 ### Job batches in Laravel
 
-For the queue, I'd try [Laravel](https://laravel.com/), a PHP framework. The [PHP installation guide](https://laravel.com/php/docs/installation) gets a first Laravel app running. In the second Archify design, storage queued the import. Here the app queues the import, so that it can check the file first, for example that it has the right columns. It still waits until storage reports that the file has arrived. The user can leave the page while a worker processes it.
+For the queue, I'd try [Laravel](https://laravel.com/), a PHP framework for building web apps. Queues are one part of it. The [PHP installation guide](https://laravel.com/php/docs/installation) gets a first Laravel app running. In the second Archify design, storage queued the import. Here the app queues the import, so that it can check the file first, for example that it has the right columns. It still waits until storage reports that the file has arrived. The user can leave the page while a worker processes it.
 
 How does the user know when it's done? Laravel has [job batching](https://laravel.com/php/docs/queues#job-batching) for this. Split a large import into jobs, and the batch can tell the progress page how many have finished or failed.
 
@@ -545,7 +547,7 @@ A job can also stop halfway and have to run again. So each job would hold one ch
 
 ### Workflow recovery in Temporal
 
-A retry is enough for a short job. What if the import takes a day because a person has to approve it? [Temporal](https://temporal.io/) runs such a job as a **workflow**, a series of steps, and records its history. If a worker crashes, a replacement can replay that history to reconstruct where the workflow was waiting.
+A retry is enough for a short job. What if the import takes a day because a person has to approve it? [Temporal](https://temporal.io/) is a platform for code that has to carry on after a crash. It runs a job as a **workflow**, a series of steps, and records its history. If a worker crashes, a replacement can replay that history to reconstruct where the workflow was waiting.
 
 A replay doesn't make every step safe to repeat. Suppose the approved file also goes to another system. Temporal calls a piece of work like that an **activity**. If the receiver saves the file and the worker crashes before reporting success, the activity can run again. The fix is the same idea as the order ID: give the receiver a stable delivery ID so it can recognize a retry. The [Temporal docs](https://docs.temporal.io/) explain this under [Activity Definition](https://docs.temporal.io/activity-definition).
 
@@ -553,7 +555,7 @@ So when is a queue enough, and when do I need Temporal? For me it depends on **w
 
 ### Small files in SeaweedFS
 
-The last need is storage. Each test of that upload leaves a few screenshots and logs behind, and they add up quickly across a team. [SeaweedFS](https://seaweedfs.com/) is a storage system that can hold many small files like these.
+The last need is storage. Each test of that upload leaves a few screenshots and logs behind, and they add up quickly across a team. [SeaweedFS](https://seaweedfs.com/) is a file system that spreads files over many servers. It's built to store billions of files and serve them fast, and it's optimized for small ones like these.
 
 Its [storage design](https://github.com/seaweedfs/seaweedfs) groups files into larger units called volumes. A master server keeps track of where those volumes live. The volume servers hold them and locate the individual files inside. That keeps the master's map small even as the file count grows. Individual files still need indexing on the volume servers.
 
