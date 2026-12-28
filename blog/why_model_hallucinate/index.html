@@ -70,7 +70,7 @@
 <p>At the RLHF stage, models are polished to be “customer-appropriate” using reward models, but this introduces bias where models prioritize agreement to maximize reward. Models learn to be helpful, confident, and definitive rather than uncertain.</p>
 </li>
 </ul>
-<p>These thoughts are consolidated from <a href="https://arxiv.org/pdf/2601.10467">AI Sycophancy: How Users Flag and Respond</a>. (<em>They published this paper on arXiv on Jan 20, 2026. I had similar thoughts independently and wrote them down, then wondered if anyone else in the world was thinking like me - that’s when I found this paper</em>)</p>
+<p>A related paper I found later is <a href="https://arxiv.org/pdf/2601.10467">AI Sycophancy: How Users Flag and Respond</a>. It looks at how Reddit users notice when an AI agrees with them too much, and what they do about it. (<em>They published this paper on arXiv on Jan 20, 2026. I had similar thoughts independently and wrote them down, then wondered if anyone else in the world was thinking like me - that’s when I found this paper</em>)</p>
 <h3 id="hallucination-accumulation-in-long-term-task">Hallucination Accumulation in Long-Term Task:</h3>
 <h4 id="come-from-the-model-itself">Come from the model itself</h4>
 <p>Sometimes, models are too confident about their answers, especially when performing long-term tasks without human-in-the-loop (HITL) feedback or using tools to verify intermediate results, even when they have the ability to do so. For models with reasoning ability, it’s hard to track the reasoning process (<em>They think too much, sometimes overthinking and too fast</em>), so it’s difficult to know if the model is reasoning correctly or not. Especially in long-term tasks, models can fall into incorrect hypotheses or misconceptions and generate many hallucinations.</p>
@@ -105,7 +105,6 @@
 <p>Cycle repeats → accumulated errors compound over time.</p>
 </li>
 </ul>
-<p>These thoughts are consolidated from <a href="https://arxiv.org/pdf/2601.14351">If You Want Coherence, Orchestrate a Team of Rivals: Multi-Agent Models of Organizational Intelligence</a>. (<em>Again, i had similar thoughts independently, seem like when i have some thoughts, there are some one else in the world already public it on arXiv 😭</em>)</p>
 <h2 id="tips">Tips</h2>
 <p>So the tips to reduce hallucination are:</p>
 <ul>
@@ -113,7 +112,7 @@
 <p>Using fact-checking mechanisms</p>
 </li>
 <li>
-<p>Challenging the model, adding rival perspectives</p>
+<p>Challenging the model, adding rival perspectives. In <a href="https://arxiv.org/pdf/2601.14351">If You Want Coherence, Orchestrate a Team of Rivals: Multi-Agent Models of Organizational Intelligence</a>, AI agents share one goal but have opposing incentives, so they can catch each other’s mistakes. (<em>Again, i had similar thoughts independently, seem like when i have some thoughts, there are some one else in the world already public it on arXiv 😭</em>)</p>
 </li>
 <li>
 <p>Or simply writing the same prompt twice in one message. In <a href="https://arxiv.org/pdf/2512.14982">Prompt Repetition Improves Non-Reasoning LLMs</a>, this gave more correct answers on tests when the models weren’t using reasoning. The paper didn’t measure hallucination itself</p>
