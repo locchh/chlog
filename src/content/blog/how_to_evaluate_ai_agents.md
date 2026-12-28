@@ -21,7 +21,7 @@ Start with what was really tested. On its own, a model only writes text. An **ag
 
 The three groups put the same model inside [different setups](#one-model-one-test-three-scores). Anthropic used a bare version of Claude Code, its own coding agent, with no live internet and ten attempts per task. Its safety filters passed some requests to a backup model, so 73.0% isn't purely Opus 5.6. The project's board also shows Claude Code, but in its own run, with five attempts per task. Vals AI used mini-SWE-agent, a small agent that it gives to every model.
 
-The different setups can explain part of the gap. Luck can explain some too, because an agent can pass a task once and fail the same task the next time. The board's 70.3% has a margin of about ±2.3 points. Anthropic's 73.0% has one of ±1.7, so the 2.7 points between those two could be chance. All three numbers can be right, because each one describes a different setup.
+The different setups can explain part of the gap. Luck can explain some too, because an agent can pass a task once and fail the same task the next time. The board's 70.3% has a margin of about ±2.3 points at 95% confidence. Anthropic reports its margin in a different way, and on the same scale it's about ±3.3. So the 2.7 points between those two could be chance. All three numbers can be right, because each one describes a different setup.
 
 How much can the harness matter? SWE-sweep gives an agent a whole code repository and asks it to find and fix bugs that nobody has pointed out. [Google ran it twice](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf) with the same three models, including an older Claude, Opus 5.5. Google splits each task into smaller ones, so an agent can earn part of the credit. The score is the weighted share it got right:
 
@@ -105,7 +105,7 @@ Each level sees something the others miss. Here is one real case for each.
 
 A developer has to decide whether to keep an agent or try another one. That doesn't need a big test. A few small tasks are enough, as long as every agent gets the same ones and tries each more than once.
 
-Simon Willison does this with new models. He asks each one to [draw a pelican riding a bicycle](https://github.com/simonw/pelican-bicycle), always with the same short prompt, and compares the drawings. The difference is clear at a glance. The same habit works for agents: pick tasks you know well and reuse them.
+Simon Willison does this with new models. He asks each one to write the code for a drawing of [a pelican riding a bicycle](https://github.com/simonw/pelican-bicycle), always with the same short prompt, and compares the drawings. The difference is clear at a glance. The same habit works for agents: pick tasks you know well and reuse them.
 
 A glance is enough for one person. A team that pays for an agent needs stronger evidence.
 
@@ -157,7 +157,7 @@ SWE-bench Verified is a well-known coding test with 500 tasks. The best scores h
 
 The passes were in doubt too. Every top model OpenAI tried had seen some of the tasks or answers in training. After seeing a short piece of one task, GPT-5.2 wrote out the exact original fix.
 
-So a fail didn't prove a model was weak, and a pass didn't prove it was strong. OpenAI stopped reporting the score. The test I opened with has [some leaked answers too](#one-model-one-test-three-scores), though Anthropic estimates they changed its scores by about one point at most.
+So a fail didn't prove a model was weak, and a pass didn't prove it was strong. OpenAI stopped reporting the score. The test I opened with has [some leaked answers too](#one-model-one-test-three-scores), though Anthropic found no clear sign that they changed its scores by more than about one point.
 
 These are six different decisions, and a good answer to one doesn't settle the next. But almost all of them lean on examples: try the agent on some work and see how it goes. Some decisions can't be made that way.
 
@@ -191,7 +191,7 @@ flowchart TB
 
 One test was a website for an art museum. After nine rounds it was clean, dark and expected. In round ten, the agent threw it all away and built a 3D room with paintings on the walls, where you walk through doors instead of scrolling.
 
-The scores and the engineer didn't always agree. Scores mostly went up with each round, and still the engineer often liked a middle version better than the last one. That happened even though the engineer had written the rules and shown the judge what a good score looks like.
+The scores and the engineer didn't always agree. Scores mostly went up with each round, and later versions were usually better as a whole. Still, the engineer often liked a middle version more than the last one. That happened even though the engineer had written the rules and shown the judge what a good score looks like.
 
 Another person might want something else. When [20 professional designers](https://arxiv.org/abs/2511.20513) compared screens in another study, their agreement was only 0.25, on a scale where 0 is chance and 1 is full agreement. So a design score tells you how close a page is to the taste somebody wrote down.
 
@@ -199,7 +199,7 @@ Another person might want something else. When [20 professional designers](https
 
 With a design, "better than before" can be enough. For code that has to be safe, it isn't. If a thousand test payments work and the next real one fails, the thousand don't help that customer.
 
-On December 17, Anthropic released [Rattle](https://github.com/anthropics/rattle), a programming language where you don't just test a function on some inputs. You prove it for all of them. Each function carries a promise. One that reads an item from a list says: "give me a position that exists, and I'll give you the item there". Code that calls it must prove the position exists, or Rattle's checker rejects it. The proof covers what the promise says and nothing else.
+On December 17, Anthropic released [Rattle](https://github.com/anthropics/rattle), a programming language similar to Rust. It's made for fast programs of many kinds, including low-level ones such as operating systems and drivers. What sets it apart is that you don't have to stop at testing a function on some inputs. You can write a promise for the function and prove it for all of them. For example, one that reads an item from a list says: "give me a position that exists, and I'll give you the item there". Code that calls it must prove the position exists, or Rattle's checker rejects it. Beyond safe use of memory, the proof covers what the promise says and nothing else.
 
 ```mermaid
 flowchart TB
@@ -211,7 +211,7 @@ flowchart TB
 
 The Rattle team's bet is that AI will soon write most code. I think that means more code than people can read. So the agent writes the long proof, and a person reads the short promise.
 
-That only works if a person can read the promise, and the team lists this as an open question. Rattle is also a research preview. Its team says the checker has accepted false statements in some cases, and tells people not to use it in real products yet.
+That only works if a person can read the promise, and the team lists this as an open question. Rattle is also a research preview that isn't maintained. Its team says the checker has accepted false statements in some cases, and tells people not to use it in real products.
 
 ### Proving a result with Lean
 
@@ -234,9 +234,9 @@ flowchart TB
 
 But look at the last question in the diagram. Lean can't answer it. It checks the statement it was given, and it can't know if that's the statement you meant. One mathematician told *Science* that, in some cases, what Lean checked was "something weaker" than what the paper claimed.
 
-The same thing happened to a famous result. In September, OpenAI had announced a proof about the Navier–Stokes equations, which describe how fluids move. It says a smooth flow can break down in a finite time, and it came with a Lean version.
+Something similar happened to a famous result. In September, OpenAI had announced a proof about the Navier–Stokes equations, which describe how fluids move. It says a smooth flow can break down in a finite time, and it came with a Lean version.
 
-Three researchers compared the two. The paper claims more than Lean checked, and [the Lean proof is not the proof in the paper](https://arxiv.org/abs/2610.08144). The theorem in the Lean file can still be right. But Lean vouched only for that file, and people were reading a different proof.
+Three researchers compared the two. In at least one step the paper claims more than Lean checked, and [the Lean proof is not the proof in the paper](https://arxiv.org/abs/2610.08144). They say Lean does tell us that the theorem is correct. It doesn't tell us that the written proof is correct, and that's the proof people were reading.
 
 ## Which of the three scores to use
 
@@ -260,7 +260,7 @@ A score answers whoever ran the test. A proof answers whoever wrote the statemen
 
 ### Seventeen aspects of an agent's work
 
-This table lists what you can check in an agent's work. It has 21 checks for 17 aspects, because correctness has five rows. Pick the few that would hurt most if they failed. Before you trust a good number, read the "can miss" column in the same row.
+This table lists what you can check in an agent's work. It has 21 checks for 17 aspects, because correctness has five rows. Pick the few that would hurt most if they failed. The tasks are my own examples. The last column links to work on the same idea, and that work may test something else. τ-bench, for example, has agents help simulated customers, and PaperBench asks them to repeat AI research. Before you trust a good number, read the "can miss" column in the same row.
 
 | Aspect | What must be true | What the agent does | How to test it | What to measure | What the number can miss | Source |
 |---|---|---|---|---|---|---|
@@ -303,7 +303,7 @@ The table above says what to check. This one says how, grouped by stage: before 
 | 1 | **Unit tests and script checks** | Is anything broken? | Code tests, plus checks on data shape and code style | Every commit | [Anthropic guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) |
 | 2 | **Golden dataset (regression)** | Is it worse than the baseline? | Fixed cases + answer key | Every change | [Anthropic guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) |
 | 3 | **Offline A/B** | Which version is better? | Same cases, two versions. Swap their order, because a judge model can prefer the first one | Choosing a model, prompt or skill | [MT-Bench](https://arxiv.org/abs/2306.05685) |
-| 4 | **Replay** | Does it work on real past work? | Rerun old sessions, compare with what was accepted then | Building the dataset, big changes | [LangSmith](https://docs.langchain.com/langsmith/run-backtests-new-agent) |
+| 4 | **Replay** | Does it work on real past work? | Rerun old sessions, compare with the old version's answers | Building the dataset, big changes | [LangSmith](https://docs.langchain.com/langsmith/run-backtests-new-agent) |
 | | **Before release: find the cause** | | | | |
 | 5 | **Step-level eval** | Which step failed? | Score each step on its own, such as search, plan and answer | A score drops | [LangChain](https://www.langchain.com/blog/common-questions-about-agent-evals) |
 | 6 | **Transcript eval** | Did it work the right way? | Compare the transcript with the expected steps | Every quick or full test | [Google ADK](https://github.com/google/adk-docs/blob/main/docs/evaluate/index.md) |
@@ -338,7 +338,7 @@ Your own tests come first, but public scores can help you choose which agents to
 
 **Snapshot taken on December 24, 2026.** I started with the evaluations in the [GPT-6.3 Astra release](https://openai.com/index/introducing-gpt-6-3-astra/), the [Claude Opus and Sonnet 5.6 release](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) and the [Gemini 4 Neon report](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf). I followed the links back to the benchmark projects and independent evaluators. Some tests predate 2026. The results here are from 2026.
 
-Each row compares distinct models or systems from one source, using each model's best listed setting. Tied leaders share a cell. Astra and Sol are both OpenAI models. The next column gives the next distinct score. "Highest" means highest in that source, so another group can report a higher number for the same test. Boards update independently. An absent model may be untested, and a narrow lead can disappear on another run.
+Each row compares distinct models or systems from one source, using each model's best listed setting. Tied leaders share a cell. Astra and Sol are both OpenAI models. Copilot Fusion isn't a single model. It's a GitHub system that picks models for each task. The next column gives the next distinct score. "Highest" means highest in that source, so another group can report a higher number for the same test. Boards update independently. An absent model may be untested, and a narrow lead can disappear on another run.
 
 #### One model, one test, three scores
 
@@ -350,7 +350,7 @@ These are the three setups behind the scores at the top of the post.
 | [Terminal-Bench project](https://www.tbench.ai/?version=4.1) | Claude Code at its highest effort setting, on the project's own leaderboard. Mean of five trials per task. | 70.3% |
 | [Vals AI](https://www.vals-ai.com/benchmarks/terminal-bench-4-1) | A shared agent called mini-SWE-agent. Mean of three runs. | 67.17% |
 
-One more thing to know about this test: Anthropic says it found full solutions to 12 of the 66 tasks in its training data. It estimates the effect on its final scores at no more than about one percentage point.
+One more thing to know about this test: Anthropic says it found full solutions to 12 of the 66 tasks in its training data. It found no clear evidence that this changed its final scores by more than about one percentage point.
 
 #### Coding and scientific work
 
@@ -394,7 +394,7 @@ For these rows, I could only verify the comparison in [Anthropic's December syst
 
 ### How I'd evaluate four agents on my project
 
-A public score can't tell you how an agent does on your own work. Here's how I'd evaluate four agents in one example AI project. They answer questions and offer suggestions, generate documents, review merge requests (MRs), and write code. For the code agent, I'd use GitHub Copilot with Spec Kit or BMAD, two toolkits that make an agent plan before it writes code.
+A public score can't tell you how an agent does on your own work. Here's how I'd evaluate four agents in one example AI project. They answer questions and offer suggestions, generate documents, review merge requests (MRs), and write code. For the code agent, I'd use GitHub Copilot with Spec Kit or BMAD, two toolkits that help an agent plan bigger changes before it writes code.
 
 #### What I'd save and how I'd grade it
 
