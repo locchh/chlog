@@ -94,7 +94,7 @@ The table below puts the two side by side. The last row matters most:
 | What "run" means | Build, run tests | Render an image |
 | What an "error" is | A red test, a broken build | Only partly defined: a difference from a reference image, a wrong design token (see goal 2 below), an accessibility failure. "Beautiful" and "what the designer meant" are not defined yet |
 
-So adding more agents and automation will not close the gap. **Before an agent can design well, the field must settle what the agent writes and how its output is judged.** Judging needs a target, so the next question is what "done" should mean for design.
+None of these gaps is about how many agents you run, so adding more agents and automation will not close them. **Before an agent can design well, the field must settle what the agent writes and how its output is judged.** Judging needs a target, so the next question is what "done" should mean for design.
 
 ## What design needs before it can call a job done
 
@@ -295,7 +295,7 @@ Inside a camp, the tool depends on what the team already uses and needs. Some an
 
 > Note: of the tools named in this post, only Open Design and Penpot MCP have been run by hand (in the Agent-Driven Design post). The others were not installed. Licenses, versions, and star counts were checked against GitHub and official pages on 2026-12-21. Most judgments about quality come from blogs and comparison pages.
 
-Whichever tool a team picks, those four goals stay open. It is tempting to close them by adding more agents and more automation, the way coding did. But coding's own outer layers are not finished either.
+Whichever tool a team picks, those four goals stay open. It is tempting to close them by adding more agents and more automation, the way coding did. But coding's own automation is not finished either.
 
 ## Coding is not finished either
 
@@ -309,7 +309,7 @@ The Toward an Agent Fleet post put numbers on two problems: the system around th
 
 The score shows what a weak setup costs. Even my team, which won, lost 221 of the final match's 1000 points, and 202 of those came from three faults of our own setup, not from the code. In two of the three, a worker went wrong and nothing around it caught the mistake.
 
-So even in coding, the setup around the agents brings its own faults, and it does not catch what the agents get wrong unless someone builds a check for it. **That suggests the order in which the layers mature matters more than how many there are.**
+So even in coding, the setup around the agents brings its own faults, and it does not catch what the agents get wrong unless someone builds a check for it. **That suggests getting one agent and its check right before adding more agents around it.**
 
 ## Maturity grows from the inside out
 
@@ -344,13 +344,6 @@ The model is what produces the tokens. For coding, a model only needs to read an
 
 These benchmarks are the closest thing design has to a **grader**, an automatic judge of the output. But they grade the design → code step (goal 1), not whether the design is good. Figma2Code also touches goals 2 and 3: the code looks like the image but uses hard-coded values and does not adapt to screen size.
 
-In those benchmarks the model writes web code. **It could also write the drawing itself**, as SVG, a text format for vector graphics. That bears on what the agent should write:
-
-- VGBench (2024), SVGenius (2025), UniSVG (2025), and VectorGym (2026) measure understanding, editing, and generating SVG.
-- VGBench found that language models do well at both understanding and generating vector graphics, but worse with low-level formats like SVG. SVGenius tested 22 models and found that every model's score drops steadily as images get more complex.
-- LLM4SVG (CVPR 2025) fine-tunes a language model just for SVG. On the paper's own benchmark, it beats general-purpose models, and beats optimization-based methods on three of four image-quality measures, while being much faster (12–25 seconds against 5–50 minutes). On the paper's rating scale, human raters scored its image quality 0.92, against 0.95 for SVGs drawn by designers.
-- This links straight to the core-action question. The VGBench result suggests letting the model write at a high level (components, layout) rather than raw coordinates.
-
 **Seeing is not the only gap: the model also has no style of its own.** When nobody steers it, the output drifts to the average of its training data.
 
 Anthropic's article on [improving frontend design through skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) names the typical result: the Inter font and a purple gradient on a white background. Style can also change from one session to the next. The Agent-Driven Design post found that two Claude sessions can disagree about taste: the one inside Open Design and the one in the user's chat (see camp D).
@@ -364,7 +357,7 @@ The weak eye is harder to fix. **Letting the model look back at its output and c
 - Coding with Eyes, or VF-Coder (March 2026), adds looking at the interface and clicking it into the debug loop for desktop apps. The task success rate rose from 21.68% to 28.29% on 984 tasks, a gain of 6.6 percentage points: useful, but still low in absolute terms.
 - GameUIAgent (March 2026) generates editable Figma designs through an intermediate JSON description. It cites earlier results that a language model cannot reliably fix its own work when it is its own judge, so it uses a separate vision model as the critic. It also found that improvement across rounds has a ceiling: the better the first draft, the less the later rounds help.
 
-> Numbers in this section were checked against the arXiv abstracts on 2026-12-21. DesignBench, LLM4SVG, GameUIAgent, and Vision-Guided Iterative Refinement were also checked against the full text. The other papers were not read in full.
+> Numbers in this section, and in the SVG part of the next one, were checked against the arXiv abstracts on 2026-12-21. DesignBench, LLM4SVG, GameUIAgent, and Vision-Guided Iterative Refinement were also checked against the full text. The other papers were not read in full.
 
 Five lessons follow from this research:
 
@@ -408,7 +401,15 @@ flowchart TB
     G -->|"yes"| P["A person reviews<br/>intent and taste"]
 ```
 
-Once one agent works inside a loop like this, it is natural to want many of them. That is the next layer, and for design it can wait.
+The first box leaves one question open: **which kind of text should the agent write?** Research on SVG, a text format for vector graphics, gives a hint, because there the model writes the drawing itself:
+
+- VGBench (2024), SVGenius (2025), UniSVG (2025), and VectorGym (2026) measure understanding, editing, and generating SVG.
+- VGBench found that language models do well at both understanding and generating vector graphics, but worse with low-level formats like SVG. SVGenius tested 22 models and found that every model's score drops steadily as images get more complex.
+- LLM4SVG (CVPR 2025) fine-tunes a language model just for SVG. On the paper's own benchmark, it beats general-purpose models, and beats optimization-based methods on three of four image-quality measures, while being much faster (12–25 seconds against 5–50 minutes). On the paper's rating scale, human raters scored its image quality 0.92, against 0.95 for SVGs drawn by designers.
+
+LLM4SVG had to be trained just for this job. For a general model, the VGBench result suggests writing at a high level (components, layout) rather than raw coordinates. That fits the shared components in the first box.
+
+Once one agent writes the right kind of text inside a loop like this, it is natural to want many of them. That is the next layer, and for design it can wait.
 
 ### Automation can wait
 
