@@ -23,6 +23,7 @@
 <p><strong>The money says it louder.</strong> Frontier training compute has been growing <a href="https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year">4–5x per year</a>. Cost estimates for one GPT-4-class run range from about $40M to over $100M depending on how you count, and <a href="https://arxiv.org/abs/2405.21015">the trend line points at billion-dollar runs by 2027</a>. The industry’s answer so far was to move the spending, not remove it: reasoning models shifted compute from training time to <em>thinking time</em>, and the bill moved from the lab to every single query.</p>
 <p><strong>And the benchmarks can’t be trusted to measure the difference.</strong> I wrote about part of this in <a href="/chlog/blog/why_model_hallucinate/">why models hallucinate</a>: models get optimized for tests, and confident wrong answers score better than honest uncertainty. It goes further. Benchmarks leak into training data. And even without leaks, labs tune for the tests until the number stops meaning anything — when a measure becomes a target, it stops measuring. That’s Goodhart’s law, now with a GPU budget. When researchers rebuilt a famous math benchmark from scratch with new but equally hard questions, several models dropped sharply. So when a new model claims two more points on an old benchmark, how much is real ability and how much is memorization? Nobody outside the lab can say.</p>
 <p>The honest counter: OpenAI leadership still insists the scaling laws hold, and models <em>do</em> keep improving. The wall is contested. But watch what the labs <strong>do</strong>, not what they say. Every one of them is funding architecture research that would make no sense if scale alone were enough. Sutskever again, late 2025: the field is leaving the “age of scaling” and returning to the <em>“age of research… just with big computers.”</em></p>
+<p>There is also a second limit, and more scale doesn’t touch it: <strong>once training ends, the model stops learning.</strong> Its weights are frozen. It can use what you tell it during a conversation, but it won’t remember it in the next one unless something outside the model saves it.</p>
 <p>So: three doors out. Let’s take them in order of ambition.</p>
 <hr>
 <h2 id="door-1-moe--same-brain-fewer-neurons-firing">Door 1: MoE — same brain, fewer neurons firing</h2>
@@ -73,7 +74,7 @@
 </blockquote>
 <hr>
 <h2 id="the-three-doors-side-by-side">The three doors, side by side</h2>
-<p>All three doors open from the same wall: compute cost exploding, data running out, benchmarks bending. The table sets the doors side by side.</p>
+<p>Each door answers a different part of the problem. MoE goes after the cost. World models go after the data, because text is only a thin slice of the world. The memory line goes after the second limit, a model that stops learning when training ends. The table sets the doors side by side.</p>
 <table>
 <thead>
 <tr>
@@ -174,7 +175,7 @@
 <hr>
 <h2 id="where-this-leaves-us">Where this leaves us</h2>
 <p>The recurring theme of this blog is that the model is the rented part and the system around it is the job — the memory layers, the knowledge bases, the harnesses. This research wave doesn’t contradict that. It does something stranger: it takes the ideas we’ve been bolting onto the <em>outside</em> of models — memory that persists, surprise-driven writing, forgetting as a feature, background consolidation — and pushes them <em>inside</em> the weights. The harness is migrating into the model.</p>
-<p>I don’t know which door wins. Maybe none does and scale finds another gear. But I notice that the three most serious research programs in the field, funded with billions, are all building the same missing organ, each in its own words: a way for the machine to be changed by its own experience. The transformer gave models a way to read everything. What comes after is about letting them <em>remember</em> something.</p>
+<p>I don’t know which door wins. Maybe none does and scale finds another gear. MoE makes the model cheaper to run, and world models change what it learns. But the missing organ I care about most is the one behind Door 3: a way for the machine to be changed by its own experience. The transformer gave models a way to read everything. I think what comes after is about letting them <em>remember</em> something.</p>
 <hr>
 <h2 id="the-papers-in-one-place">The papers, in one place</h2>
 <p><strong>The wall:</strong></p>
