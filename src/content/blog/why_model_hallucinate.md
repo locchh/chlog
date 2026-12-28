@@ -9,7 +9,7 @@ heroImage: ''
 
 ### Because the generation process itself
 
-- **Probabilistic nature**: Always generating most likely next word, not most accurate
+- **Probabilistic nature**: A model [picks from several likely next words](https://huggingface.co/learn/llm-course/chapter1/8), with some chance involved. It looks for likely words, not true ones, so an answer can sound right and still be wrong
 
 - **Pattern matching vs reasoning**: Models excel at statistical patterns but lack true understanding of facts
 
