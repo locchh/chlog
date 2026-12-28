@@ -66,7 +66,7 @@ So in all these fields, a person still checks the result and brings the knowledg
 |---|---|
 | Stability | On real multi-sheet Excel workflows, SpreadsheetBench 2 (June 2026, 321 workflows) found the best model solved only 34.89% of them, and 12% of its debugging tasks. An older, easier benchmark is not comparable: at launch (September 2025), Microsoft measured its own Excel Agent Mode on SpreadsheetBench (912 tasks) at 57.2% of tasks solved, against 71.3% for people |
 | Infrastructure | In the Agent Fleet contest, most problems came from the system built around the agent, not from the agent (see "Coding is not finished either"). AutoCAD 2027's official MCP server is still a Windows-only preview that mostly reads drawings; to use Claude or ChatGPT with AutoCAD, you need a community server |
-| Cost | The same design-conversion task cost roughly 10 times more tokens in a 4-hour-old session than the estimate for a fresh one (see the measured run below) |
+| Cost | Converting a design used about 10 times the tokens of making it, mostly because the session was already 4 hours old (see the measured run below) |
 | Responsibility | KiCad MCP Pro describes itself as a "professional first-pass design and review assistant, not an automated sign-off authority". A person still has to answer for the result |
 
 Coding has got furthest past these barriers, though not all the way. The last one, signing off, depends on being able to check the result, and that is where design is weakest. So before asking how far an agent can go in design, it helps to see why coding got so far.
@@ -211,7 +211,7 @@ The task: build a sign-up card with Open Design (camp A), then rebuild the same 
 | Agent turns | 4 | 63 |
 | Effective tokens | ~171.5K | ~1.81M |
 
-The conversion used about 10 times the tokens of the design. But the post explains that most of this gap came from running the conversion inside a session that was already 4 hours old. Every turn re-reads the whole session history, so 4 hours of earlier work were dragged through each of the 63 turns. For a fresh session, that post estimates (without measuring) 150–200K tokens, close to the design phase.
+The conversion used about 10 times the tokens of the design. But the post explains that most of this gap came from running the conversion inside a session that was already 4 hours old. Every turn re-reads the whole session history, so 4 hours of earlier work were dragged through each of the 63 turns. That post expects a fresh session to cost much less, but it has not measured how much.
 
 Of the 63 conversion turns, four were attempts to draw the card with `execute_code`. The first three failed on quirks of Penpot's API, and the fourth worked.
 
