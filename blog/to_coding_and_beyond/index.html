@@ -200,7 +200,7 @@
 <p>In practice the two ways work together. A design system gives a team two of the three conditions of way 2: shared design tokens and shared components. The third, the same rendering engine, only exists when you design directly on code. As long as the design lives in a separate drawing tool, you still need way 1, ideally as an automatic image comparison, to catch what slips through.</p>
 <h3 id="pixel-perfection-is-only-the-floor">Pixel perfection is only the floor</h3>
 <p>But even a perfect match only covers what was drawn: one screen, at one size, with sample content, in a still state. A screen can match the mockup pixel for pixel and still fail goal 3. And a version that is a few pixels off but handles every state well is often the better product.</p>
-<p><strong>The real target is a product that works the way the designer meant, for real users.</strong> That gap, between matching the mockup and working for real users, is also where designers and front-end developers need to talk the most. So how close do today’s tools get to these four goals? First, it helps to see what kinds of tools there are and which one fits which project. Then one test run gives part of the answer.</p>
+<p><strong>The real target is a product that works the way the designer meant, for real users.</strong> That gap, between matching the mockup and working for real users, is also where designers and front-end developers need to talk the most. So how close do today’s tools get to these four goals? First, it helps to see what kinds of tools there are. Then one test run gives part of the answer.</p>
 <h2 id="todays-tools-split-into-four-camps">Today’s tools split into four camps</h2>
 <p>Today’s AI design tools fall into four camps. They differ in what the agent writes, and so in how much translation is left. Two are the main roles: <strong>(A) generate a first draft from a brief</strong>, like Open Design, and <strong>(B) let an agent read and write a design canvas over MCP</strong>, like Penpot. Two related groups sit beside them: <strong>(C) tools that go straight to code</strong>, and <strong>(D) a shared file that describes a design</strong>.</p>
 <h3 id="draft-tools-stop-at-a-draft">Draft tools stop at a draft</h3>
@@ -290,80 +290,6 @@
 <li>One file works for Claude Design, Stitch, v0, Claude Code, and others.</li>
 <li>It targets the “two Claudes disagree” gap that the Agent-Driven Design post found: the Claude inside Open Design and the Claude in the user’s own chat shared no context, so they can make different taste choices. Instead of leaving the design’s DNA (its look and rules) in a chat’s context, you store it in a file such as <code>DESIGN.md</code> or <code>dna.yaml</code> and give it to every agent. The 150 design systems that ship with Open Design are also <code>DESIGN.md</code> files in this nine-section shape.</li>
 </ul>
-<h3 id="pick-the-camp-by-the-projects-size-and-lifetime">Pick the camp by the project’s size and lifetime</h3>
-<p>Before judging how close they get, there is a practical question: which camp fits which project? The four camps are not ranked; each fits a different one. <a href="https://locchh.github.io/chlog/blog/when_code_is_cheap/">When Code Is Cheap</a> quotes Microsoft’s AI Decision Framework in two short sentences:</p>
-<blockquote>
-<p>“Building got cheap. Owning didn’t.”</p>
-</blockquote>
-<p>So the real choice is between a path that is cheap to build and a path that is cheap to own. The project’s size decides which one wins, and lifetime matters most. Here size means five things: how long the project lives, how many screens repeat, how often the design changes, how many people edit it, and where the output is handed over and reviewed. This table maps size to a path:</p>
-<table>
-<thead>
-<tr>
-<th>Project</th>
-<th>Path</th>
-<th>Why</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Small and short-lived (a landing page, a demo, a prototype)</td>
-<td>Generate a draft or code directly (camp A or C), then throw it away</td>
-<td>There is no maintenance phase, so this is the cheapest</td>
-</tr>
-<tr>
-<td>Medium, with an unknown lifetime</td>
-<td>Generate directly first. When screens start to repeat, pull them into design tokens, components, and a <code>DESIGN.md</code> (camp D)</td>
-<td>You pay for structure only once you see the need</td>
-</tr>
-<tr>
-<td>Large, long-lived, with many people</td>
-<td>The AI writes into a design file (camp B), goes through the design system (camp D), and only then becomes code</td>
-<td>The design file is the hand-off product: it is measured, and it is where users and stakeholders review, comment, and keep versions. Going straight to code skips that place. The last step is still weak, though: code that models write from a design file is hard to maintain (<a href="https://arxiv.org/abs/2604.13648">Figma2Code</a>)</td>
-</tr>
-</tbody>
-</table>
-<p>The large-project row holds the main point for big companies. <strong>“Done” is decided by whoever receives the output</strong>, as the tenth of the eleven questions in When Code Is Cheap puts it. In a large company, the receiver is the person who reviews in a design tool such as Figma, not the person who reads code. <strong>So for large companies that review this way, camp B is the one that must mature, not camp C.</strong></p>
-<p>Keeping the design file as the hand-off has a price, because the translation step stays. The measured run in the next section shows the same kind of cost in the other direction, from code into a design file: calls that failed and pieces that went missing. Two rules from earlier posts help keep that price down:</p>
-<ul>
-<li><strong>Let the agent do the cheap, throwaway parts</strong> (screen drafts, prototypes), and <strong>keep people on the parts that are hard to reverse</strong> (design tokens, components, conventions). This follows the fourth question in When Code Is Cheap.</li>
-<li><strong>Present every choice with its reversal cost</strong>: if we pick this path now and must change it later, what will that cost? This frame comes from <a href="https://locchh.github.io/chlog/blog/from_request_to_running_system/">From Request to Running System</a>.</li>
-</ul>
-<p>Once the camp is chosen, a specific tool still has to be picked.</p>
-<h3 id="then-pick-a-tool-inside-the-camp">Then pick a tool inside the camp</h3>
-<p>Inside a camp, the tool depends on what the team already uses and needs. Some answers span two camps. This table maps a need to a tool:</p>
-<table>
-<thead>
-<tr>
-<th>Need</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Self-hosted and fully open source</td>
-<td>Open Design → Penpot MCP (as in the Agent-Driven Design post)</td>
-</tr>
-<tr>
-<td>Developers work in an IDE and want the design in Git</td>
-<td><strong>Pencil (pen.dev)</strong>, because it needs no Docker server to run (self-hosted Penpot does) and <code>.pen</code> files can be diffed</td>
-</tr>
-<tr>
-<td>Design directly on the real codebase</td>
-<td><strong>Onlook</strong></td>
-</tr>
-<tr>
-<td>The team already uses Figma</td>
-<td>Figma Make + Figma MCP</td>
-</tr>
-<tr>
-<td>Explore ideas quickly, for free</td>
-<td>Google Stitch</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>Note: of the tools above, only Open Design and Penpot MCP have been run by hand (in the Agent-Driven Design post). The others were not installed. Licenses, versions, and star counts were checked against GitHub and official pages on 2026-12-21. Most judgments about quality come from blogs and comparison pages.</p>
-</blockquote>
 <p>A list of camps says what exists, not how well it works. For that, we need a measured run.</p>
 <h2 id="one-measured-run-shows-where-pixels-leak">One measured run shows where pixels leak</h2>
 <p>The only measured run comes from the Agent-Driven Design post. It followed one small design through two of the camps above:</p>
@@ -419,7 +345,7 @@
 </ul>
 </li>
 <li><strong>Looking back is not the default.</strong> The tools have screenshot tools (<code>export_shape</code> in Penpot, <code>get_screenshot</code> in Figma). But nothing forces the agent to look at the image before it says it is done.</li>
-<li><strong>Measures are thin and not built into the workflow.</strong> Some machine checks exist (OpenPencil’s <code>lint</code>, screenshot comparison, the benchmarks in the next sections). But I found no tool here that requires passing them before saying “done”, the way a coding agent must pass tests.</li>
+<li><strong>Measures are thin and not built into the workflow.</strong> Some machine checks exist (OpenPencil’s <code>lint</code>, screenshot comparison, the benchmarks in the model section below). But I found no tool here that requires passing them before saying “done”, the way a coding agent must pass tests.</li>
 <li><strong>Rules live mostly in the prompt.</strong> Skills and design systems are advice, not rules enforced by code.</li>
 <li><strong>State lives in the chat’s context.</strong> The design’s DNA is lost when the session ends, and two different agents can disagree about taste.</li>
 <li><strong>The projects are very new and change fast.</strong> Open Design, Open CoDesign, and OpenPencil all launched in 2026. Open Design went from v0.8 to v0.27 in seven months. A workflow built today may need rebuilding in a few months.</li>
@@ -451,7 +377,84 @@
 </tr>
 </tbody>
 </table>
-<p>No goal has been shown to be reached. The run gives only a hint about pixels, and it did not measure the last two goals at all. It is tempting to fix that by adding more agents and more automation, the way coding did. But coding’s own outer layers are not finished either.</p>
+<p>No goal has been shown to be reached. The run gives only a hint about pixels, and it did not measure the last two goals at all.</p>
+<h2 id="different-projects-fit-different-camps">Different projects fit different camps</h2>
+<p>No tool here has been shown to reach all four goals, but a team still has to choose one. The four camps are not ranked, so the choice depends on the project.</p>
+<h3 id="pick-the-camp-by-the-projects-size-and-lifetime">Pick the camp by the project’s size and lifetime</h3>
+<p>Start with what each path costs over time. <a href="https://locchh.github.io/chlog/blog/when_code_is_cheap/">When Code Is Cheap</a> quotes Microsoft’s AI Decision Framework in two short sentences:</p>
+<blockquote>
+<p>“Building got cheap. Owning didn’t.”</p>
+</blockquote>
+<p>So the real choice is between a path that is cheap to build and a path that is cheap to own. The project’s size decides which one wins, and lifetime matters most. Here size means five things: how long the project lives, how many screens repeat, how often the design changes, how many people edit it, and where the output is handed over and reviewed. This table maps size to a path:</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Path</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small and short-lived (a landing page, a demo, a prototype)</td>
+<td>Generate a draft or code directly (camp A or C), then throw it away</td>
+<td>There is no maintenance phase, so this is the cheapest</td>
+</tr>
+<tr>
+<td>Medium, with an unknown lifetime</td>
+<td>Generate directly first. When screens start to repeat, pull them into design tokens, components, and a <code>DESIGN.md</code> (camp D)</td>
+<td>You pay for structure only once you see the need</td>
+</tr>
+<tr>
+<td>Large, long-lived, with many people</td>
+<td>The AI writes into a design file (camp B), goes through the design system (camp D), and only then becomes code</td>
+<td>The design file is the hand-off product: it is measured, and it is where users and stakeholders review, comment, and keep versions. Going straight to code skips that place. The last step is still weak, though: code that models write from a design file is hard to maintain (<a href="https://arxiv.org/abs/2604.13648">Figma2Code</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The large-project row holds the main point for big companies. <strong>“Done” is decided by whoever receives the output</strong>, as the tenth of the eleven questions in When Code Is Cheap puts it. In a large company, the receiver is the person who reviews in a design tool such as Figma, not the person who reads code. <strong>So for large companies that review this way, camp B is the one that must mature, not camp C.</strong></p>
+<p>Keeping the design file as the hand-off has a price, because the translation step stays. The sign-up card run showed the same kind of cost in the other direction, from code into a design file: calls that failed and pieces that went missing. Two rules from earlier posts help keep that price down:</p>
+<ul>
+<li><strong>Let the agent do the cheap, throwaway parts</strong> (screen drafts, prototypes), and <strong>keep people on the parts that are hard to reverse</strong> (design tokens, components, conventions). This follows the fourth question in When Code Is Cheap.</li>
+<li><strong>Present every choice with its reversal cost</strong>: if we pick this path now and must change it later, what will that cost? This frame comes from <a href="https://locchh.github.io/chlog/blog/from_request_to_running_system/">From Request to Running System</a>.</li>
+</ul>
+<p>Once the camp is chosen, a specific tool still has to be picked.</p>
+<h3 id="then-pick-a-tool-inside-the-camp">Then pick a tool inside the camp</h3>
+<p>Inside a camp, the tool depends on what the team already uses and needs. Some answers span two camps. This table maps a need to a tool:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Self-hosted and fully open source</td>
+<td>Open Design → Penpot MCP (as in the Agent-Driven Design post)</td>
+</tr>
+<tr>
+<td>Developers work in an IDE and want the design in Git</td>
+<td><strong>Pencil (pen.dev)</strong>, because it needs no Docker server to run (self-hosted Penpot does) and <code>.pen</code> files can be diffed</td>
+</tr>
+<tr>
+<td>Design directly on the real codebase</td>
+<td><strong>Onlook</strong></td>
+</tr>
+<tr>
+<td>The team already uses Figma</td>
+<td>Figma Make + Figma MCP</td>
+</tr>
+<tr>
+<td>Explore ideas quickly, for free</td>
+<td>Google Stitch</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Note: of the tools named in this post, only Open Design and Penpot MCP have been run by hand (in the Agent-Driven Design post). The others were not installed. Licenses, versions, and star counts were checked against GitHub and official pages on 2026-12-21. Most judgments about quality come from blogs and comparison pages.</p>
+</blockquote>
+<p>Whichever tool a team picks, those four goals stay open. It is tempting to close them by adding more agents and more automation, the way coding did. But coding’s own outer layers are not finished either.</p>
 <h2 id="coding-is-not-finished-either">Coding is not finished either</h2>
 <p>Coding is solid at the core action, but its <strong>automation layer</strong> (the system that runs many agents at once) is still young. <a href="https://github.com/gastownhall/gastown">Gas Town</a>, an open-source system for running many coding agents together, has all the parts of that layer: watcher agents at three levels, a merge queue (a line that merges finished work one change at a time), and telemetry (usage data sent back for monitoring).</p>
 <p>But “done” in Gas Town only means passing the project’s own tests. If <code>test_command</code> (the setting that names those tests) is left empty, that step is skipped, so “done” can mean that no test ran at all. Nothing outside those tests measures whether the result is what was wanted.</p>
@@ -708,7 +711,7 @@
 <p><strong>Earlier posts on this blog</strong></p>
 <ul>
 <li><a href="https://locchh.github.io/chlog/blog/agent_driven_design/">Agent-Driven Design</a>. The measured run from Open Design to Penpot MCP used in this post, and the “two Claudes disagree” gap.</li>
-<li><a href="https://locchh.github.io/chlog/blog/toward_an_agent_fleet/">Toward an Agent Fleet</a>. A contest of coding-agent teams: full marks on code checks, most lost points from the wrapping, and a second same-model agent that never fixed a wrong answer.</li>
+<li><a href="https://locchh.github.io/chlog/blog/toward_an_agent_fleet/">Toward an Agent Fleet</a>. A contest of coding-agent teams: full marks on code checks, most lost points from the wrapping, and a second same-model agent that never fixed a wrong answer in the records we could read.</li>
 <li><a href="https://locchh.github.io/chlog/blog/through_a_seniors_eyes/">Through a Senior’s Eyes</a>. Uses Little’s Law to show that faster output with the same review speed makes the queue longer.</li>
 <li><a href="https://locchh.github.io/chlog/blog/when_code_is_cheap/">When Code Is Cheap</a>. Quotes “Building got cheap. Owning didn’t.”; question 4 says to spend people on what is hard to reverse, and question 10 says “done” is decided by whoever receives the output.</li>
 <li><a href="https://locchh.github.io/chlog/blog/from_request_to_running_system/">From Request to Running System</a>. Presents every design choice with its reversal cost.</li>
