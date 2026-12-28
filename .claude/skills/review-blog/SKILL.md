@@ -33,6 +33,28 @@ A new reader should be able to follow one line of thought from the opening to th
 
 **Test the thread.** Read the headings alone. Then read the last and first paragraphs across each break. Try swapping three paragraphs. If the order makes no difference, reconsider what each paragraph contributes and where it belongs.
 
+### Check every link
+
+A post can have a good outline and still jump from one sentence to the next. The short rules are in [AGENTS.md](../../../AGENTS.md) under “Link every part of the writing”. Use this check for every draft, review and edit.
+
+1. Read the post in order. Stop at each **join**, the place where one sentence, paragraph or section ends and the next begins. Name the link with one of these words.
+
+   | Link | What the next part does |
+   | --- | --- |
+   | **Reason** | Says why the last part is true |
+   | **Result** | Says what happened because of it |
+   | **Detail** | Says more about the same thing |
+   | **Example** | Shows it in a real case |
+   | **Answer** | Answers the question just raised |
+   | **Contrast** | Shows where it stops being true |
+   | **Next step** | Continues the same task or example |
+   | **New topic** | Says plainly that the topic changes. Use it only between sections |
+
+2. If no word fits, the join is broken. Find the idea the reader is missing and add it. If there isn’t one, move the part or cut it. A linking word alone doesn’t repair a join.
+3. Check each name, label, button and number where it first appears. The reader should already know what it is and why it matters.
+4. Report the broken joins in a table with the line, the two parts that don’t connect, the missing idea and the smallest repair. Say so if there are none.
+5. After an edit, check the joins before and after the changed text again.
+
 ## Plan and edit the post
 
 **Search learning sites first.** Before outlining a new post that explains how something works, use the [learning sources](../../../assets/blog_learning_sources.md) to search an active update site for the simple version and a specific course for the reason behind it. Note the usual words, the first example and what the lessons leave out. Check the facts in official docs, papers or code, write a new example, and link the clearest lesson for the reader. Do the same for a section that a fresh reader found hard to follow. Skip this step for personal reflections and small edits.
@@ -95,7 +117,7 @@ Before changing `draft: true` to `draft: false` or committing any later edit to 
 
 Use this prompt, substituting the path.
 
-> Read the entire current working copy of `<post>` in order as an interested newcomer. Do not edit it. In your own words, what question did the opening raise, how did the evidence change your answer, and what did the ending resolve? Identify the first place you lost the thread and any later jumps, repetitions or contradictions. Flag unexplained terms, vague claims or references, numbers with unclear units, and examples that silently change assumptions. For each problem give a line or heading, what you thought it meant, and the smallest useful repair. Personal reflections may stand alone. If the thread holds, say why.
+> Read the entire current working copy of `<post>` in order as an interested newcomer. Do not edit it. In your own words, what question did the opening raise, how did the evidence change your answer, and what did the ending resolve? Identify the first place you lost the thread and any later jumps, repetitions or contradictions. Check every join between sentences, paragraphs and sections, and list each one where the next part does not follow from the one before it. Flag unexplained terms, vague claims or references, numbers with unclear units, and examples that silently change assumptions. For each problem give a line or heading, what you thought it meant, and the smallest useful repair. Personal reflections may stand alone. If the thread holds, say why.
 
 Compare the reader's account with the intended argument. Fix structural breaks first, then sentences. Address each finding or explain why it does not apply. After a substantive revision, repeat with a different fresh reader. Section reviews and fact checks cannot replace the full read.
 
