@@ -12,7 +12,7 @@ Coding agents are now good at their job. So people expect the same agents to des
 
 This post argues one answer. Two foundations of AI design are still weak: the **core action** (what the agent actually writes) and the **check loop** (how anyone knows the result is right). The check loop is even harder because models compare small visual details poorly. Meanwhile, a lot of **wrapping** (extra tools and automation) has already been built on top of them. The only hands-on test in this post comes from an earlier one, [Agent-Driven Design](https://locchh.github.io/chlog/blog/agent_driven_design/), which tried two of these tools.
 
-Three points along the way also hold outside design. **Agents can do the work, but a person still checks it. Doing the work is not the same as a company adopting it. And the right path depends on how long the project will live.** The post ends with a draft architecture for a demo, offered as a suggestion, not as a tested design, and one small first step.
+Three points along the way also hold outside design. **Agents can do the work, but a person still checks it. Doing the work is not the same as a company adopting it. And the right path depends on how long the project will live, and on where people review the work.** The post ends with a draft architecture for a demo, offered as a suggestion, not as a tested design, and one small first step.
 
 ## Agents reach new fields by writing code
 
@@ -264,7 +264,7 @@ Start with what each path costs over time. [When Code Is Cheap](https://locchh.g
 
 > "Building got cheap. Owning didn't."
 
-So the real choice is between a path that is cheap to build and a path that is cheap to own. The project's size decides which one wins, and lifetime matters most. Here size means five things: how long the project lives, how many screens repeat, how often the design changes, how many people edit it, and where the output is handed over and reviewed. This table maps size to a path:
+So the real choice is between a path that is cheap to build and a path that is cheap to own. The project's size decides which one wins, and lifetime usually matters most. Here size means five things: how long the project lives, how many screens repeat, how often the design changes, how many people edit it, and where the output is handed over and reviewed. For large projects, one thing matters even more than lifetime: where people review the work. This table maps size to a path:
 
 | Project | Path | Why |
 |---|---|---|
