@@ -26,7 +26,7 @@ The first project here draws a desktop app. The next two help you move part of a
 
 [CPUI](https://cpui.io/) is a toolkit for building native desktop apps in Rust. The top of its homepage looks like a screenshot, but it's a working demo. Click the little window and type into it.
 
-CPUI draws that window on the main processor. For things like file dialogs and the clipboard, it uses the operating system. A toolkit that draws its own window also has to handle text in every language, so I'd first check that I can select and copy a long line of Japanese.
+CPUI draws that window on the main processor instead of the graphics card. For things like file dialogs and the clipboard, it uses the operating system. A toolkit that draws its own window also has to handle text in every language, so I'd first check that I can select and copy a long line of Japanese.
 
 The part that interests me most is its **immediate-mode** interface. You write one function that describes the whole window from the current data. CPUI runs it again on each update, and it can skip the work when nothing changes.
 
@@ -53,15 +53,15 @@ This wasn't the only score with the problem. In the project's [December 3 run wi
 
 A score is only one step of a search, so the team also checked whole searches. They ran 180 searches over 435 strings. The corrected version and Fuse.js ranked the results in the same order every time.
 
-That gives two different tests: the same scores, and the same order. Go Anything uses the strict one. For my own port, I would decide which one matters **before** starting. A search box might only promise the same top ten results. But if another service uses the scores, it depends on the exact numbers. A port can pass the order test and still fail the score test.
+That gives two different tests: the same scores, and the same order. Go Anything asks for the same scores. For my own port, I would decide which one matters **before** starting. A search box might only promise the same top ten results. But if another service uses the scores, it depends on the exact numbers. A port can pass the order test and still fail the score test.
 
 ### Test inputs and speed in rust-anything
 
-Both tests are only as good as their inputs. If no input shows the mistake, the two versions look the same. You can see this in [rust-anything](https://github.com/erkamyaman/rust-anything), a tool for moving code to Rust. (Go Anything is itself a Go port of it.) The rust-anything [first port tutorial](https://github.com/erkamyaman/rust-anything/blob/main/docs/examples/first-port.md) has a bug you can find by eye.
+Both tests are only as good as their inputs. If no input shows the mistake, the two versions look the same. You can see this in [rust-anything](https://github.com/erkamyaman/rust-anything), a tool for moving code to Rust. (Go Anything is itself a Go version of this tool.) The rust-anything [first port tutorial](https://github.com/erkamyaman/rust-anything/blob/main/docs/examples/first-port.md) includes a wrong version on purpose, with a bug you can find by eye.
 
 The original TypeScript function checks whether a string **contains** an `@`. The first Rust version checks whether it **starts with** one. Test `plain` and `@ab`, and both versions give the same answers. Now try `a@b`. TypeScript says yes, and Rust says no.
 
-So you can run every line of the original function and still miss the bug. What matters is finding the inputs that can tell the two versions apart.
+Testing `plain` and `@ab` already runs every line of the original function, and it still misses the bug. What matters is finding the inputs that can tell the two versions apart.
 
 Once the answers agree, is the port any faster? Not always. The rust-anything team measured this with a different function, one that finds points along a curve in the Three.js graphics library. In [that benchmark](https://github.com/erkamyaman/rust-anything/blob/main/website/content/three-rs-sweeps.json), JavaScript called the Rust version on one Apple M4. The team changed how many points each call asked for, and timed each size 15 times. The median is the middle one of those 15 times.
 
@@ -81,7 +81,7 @@ Go Anything and rust-anything compare recorded examples, and `a@b` showed how on
 
 [Lean](https://lean-lang.org/) is a language for writing such proofs. You write a claim precisely enough for a computer to check it. Checking matters more as AI makes proofs easier to produce. In [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf), the mathematician Terence Tao asks what happens to mathematical understanding when proofs become easy.
 
-If AI can write the proof and Lean can check it, what's left for me to do? I tried a small example in Lean 4, with two claims about reversing a list of natural numbers. The first says that reversing the list twice gives back the original. The second says that you can reverse the rest of the list and put the first item at the end.
+If AI can write the proof and Lean can check it, what's left for me to do? I tried a small example in Lean 4, with two claims about reversing a list of natural numbers. The first says that reversing the list twice gives back the original. The second says that reversing a list gives the same result as reversing everything after the first item, then adding the first item at the end.
 
 ```lean
 def flipList (xs : List Nat) := xs.reverse
@@ -101,7 +101,7 @@ The second proof fails, as it should. It says the first item must end up at the 
 
 ### Proofs and compilation in Rattle
 
-Lean checked a small function on its own. A real program also has to be compiled, which means translated into something the computer can run. Does the promise survive that step?
+Lean checked a small function on its own. A real program also has to be compiled, which means translated into something the computer can run. Does the proven claim still hold after that step?
 
 [Anthropic's Rattle](https://github.com/anthropics/rattle/tree/main) is an experimental language that works on this. The team warns against using it in production. Its syntax looks like Rust. Each function declares what its callers must guarantee and what it promises in return. The project aims to carry those guarantees through compilation down to the executable.
 
@@ -115,7 +115,7 @@ So a proof can cover every input, which recorded examples can't. It covers only 
 
 ## <span id="models-for-data-and-code">Models for tables, choices and documents</span>
 
-With ports and proofs, an answer is right or wrong, and a computer can check it. The next tools are models. They make predictions, and a prediction can be wrong, so I need a way to check what comes back. I also need something to give the model. That depends on what I'm starting with: a table, a list of choices or a pile of documents.
+With ports and proofs, an answer is right or wrong, and a computer can check it. The next tools are models. They make predictions, and a prediction can be wrong, so I need a way to check what comes back. Which model I'd use depends on what I'm starting with: a table, a list of choices or a pile of documents.
 
 ### <span id="how-tabpfn-scales-across-custom-datasets">Reusing TabPFN across customer datasets</span>
 
@@ -140,11 +140,11 @@ This test predicts a number of hours. If a shop only wants a late delivery warni
 
 The second question is cost. By default, TabPFN goes back through the example rows, its **context**, each time it predicts, and that takes computing time. The [project's performance notes](https://github.com/PriorLabs/TabPFN#usage-tips) explain how batching or caching can avoid repeated work. I'd keep each shop's examples and cache separate and refresh them as outcomes arrive.
 
-More rows take more time, so I'd check that they earn it by testing **which rows go into context**. Once the shop with route data has enough history, try the last 500 deliveries completed before the cutoff, then the last 2,000. Keep the test month fixed. Did the extra examples improve estimates for rare routes? Did they bring back old delivery times from before a carrier change?
+More rows take more time, so I'd check that they earn it by testing **how many rows go into context**. Once the shop with route data has enough history, try the last 500 deliveries completed before the cutoff, then the last 2,000. Keep the test month fixed. Did the extra examples improve estimates for rare routes? Did they bring back old delivery times from before a carrier change?
 
 The cost also depends on how often the shop needs an answer. For a dashboard refreshed once a day, I'd try a batch. For a forecast at each dispatch, I'd time single requests too, because a small XGBoost model may be cheaper to serve.
 
-In the end I'd compare TabPFN and XGBoost on three results for each shop. How long does it take from getting the shop's data to a first result on the test month? Does that result **beat the shop's median baseline**? And how much money do a **thousand predictions** cost at that shop's expected volume, including cache refreshes or retraining?
+To see how fast a shop can start, whether its data is good enough and what each prediction costs, I'd compare TabPFN and XGBoost on three results for each shop. How long does it take from getting the shop's data to a first result on the test month? Does that result **beat the shop's median baseline**? And how much money do a **thousand predictions** cost at that shop's expected volume, including cache refreshes or retraining?
 
 Those results could favor different systems. I could start each shop on TabPFN and keep a dedicated XGBoost model only where this test shows it winning and the shop has enough traffic to justify it.
 
@@ -210,8 +210,8 @@ flowchart TD
     A --> C["Tree-sitter: I have a 7 and some words I can't join"]
     B --> D{"Jev: which kind of filter should I expect?"}
     C --> E{"Jev: what do these pieces make together?"}
-    D -->|"Age filter"| F["Rewrite it as age > 7 and parse again"]
-    E -->|"Age filter"| F
+    D -->|"Older-than filter"| F["Rewrite it as age > 7 and parse again"]
+    E -->|"Older-than filter"| F
     F -->|"Fits"| G["Show the finished filter"]
     F -->|"Does not fit"| H["Ask the user"]
     D -->|"Unsure"| H
@@ -228,9 +228,9 @@ A phrase that fits no rule is one place where a parser gets stuck. There are two
 | **No rule fits** | Jev picks a rule inside a [custom error strategy](https://github.com/antlr/antlr4/blob/master/runtime/Java/src/org/antlr/v4/runtime/ANTLRErrorStrategy.java), the code ANTLR calls when it can't choose a path | Jev labels the [`ERROR` node](https://tree-sitter.github.io/tree-sitter/using-parsers/queries/1-syntax.html) that Tree-sitter leaves around text it doesn't recognize |
 | **Two readings fit**. If I add rules for phrases like `open last week`, it could mean opened last week or still open last week | ANTLR [takes the first one listed](https://github.com/antlr/antlr4/blob/master/doc/predicates.md), so Jev would have to choose before that | Tree-sitter can [follow both](https://tree-sitter.github.io/tree-sitter/creating-parsers/2-the-grammar-dsl.html) and rank them at the end, so Jev could compare finished readings |
 
-Of all these cases, I'd try the `ERROR` node first. The parser has already finished, so I can add Jev afterward without changing it. Comparing two finished readings interests me more, but I'd expect to have to change Tree-sitter itself.
+In each case, Jev's choice fills the gap. It might read `pending` as `open`, for example. Of all these cases, I'd try the `ERROR` node first. The parser has already finished, so I can add Jev afterward without changing it. Comparing two finished readings interests me more, but I'd expect to have to change Tree-sitter itself.
 
-In all three, Jev gets a question only when the rules can't settle on one answer. Many questions should never reach it. Here's one from code that looks hard but isn't. How many tests does this JavaScript file skip?
+In all three, Jev gets a question only when the rules can't settle on one answer. Many questions should never reach it. Here's one from reading code, another job for a parser. It looks hard but isn't. How many tests does this JavaScript file skip?
 
 ```js
 // test.skip("old import", () => {})
@@ -240,7 +240,7 @@ const note = 'test.skip("example")'
 
 A text search finds `test.skip` three times. I ran Tree-sitter's JavaScript parser and found one function call, which it labels `call_expression`. The other two matches live in a comment and a string. So the file skips one test, and the rules settle that with no model at all. You can check it in [Tree-sitter's playground](https://tree-sitter.github.io/tree-sitter/7-playground.html). Choose JavaScript and paste the three lines.
 
-Grouping the conditions in a ticket filter is another job for the rules. Suppose my grammar also accepts the single words `urgent`, `open` and `old`, and someone types `urgent OR open AND old`. For an urgent ticket that isn't old, `urgent OR (open AND old)` matches while `(urgent OR open) AND old` fails. The grammar should group those conditions the same way for every user, so this question never goes to Jev. `open last week` is different, because no grammar rule can tell me what the person meant.
+Grouping the conditions in a ticket filter is another job for the rules. Suppose my grammar also accepts the single words `urgent`, `open` and `old`, and someone types `urgent OR open AND old`. For an urgent ticket that isn't old, `urgent OR (open AND old)` matches while `(urgent OR open) AND old` fails. The grammar should group those conditions the same way for every user, so this question never goes to Jev. People can learn that rule and add brackets when they mean something else. Nobody adds brackets to `open last week`, so a rule could pick the wrong reading without anyone noticing. Jev can make a guess, and if it isn't sure, I'd ask the person.
 
 Is Jev worth adding for the questions that are left? Matching many phrasings to a fixed list of meanings is known as **intent classification**, and a plain list of synonyms might be enough. To find out, I'd collect filters people really typed and have someone write down what each one meant. Then I'd run the synonym list, Jev in ANTLR and Jev in Tree-sitter on the same filters. I'd count **wrong filters** separately from rejected ones. A rejected filter is annoying. A wrong one quietly hides tickets.
 
@@ -284,13 +284,13 @@ Why not just call Jev from a library? For one program, I would. A new keyword ha
 
 Jev needs a short list of choices. Many questions have no such list, and the answer sits somewhere in a pile of documents. For those I'd use a large language model that can read the documents. A [LinkedIn post comparing three approaches](https://www.linkedin.com/posts/%F0%9D%97%A5%F0%9D%97%94%F0%9D%97%9A-%F0%9D%98%83%F0%9D%98%80-%F0%9D%97%96%F0%9D%97%94%F0%9D%97%9A-%F0%9D%98%83%F0%9D%98%80-%F0%9D%97%9E%F0%9D%97%94%F0%9D%97%9A-every-knowledge-share-7532133490025316354-om62/) made me go back to the papers. Each approach gets documents to a model in a different way. Say a developer asks, “Who approves a change to this service?” Here's when I'd try each one.
 
-- **[Retrieval-augmented generation (RAG)](https://arxiv.org/abs/2005.11401)** searches for relevant passages as the question comes in. A good starting point for a large collection of team handbooks.
-- **[Cache-augmented generation (CAG)](https://arxiv.org/abs/2412.15605)** loads the material in advance and reuses the model's saved calculations across questions. I'd try it with one short, stable release manual that fits in the model's context.
+- **[Retrieval-augmented generation (RAG)](https://arxiv.org/abs/2005.11401)** searches for relevant passages as the question comes in. I'd try it first for a large collection of team handbooks.
+- **[Cache-augmented generation (CAG)](https://arxiv.org/abs/2412.15605)** loads the material in advance and reuses the model's saved calculations across questions. I'd try it with one short, stable release manual that the model can read all at once.
 - **[Knowledge-augmented generation (KAG)](https://arxiv.org/abs/2409.13731)** connects a graph of facts to the source passages. I'd try it when the answer requires following the service to its owning team and then to that team's approval policy.
 
 The difference shows when a fact changes. The approver depends on which team owns the service. Suppose the handbooks, the manual and the graph all name that team, and then the service moves to another one. What needs updating before the next developer gets the right answer? I'd update the passage in the search index for RAG, rebuild the saved context for CAG and update the ownership link and supporting text for KAG. Then I'd ask the same question again and check that the new team comes back.
 
-In all three, the fact has to be updated in the copy the model reads. If the company already keeps an ownership register, there's a fourth option I'd try first. Look up the team by service ID and use the language model to explain the policy. That way a transfer only has to change one record. The best place for a fact can be the one its owner already updates.
+In all three, the fact has to be updated in the copy the model reads. If the company already keeps an ownership register, there's a fourth option I'd try first. Look up the team by service ID, then give the language model that team's policy to explain. That way a transfer only has to change one record. The best place for a fact can be the one its owner already updates.
 
 ## Everyday devices as sensors
 
@@ -326,7 +326,7 @@ In all of these, one phone is enough. An earthquake is different, because one ph
 
 ### Sound from a silent video
 
-Those phones feel shaking with a motion sensor. A phone's camera can pick it up too, because it reads each picture one line at a time. If a loudspeaker on the same table shakes the phone during that time, each line lands in a slightly different place.
+Those phones feel shaking with a motion sensor. A phone's camera can pick it up too, because it reads each picture one line at a time. Sound is a vibration, so if a loudspeaker on the same table shakes the phone during that time, each line lands in a slightly different place.
 
 [Side Eye](https://arxiv.org/abs/2301.10056), a research project, used those tiny shifts to recognize spoken digits played by a loudspeaker. The camera only needed to film a ceiling.
 
@@ -348,7 +348,7 @@ The model has a limit. It did worse in a room layout it hadn't seen before, so y
 
 The sensors in the last section turn the real world into signals a program can read. Most of the tools here go the other way. I give them some text, and they give back a voice, a video, a moving picture or a song.
 
-**Open** here means that the code is public. Some of the tools still limit paid use. There are a lot of them, so I'll first show where the tools are, then pick three from each group. I read the page of every project in the tables below on December 27. I haven't installed any of them yet, so these are notes on what to try and how to start.
+**Open** here means that the code is public. Some of the tools still limit paid use. There are a lot of open tools, so I'll first show where the tools are, then pick three from each group. I read the page of every project in the tables below on December 27. I haven't installed any of them yet, so these are notes on what to try and how to start.
 
 ### Where the tools are
 
@@ -398,7 +398,7 @@ Two of these need some care. With Explainer Video, I'd change the style enough t
 
 ### Songs and sheet music
 
-Music and sound is the smallest group in the chart, and its three tools do very different jobs. One writes a song, one listens to a song, and one lets me build a song in code.
+Music and sound is the smallest group in the chart, and the three I picked do very different jobs. One writes a song, one listens to a song, and one lets me build a song in code.
 
 | Tool | What it does | How to start | Learn more |
 | --- | --- | --- | --- |
@@ -478,7 +478,7 @@ An editor like that can keep several jobs apart. It doesn't say which job should
 
 Steve Yegge's [Welcome to Gas Town](https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04) is a tour of what happens when you have more coding agents than you can comfortably follow in terminal tabs.
 
-[Gas Town](https://github.com/gastownhall/gastown) is the tool he describes there. A coordinator called the Mayor assigns issues to workers and tracks groups of issues. A separate worker manages the merge queue, the finished changes waiting to be combined. Underneath is [Beads](https://beads.gascity.com/), an issue tracker that remembers dependencies across sessions. In Beads, each task is called an **issue**. A **dependency** means that one task has to wait for another. You can use Beads on its own.
+[Gas Town](https://github.com/gastownhall/gastown) is the tool he describes there. Underneath it is [Beads](https://beads.gascity.com/), an issue tracker that remembers dependencies across sessions. In Beads, each task is called an **issue**. A **dependency** means that one task has to wait for another. In Gas Town, a coordinator called the Mayor assigns issues to workers and tracks groups of issues. A separate worker manages the merge queue, the finished changes waiting to be combined. You can also use Beads on its own.
 
 My favorite command in Beads' `bd` tool is `bd ready`. It uses those dependencies to answer a question I ask every time I come back to a half-finished project. What can I start right now?
 
@@ -507,7 +507,7 @@ A diagram can show the two possible answers side by side. [Archify](https://gith
 
 I wrote both versions of the upload in JSON. In the first, the server's upload API queues the import when it issues the URL, so the worker would go looking for a file that never came. In the second, file storage queues it once the file arrives, so closing the tab early should leave no job. Both diagrams have the same five components. One arrow starts in a different place.
 
-You can compare them yourself. Unzip `archify.zip` from [release 3.4.0](https://github.com/tt-a1i/archify/releases/tag/v3.4.0). Save [before.json](/chlog/december-2026/archify/before.json) and [after.json](/chlog/december-2026/archify/after.json) beside the extracted `archify` folder. Run this with Node.js 18 or newer.
+You can compare them yourself. Unzip `archify.zip` from [release 3.4.0](https://github.com/tt-a1i/archify/releases/tag/v3.4.0). Save [before.json](/chlog/december-2026/archify/before.json) and [after.json](/chlog/december-2026/archify/after.json) beside the extracted `archify` folder. From the folder that holds all three, run this with Node.js 18 or newer.
 
 ```sh
 node archify/bin/archify.mjs compare architecture before.json after.json upload.html --json
@@ -527,25 +527,25 @@ The diagram answers part of the question. The arrow tells me **who** should queu
 
 An upload that works can still be unsafe. [Codex Security](https://github.com/openai/codex-security) reviews code for security issues. You can use it from the command line or through a TypeScript library. Its [guide to the results](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#understand-scan-scope-and-follow-up-work) points to three useful files.
 
-I'd start with the summary in `report.md`, open `findings.json` for the evidence, then read `scan-manifest.json` for the requested scope and exclusions. The scope matters, because a review can only find problems in the code it looks at. For the upload, I'd check that both the form and the background worker were in scope. I'd still want evidence that the reviewer examined both.
+I'd start with the summary in `report.md`, open `findings.json` for the evidence, then read `scan-manifest.json` for the requested scope and exclusions. The scope matters, because a review can only find problems in the code it looks at. For the upload, I'd check that both the upload API and the background worker were in scope. I'd still want evidence that the reviewer examined both.
 
 The manifest also helps when I compare two scans, so I'd keep it with each report. Suppose ten findings in one scan fall to two in the next, just as the worker directory drops out of scope. Were the other eight fixed, or just not scanned? I'd match the findings and check coverage before reporting any fixes.
 
 ## Backends for slow jobs
 
-The last part planned and reviewed the upload. Now the background worker has to do its job. Suppose the file is a CSV of orders. I'd need a way to queue the import and recover from a crash. I'd also need somewhere to keep the files that the tests leave behind. Here's one project for each.
+The previous section planned and reviewed the upload. Now the background worker has to do its job. Suppose the file is a CSV of orders. I'd need a way to queue the import and recover from a crash. I'd also need somewhere to keep the files that the tests leave behind. Here's one project for each.
 
 ### Job batches in Laravel
 
-For the queue, I'd try [Laravel](https://laravel.com/), a PHP framework. The [PHP installation guide](https://laravel.com/php/docs/installation) gets the app running. In the second Archify design, storage queued the import. Here the app validates the file and queues the import, but only after storage reports that the file has arrived. The user can leave the page while a worker processes it.
+For the queue, I'd try [Laravel](https://laravel.com/), a PHP framework. The [PHP installation guide](https://laravel.com/php/docs/installation) gets a first Laravel app running. In the second Archify design, storage queued the import. Here the app queues the import, so that it can check the file first, for example that it has the right columns. It still waits until storage reports that the file has arrived. The user can leave the page while a worker processes it.
 
 How does the user know when it's done? Laravel has [job batching](https://laravel.com/php/docs/queues#job-batching) for this. Split a large import into jobs, and the batch can tell the progress page how many have finished or failed.
 
-A job can also stop halfway and have to run again. So I would queue chunks of rows and keep the original order ID as a unique key. To test this, kill a worker after it writes a chunk and retry it, then check that each order is still there once. Without the key, one order could turn into two and the progress bar would still reach 100%. The size of a chunk matters too. Smaller jobs reduce how much work has to be retried, at the cost of more queue traffic.
+A job can also stop halfway and have to run again. So each job would hold one chunk of rows, and a retry would repeat only that chunk. The order ID from the file would be a unique key, so a repeated row can't create a second order. To test this, kill a worker after it writes a chunk and retry it, then check that each order is still there once. Without the key, one order could turn into two and the progress bar would still reach 100%. The size of a chunk matters too. Smaller chunks reduce how much work has to be retried, at the cost of more queue traffic.
 
 ### Workflow recovery in Temporal
 
-A retry is enough for a short job. What if the import takes a day because a person has to approve it? [Temporal](https://temporal.io/) records a workflow's history. If a worker crashes, a replacement can replay that history to reconstruct where the workflow was waiting.
+A retry is enough for a short job. What if the import takes a day because a person has to approve it? [Temporal](https://temporal.io/) runs such a job as a **workflow**, a series of steps, and records its history. If a worker crashes, a replacement can replay that history to reconstruct where the workflow was waiting.
 
 A replay doesn't make every step safe to repeat. Suppose the approved file also goes to another system. Temporal calls a piece of work like that an **activity**. If the receiver saves the file and the worker crashes before reporting success, the activity can run again. The fix is the same idea as the order ID: give the receiver a stable delivery ID so it can recognize a retry. The [Temporal docs](https://docs.temporal.io/) explain this under [Activity Definition](https://docs.temporal.io/activity-definition).
 
@@ -557,16 +557,14 @@ The last need is storage. Each test of that upload leaves a few screenshots and 
 
 Its [storage design](https://github.com/seaweedfs/seaweedfs) groups files into larger units called volumes. A master server keeps track of where those volumes live. The volume servers hold them and locate the individual files inside. That keeps the master's map small even as the file count grows. Individual files still need indexing on the volume servers.
 
-Would that help with my test files? SeaweedFS accepts requests in the format Amazon S3 uses, so I'd point an existing S3 client at a test instance. Store the same screenshots twice, individually and as one archive per run. Measure bytes written, upload time and the time to fetch one screenshot from a failed test. A fast archive upload is a poor bargain if a reviewer has to download the whole run to inspect one image.
+I could also pack each test run into one archive, to avoid storing so many small files. Is that still worth it here? SeaweedFS accepts the same requests as Amazon S3, a common file storage service, so I'd point an existing S3 client at a test instance. Store the same screenshots twice, individually and as one archive per run. Measure bytes written, upload time and the time to fetch one screenshot from a failed test. A fast archive upload is a poor bargain if a reviewer has to download the whole run to inspect one image.
 
 ## My notes on Beads
 
 I started this post by asking which project to open first. If I had only one afternoon, I'd start with **Beads**, because it could save time. To know if it does, I first have to decide what to measure. In the [coding contest I joined this year](/chlog/blog/toward_an_agent_fleet/), I watched our score, how many credits we spent on model calls and how much time we had left. On a real project I'd track accepted work, cost including human review, and elapsed time.
 
-One small part of elapsed time is finding out what to start next. How much time do people and agents spend on that?
+One part of elapsed time is finding out what to start next. I could ask a language model to work that out each time. But I keep wondering how much structure a model should have to work out for itself. Here I'd let the tracker apply the dependency rules, spend model tokens on the job itself and leave the choice of which job matters to a person.
 
-I could ask a language model to work out the next task each time. But I keep wondering how much structure a model should have to work out for itself. Here I'd let the tracker apply the dependency rules, spend model tokens on the job itself and leave the choice of which job matters to a person.
+I don't know how much time people and agents spend on finding the next task, so I'd measure it. Trying Beads takes an afternoon. Testing whether it saves time takes longer. I'd start with people, because they can tell me when the list is wrong. This week I'd take four issues from a real backlog, record their dependencies and run `bd ready`. I'd compare the list with what my teammates say they can start and fix any missing dependencies.
 
-Trying Beads takes an afternoon. Testing whether it saves time takes longer, and I'd start with people. This week I'd take four issues from a real backlog, record their dependencies and run `bd ready`. I'd compare the list with what my teammates say they can start and fix any missing dependencies.
-
-Then I'd ask two teammates who didn't help with that step to find an unblocked task, one with the usual board and one with the ready list. Time how long each takes to pick a task they can actually start. Give both tools the same corrected dependencies. Swap tools on a fresh set of issues. Does the list save time in both rounds?
+Then I'd ask two teammates who didn't help with that step to find an unblocked task, one with the team's usual issue board and one with the ready list. Time how long each takes to pick a task they can actually start. Give both tools the same corrected dependencies. Swap tools on a fresh set of issues. Does the list save time in both rounds? That would only show that people choose faster. Accepted work and cost need a longer trial.
