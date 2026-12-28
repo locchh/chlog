@@ -55,6 +55,29 @@ A post can have a good outline and still jump from one sentence to the next. The
 4. Report the broken joins in a table with the line, the two parts that don’t connect, the missing idea and the smallest repair. Say so if there are none.
 5. After an edit, check the joins before and after the changed text again.
 
+### Check what each thing is
+
+A fresh reader sees only the post, so they can’t tell when it describes a project wrongly. The writer has to check that. The short rules are in [AGENTS.md](../../../AGENTS.md) under “Read the source before you write about it”. Do this check before drafting, in every review, and before any edit that changes what the post says about a project.
+
+1. List every tool, model, project, paper and company that the text describes.
+
+2. Open the primary source for each one, such as its README, official docs or paper. Read the part that says what it is and the parts behind each claim in the post.
+
+3. Answer these questions from the source, not from the post.
+
+   | Question | Example: TabPFN |
+   | --- | --- |
+   | **What is it?** | A model for tables that is already trained |
+   | **What does it do?** | Takes rows with known answers and predicts the answers for new rows |
+   | **Who is it for?** | People who build models that make predictions from tables |
+   | **What are its limits?** | The newest weights have noncommercial terms, and it runs slowly without a GPU |
+
+4. Compare every mention with those answers. Include the description, the opening, headings, lists and table cells. The opening needs the most care, because it says the least about each project.
+
+5. Find your own ideas and examples. Each one comes after the plain description and is marked as yours, for example “Here’s an example of my own”. Then read the text without the example. If you can no longer tell what the project is, the description is missing.
+
+6. Tell the user which sources you opened. If one won’t open, use another primary source or report the claim as unchecked.
+
 ## Plan and edit the post
 
 **Search learning sites first.** Before outlining a new post that explains how something works, use the [learning sources](../../../assets/blog_learning_sources.md) to search an active update site for the simple version and a specific course for the reason behind it. Note the usual words, the first example and what the lessons leave out. Check the facts in official docs, papers or code, write a new example, and link the clearest lesson for the reader. Do the same for a section that a fresh reader found hard to follow. Skip this step for personal reflections and small edits.
@@ -114,6 +137,8 @@ The story, in normal Markdown.
 ## Test the whole post with a fresh reader
 
 Before changing `draft: true` to `draft: false` or committing any later edit to a published post, use a new, read-only subagent that did not write the draft. Give it the file path and a clean context. Omit the intended thesis, outline, conversation and previous reviews. Its unaided reading is the test.
+
+Finish “Check what each thing is” before this read. The fresh reader tests how the post reads, not whether it describes each project correctly.
 
 Use this prompt, substituting the path.
 
