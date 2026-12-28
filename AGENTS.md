@@ -13,6 +13,22 @@ Match the user’s intent even when they use casual wording, typos or no command
 
 Use context to distinguish tech news from project status. “What changed in this repo today?”, individual factual questions, site maintenance and edits to the skills themselves do not start a news report. When assigned a specific review or research subtask, complete only that part.
 
+## Read the source before you write about it
+
+This applies to every tool, model, project, paper or company you describe in a post, a report or a chat answer. It covers new text and any edit that changes what the text says about it. A post can link well from start to end and still describe the wrong thing.
+
+- **Open it first.** Read the project’s own README, docs or paper in this session. Our own post, your memory and a search result don’t count.
+- **Say what it is before anything else.** Write what it is, what it does and who it’s for, the way its makers describe it.
+- **Keep your own idea separate.** Your example or use comes after that, and the text says that it’s yours.
+- **Say what you couldn’t open.** Name the page. Don’t fill the gap with a guess.
+
+For example, TabPFN is a model that is already trained to make predictions from tables. Its README never mentions customers. These are two ways to introduce it.
+
+- **Wrong:** “If you build software for several customers, I’d also make time for TabPFN.” This is our own example, and it calls the wrong reader.
+- **Right:** “If you build models that make predictions from tables, I’d also make time for TabPFN. It’s a model that is already trained.”
+
+Before showing the text, compare every sentence about the project with the page you opened. The full check is in [review-blog](.claude/skills/review-blog/SKILL.md).
+
 ## Link every part of the writing
 
 This applies to every blog post and report, for new text and for edits. The reader should never have to ask “why am I reading this now?”
