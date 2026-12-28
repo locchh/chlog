@@ -37,13 +37,13 @@
 <tr>
 <td>Mechanical CAD</td>
 <td>The Autodesk Fusion connector for Claude (same release, 28 April 2026); Zoo’s Zookeeper (February 2026); CadQuery</td>
-<td>CAD commands over MCP, or Python code (CadQuery) that exports a STEP file (a standard CAD exchange format)</td>
+<td>CAD commands over MCP (Fusion), code in Zoo’s own CAD language, KCL (Zookeeper), or Python code (CadQuery) that exports a STEP file (a standard CAD exchange format)</td>
 <td>The engineer. The CADDesigner research lets the agent look at images of its own model and fix it</td>
 </tr>
 <tr>
 <td>Electronics (PCB)</td>
 <td>KiCad MCP servers (KiCAD-MCP-Server, KiCad MCP Pro); a JLCPCB trial with Claude Code (October 2026, updated December 2026)</td>
-<td>Commands that edit the schematic and board through KiCad’s API</td>
+<td>Commands that edit the schematic and board, through KiCad’s API or its files</td>
 <td>KiCad’s built-in checks for wiring mistakes and layout-rule mistakes (ERC and DRC), then the engineer</td>
 </tr>
 <tr>
@@ -69,7 +69,7 @@
 <tr>
 <td>Coding</td>
 <td>Automated checks that grade the code directly</td>
-<td>My team passed all 507 automated code checks in the final, scored match of the <a href="https://locchh.github.io/chlog/blog/toward_an_agent_fleet/">Toward an Agent Fleet</a> contest, where teams of coding agents competed. The points we lost came from elsewhere (see “Coding is not finished either”)</td>
+<td>My team got all 507 points given by automated code checks in the final, scored match of the <a href="https://locchh.github.io/chlog/blog/toward_an_agent_fleet/">Toward an Agent Fleet</a> contest, where teams of coding agents competed. The points we lost came from elsewhere (see “Coding is not finished either”)</td>
 </tr>
 <tr>
 <td>Circuit boards</td>
@@ -120,7 +120,7 @@
 </tr>
 <tr>
 <td>Responsibility</td>
-<td>KiCad MCP Pro describes itself as “a drafting and review assistant, not a sign-off authority”. A person still has to answer for the result</td>
+<td>KiCad MCP Pro describes itself as a “professional first-pass design and review assistant, not an automated sign-off authority”. A person still has to answer for the result</td>
 </tr>
 </tbody>
 </table>
@@ -133,7 +133,7 @@
 <li>Code <strong>is</strong> the product. Once written, it can run, be diffed, and be tested at once.</li>
 <li>Nobody has to rebuild it in another form before it reaches the user.</li>
 </ul>
-<p>That is why the coding row of the check table above could be graded by 507 automated checks.</p>
+<p>That is why automated checks alone could grade the code in the coding row of the check table above.</p>
 <p>Interface design differs on all three points. First, the core action is not settled: should the model’s output become HTML, a piece of JavaScript that calls a plugin’s API, or a canvas’s JSON file? Second, the design is <strong>not yet</strong> the product, because it still has to be translated into code. Third, that translation is where pixels get lost: a person (or an agent) looks at the drawing and rebuilds it somewhere else.</p>
 <p>The table below puts the two side by side. The last row matters most:</p>
 <table>
@@ -217,7 +217,7 @@
 <tr>
 <td><strong><a href="https://claude.com/product/design">Claude Design</a></strong> (Anthropic)</td>
 <td>Closed</td>
-<td>Keeps the project’s design system, accepts <code>DESIGN.md</code> as the source of truth, and generates design tokens, a UI kit, and a <code>SKILL.md</code> (an instruction file an agent loads for one kind of task). Open Design presents itself as an open-source replacement for it</td>
+<td>Keeps the project’s design system, accepts <code>DESIGN.md</code> as the source of truth, and generates design tokens, a UI kit, and a <code>SKILL.md</code> (an instruction file an agent loads for one kind of task). In May 2026, Open Design called itself an open-source alternative to it</td>
 </tr>
 <tr>
 <td><strong><a href="https://stitch.google.com/">Google Stitch</a></strong></td>
@@ -232,12 +232,12 @@
 <tr>
 <td><strong>Open CoDesign</strong></td>
 <td>Open (MIT)</td>
-<td>Same idea as Open Design, launched April 2026, works with many models (Claude, GPT, Gemini, Kimi, GLM, Ollama)</td>
+<td>A desktop app that turns prompts, files and design systems into prototypes, slides and motion videos. Launched April 2026, works with many models (Claude, GPT, Gemini, Kimi, GLM, Ollama)</td>
 </tr>
 <tr>
 <td><strong>Open Design</strong></td>
 <td>Open (Apache-2.0)</td>
-<td>The tool tested in the Agent-Driven Design post. Launched April 2026 and changing very fast: v0.8.0-preview when that post was written (May 2026), v0.27.4 in December 2026</td>
+<td>A workspace where your own coding agent, or its cloud version, turns a brief into a prototype that follows your design system. It is the tool tested in the Agent-Driven Design post. Launched April 2026 and changing very fast: v0.8.0-preview when that post was written (May 2026), v0.27.4 in December 2026</td>
 </tr>
 </tbody>
 </table>
@@ -284,11 +284,11 @@
 </ul>
 <p>Onlook is way 2 from the pixel-perfection section in tool form. But every camp still needs to know the project’s taste, which is what camp D stores.</p>
 <h3 id="designmd-carries-taste-across-tools"><code>DESIGN.md</code> carries taste across tools</h3>
-<p>Camp D is not a tool but a file, and it is the trend most worth watching. According to the awesome-claude-design collection, Google Stitch introduced the idea first, and <a href="https://getdesign.md/what-is-design-md">getdesign.md</a> then gathered examples into a collection. <strong><code>DESIGN.md</code> does for design agents what <code>AGENTS.md</code> (the instruction file a coding agent reads in a repo) does for coding agents:</strong></p>
+<p>Camp D is not a tool but a file, and it is the trend most worth watching. According to the awesome-claude-design collection, Google Stitch introduced the idea first, and <a href="https://getdesign.md/what-is-design-md">getdesign.md</a> then gathered examples into a collection. <strong><code>AGENTS.md</code> is the file that tells a coding agent how to work in a repo. <code>DESIGN.md</code> tells any agent, coding agents included, how the product should look:</strong></p>
 <ul>
-<li>It has nine sections: theme, color, typography, components, layout, elevation and shadow, do’s and don’ts, responsive behavior, and prompts for the agent.</li>
+<li><a href="https://github.com/google-labs-code/design.md">Google’s current spec</a> has ten sections, and you can leave any of them out: overview, colors, typography, layout, elevation and depth, shapes, motion, voice and content, components, and do’s and don’ts. It can also hold exact values, such as color codes, in a form that a program can read.</li>
 <li>One file works for Claude Design, Stitch, v0, Claude Code, and others.</li>
-<li>It targets the “two Claudes disagree” gap that the Agent-Driven Design post found: the Claude inside Open Design and the Claude in the user’s own chat shared no context, so they can make different taste choices. Instead of leaving the design’s DNA (its look and rules) in a chat’s context, you store it in a file such as <code>DESIGN.md</code> or <code>dna.yaml</code> and give it to every agent. The 150 design systems that ship with Open Design are also <code>DESIGN.md</code> files in this nine-section shape.</li>
+<li>It gives every agent the same lasting description of a design system. That also helps with the “two Claudes disagree” gap that the Agent-Driven Design post found: the Claude inside Open Design and the Claude in the user’s own chat shared no context, so they can make different taste choices. Instead of leaving the design’s DNA (its look and rules) in a chat’s context, you store it in a file, such as <code>DESIGN.md</code> or your own <code>dna.yaml</code>, and give it to every agent. The roughly 150 design systems that ship with Open Design are built around a <code>DESIGN.md</code> file too.</li>
 </ul>
 <p>A list of camps says what exists, not how well it works. For that, we need a measured run.</p>
 <h2 id="one-measured-run-shows-where-pixels-leak">One measured run shows where pixels leak</h2>
@@ -324,7 +324,7 @@
 </table>
 <p>The conversion used about 10 times the tokens of the design. But the post explains that most of this gap came from running the conversion inside a session that was already 4 hours old. Every turn re-reads the whole session history, so 4 hours of earlier work were dragged through each of the 63 turns. For a fresh session, that post estimates (without measuring) 150–200K tokens, close to the design phase.</p>
 <p>Of the 63 conversion turns, four were attempts to draw the card with <code>execute_code</code>. The first three failed on quirks of Penpot’s API, and the fourth worked.</p>
-<p>By that post’s own eyeball estimate, the Penpot version was missing roughly 3% of the card’s visible surface: the grid background, the OAuth icons (the “sign in with Google” style buttons), and the password strength bar. In the other direction, Open Design built more than the brief asked for: OAuth buttons (which the brief had ruled out), a password field, a terms checkbox, a loading state, and a success screen.</p>
+<p>By that post’s own eyeball estimate, the Penpot version was missing roughly 3% of the card’s visible surface: the grid background, the small logos on the GitHub and GitLab sign-in buttons, and the password strength bar. In the other direction, Open Design built more than the brief asked for: those two sign-in buttons (which the brief had ruled out), a password field, a terms checkbox, a loading state, and a success screen.</p>
 </div>
 <p>This diagram follows the card along the run. The dotted step at the end is the one nobody measured:</p>
 <pre><code class="language-mermaid">flowchart TB
@@ -339,13 +339,13 @@
 <ul>
 <li><strong>The core action is not settled.</strong> Earlier I named three options for what the model could write. The run used two of them:
 <ul>
-<li>Write code (Open Design, v0, Lovable). This action is solid, but Open Design’s HTML is a standalone file that uses none of the real product’s design tokens or components, so it still has to be translated.</li>
+<li>Write code (Open Design, v0, Lovable). This action is solid. But in this run nobody gave Open Design a design system, so it wrote a standalone HTML file that uses none of a real product’s design tokens or components. That still has to be translated.</li>
 <li>Write a script that makes the software draw. Penpot MCP goes model output → JavaScript → plugin API → shapes, and that chain is where three calls failed.</li>
 <li>Write the design file itself as text (Pencil’s <code>.pen</code>, OP Studio’s <code>.op</code>, both JSON). The run did not try it, but it is closest to how coding agents work.</li>
 </ul>
 </li>
 <li><strong>Looking back is not the default.</strong> The tools have screenshot tools (<code>export_shape</code> in Penpot, <code>get_screenshot</code> in Figma). But nothing forces the agent to look at the image before it says it is done.</li>
-<li><strong>Measures are thin and not built into the workflow.</strong> Some machine checks exist (OpenPencil’s <code>lint</code>, screenshot comparison, the benchmarks in the model section below). But I found no tool here that requires passing them before saying “done”, the way a coding agent must pass tests.</li>
+<li><strong>Measures are thin and not built into the workflow.</strong> Some machine checks exist (OpenPencil’s <code>lint</code>, screenshot comparison, the benchmarks in the model section below). Open CoDesign goes furthest: a design can’t count as done while the page fails to run or its design tokens are malformed. But I found no tool here that blocks “done” when the design misses a state or doesn’t match a reference, the way a failing test blocks a coding agent.</li>
 <li><strong>Rules live mostly in the prompt.</strong> Skills and design systems are advice, not rules enforced by code.</li>
 <li><strong>State lives in the chat’s context.</strong> The design’s DNA is lost when the session ends, and two different agents can disagree about taste.</li>
 <li><strong>The projects are very new and change fast.</strong> Open Design, Open CoDesign, and OpenPencil all launched in 2026. Open Design went from v0.8 to v0.27 in seven months. A workflow built today may need rebuilding in a few months.</li>
@@ -381,7 +381,7 @@
 <h2 id="different-projects-fit-different-camps">Different projects fit different camps</h2>
 <p>No tool here has been shown to reach all four goals, but a team still has to choose one. The four camps are not ranked, so the choice depends on the project.</p>
 <h3 id="pick-the-camp-by-the-projects-size-and-lifetime">Pick the camp by the project’s size and lifetime</h3>
-<p>Start with what each path costs over time. <a href="https://locchh.github.io/chlog/blog/when_code_is_cheap/">When Code Is Cheap</a> quotes Microsoft’s AI Decision Framework in two short sentences:</p>
+<p>Start with what each path costs over time. <a href="https://locchh.github.io/chlog/blog/when_code_is_cheap/">When Code Is Cheap</a> quotes the Microsoft AI Decision Framework, a practitioner’s guide published on Microsoft’s GitHub, in two short sentences:</p>
 <blockquote>
 <p>“Building got cheap. Owning didn’t.”</p>
 </blockquote>
@@ -456,9 +456,9 @@
 </blockquote>
 <p>Whichever tool a team picks, those four goals stay open. It is tempting to close them by adding more agents and more automation, the way coding did. But coding’s own automation is not finished either.</p>
 <h2 id="coding-is-not-finished-either">Coding is not finished either</h2>
-<p>Coding is solid at the core action, but its <strong>automation layer</strong> (the system that runs many agents at once) is still young. <a href="https://github.com/gastownhall/gastown">Gas Town</a>, an open-source system for running many coding agents together, has all the parts of that layer: watcher agents at three levels, a merge queue (a line that merges finished work one change at a time), and telemetry (usage data sent back for monitoring).</p>
-<p>But “done” in Gas Town only means passing the project’s own tests. If <code>test_command</code> (the setting that names those tests) is left empty, that step is skipped, so “done” can mean that no test ran at all. Nothing outside those tests measures whether the result is what was wanted.</p>
-<p>The watcher agents do not close that gap by default. They run on the same model and settings as the worker agents, so they share the workers’ blind spots, although each role can be configured differently.</p>
+<p>Coding is solid at the core action, but its <strong>automation layer</strong> (the system that runs many agents at once) is still young. <a href="https://github.com/gastownhall/gastown">Gas Town</a>, an open-source system for running many coding agents together, has all the parts of that layer: watcher agents at three levels, a merge queue (a line that merges finished work one change at a time), and telemetry (logs and metrics sent to a monitoring tool you choose).</p>
+<p>But “done” in Gas Town mostly means passing the checks that the project sets up itself: type check, lint, build and tests. If <code>test_command</code> (the setting that names the tests) is left empty, that step is skipped, so “done” can mean that no test ran at all. The worker agent also reviews its own changes, and requiring a review from a person is off by default. So nobody else has to confirm that the result is what was wanted.</p>
+<p>The watcher agents do not close that gap. Their job is to find and restart stuck agents, not to judge the work. By default they also run on the same model and settings as the worker agents, so they would share the workers’ blind spots, although each role can be configured differently.</p>
 <p>The Toward an Agent Fleet post put numbers on two problems: the system around the agent, and shared blind spots. First, of the 15 problems that cost points or time, only 4 were the agent failing to follow instructions. The other 11 came from the system built around the agent. Second, a backup agent with the same model and the same brief tended to make the same mistakes as the first, and in the records we could read, it never once turned a wrong answer into a right one before submission.</p>
 <p>The score shows what a weak setup costs. Even my team, which won, lost 221 of the final match’s 1000 points, and 202 of those came from three faults of our own setup, not from the code. In two of the three, a worker went wrong and nothing around it caught the mistake.</p>
 <p>So even in coding, the setup around the agents brings its own faults, and it does not catch what the agents get wrong unless someone builds a check for it. <strong>That suggests getting one agent and its check right before adding more agents around it.</strong></p>
@@ -513,8 +513,8 @@
 <ul>
 <li>ReLook (ACL 2026) uses a loop of generate, diagnose, fix. During training, a vision model scores screenshots, and a broken render scores zero so the model cannot game the reward. At run time, the vision scorer can be removed and most of the improvement stays.</li>
 <li>Vision-Guided Iterative Refinement (April 2026) uses a vision model as a critic on the rendered page. The quality score rises by up to 17.8% after three rounds, but each round costs more compute. The authors also fine-tuned the code-writing model itself so it does better on the first try, and kept about 25% of the improvement that the critic rounds gave.</li>
-<li>Coding with Eyes, or VF-Coder (March 2026), adds looking at the interface and clicking it into the debug loop for desktop apps. The task success rate rose from 21.68% to 28.29% on 984 tasks, a gain of 6.6 percentage points: useful, but still low in absolute terms.</li>
-<li>GameUIAgent (March 2026) generates editable Figma designs through an intermediate JSON description. It cites earlier results that a language model cannot reliably fix its own work when it is its own judge, so it uses a separate vision model as the critic. It also found that improvement across rounds has a ceiling: the better the first draft, the less the later rounds help.</li>
+<li>Coding with Eyes, or VF-Coder (March 2026), adds looking at the interface and clicking it into the debug loop for desktop apps. With one model, Gemini-3-Flash, the task success rate rose from 21.68% to 28.29% on 984 tasks, a gain of 6.6 percentage points: useful, but still low in absolute terms.</li>
+<li>GameUIAgent (March 2026) generates editable Figma designs for game interfaces through an intermediate JSON description. It cites earlier results that a language model cannot reliably fix its own work when it is its own judge, so it uses a separate vision model as the critic. It also found that improvement across rounds has a ceiling: the better the first draft, the less the later rounds help.</li>
 </ul>
 <blockquote>
 <p>Numbers in this section, and in the SVG part of the next one, were checked against the arXiv abstracts on 2026-12-21. DesignBench, LLM4SVG, GameUIAgent, and Vision-Guided Iterative Refinement were also checked against the full text. The other papers were not read in full.</p>
@@ -582,7 +582,7 @@
 </code></pre>
 <p>The first box leaves one question open: <strong>which kind of text should the agent write?</strong> Research on SVG, a text format for vector graphics, gives a hint, because there the model writes the drawing itself:</p>
 <ul>
-<li>VGBench (2024), SVGenius (2025), UniSVG (2025), and VectorGym (2026) measure understanding, editing, and generating SVG.</li>
+<li>SVGenius (2025) and VectorGym (2026) measure understanding, editing, and generating SVG. UniSVG (2025) covers understanding and generating it. VGBench (2024) covers both too, for SVG and for higher-level formats such as TikZ.</li>
 <li>VGBench found that language models do well at both understanding and generating vector graphics, but worse with low-level formats like SVG. SVGenius tested 22 models and found that every model’s score drops steadily as images get more complex.</li>
 <li>LLM4SVG (CVPR 2025) fine-tunes a language model just for SVG. On the paper’s own benchmark, it beats general-purpose models, and beats optimization-based methods on three of four image-quality measures, while being much faster (12–25 seconds against 5–50 minutes). On the paper’s rating scale, human raters scored its image quality 0.92, against 0.95 for SVGs drawn by designers.</li>
 </ul>
@@ -703,7 +703,7 @@
 </code></pre>
 <p>The worker sends back a screenshot with every result, so the check gate can run the machine checks from the harness diagram on the design file and the image, not on the agent’s word. Work that passes still goes to a person, who reviews intent and taste. Work the gate cannot settle goes to that person too. The demo stops at the design file, so the step from there to product code is still open. You do not need any of this to begin. The first step is much smaller, and it works on code you already have.</p>
 <h2 id="a-first-step-this-week">A first step this week</h2>
-<p>The harness is the layer to build first, and its cheapest part is context plus one hook. So pick one screen your team already ships. Write its design DNA into a <code>DESIGN.md</code> in the repo, using the nine sections from camp D. Then add one machine check before hand-off: a script that fails if the screen’s code uses a color or spacing value that is not in your design tokens.</p>
+<p>The harness is the layer to build first, and its cheapest part is context plus one hook. So pick one screen your team already ships. Write its design DNA into a <code>DESIGN.md</code> in the repo, using the sections from camp D. Then add one machine check before hand-off: a script that fails if the screen’s code uses a color or spacing value that is not in your design tokens.</p>
 <p>That check is small enough to write in an afternoon. It turns part of goal 2, consistency with the design system, from advice in a prompt into a rule enforced by code. <strong>Start with the check, not with more agents.</strong></p>
 <h2 id="what-i-have-not-tested-yet">What I have not tested yet</h2>
 <p>Some parts of this post are inference from principles, not results from real design work: the comparison with coding, the section on where pixel perfection comes from, and every line marked as an inference. I think they hold. But they have not been tested on a designer’s daily work, and before taking this argument to designers, it needs examples from that work. Would a designer agree that the translation step is where most of their pixels go missing?</p>
@@ -723,7 +723,7 @@
 <li><a href="https://v0.app/">v0</a> and <a href="https://lovable.dev/">Lovable</a>. Tools that generate and edit app code directly from a prompt.</li>
 <li><a href="https://getdesign.md/what-is-design-md">What is DESIGN.md (getdesign.md)</a>. Explains the <code>DESIGN.md</code> format and collects examples.</li>
 <li><a href="https://github.com/VoltAgent/awesome-claude-design">VoltAgent/awesome-claude-design</a>. A collection of <code>DESIGN.md</code> files and design-agent resources; credits Google Stitch with the idea.</li>
-<li><a href="https://github.com/nexu-io/open-design">nexu-io/open-design</a>. Open Design’s repo: an open-source generator that writes designs from a brief, with 150 bundled design systems.</li>
+<li><a href="https://github.com/nexu-io/open-design">nexu-io/open-design</a>. Open Design’s repo: an open-source workspace where a coding agent turns a brief into designs, with about 150 bundled design systems.</li>
 <li><a href="https://github.com/OpenCoworkAI/open-codesign">OpenCoworkAI/open-codesign</a>. Open CoDesign’s repo: the same idea as Open Design, with many model providers.</li>
 <li><a href="https://alternativeto.net/software/open-codesign/about/">Open CoDesign on AlternativeTo</a>. A listing that describes Open CoDesign and its alternatives.</li>
 <li><a href="https://www.figma.com/make/">Figma Make</a>. Figma’s page for its prompt-to-code prototype builder.</li>
@@ -765,7 +765,7 @@
 <li><a href="https://solidboris.com/our-blog/tpost/does-autocad-have-an-mcp">Does AutoCAD have an MCP? (Solidboris)</a>. The limits of AutoCAD 2027’s official preview MCP server.</li>
 <li><a href="https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code">KiCad MCP: design a PCB with Claude Code in KiCad 10 (JLCPCB)</a>. The buck-converter trial where ERC missed a wiring error.</li>
 <li><a href="https://github.com/mixelpixx/KiCAD-MCP-Server">mixelpixx/KiCAD-MCP-Server</a>. A community MCP server for KiCad.</li>
-<li><a href="https://github.com/oaslananka/kicad-mcp-pro">oaslananka/kicad-mcp-pro</a>. KiCad MCP Pro, which calls itself a drafting and review assistant, not a sign-off authority.</li>
+<li><a href="https://github.com/oaslananka/kicad-mcp-pro">oaslananka/kicad-mcp-pro</a>. KiCad MCP Pro, which calls itself a first-pass design and review assistant, not an automated sign-off authority.</li>
 <li><a href="https://microsoft.com/en-us/microsoft-365/blog/2026/04/22/copilots-agentic-capabilities-in-word-excel-and-powerpoint-are-generally-available/">Microsoft: Copilot’s agentic capabilities in Word, Excel, and PowerPoint (22 April 2026)</a>. Agent Mode becomes generally available.</li>
 <li><a href="https://microsoft.com/en-us/microsoft-365/blog/2025/09/29/vibe-working-introducing-agent-mode-and-office-agent-in-microsoft-365-copilot">Microsoft: Vibe working, Agent Mode and Office Agent (29 September 2025)</a>. The launch of Agent Mode in Excel and Word.</li>
 <li><a href="https://www.spacebar.news/excel-ai-twenty-percent-of-the-time-it-works-every-time">Excel’s AI: 20% of the time, it works every time (Spacebar)</a>. Reports Microsoft’s own SpreadsheetBench scores: 57.2% for Agent Mode, 71.3% for people.</li>
@@ -781,7 +781,7 @@
 <li><a href="https://aclanthology.org/2026.acl-long.1167/">ReLook (ACL Anthology)</a>. A generate, diagnose, fix loop with a vision scorer during training.</li>
 <li><a href="https://arxiv.org/abs/2604.05839">Vision-Guided Iterative Refinement for Frontend Code Generation (arXiv)</a>. A vision critic improves quality by up to 17.8% over three rounds, at extra compute.</li>
 <li><a href="https://arxiv.org/abs/2604.19750">Coding with Eyes (arXiv)</a>. Visual feedback in the debug loop raises desktop-app success from 21.68% to 28.29%.</li>
-<li><a href="https://arxiv.org/abs/2603.14724">GameUIAgent (arXiv)</a>. Editable Figma designs through JSON, with a separate vision critic and a ceiling on gains.</li>
+<li><a href="https://arxiv.org/abs/2603.14724">GameUIAgent (arXiv)</a>. Editable Figma designs for game interfaces through JSON, with a separate vision critic and a ceiling on gains.</li>
 <li><a href="https://arxiv.org/abs/2603.29852">VectorGym (arXiv)</a>. A benchmark for understanding, editing, and generating SVG.</li>
 <li><a href="https://arxiv.org/abs/2506.03139">SVGenius (arXiv)</a>. 22 models; every score drops as images get more complex.</li>
 <li><a href="https://arxiv.org/abs/2508.07766">UniSVG (arXiv)</a>. A dataset and benchmark for SVG understanding and generation.</li>
