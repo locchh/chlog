@@ -50,7 +50,7 @@ This thinking is consolidated from [Benchmarking Concept-Spilling Across Languag
 
 - At the RLHF stage, models are polished to be "customer-appropriate" using reward models, but this introduces bias where models prioritize agreement to maximize reward. Models learn to be helpful, confident, and definitive rather than uncertain.
 
-These thoughts are consolidated from [AI Sycophancy: How Users Flag and Respond](https://arxiv.org/pdf/2601.10467). (*They published this paper on arXiv on Jan 20, 2026. I had similar thoughts independently and wrote them down, then wondered if anyone else in the world was thinking like me - that's when I found this paper*)
+A related paper I found later is [AI Sycophancy: How Users Flag and Respond](https://arxiv.org/pdf/2601.10467). It looks at how Reddit users notice when an AI agrees with them too much, and what they do about it. (*They published this paper on arXiv on Jan 20, 2026. I had similar thoughts independently and wrote them down, then wondered if anyone else in the world was thinking like me - that's when I found this paper*)
 
 ### Hallucination Accumulation in Long-Term Task:
 
@@ -80,14 +80,12 @@ The hallucination can also come from the collaboration between user and model:
 
 - Cycle repeats → accumulated errors compound over time.
 
-These thoughts are consolidated from [If You Want Coherence, Orchestrate a Team of Rivals: Multi-Agent Models of Organizational Intelligence](https://arxiv.org/pdf/2601.14351). (*Again, i had similar thoughts independently, seem like when i have some thoughts, there are some one else in the world already public it on arXiv 😭*)
-
 ## Tips
 
 So the tips to reduce hallucination are:
 
 - Using fact-checking mechanisms
 
-- Challenging the model, adding rival perspectives
+- Challenging the model, adding rival perspectives. In [If You Want Coherence, Orchestrate a Team of Rivals: Multi-Agent Models of Organizational Intelligence](https://arxiv.org/pdf/2601.14351), AI agents share one goal but have opposing incentives, so they can catch each other's mistakes. (*Again, i had similar thoughts independently, seem like when i have some thoughts, there are some one else in the world already public it on arXiv 😭*)
 
 - Or simply writing the same prompt twice in one message. In [Prompt Repetition Improves Non-Reasoning LLMs](https://arxiv.org/pdf/2512.14982), this gave more correct answers on tests when the models weren't using reasoning. The paper didn't measure hallucination itself
