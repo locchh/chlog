@@ -34,7 +34,7 @@ In every row, the agent does not click or drag. **It writes code or commands, an
 | Field | What checks the result | What the check found |
 |---|---|---|
 | Coding | Automated checks that grade the code directly | My team got all 507 points given by automated code checks in the final, scored match of the [Toward an Agent Fleet](https://locchh.github.io/chlog/blog/toward_an_agent_fleet/) contest, where teams of coding agents competed. The points we lost came from elsewhere (see "Coding is not finished either") |
-| Circuit boards | KiCad's electrical rule check (ERC) | It missed one wiring error in a board Claude laid out, in a trial by [JLCPCB](https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code), a circuit-board maker. Someone found it by comparing the netlist (the list of which pins connect to which) pin by pin |
+| Circuit boards | KiCad's electrical rule check (ERC) | It gave only a warning, not an error, for a wiring mistake in a circuit Claude drew, in a trial by [JLCPCB](https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code), a circuit-board maker. The mistake was found by comparing the netlist (the list of which pins connect to which) pin by pin |
 | Interface design | A model looking at the rendered page | Models correctly named the visual issues only about 27% of the time ([DesignBench](https://arxiv.org/abs/2506.06251), details in the model section) |
 
 So only in coding does the check grade the product itself. This diagram shows where a check sits in these fields, when a field has one:
@@ -50,7 +50,7 @@ flowchart TB
 
 So a machine checker helps, but it only catches the kinds of error it was written to catch. In 3D and in interface design, no machine checker is built into the usual workflow. Those fields depend on a person's eye.
 
-**A good eye is not enough, because the work also needs domain knowledge.** In the same JLCPCB trial, Claude laid out a board for a 5A buck converter (a power-supply circuit) from a sample netlist. That netlist had 4 errors against the parts' datasheets. The MCP server builds exactly what the netlist says, so someone who understands the parts has to check it before the agent starts.
+**A good eye is not enough, because the work also needs domain knowledge.** In the same JLCPCB trial, Claude redesigned a common 5A buck converter (a power-supply circuit). The original design had 4 problems when it was checked against the parts' datasheets. The MCP server builds exactly what the netlist says, so someone who understands the parts has to check the design before the agent starts.
 
 CAD shows the same gap. A [Fabbaloo article](https://www.fabbaloo.com/?p=238331) (2026) concludes that text-to-CAD systems can sometimes follow machining instructions, but do not yet behave like an experienced engineer.
 
@@ -542,7 +542,7 @@ Some parts of this post are inference from principles, not results from real des
 - [Fabbaloo: text-to-CAD is getting more real, but it's not there yet](https://www.fabbaloo.com/?p=238331). Text-to-CAD can follow some machining instructions but does not yet act like an experienced engineer.
 - [AutoCAD MCP servers (Tresca)](https://tresca.app/tools/autocad). A list of community MCP servers for AutoCAD.
 - [Does AutoCAD have an MCP? (Solidboris)](https://solidboris.com/our-blog/tpost/does-autocad-have-an-mcp). The limits of AutoCAD 2027's official preview MCP server.
-- [KiCad MCP: design a PCB with Claude Code in KiCad 10 (JLCPCB)](https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code). The buck-converter trial where ERC missed a wiring error.
+- [KiCad MCP: design a PCB with Claude Code in KiCad 10 (JLCPCB)](https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code). The buck-converter trial where ERC only warned about a wiring mistake.
 - [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server). A community MCP server for KiCad.
 - [oaslananka/kicad-mcp-pro](https://github.com/oaslananka/kicad-mcp-pro). KiCad MCP Pro, which calls itself a first-pass design and review assistant, not an automated sign-off authority.
 - [Microsoft: Copilot's agentic capabilities in Word, Excel, and PowerPoint (22 April 2026)](https://microsoft.com/en-us/microsoft-365/blog/2026/04/22/copilots-agentic-capabilities-in-word-excel-and-powerpoint-are-generally-available/). Agent Mode becomes generally available.
