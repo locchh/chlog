@@ -397,7 +397,7 @@ pnpm --prefix ~/Works/open-design tools-dev status
 
 If your team lives in Figma, the open-source pipeline above is only useful insofar as you can hand the result off. So: how does a Penpot file get into Figma?
 
-The blunt answer is **there's no `.penpot` import in Figma**, and there probably won't be — Adobe has no incentive to build one. What does work in 2026:
+The blunt answer is **there's no `.penpot` import in Figma**, and there probably won't be — Figma has no incentive to build one. What does work in 2026:
 
 ### Route A — SVG + DTCG tokens (lossy, two minutes)
 
@@ -449,7 +449,7 @@ The reasons that *do* hold up:
 | Cost per agent iteration | Free, local | Counts against seat + API quota |
 | Failed-attempt blast radius | Local DB, wipe with `down -v` | Live multiplayer file — your churn is visible to everyone |
 | Sandbox flexibility | `execute_code` is raw JS against the full Plugin API | Higher-level tool surface; less precise for arbitrary mutations |
-| Vendor / format lock-in | None | Adobe owns the format and roadmap |
+| Vendor / format lock-in | None | Figma owns the format and roadmap |
 
 For a team that already lives in Figma, the agent does fine and the case for switching is weak. For a solo or open-source-aligned workflow that iterates with hundreds of `execute_code` calls against a fast-moving design — and pays in tokens for every retry — Penpot wins on cost, control, and reversibility. Not on capability.
 
