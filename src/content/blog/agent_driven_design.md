@@ -297,7 +297,7 @@ Hit **Send answers** → OD spawns Claude to generate.
 
 ![OD's rendered Forge sign-up form on the grid-pattern dark background](./agent-driven-design/od-output.png)
 
-The interesting part is that OD shipped *more than I asked for*. The brief said heading, subhead, email input, primary CTA. The HTML included GitHub + GitLab OAuth buttons, a password field with a 4-cell strength meter, a ToS checkbox, loading states, and a "Check your inbox" success view. Either OD knows what *sign-up card* tends to mean and is helping me skip a round of refinement, or it's spending tokens on features I didn't authorize. Both are true depending on the day.
+The interesting part is that OD shipped *more than I asked for*, including one thing I had ruled out. The brief said heading, subhead, email input, primary CTA, and no social-login buttons. The HTML included GitHub + GitLab OAuth buttons anyway, so OD broke a clear instruction. It also added a password field with a 4-cell strength meter, a ToS checkbox, loading states, and a "Check your inbox" success view. The brief didn't mention those. Either OD knows what *sign-up card* tends to mean and is helping me skip a round of refinement, or it's spending tokens on features I didn't authorize. Both are true depending on the day.
 
 **3. Extract the DNA.** I gave my Claude Code session the file path and asked it to summarize OD's design choices in chat — palette, typography, geometry, motifs. The summary stays in agent context unless you ask for `dna.yaml` on disk.
 
@@ -309,7 +309,7 @@ The interesting part is that OD shipped *more than I asked for*. The brief said 
 
 Visually faithful, structurally a different kind of object. The OD draft is a styled HTML document; the Penpot version is a tree of boards, frames, and tokens — design infrastructure you can build a system around. The fidelity tradeoff comes up below.
 
-Then you tweak in chat: *"radius is too big, make it 12"*, *"swap the accent to mint"* — the agent retokens the value and every instance updates. Stage 4 is the cheapest part of the whole pipeline once the design is in.
+Then you tweak in chat: *"radius is too small, make it 12"*, *"swap the accent to mint"* — the agent retokens the value and every instance updates. Stage 4 is the cheapest part of the whole pipeline once the design is in.
 
 **5. Dev handoff.** From the vector source it's one MCP call to engineer-ready artifacts:
 
@@ -341,7 +341,7 @@ Every Claude Code turn re-sends the full conversation history as `cache_read`. B
 
 Three lessons fell out of that:
 
-- **Long sessions amplify cost geometrically.** The same convert work, run in a *fresh* session in the OD project directory, would have been more like 150–200k effective tokens — close to the design phase.
+- **Long sessions amplify cost geometrically.** The same convert work, run in a *fresh* session in the OD project directory, would have cost much less. I haven't measured it, but the table gives a rough floor. Cache writes and output alone come to about 251k effective tokens, so a run with the same writes and output can't cost less than that. The other 1.56 million or so was the agent re-reading its history, and a fresh session starts without those four old hours.
 - **Failed `execute_code` attempts pay full price.** Each of the three retries on Penpot API quirks carried a full context rehydration. The fix is a `CLAUDE.md` that pre-loads the quirks; the cost is paying for them once.
 - **Token cost is not wall-clock cost.** Most of the 13 minutes was time spent typing prompts between MCP calls, not agent compute.
 
@@ -349,7 +349,7 @@ The quality side of the ledger comes through cleaner. The converted Penpot card 
 
 The mental model I keep returning to: **OD is the first comp in HTML; Penpot is the same design as design infrastructure.** The convert phase is the cost of making that second statement true.
 
-To cut the convert cost ~10× next time: run it in a fresh session in the OD project dir, ship a `CLAUDE.md` with the Penpot API quirks, and persist the DNA as `dna.yaml` so re-runs skip the HTML re-read.
+To cut the convert cost next time: run it in a fresh session in the OD project dir, ship a `CLAUDE.md` with the Penpot API quirks, and persist the DNA as `dna.yaml` so re-runs skip the HTML re-read.
 
 ### The design gap
 
@@ -358,7 +358,7 @@ The pipeline above is what works. It's worth saying just as plainly what *doesn'
 | Gap | What it is | Agent's effect |
 |---|---|---|
 | **Intent → Brief** | Your vision vs. what you typed | Neutral — and dangerously easy to under-specify |
-| **Brief → Artifact** | What the brief asked vs. what OD shipped | Big speedup, but expect scope drift (we got OAuth + strength meter we didn't ask for) |
+| **Brief → Artifact** | What the brief asked vs. what OD shipped | Big speedup, but expect scope drift (we got a strength meter we didn't ask for, and OAuth buttons the brief had ruled out) |
 | **Artifact → Infra** | HTML draft vs. vector source of truth | Big speedup, small fidelity loss (grid bg, SVG icons skipped) |
 | **Design → Code** | Mock vs. production frontend | Tokens bridge ~60 %; animation, focus, ARIA, edge cases stay human |
 | **Code → Production** | Green-path vs. real users | Unchanged — AI rarely designs for long content, RTL, accessibility |
