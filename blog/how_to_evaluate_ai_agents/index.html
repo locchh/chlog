@@ -19,9 +19,9 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <p>My first question was which number is right. I think that’s the wrong question. <strong>A score answers whoever ran the test.</strong> So who is asking, and what do they need to decide?</p>
 <h2 id="why-testing-an-agent-is-not-testing-a-model">Why testing an agent is not testing a model</h2>
 <p>Start with what was really tested. On its own, a model only writes text. An <strong>agent</strong> is the model plus the software around it, called the <strong>harness</strong>: the tools, the instructions and the memory.</p>
-<p>The three groups put the same model inside <a href="#one-model-one-test-three-scores">different setups</a>. Anthropic used a bare version of Claude Code, its own coding agent, with no live internet. Its safety filters passed some requests to a backup model, so 73.0% isn’t purely Opus 5.6. The project’s board also shows Claude Code, but in a separate run with five attempts per task, not ten. Vals AI used mini-SWE-agent, a small agent that it gives to every model.</p>
-<p>The different setups can explain part of the gap. Luck can explain some too, because an agent can pass a task once and fail the same task the next time. The board’s 70.3% has a margin of about ±2.3 points. Anthropic’s 73.0% has a margin too, so the gap between those two could be chance. All three numbers can be right, because each one describes a different setup.</p>
-<p>How much can the harness matter? SWE-sweep gives an agent a whole code repository and asks it to find and fix bugs that nobody has pointed out. <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Google ran it twice</a> with the same three models, including an older Claude, Opus 5.5. Google splits each task into smaller ones, and the score is the weighted share that the agent got right:</p>
+<p>The three groups put the same model inside <a href="#one-model-one-test-three-scores">different setups</a>. Anthropic used a bare version of Claude Code, its own coding agent, with no live internet and ten attempts per task. Its safety filters passed some requests to a backup model, so 73.0% isn’t purely Opus 5.6. The project’s board also shows Claude Code, but in its own run, with five attempts per task. Vals AI used mini-SWE-agent, a small agent that it gives to every model.</p>
+<p>The different setups can explain part of the gap. Luck can explain some too, because an agent can pass a task once and fail the same task the next time. The board’s 70.3% has a margin of about ±2.3 points. Anthropic’s 73.0% has one of ±1.7, so the 2.7 points between those two could be chance. All three numbers can be right, because each one describes a different setup.</p>
+<p>How much can the harness matter? SWE-sweep gives an agent a whole code repository and asks it to find and fix bugs that nobody has pointed out. <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Google ran it twice</a> with the same three models, including an older Claude, Opus 5.5. Google splits each task into smaller ones, so an agent can earn part of the credit. The score is the weighted share it got right:</p>
 <table>
 <thead>
 <tr>
@@ -99,16 +99,16 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </tbody>
 </table>
 <p>This is a rule of thumb. The more of the agent a change can touch, the more I’d test again, and if a quick test looks odd, I’d run the full one. One change is out of your hands. A provider can update a model without telling you, so run the full test on a schedule too.</p>
-<p>There’s one change that table leaves out. Even with the same model and harness, whose work are we grading if a person fixes the agent’s mistakes?</p>
+<p>There’s one change that table leaves out: the person who checks the work. Even with the same model and harness, whose work are we grading if that person fixes the agent’s mistakes?</p>
 <h2 id="what-changes-when-you-remove-the-reviewer">What changes when you remove the reviewer?</h2>
-<p>Why can AI help write software and still struggle to take a drive-through order? That’s the puzzle behind Diogo Almeida’s talk, <a href="https://typesafe.ai/blog/ai-too-good-to-be-true-too-bad-to-be-useful-typesafe-ai"><em>AI: too good to be true, too bad to be useful</em></a>. Surely taking an order is easier?</p>
+<p>A person who fixes the mistakes can hide how much help the agent needs. That may explain a puzzle. Why can AI help write software and still struggle to take a drive-through order? It’s the question behind Diogo Almeida’s talk, <a href="https://typesafe.ai/blog/ai-too-good-to-be-true-too-bad-to-be-useful-typesafe-ai"><em>AI: too good to be true, too bad to be useful</em></a>. Surely taking an order is easier?</p>
 <p>Look at what happens when the agent gets it wrong. A developer can read a proposed change, run it and throw it away. That’s why Almeida <a href="https://www.youtube.com/watch?v=o-y1HJ6buGQ&#x26;t=369s">counts coding agents as assistance</a> when a developer checks their work.</p>
 <p>Now imagine a customer orders two burgers, then says “make that one.” The agent misses the correction. A cashier who heard the customer can check the order and fix it. That’s <strong>assistance</strong>. If the agent sends the order straight to the kitchen, the cook starts on two burgers. That’s <strong>automation</strong>. Same mistake, different cost.</p>
 <h3 id="why-a-convincing-answer-can-still-be-wrong">Why a convincing answer can still be wrong</h3>
-<p>If people prefer one model’s answers, does that mean it gets more decisions right? Almeida’s answer starts with what we train models to do.</p>
+<p>Automation needs an agent that is right, not one that only sounds right. If people prefer one model’s answers, does that mean it gets more decisions right? Almeida’s answer starts with what we train models to do.</p>
 <p>He worked on <a href="https://arxiv.org/abs/2203.02155">InstructGPT</a>, an early attempt to teach GPT-3 to follow instructions. People wrote sample answers, then ranked different answers to the same prompt. The team trained a second model to predict those preferences and used its scores to reward the first model. That’s <strong>reinforcement learning from human feedback</strong>, or RLHF.</p>
-<p>Here’s the “too good to be true” part. On prompts from OpenAI’s users, reviewers preferred answers from a small InstructGPT model with 1.3 billion parameters to answers from GPT-3 with 175 billion. Parameters are the numbers a model learns during training. Changing what the team trained for mattered more in that comparison than the size of the model.</p>
-<p>But what if both answers are wrong? A reviewer can still prefer one. If both answers are pieces of code and the reviewer misses a bug, the ranking tells the model nothing about that bug.</p>
+<p>Here’s the “too good to be true” part. On prompts from OpenAI’s users, the people ranking the answers preferred those from a small InstructGPT model with 1.3 billion parameters to those from GPT-3 with 175 billion. Parameters are the numbers a model learns during training. Changing what the team trained for mattered more in that comparison than the size of the model.</p>
+<p>Still, an answer that people prefer isn’t always right. What if both answers are wrong? The person ranking them can still prefer one. If both answers are pieces of code and that person misses a bug, the ranking tells the model nothing about that bug.</p>
 <p>Almeida <a href="https://www.youtube.com/watch?v=o-y1HJ6buGQ&#x26;t=949s">argues that RLHF can favor a familiar, plausible answer</a> even when the case calls for something unusual. That’s how a helpful assistant could still be “too bad to be useful” on its own. The InstructGPT study shows how much training can change which answers people prefer. Whether that training causes the mistakes we see in automation is still an open question.</p>
 <h3 id="how-to-test-what-the-reviewer-caught">How to test what the reviewer caught</h3>
 <p>For my own team, I’d start with a question I can test. <strong>Which mistakes would have reached customers without review?</strong></p>
@@ -121,7 +121,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </ul>
 <p>The same agent might be worth paying for and still need a reviewer.</p>
 <h2 id="who-is-asking">Who is asking?</h2>
-<p>Everyone wants to know if the agent works. What they need to find out depends on what they have to decide. What they can find out depends on the time, money and users they have:</p>
+<p>Saving time and working without a reviewer are two different questions about the same agent. Everyone wants to know if it works. What they need to find out depends on what they have to decide. What they can find out depends on the time, money and users they have:</p>
 <table>
 <thead>
 <tr>
@@ -178,10 +178,10 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <h3 id="how-a-software-team-evaluates">How a software team evaluates</h3>
 <p>A team has to decide if the agent is worth the money. Asking people if they feel faster isn’t enough.</p>
 <p><a href="https://arxiv.org/abs/2507.09089">METR</a>, a research group that tests AI, studied 16 experienced developers on 246 tasks, with the AI tools of early 2025. Chance decided which tasks they could use AI on. The developers believed AI had cut their time by 20%. In fact, they took 19% longer.</p>
-<p>Today’s agents may do better or worse, but the lesson is the same: measure the time, with and without the agent. Also save 20 to 50 simple tasks from real failures, the starting size <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic suggests</a>. You’ll need them again, because the next change to the agent can break what works today.</p>
+<p>Today’s agents may do better or worse, but the lesson is the same: measure the time, with and without the agent. Also save 20 to 50 simple tasks from real failures, the starting size <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic suggests</a>. Run them now, and again later, because the next change to the agent can break what works today.</p>
 <h3 id="how-a-big-project-evaluates">How a big project evaluates</h3>
-<p>In a big project, many people change the agent. For each change, the project has to accept it or block it.</p>
-<p><a href="https://github.com/google-gemini/gemini-cli/blob/main/evals/README.md">Gemini CLI</a>, Google’s open-source coding agent, lets its tests decide. A new test runs only at night at first. After it has kept passing for at least seven nightly runs, it can join the group that runs on every change and can block it. The wait matters, because an agent can fail by bad luck, and a shaky test would block good changes.</p>
+<p>A big project often builds its own agent, and many people change it. For each change, the project has to accept it or block it.</p>
+<p><a href="https://github.com/google-gemini/gemini-cli/blob/main/evals/README.md">Gemini CLI</a>, Google’s open-source coding agent, lets its tests decide. A new test runs only at night at first. After it has kept passing for at least seven nightly runs, it can join the group that runs on every change and can block that change. The wait matters, because an agent can fail by bad luck, and a shaky test would block good changes.</p>
 <p>These tests only catch failures that somebody thought of. Real users find the others.</p>
 <h3 id="how-big-tech-evaluates">How big tech evaluates</h3>
 <p>With millions of users, rare failures happen all the time. One failure in ten thousand requests is a hundred failures in every million. So before a release, the company has to decide whether to give the change to everyone or hold it back.</p>
@@ -191,7 +191,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <li><strong>Canary:</strong> a few users get the new version first</li>
 <li><strong>A/B test:</strong> users are split between the old and the new version, and the results are compared</li>
 </ul>
-<p><a href="https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/">GitHub Copilot</a> tries big changes on some of its own employees first, much like a canary. It also runs its tests on the live models every day. When quality drops, the team looks for the cause and sometimes changes a prompt.</p>
+<p><a href="https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/">GitHub Copilot</a> does something like a canary. It tries big changes on some of its own employees first. It also runs its tests on the live models every day. When quality drops, the team looks for the cause and sometimes changes a prompt.</p>
 <p>All of this assumes that the tests measure the right thing. Somebody has to check that too.</p>
 <h3 id="how-an-ai-scientist-evaluates">How an AI scientist evaluates</h3>
 <p>A scientist has to decide if a test can be trusted. One way to check is to try to pass it without doing the work.</p>
@@ -199,7 +199,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <p>Luck is the other problem. On a test with 20 tasks, one lucky pass moves the score by five points. So a scientist also needs enough tasks, and several runs of each, to tell a real gain from luck.</p>
 <p>Some broken tests can be fixed. Others have to be replaced.</p>
 <h3 id="how-a-frontier-lab-evaluates">How a frontier lab evaluates</h3>
-<p>A frontier lab needs tests that its best models still fail, because that’s where there is something left to learn. When a test stops showing that, the lab has to keep it or replace it.</p>
+<p>A frontier lab needs tests that its best models still fail, because that’s where there is something left to learn. When a test stops showing that, the lab has to decide whether to keep it or replace it.</p>
 <p>SWE-bench Verified is a well-known coding test with 500 tasks. The best scores had almost stopped rising, at about 80%. <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI</a> checked 138 of the tasks that models often failed, and at least 59.4% of those had tests that reject correct answers.</p>
 <p>The passes were in doubt too. Every top model OpenAI tried had seen some of the tasks or answers in training. After seeing a short piece of one task, GPT-5.2 wrote out the exact original fix.</p>
 <p>So a fail didn’t prove a model was weak, and a pass didn’t prove it was strong. OpenAI stopped reporting the score. The test I opened with has <a href="#one-model-one-test-three-scores">some leaked answers too</a>, though Anthropic estimates they changed its scores by about one point at most.</p>
@@ -209,7 +209,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <p>These three don’t score a whole agent. They check one piece of its work.</p>
 <h3 id="judging-a-design">Judging a design</h3>
 <p>Ask an agent to build a web page, then ask it if the page is good. It will probably say yes. An engineer at Anthropic <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">ran into this</a>: the agent praised its own work even when a person could see it was average.</p>
-<p>They tried two things. First, they <strong>turned taste into rules</strong>. “Is it beautiful?” is hard to answer the same way twice, but these four are easier:</p>
+<p>So the engineer tried two things. The first was to <strong>turn taste into rules</strong>. “Is it beautiful?” is hard to answer the same way twice, but these four are easier:</p>
 <table>
 <thead>
 <tr>
@@ -236,30 +236,30 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </tr>
 </tbody>
 </table>
-<p>Then they <strong>separated the builder from the judge</strong>. One agent makes the page. Another opens it in a browser, clicks around and writes a critique, and the builder tries again:</p>
+<p>The second was to <strong>separate the builder from the judge</strong>. One agent makes the page. Another opens it in a browser, clicks around and writes a critique, and the builder tries again:</p>
 <pre><code class="language-mermaid">flowchart TB
  G["Builder agent&#x3C;br/>makes the page"] --> E["Judge agent&#x3C;br/>opens it and clicks around"]
  E --> S["Scores and&#x3C;br/>a written critique"]
  S -->|"5 to 15 rounds"| G
 </code></pre>
 <p>One test was a website for an art museum. After nine rounds it was clean, dark and expected. In round ten, the agent threw it all away and built a 3D room with paintings on the walls, where you walk through doors instead of scrolling.</p>
-<p>But higher scores didn’t always mean a better page. Scores mostly went up with each round, and still the engineer often liked a middle version better than the last one. That happened even though the engineer had written the rules and shown the judge what a good score looks like.</p>
+<p>The scores and the engineer didn’t always agree. Scores mostly went up with each round, and still the engineer often liked a middle version better than the last one. That happened even though the engineer had written the rules and shown the judge what a good score looks like.</p>
 <p>Another person might want something else. When <a href="https://arxiv.org/abs/2511.20513">20 professional designers</a> compared screens in another study, their agreement was only 0.25, on a scale where 0 is chance and 1 is full agreement. So a design score tells you how close a page is to the taste somebody wrote down.</p>
 <h3 id="proving-a-program-with-rattle">Proving a program with Rattle</h3>
 <p>With a design, “better than before” can be enough. For code that has to be safe, it isn’t. If a thousand test payments work and the next real one fails, the thousand don’t help that customer.</p>
-<p>On December 17, Anthropic released <a href="https://github.com/anthropics/rattle">Rattle</a>, a language where you don’t just test a function on some inputs. You prove it for all of them. Each function carries a promise. One that reads an item from a list says: “give me a position that exists, and I’ll give you the item there”. Code that calls it must prove the position exists, or Rattle’s checker rejects it. The proof covers what the promise says and nothing else.</p>
+<p>On December 17, Anthropic released <a href="https://github.com/anthropics/rattle">Rattle</a>, a programming language where you don’t just test a function on some inputs. You prove it for all of them. Each function carries a promise. One that reads an item from a list says: “give me a position that exists, and I’ll give you the item there”. Code that calls it must prove the position exists, or Rattle’s checker rejects it. The proof covers what the promise says and nothing else.</p>
 <pre><code class="language-mermaid">flowchart TB
  P["Promise&#x3C;br/>needs and gives back"] --> C{"Does the proof hold?"}
  W["Agent writes&#x3C;br/>code and proof"] --> C
  C -->|No| W
  C -->|Yes| O["Promise kept&#x3C;br/>for every input"]
 </code></pre>
-<p>Their bet is that AI will soon write most code. I think that means more code than people can read. So the agent writes the long proof, and a person reads the short promise.</p>
+<p>The Rattle team’s bet is that AI will soon write most code. I think that means more code than people can read. So the agent writes the long proof, and a person reads the short promise.</p>
 <p>That only works if a person can read the promise, and the team lists this as an open question. Rattle is also a research preview. Its team says the checker has accepted false statements in some cases, and tells people not to use it in real products yet.</p>
 <h3 id="proving-a-result-with-lean">Proving a result with Lean</h3>
 <p>With Rattle, a person at least knows what the code should do. Now the strangest case. How do you grade an answer when nobody knows it?</p>
-<p>On October 6, OpenAI put <a href="https://www.science.org/content/article/openai-just-changed-math-forever-exactly-how-no-one-yet-knows">722 math papers</a> on <a href="https://github.com/openai/math">GitHub</a>, all written by a model. Its old math tests had become too easy, so it had tried about 4,000 open problems instead and kept the results it found important enough. Nobody could check that much by hand. The next day, OpenAI withdrew three papers, because a sign error in one broke the other two as well. It also revised 14. Its note doesn’t say if a machine had checked those three.</p>
-<p>The hope was <strong>Lean</strong>, a program that checks a proof step by step. By OpenAI’s own count, 300 of the 719 papers left, about 42%, had their main result checked this way. The rest came out without that check.</p>
+<p>On October 6, OpenAI put <a href="https://www.science.org/content/article/openai-just-changed-math-forever-exactly-how-no-one-yet-knows">722 math papers</a> on <a href="https://github.com/openai/math">GitHub</a>, all written by a model. Its old math tests had become too easy, so it had tried about 4,000 open problems instead and kept the results it found important enough. Nobody could check that much by hand. The next day, OpenAI withdrew three papers, because a sign error in one broke the other two as well. It also revised 14.</p>
+<p>The hope was <strong>Lean</strong>, a program that checks a proof step by step. By OpenAI’s own count, 300 of the 719 papers left, about 42%, had their main result checked this way. The rest came out without that check. OpenAI’s note doesn’t say whether the three withdrawn papers had passed that check.</p>
 <pre><code class="language-mermaid">flowchart TB
  Q["Open question"] --> F["Write it&#x3C;br/>in Lean"]
  F --> M["Model writes a proof"]
@@ -273,7 +273,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <p>The same thing happened to a famous result. In September, OpenAI had announced a proof about the Navier–Stokes equations, which describe how fluids move. It says a smooth flow can break down in a finite time, and it came with a Lean version.</p>
 <p>Three researchers compared the two. The paper claims more than Lean checked, and <a href="https://arxiv.org/abs/2610.08144">the Lean proof is not the proof in the paper</a>. The theorem in the Lean file can still be right. But Lean vouched only for that file, and people were reading a different proof.</p>
 <h2 id="which-of-the-three-scores-to-use">Which of the three scores to use</h2>
-<p>A Lean proof only covers the statement it was given. A score has the same limit, and that brings me back to 73.0%, 70.3% and 67.17%. So who is asking? Use the score whose question is closest to yours:</p>
+<p>A Lean proof only covers the statement it was given. A score has the same limit, and that brings me back to 73.0%, 70.3% and 67.17%. So who is asking? This time you’re choosing a model or an agent from scores that other people made. That’s a different decision from the six above. Use the score whose question is closest to yours:</p>
 <table>
 <thead>
 <tr>
@@ -300,16 +300,17 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <td>Project with its own harness</td>
 <td>Which model is best inside the same small agent?</td>
 <td>The whole Vals AI board</td>
-<td>Opus 5.6 got 67.17%, and the top model got 71.72%</td>
+<td>Opus 5.6 got 67.17%, and the top model got 71.72%. Use it as a shortlist, then test the best few in your own harness</td>
 </tr>
 </tbody>
 </table>
-<p>Don’t read too much into a small gap. With 66 tasks, one task is worth about 1.5 points, so 71.2% and 70.3% are less than one task apart.</p>
-<p>To see how an agent does on your own work, start with a test like the <a href="#how-id-evaluate-four-agents-on-my-project">four-agent example</a>. The appendix also lists <a href="#seventeen-aspects-of-an-agents-work">what to check</a> and <a href="#twenty-one-ways-to-test-an-agent">how to check it</a>.</p>
+<p>Big tech and the AI scientist aren’t in the table, because no public score can answer them. One needs its own users’ traffic, and the other has to look inside the test.</p>
+<p>Whoever you are, don’t read too much into a small gap. With 66 tasks, one task is worth about 1.5 points, so 71.2% and 70.3% are less than one task apart.</p>
+<p>To see how an agent does on your own work, start with a few tasks you know well. The appendix has a fuller <a href="#how-id-evaluate-four-agents-on-my-project">four-agent example</a>. It also lists <a href="#seventeen-aspects-of-an-agents-work">what to check</a> and <a href="#twenty-one-ways-to-test-an-agent">how to check it</a>.</p>
 <p>A score answers whoever ran the test. A proof answers whoever wrote the statement. So before your next test, write down two things: who is asking, and what they will decide with the answer. <strong>The machine can check the answer, but a person still has to ask the right question.</strong></p>
 <h2 id="appendix">Appendix</h2>
 <h3 id="seventeen-aspects-of-an-agents-work">Seventeen aspects of an agent’s work</h3>
-<p>Correctness has five rows, so there are 21 checks for 17 aspects. Pick the few that would hurt most if they failed. Before you trust a good number, read the “can miss” column in the same row.</p>
+<p>This table lists what you can check in an agent’s work. It has 21 checks for 17 aspects, because correctness has five rows. Pick the few that would hurt most if they failed. Before you trust a good number, read the “can miss” column in the same row.</p>
 <table>
 <thead>
 <tr>
@@ -752,7 +753,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <li><a href="https://github.com/uiuc-kang-lab/agentic-benchmarks">Agentic Benchmark Checklist</a> lists the ways a test can be wrong, with real cases from well-known benchmarks</li>
 </ul>
 <h3 id="2026-benchmark-tables">2026 benchmark tables</h3>
-<p>Read each score as “this setup, run by this group”.</p>
+<p>Your own tests come first, but public scores can help you choose which agents to try. Read each score as “this setup, run by this group”.</p>
 <p><strong>Snapshot taken on December 24, 2026.</strong> I started with the evaluations in the <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra release</a>, the <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Claude Opus and Sonnet 5.6 release</a> and the <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf">Gemini 4 Neon report</a>. I followed the links back to the benchmark projects and independent evaluators. Some tests predate 2026. The results here are from 2026.</p>
 <p>Each row compares distinct models or systems from one source, using each model’s best listed setting. Tied leaders share a cell. Astra and Sol are both OpenAI models. The next column gives the next distinct score. “Highest” means highest in that source, so another group can report a higher number for the same test. Boards update independently. An absent model may be untested, and a narrow lead can disappear on another run.</p>
 <h4 id="one-model-one-test-three-scores">One model, one test, three scores</h4>
@@ -768,7 +769,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 <tbody>
 <tr>
 <td><a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=224">Anthropic</a></td>
-<td>Claude Code with its minimal configuration, with no live internet. Mean of ten trials per task. A backup model handled some requests in 13.5% of trials.</td>
+<td>Claude Code with its minimal configuration, at its highest effort setting, with no live internet. Mean of ten trials per task. A backup model handled some requests in 13.5% of trials.</td>
 <td align="right">73.0%</td>
 </tr>
 <tr>
@@ -785,6 +786,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </table>
 <p>One more thing to know about this test: Anthropic says it found full solutions to 12 of the 66 tasks in its training data. It estimates the effect on its final scores at no more than about one percentage point.</p>
 <h4 id="coding-and-scientific-work">Coding and scientific work</h4>
+<p>These tests are close to the one at the top of the post. Most ask an agent to write, fix or run code.</p>
 <table>
 <thead>
 <tr>
@@ -864,6 +866,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </tbody>
 </table>
 <h4 id="professional-work-and-general-ability">Professional work and general ability</h4>
+<p>Most agents won’t work on code all day. These tests cover office, finance, legal, tax and medical work, and the last two combine several tests into one score.</p>
 <table>
 <thead>
 <tr>
@@ -983,7 +986,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </tbody>
 </table>
 <h3 id="how-id-evaluate-four-agents-on-my-project">How I’d evaluate four agents on my project</h3>
-<p>Here’s how I’d evaluate four agents in one example AI project. They answer questions and offer suggestions, generate documents, review merge requests (MRs), and write code. I’d pair Copilot with Spec Kit or BMAD to guide the coding work.</p>
+<p>A public score can’t tell you how an agent does on your own work. Here’s how I’d evaluate four agents in one example AI project. They answer questions and offer suggestions, generate documents, review merge requests (MRs), and write code. For the code agent, I’d use GitHub Copilot with Spec Kit or BMAD, two toolkits that make an agent plan before it writes code.</p>
 <h4 id="what-id-save-and-how-id-grade-it">What I’d save and how I’d grade it</h4>
 <p>A <strong>golden case</strong> records the inputs and expected outcome. A <strong>rubric</strong> lists what earns credit.</p>
 <p>All four agents can use the same <a href="#how-to-test-what-the-reviewer-caught">refund case</a>. The customer paid $30 for a shirt and $10 for a hat, then cancelled the hat. They should get $10 back and keep the shirt. Here’s what I’d ask each agent to do with that case.</p>
@@ -1018,10 +1021,11 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </tr>
 </tbody>
 </table>
-<p>For a direct model baseline, put the policy in the prompt. The Q&#x26;A agent has to find it. In GitLab, for example, I’d grade the exact <strong>MR diff or commit</strong> against its base revision or chosen parent. Keep the agent’s original patch to measure its own work. The <strong>MR review rubric</strong> grades comments on that same change.</p>
+<p>Two of these need care. For Q&#x26;A, run the model alone as a baseline, with the policy already in its prompt. The agent has to find the policy itself, so the difference shows how many answers are lost to searching. For code, grade the exact <strong>MR diff or commit</strong>, for example in GitLab, against its base revision or chosen parent. Keep the agent’s original patch to measure its own work. The <strong>MR review rubric</strong> grades comments on that same change.</p>
 <h4 id="where-each-check-belongs">Where each check belongs</h4>
-<p>For A/B, give the current and candidate agents the same cases and rubric. For documents, check facts first, then compare drafts blind. Swap their order, allow ties and have a person check a sample of judgments.</p>
-<p>Run smoke tests and golden cases locally or in the build and deployment pipeline (CI/CD). For offline coding comparisons, generate the patches on a laptop or virtual private server (VPS).</p>
+<p>The cheapest checks should run first and most often. A smoke test only asks if the agent runs at all. Run smoke tests and golden cases locally or in the build and deployment pipeline (CI/CD).</p>
+<p>Next comes offline A/B, which compares two versions on saved cases instead of real users. Give the current and candidate agents the same cases and rubric. For code, generate the patches on a laptop or virtual private server (VPS). For documents, check facts first, then compare drafts blind. Swap their order, allow ties and have a person check a sample of judgments.</p>
+<p>The table puts the checks in order, from the first run to real users. The merge gate is the exception. It runs on every change that the agent writes or reviews.</p>
 <table>
 <thead>
 <tr>
@@ -1110,7 +1114,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </table>
 <p>In CI/CD, I’d run smoke tests and a small golden set on changes, then the full set on a schedule or before release. I’d add confirmed production failures to the next dataset version.</p>
 <h4 id="what-the-evaluation-platform-keeps">What the evaluation platform keeps</h4>
-<p>Save the selected versions and link each grade to the original attempt.</p>
+<p>A comparison only works if you know exactly what ran. So save the selected versions and link each grade to the original attempt.</p>
 <table>
 <thead>
 <tr>
@@ -1145,7 +1149,7 @@ Last updated on <time datetime="2026-12-24T00:00:00.000Z"> Dec 24, 2026 </time> 
 </tr>
 </tbody>
 </table>
-<p>The run plan pins the versions used for each comparison.</p>
+<p>The run plan pins the versions used for each comparison. The runner can <strong>import</strong> output that an agent already saved, or <strong>replay</strong> the task as a fresh attempt. Follow both paths in the diagram, from the platform to the runner and back to the grades.</p>
 <pre><code class="language-mermaid">flowchart TB
     subgraph Platform["Evaluation platform"]
         D["Golden datasets"] --> P["Run plan"]

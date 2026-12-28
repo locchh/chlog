@@ -19,13 +19,13 @@
 <p>Two things don’t go away. Someone still has to talk to people and help them agree. And the work still needs a separate check, because an agent can misread a rule, or follow a bad one, and still write a test that passes.</p>
 <p><strong>So I don’t need a team of agents with job titles. I need to know which parts still need a person.</strong> What does that change for the people on the team?</p>
 <h2 id="how-teams-at-openai-and-anthropic-organize-the-work">How teams at OpenAI and Anthropic organize the work</h2>
-<p>If agents can write the code and the tests, someone still has to choose what to try and what to ship. I wanted to see who makes those choices. These are stories from particular teams. I wouldn’t assume everyone at either company works this way.</p>
+<p>If agents can write the code and the tests, someone still has to choose what to try and what to ship. I wanted to see who makes those choices, and how people move once the work changes. These are stories from particular teams. I wouldn’t assume everyone at either company works this way.</p>
 <h3 id="how-openai-staffed-the-codex-launch">How OpenAI staffed the Codex launch</h3>
-<p>In November 2024, OpenAI set a goal to launch a coding agent in 2025. <a href="https://calv.info/openai-reflections">Calvin French-Owen, who worked on the launch</a>, remembers three or four Codex prototypes floating around. Small groups could try an idea on their own. People joined as an idea showed promise.</p>
+<p>In November 2024, OpenAI set a goal to launch a coding agent in 2025. <a href="https://calv.info/openai-reflections">Calvin French-Owen, who worked on the launch</a>, remembers three or four prototypes of that agent, Codex, floating around. Small groups could try an idea on their own. People joined as an idea showed promise.</p>
 <p>Then two teams merged for the launch. French-Owen recalls roughly eight engineers, four researchers, two designers, two people working on bringing the product to market and one product manager (PM). When they needed help from experienced ChatGPT engineers, they asked the managers. Two engineers joined the next day.</p>
 <p>French-Owen counts seven weeks from the first lines of product code to launch. He also describes late nights, weekends and a lot of existing infrastructure. I’d be careful about crediting AI for that timeline. What I’d borrow is the freedom to try several ideas and <strong>move people when one starts to work</strong>.</p>
 <h3 id="how-openai-changed-code-review">How OpenAI changed code review</h3>
-<p>What happens to code review when agents write the code? In <a href="https://openai.com/index/harness-engineering/">a separate experiment at OpenAI</a>, engineers used Codex to build a new product without writing any code by hand. Here’s how a proposed change went through review on that project.</p>
+<p>That launch shows how people moved. What happens to the work itself, such as code review, when agents write the code? In <a href="https://openai.com/index/harness-engineering/">a separate experiment at OpenAI</a>, engineers used Codex to build a new product without writing any code by hand. Here’s how a proposed change went through review on that project.</p>
 <pre><code class="language-mermaid">flowchart TD
     A["Engineer describes a change"] --> B["Codex builds and checks it"]
     B --> C["Other agents review it"]
@@ -34,28 +34,28 @@
     E --> C
     D -->|No| F["Ready to merge"]
 </code></pre>
-<p>Human review was optional on this project. When manual testing became a bottleneck, engineers gave Codex access to the running application, logs and metrics. When reviewers kept catching the same kind of mistake, engineers could turn the rule into an automatic check.</p>
+<p>The check was still separate, but other agents did it. Human review was optional on this project, so engineers put their time into better checks. When manual testing became a bottleneck, engineers gave Codex access to the running application, logs and metrics. When reviewers kept catching the same kind of mistake, engineers could turn the rule into an automatic check.</p>
 <p>That’s a change in the developer’s job I can picture. I can spend this afternoon catching one mistake, or I can make it easier to catch that mistake in every change that follows.</p>
 <h3 id="how-anthropic-helps-engineers-ship">How Anthropic helps engineers ship</h3>
 <p>Even a change that passes every check can be a bad product decision. Who makes that call?</p>
 <p><a href="https://www.youtube.com/watch?v=PplmzlgE0kg&#x26;t=856s">Cat Wu, then Claude Code’s product lead at Anthropic, described several groups of PMs there</a>. Research PMs brought customer feedback to the researchers who could act on it. Other groups looked after the developer platform, enterprise customers and growth. Wu’s own group worked on Claude Code and Cowork.</p>
-<p><a href="https://www.youtube.com/watch?v=PplmzlgE0kg&#x26;t=973s">Wu’s team hired engineers for their product judgment</a>. An engineer might see a user’s complaint and ship a fix that week with very little PM involvement. PMs also did some engineering, and designers contributed code.</p>
-<p>If AI saved me a few hours as a PM, I’d spend them figuring out why engineers keep waiting for me. Wu described two ways the team cut that wait.</p>
-<p>First, <a href="https://www.youtube.com/watch?v=PplmzlgE0kg&#x26;t=547s">the team reviewed product metrics together every week</a>. They wrote down who they were building for and which trade-offs they were willing to make. For an ambiguous feature they might still write a one-page brief. A months-long infrastructure project could call for a full requirements document.</p>
+<p>On Wu’s team, the engineer often decided. <a href="https://www.youtube.com/watch?v=PplmzlgE0kg&#x26;t=973s">The team hired engineers for their product judgment</a>. An engineer might see a user’s complaint and ship a fix that week with very little PM involvement. PMs also did some engineering, and designers contributed code.</p>
+<p>That only works if engineers don’t have to wait for a PM each time. If AI saved me a few hours as a PM, I’d spend them finding out what they still wait for. Wu described two ways the team cut that wait.</p>
+<p>First, <a href="https://www.youtube.com/watch?v=PplmzlgE0kg&#x26;t=547s">the team reviewed product metrics together every week</a>. They wrote down who they were building for and which trade-offs they were willing to make. With that written down, an engineer can make more calls without asking. Longer documents were for the cases that needed them. For an ambiguous feature they might still write a one-page brief. A months-long infrastructure project could call for a full requirements document.</p>
 <p>Second, <a href="https://www.youtube.com/watch?v=PplmzlgE0kg&#x26;t=497s">they agreed on how to launch a feature</a>. Once the team had tried it internally, the engineer posted it in a shared channel. The documentation, marketing and developer relations teams could have the announcement ready the next day.</p>
 <p>I like the parallel with code review. An engineer can turn a recurring review comment into a check. A PM can turn a recurring negotiation into an agreement the next engineer can use.</p>
 <h3 id="how-a-team-forms-around-an-idea">How a team forms around an idea</h3>
-<p>With Codex, several small groups tried their own version of the idea before two teams merged to launch it. <strong>The prototypes came first and the launch team formed around them.</strong></p>
+<p>Checks and agreements like these help a team that already exists. How does the team form in the first place? With Codex, several small groups tried their own version of the idea before two teams merged to launch it. <strong>The prototypes came first and the launch team formed around them.</strong></p>
 <p>Anthropic describes a similar path <a href="https://www.anthropic.com/news/introducing-anthropic-labs">in its post about Labs</a>, its team for experimental products. People try an idea, test a rough version with early users and grow what works. On the Claude Code team, <a href="https://claude.com/resources/articles/running-an-ai-native-engineering-org">people can move to where the work is</a>.</p>
 <h3 id="how-roles-blur">How roles blur</h3>
-<p>The team I saw at the start gave the BA, the manager, the developer and the tester one part each. The Claude Code team says it moved <a href="https://claude.com/resources/articles/running-an-ai-native-engineering-org">from fixed roles to roles that blur</a>. PMs build prototypes. Engineers take on some design and content. When the team hires engineers, it looks for creative builders with product sense and for people with deep systems knowledge.</p>
+<p>When people move to where the work is, their roles start to mix too. The team I saw at the start gave the BA, the manager, the developer and the tester one part each. The Claude Code team says it moved <a href="https://claude.com/resources/articles/running-an-ai-native-engineering-org">from fixed roles to roles that blur</a>. PMs build prototypes. Engineers take on some design and content. When the team hires engineers, it looks for creative builders with product sense and for people with deep systems knowledge.</p>
 <p>On one OpenAI team, the product manager and designer can <a href="https://openai.com/index/open-source-codex-orchestration-symphony/">send a feature request straight to AI agents</a>. They get back a video of the feature working in the real product.</p>
-<p><strong>The job titles still exist. What changed is who can start the work.</strong> The Claude Code team still wants people to review legal risk, security-sensitive code and product decisions.</p>
+<p><strong>The job titles still exist. What changed is who can start the work.</strong> Engineers can often finish it too. Still, some decisions need a person, not an agent. The Claude Code team wants people to review legal risk, security-sensitive code and product decisions.</p>
 <p>So I wouldn’t copy the old team and give each job to an agent. I’d let a few people who care about the same problem build a first version. Then I’d ask which decisions need a person.</p>
 <h2 id="why-more-pull-requests-barely-changed-what-shipped">Why more pull requests barely changed what shipped</h2>
-<p>Where would I start on my own team? Automate more reviews, like that OpenAI project, or make it easier for engineers to decide what to ship, like Wu’s team?</p>
+<p>If I already had a team, where would I start? Automate more reviews, like that OpenAI project, or make it easier for engineers to decide what to ship, like Wu’s team?</p>
 <p>I found a useful way to think about that in <a href="https://www.deeplearning.ai/courses/adapting-teamwork-for-ai-assisted-software-development/">Adapting Teamwork for AI-Assisted Software Development</a>, a course from DeepLearning.AI and Microsoft. Adrián González Sánchez follows <strong>ACME FinTech</strong>, a fictional company that helps businesses track spending.</p>
-<p>To decide what to change first, I’d look at where work got stuck. ACME plans work in fixed periods called sprints. Compare how many code changes developers proposed through <strong>pull requests</strong> with how many features customers got.</p>
+<p>ACME gave its developers AI coding assistants. To decide what to change next, I’d look at where work got stuck. The company plans work in fixed periods called sprints. For each sprint, compare how many code changes developers proposed through <strong>pull requests</strong> with how many features customers got.</p>
 <table>
 <thead>
 <tr>
@@ -87,19 +87,19 @@
 </tr>
 </tbody>
 </table>
-<p>ACME opened almost twice as many pull requests and shipped one more feature per sprint on average. A pull request can be a one-line fix or a big change. The last two rows tell me where to look. The wait for review tripled, and a larger share of the work came back.</p>
+<p>ACME opened almost twice as many pull requests and shipped one more feature per sprint on average. A pull request can be a one-line fix or a big change, so the count alone doesn’t say how much got done. The last two rows tell me where to look. The wait for review tripled, and a larger share of the work came back.</p>
 <p>These are illustrative figures. The case doesn’t specify whether review time is a mean or a median, or how it counts a unit of rework.</p>
 <h3 id="where-the-time-goes">Where the time goes</h3>
-<p>How can one change take less time to code while the review queue grows? The chart below follows <strong>one change</strong> through seven stages in the course’s three scenarios. Follow each color down. The bars show relative time, because ACME didn’t report durations for these stages. They leave out time spent waiting for review.</p>
+<p>How can one change take less time to code while the review queue grows? The chart below follows <strong>one change</strong> through seven stages in the course’s three scenarios. Follow each color down. The bars show relative time, because the course doesn’t give durations for these stages. They leave out time spent waiting for review.</p>
 <p><img alt="Schematic Gantt chart. Implementation takes the longest before AI. With the same workflow, AI shortens implementation while testing and deployment still take time. In the third scenario the team shortens the surrounding stages too." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="566" src="/chlog/_astro/lifecycle.B1SKQvSO_Z2l9GYd.svg" ></p>
-<p>The orange bars show AI with the original workflow. Coding takes far less time, but testing and deployment take at least as long as before. That’s only one change. The same reviewers now have almost twice as many to check, so each one can wait longer. That wait is the queue, and this chart doesn’t show it.</p>
-<p>The green bars show what the team hopes to achieve by changing how it works. Whose job would have to change to get there?</p>
-<p>I’d start with the work people had to do twice. Take Smart Categories, a feature that suggests spending categories for card payments. Suppose the specification says every payment must get a suggestion. An agent implements the rule and writes tests to check it. They all pass. Then a customer signs up with no spending history. What if the best answer is to suggest nothing?</p>
+<p>The orange bars show AI with the original workflow. Coding takes far less time, but testing and deployment take at least as long as before. That’s a single pull request. The same reviewers now have almost twice as many to check, so each one can wait longer. That wait is the queue, and this chart doesn’t show it.</p>
+<p>The green bars show what the team hopes to achieve by changing how it works. But shorter stages won’t help if the work keeps coming back.</p>
+<p>So I’d start with the work people had to do twice. Take Smart Categories, a feature that suggests spending categories for card payments. Suppose the specification says every payment must get a suggestion. An agent implements the rule and writes tests to check it. They all pass. Then a customer signs up with no spending history. What if the best answer is to suggest nothing?</p>
 <h3 id="who-would-catch-that-mistake">Who would catch that mistake?</h3>
 <p>For <strong>Smart Categories</strong>, I’d want the PM to ask the engineer what happens on a customer’s first day. ACME has a month before a conference demo. One engineer covers both the interface and the work behind it. The pair brings in design and testing help as needed. Decisions come quickly, but those same two people have to check what the agents produce.</p>
 <p>Would I put the same pair in charge of a private sandbox for experiments and a service that files tax forms for customers? Would I give their agents the same freedom?</p>
 <p>For the <strong>Insights Sandbox</strong>, ACME wants to try dozens of ideas on transaction data with identifying details removed. A <strong>builder-oriented team</strong> lets each generalist take one idea from start to finish. A generalist here has depth in one field and uses AI to reach into others. That saves handoffs, though the team can still miss a problem that takes a specialist to recognize.</p>
-<p>For <strong>1099-NEC tax filing</strong>, I’d want a <strong>cross-functional team</strong>. The course illustrates this with five people. A PM works with separate front-end and back-end engineers, a designer and a quality assurance (QA) specialist. The extra coordination costs time. Rolling back the code won’t take back a form ACME has already filed.</p>
+<p>For <strong>1099-NEC tax filing</strong>, a US form that reports payments to contractors, I’d want a <strong>cross-functional team</strong>. The course illustrates this with five people. A PM works with separate front-end and back-end engineers, a designer and a quality assurance (QA) specialist. The extra coordination costs time, and I’d accept that. Rolling back the code won’t take back a form ACME has already filed.</p>
 <h3 id="when-teammates-get-to-challenge-an-idea">When teammates get to challenge an idea</h3>
 <p>Put the right people on a project and they can still discover a bad assumption too late. Look at when the people doing the work get to compare notes in each of these three arrangements.</p>
 <pre><code class="language-mermaid">flowchart TD
@@ -121,7 +121,7 @@
     S ~~~ I
     I ~~~ P
 </code></pre>
-<p>With sequential handoffs, everyone knows whose turn it is, but the first serious challenge to a decision may come during testing. Parallel work suits the sandbox if the builders agree on how they’ll compare their experiments before splitting up.</p>
+<p>With sequential handoffs, everyone knows whose turn it is, but the first serious challenge to a decision may come during testing. That can still suit tax filing, where the rules are settled before anyone builds. Parallel work suits the sandbox if the builders agree on how they’ll compare their experiments before splitting up.</p>
 <p>For Smart Categories, I’d want the PM and the engineer writing the same specification. The PM asks what a new customer will see. The engineer points out there’s no spending history yet. They can agree on a sentence now and save themselves a rewrite later. <strong>If there’s no spending history, show no suggestion.</strong></p>
 <p>That sentence gives the agent a rule to build from. Sometimes a picture or a test does a better job. Here’s what I’d give the agent across ACME’s three projects.</p>
 <table>
@@ -156,7 +156,7 @@
 </table>
 <p>The mockup shows where the suggestion goes. The scenario tells us what the dismiss button must do. We can use both and still leave the most important decision open.</p>
 <h3 id="who-gets-the-final-say">Who gets the final say?</h3>
-<p>Now suppose the agent proposes an alternative. What if ACME used one customer’s spending patterns to suggest categories to another? A customer can dismiss a bad suggestion. They can’t undo the use of somebody else’s data to generate it.</p>
+<p>That decision is who can say yes when the rule changes. Suppose the agent finds another way to help a customer with no history. What if ACME used one customer’s spending patterns to suggest categories to another? A customer can dismiss a bad suggestion. They can’t undo the use of somebody else’s data to generate it.</p>
 <p>I’d separate <strong>who owns a decision</strong> from <strong>how much authority we give AI</strong>. Route every decision through one person and you get a queue. Leave every decision to a different specialist and two people can make perfectly reasonable choices that don’t fit together.</p>
 <p>I like the <strong>hybrid</strong> approach. Give each stage one lead and agree on which calls need to go elsewhere. Here’s the course’s example for a larger team with dedicated design and QA roles. The lead makes the call, contributors do part of the work and the team asks the people in the last column for advice. Follow QA down the table.</p>
 <table>
@@ -217,7 +217,7 @@
 <p>Back on the two-person Smart Categories team, I’d let the agent pick sample categories for a demo. For the live feature, it can propose a rule for the PM to approve. Any change in whose data the team can use goes to the privacy lead.</p>
 <h3 id="when-to-stop-starting-new-work">When to stop starting new work</h3>
 <p>Even if everyone at ACME knows who can approve a change, someone still has to make time to review it. Remember that twelve-hour wait?</p>
-<p>ACME had room to start another task. Four were in progress against a limit of five. Meanwhile, <strong>17 work items were waiting for review</strong>. Each item is a card on the team’s Kanban board. Here’s what happens when the team moves the limit to review and works through the queue.</p>
+<p>ACME’s development team keeps a Kanban board, where each piece of work is a card. It shows where the wait came from. ACME allowed five cards in progress and had four, so there was room to start another task. Meanwhile, <strong>17 work items were waiting for review</strong>, with no limit. Here’s what happens when the team moves the limit to review and works through the queue.</p>
 <table>
 <thead>
 <tr>
@@ -255,7 +255,7 @@
     A -->|No| C["Pick up new work"]
     B --> A
 </code></pre>
-<p>That might shorten the wait. It won’t tell us why the team keeps redoing work. For that I’d follow one change that stalled or came back and ask where things first went wrong.</p>
+<p>That might shorten the wait. It won’t tell us why work stalls somewhere else or comes back. For that I’d follow one change that stalled or came back and ask where things first went wrong.</p>
 <table>
 <thead>
 <tr>
@@ -286,15 +286,15 @@
 </tr>
 <tr>
 <td>Smart Categories is ready but the data question is still open.</td>
-<td>Bring the privacy lead into planning before anyone builds around an assumption.</td>
+<td>Hold the release until the privacy lead decides. Next time, ask during planning, before anyone builds around an assumption.</td>
 </tr>
 </tbody>
 </table>
-<p>The last two rows call for almost opposite advice. One team needs to stop talking and try something. The other needs a conversation before it writes another line of code.</p>
+<p>The last two rows call for almost opposite advice. One team needs to stop talking and try something. The other needs a conversation before it ships.</p>
 <h3 id="what-acme-shipped-by-month-twelve">What ACME shipped by month twelve</h3>
 <p>ACME did more than move the review limit. The team named decision owners, recorded decisions, made smaller changes and used AI to help with reviews. Look at what happened between months six and twelve in the fictional case.</p>
 <p><img alt="ACME before AI, at six months and at twelve months. Pull requests per sprint went from 34 to 66 to 78. Average features per sprint went from 8 to 9 to 14. Review wait went from 4 to 12 to 6 hours. Rework went from 8% to 19% to 9%." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="584" src="/chlog/_astro/acme-results.CSao7gRA_ZuMYSX.svg" ></p>
-<p>The team shipped <strong>five more features per sprint</strong> on average than at month six. The wait for a first review fell by half, although it was still two hours longer than before AI. Rework fell by ten percentage points. Several things changed together, so I can’t tell you how much credit the review limit deserves.</p>
+<p>The team shipped <strong>five more features per sprint</strong> on average than at month six. The wait for a first review fell by half, although it was still two hours longer than before AI. Rework fell by ten percentage points. Several things changed together, so I can’t tell you how much credit the review limit deserves. Earlier I asked whether to start with reviews or with decisions. ACME worked on both. I’d start with whichever one is sending work back.</p>
 <h2 id="how-much-would-i-delegate">How much would I delegate?</h2>
 <p>Different problems needed different fixes, so I wouldn’t pick one way of working for the whole company. I’d take six questions into planning and ask them about <strong>one feature at a time</strong>. Two come up twice. See how often the answers depend on what happens if we’re wrong.</p>
 <table>
@@ -323,7 +323,7 @@
 </tr>
 </tbody>
 </table>
-<p>There’s no total score. The same question can affect two different decisions. Take <strong>reversibility</strong>. It changes both what I’d ask an agent to start from and how far I’d let it go on its own.</p>
+<p>I wouldn’t add up the answers. The same question can affect two different decisions. Take <strong>reversibility</strong>. It changes both what I’d ask an agent to start from and how far I’d let it go on its own.</p>
 <p>Here are the scores the course gives ACME’s three projects. Each row runs from 1 to 5 in the direction shown.</p>
 <table>
 <thead>
@@ -392,7 +392,7 @@
 <td>AI within the sandbox</td>
 </tr>
 <tr>
-<td>Category suggestions</td>
+<td>Smart Categories</td>
 <td>PM and engineer writing together</td>
 <td>Shared specification</td>
 <td>AI proposes a suggestion rule, a person approves</td>
@@ -419,25 +419,25 @@
 <details>
 <summary>When to start with a mockup, a prompt, a scenario, a spec or a test</summary>
 <p><img alt="Starting point matrix. Low requirements uncertainty favors tests or mockups. A middle score favors behavior scenarios. High uncertainty favors a written specification or prompts. Reversibility decides between the two." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="528" src="/chlog/_astro/starting-point.DyqbsP6d_ZP4Gb9.svg" ></p>
-<p>Start at the tax filing cell. Keep requirements uncertainty at 1 and raise reversibility from 1 to 5. The suggested starting point moves from a test to a mockup.</p>
+<p>Start at the tax filing cell and pretend a filing is easy to undo. Keep requirements uncertainty at 1 and raise reversibility from 1 to 5. The suggested starting point moves from a test to a mockup.</p>
 </details>
-<p>Go back to the Smart Categories demo. I said I’d let the agent pick the sample categories. Now it wants to replace the list we already have. Before I let it, I’d want to know one thing. Can we get the old list back?</p>
+<p>One task inside a project can deserve a different answer from the project itself. Go back to the Smart Categories demo. I said I’d let the agent pick the sample categories. Now it wants to replace the list we already have. Before I let it, I’d want to know one thing. Can we get the old list back?</p>
 <h3 id="what-a-backup-changes">What a backup changes</h3>
 <p>With a backup, restoring the old list takes one click. Without one, the original list could be lost. The potential harm is small either way. Only <strong>reversibility</strong> changes.</p>
 <p>I’m scoring just the edit to the demo list here. I’d give it a 1 for potential harm, compared with 3 for the live feature. To see where the advice changes, I tried all 25 combinations of potential harm and reversibility. I kept the other four scores at the Smart Categories values.</p>
 <p>Read across for increasing harm. Read up for changes that are easier to undo. <strong>AI</strong> means the agent decides, <strong>Approve</strong> means AI proposes and a person approves, and <strong>Human</strong> means a person makes the decision.</p>
 <p><img alt="AI decides at harm scores 1–2 and reversibility scores 4–5. A person decides at harm scores 4–5 or reversibility scores 1–2. In the other cells a person approves an AI proposal." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="502" src="/chlog/_astro/delegation.DWQKzaHA_Z2f3gCT.svg" ></p>
 <p>Look down the first column. The potential harm stays low. With the backup, I’d score reversibility at 5 and let the agent decide. If I could reconstruct the list by hand, I’d give it a 3. The tool recommends human approval. At 1, with no way to restore the list, it leaves the decision to a person.</p>
-<p>I like that distinction even more for a live product. <strong>Can we revert the code? Can we undo what it did to a customer?</strong></p>
+<p>For a live product, I’d ask about undoing twice. <strong>Can we revert the code? Can we undo what it did to a customer?</strong></p>
 <h3 id="what-id-try-this-week">What I’d try this week</h3>
 <p>Pick a feature you shipped last month. Ask two teammates separately <strong>who can roll it back at 3 a.m. without asking permission, and what would justify it?</strong> If the answers differ, there’s a decision to make while everyone’s awake. Even if they agree, I’d ask what we’d still need to fix for customers afterward.</p>
-<p>If reviews are piling up, pick a limit that fits your team. ACME used five. Try it for one sprint and compare it with the previous one. Did the median wait for a first review fall? Did more features ship? How much work did the team have to redo?</p>
+<p>If reviews are piling up, set a limit on how many changes can wait for review at once. ACME used five. Try it for one sprint and compare it with the previous one. Did the median wait for a first review fall? Did more features ship? How much work did the team have to redo?</p>
 <p>If the queue shrinks and customers are still waiting, follow one feature to the next place it stopped. That’s where I’d look for the next responsibility someone can take on.</p>
 <h2 id="what-id-do-with-the-time">What I’d do with the time</h2>
 <p>I keep coming back to that BA. Suppose an agent can turn my meeting notes into a perfectly good first draft of the requirements for spending categories.</p>
 <p>I’d take one transaction back to the customer. Say they use the category to decide which budget pays for each expense. Someone buys dinner on a business trip. The traveler calls it a meal. Finance calls it travel. <strong>Whose budget should it come out of?</strong></p>
 <p>The agent could have spotted that ambiguity. It could even have suggested a sensible rule. Somebody still has to get the people who own those budgets to agree.</p>
-<p>It’s similar for the developer and the tester. One agent can write the code and the tests. Someone still has to ask whether the rule itself is right.</p>
+<p>It’s similar for the developer and the tester. One agent can write the code and the tests. Someone still has to ask whether the rule itself is right. How much of the rest I’d hand over depends on how bad a mistake would be, and whether we could undo it.</p>
 <p>That’s what I mean by a role changing. If the agent can draft the document, I’d spend the time it saves me in the conversation that changes what’s in it.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
 &copy; 2026 Locch. All rights reserved.
 <div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.BvHh2WMe.js"></script> </body> </html>
