@@ -116,7 +116,7 @@
 </tr>
 <tr>
 <td>Cost</td>
-<td>The same design-conversion task cost roughly 10 times more tokens in a 4-hour-old session than the estimate for a fresh one (see the measured run below)</td>
+<td>Converting a design used about 10 times the tokens of making it, mostly because the session was already 4 hours old (see the measured run below)</td>
 </tr>
 <tr>
 <td>Responsibility</td>
@@ -322,7 +322,7 @@
 </tr>
 </tbody>
 </table>
-<p>The conversion used about 10 times the tokens of the design. But the post explains that most of this gap came from running the conversion inside a session that was already 4 hours old. Every turn re-reads the whole session history, so 4 hours of earlier work were dragged through each of the 63 turns. For a fresh session, that post estimates (without measuring) 150–200K tokens, close to the design phase.</p>
+<p>The conversion used about 10 times the tokens of the design. But the post explains that most of this gap came from running the conversion inside a session that was already 4 hours old. Every turn re-reads the whole session history, so 4 hours of earlier work were dragged through each of the 63 turns. That post expects a fresh session to cost much less, but it has not measured how much.</p>
 <p>Of the 63 conversion turns, four were attempts to draw the card with <code>execute_code</code>. The first three failed on quirks of Penpot’s API, and the fourth worked.</p>
 <p>By that post’s own eyeball estimate, the Penpot version was missing roughly 3% of the card’s visible surface: the grid background, the small logos on the GitHub and GitLab sign-in buttons, and the password strength bar. In the other direction, Open Design built more than the brief asked for: those two sign-in buttons (which the brief had ruled out), a password field, a terms checkbox, a loading state, and a success screen.</p>
 </div>

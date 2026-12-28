@@ -293,7 +293,7 @@
 <p>Hit <strong>Send answers</strong> → OD spawns Claude to generate.</p>
 <p><strong>2. OD generates.</strong> Its spawned Claude writes <code>~/Works/open-design/.od/projects/&#x3C;id>/index.html</code> — in my run, a 20 KB standalone file with embedded CSS and inline JS for form validation. Brand: “forge.dev” (it picked the name itself). Accent: <code>oklch(74% 0.16 145)</code>, a muted dev-tool green. Nothing in Penpot yet.</p>
 <p><img alt="OD&amp;#x27;s rendered Forge sign-up form on the grid-pattern dark background" loading="lazy" decoding="async" fetchpriority="auto" width="960" height="920" src="/chlog/_astro/od-output.CAGiVFpO_ghYaS.webp" ></p>
-<p>The interesting part is that OD shipped <em>more than I asked for</em>. The brief said heading, subhead, email input, primary CTA. The HTML included GitHub + GitLab OAuth buttons, a password field with a 4-cell strength meter, a ToS checkbox, loading states, and a “Check your inbox” success view. Either OD knows what <em>sign-up card</em> tends to mean and is helping me skip a round of refinement, or it’s spending tokens on features I didn’t authorize. Both are true depending on the day.</p>
+<p>The interesting part is that OD shipped <em>more than I asked for</em>, including one thing I had ruled out. The brief said heading, subhead, email input, primary CTA, and no social-login buttons. The HTML included GitHub + GitLab OAuth buttons anyway, so OD broke a clear instruction. It also added a password field with a 4-cell strength meter, a ToS checkbox, loading states, and a “Check your inbox” success view. The brief didn’t mention those. Either OD knows what <em>sign-up card</em> tends to mean and is helping me skip a round of refinement, or it’s spending tokens on features I didn’t authorize. Both are true depending on the day.</p>
 <p><strong>3. Extract the DNA.</strong> I gave my Claude Code session the file path and asked it to summarize OD’s design choices in chat — palette, typography, geometry, motifs. The summary stays in agent context unless you ask for <code>dna.yaml</code> on disk.</p>
 <blockquote>
 <p><em>Palette: bg <code>#0E1116</code>, surface <code>#161B22</code>, accent <code>#5DDB95</code>, ink <code>#F4F6F8</code>, muted <code>#8993A3</code>. Type: Inter 20/600 heading, 13/400 body, JetBrains Mono 11 uppercase labels. Spacing: 32 padding, 14 row gap. Card: 6 radius, 1 px border. Motifs: 48 × 48 grid background, 3 px accent focus ring, 4-cell strength meter.</em></p>
@@ -301,7 +301,7 @@
 <p><strong>4. Encode into Penpot.</strong> This is where the MCP plugin earns its keep. I asked my session to translate the DNA into Penpot library colors and rebuild the card as a vector component. One <code>mcp__penpot__execute_code</code> call — four, actually; three of them failed first on Penpot API quirks I hadn’t yet learned (<code>setFont</code> missing at runtime, <code>letterSpacing</code> rejecting <code>em</code> units, negative values rejected). The fourth succeeded and the card materialized: eleven library colors under <code>Forge/</code>, a fifty-shape vector board called <code>Forge / SignUp Card</code>, flex layouts top to bottom.</p>
 <p><img alt="The same card rebuilt in Penpot as a vector component" loading="lazy" decoding="async" fetchpriority="auto" width="420" height="582" src="/chlog/_astro/penpot-forge-card.qWnlBfy4_1dQhYK.webp" ></p>
 <p>Visually faithful, structurally a different kind of object. The OD draft is a styled HTML document; the Penpot version is a tree of boards, frames, and tokens — design infrastructure you can build a system around. The fidelity tradeoff comes up below.</p>
-<p>Then you tweak in chat: <em>“radius is too big, make it 12”</em>, <em>“swap the accent to mint”</em> — the agent retokens the value and every instance updates. Stage 4 is the cheapest part of the whole pipeline once the design is in.</p>
+<p>Then you tweak in chat: <em>“radius is too small, make it 12”</em>, <em>“swap the accent to mint”</em> — the agent retokens the value and every instance updates. Stage 4 is the cheapest part of the whole pipeline once the design is in.</p>
 <p><strong>5. Dev handoff.</strong> From the vector source it’s one MCP call to engineer-ready artifacts:</p>
 <ul>
 <li><code>mcp__penpot__export_shape</code> returns PNG / SVG bytes</li>
@@ -362,13 +362,13 @@
 <p>Every Claude Code turn re-sends the full conversation history as <code>cache_read</code>. By the time the convert phase began, the session was four hours deep — Penpot setup, MCP debugging, an earlier throwaway sign-up card, the OD install. Sixty-three convert-phase turns each dragged ~250k tokens of stale history through <code>cache_read</code> just to add another 1.5k of fresh reasoning. That’s where the 15.6M raw number comes from.</p>
 <p>Three lessons fell out of that:</p>
 <ul>
-<li><strong>Long sessions amplify cost geometrically.</strong> The same convert work, run in a <em>fresh</em> session in the OD project directory, would have been more like 150–200k effective tokens — close to the design phase.</li>
+<li><strong>Long sessions amplify cost geometrically.</strong> The same convert work, run in a <em>fresh</em> session in the OD project directory, would have cost much less. I haven’t measured it, but the table gives a rough floor. Cache writes and output alone come to about 251k effective tokens, so a run with the same writes and output can’t cost less than that. The other 1.56 million or so was the agent re-reading its history, and a fresh session starts without those four old hours.</li>
 <li><strong>Failed <code>execute_code</code> attempts pay full price.</strong> Each of the three retries on Penpot API quirks carried a full context rehydration. The fix is a <code>CLAUDE.md</code> that pre-loads the quirks; the cost is paying for them once.</li>
 <li><strong>Token cost is not wall-clock cost.</strong> Most of the 13 minutes was time spent typing prompts between MCP calls, not agent compute.</li>
 </ul>
 <p>The quality side of the ledger comes through cleaner. The converted Penpot card is structurally faithful — palette, spacing, type, layout — but skips details that need real raster or SVG: the 48 × 48 grid background, the OAuth SVG icons, the strength meter. Maybe 3% of the surface, and visually the noisiest 3%. With one more prompt I could close that gap. The point of the convert is the structural pass, not pixel parity.</p>
 <p>The mental model I keep returning to: <strong>OD is the first comp in HTML; Penpot is the same design as design infrastructure.</strong> The convert phase is the cost of making that second statement true.</p>
-<p>To cut the convert cost ~10× next time: run it in a fresh session in the OD project dir, ship a <code>CLAUDE.md</code> with the Penpot API quirks, and persist the DNA as <code>dna.yaml</code> so re-runs skip the HTML re-read.</p>
+<p>To cut the convert cost next time: run it in a fresh session in the OD project dir, ship a <code>CLAUDE.md</code> with the Penpot API quirks, and persist the DNA as <code>dna.yaml</code> so re-runs skip the HTML re-read.</p>
 <h3 id="the-design-gap">The design gap</h3>
 <p>The pipeline above is what works. It’s worth saying just as plainly what <em>doesn’t</em> — where the agent helps, where it doesn’t, and where it creates new gaps that didn’t exist before AI tools entered the diagram.</p>
 <table>
@@ -388,7 +388,7 @@
 <tr>
 <td><strong>Brief → Artifact</strong></td>
 <td>What the brief asked vs. what OD shipped</td>
-<td>Big speedup, but expect scope drift (we got OAuth + strength meter we didn’t ask for)</td>
+<td>Big speedup, but expect scope drift (we got a strength meter we didn’t ask for, and OAuth buttons the brief had ruled out)</td>
 </tr>
 <tr>
 <td><strong>Artifact → Infra</strong></td>
