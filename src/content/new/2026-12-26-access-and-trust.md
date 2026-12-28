@@ -31,7 +31,7 @@ items:
     date: 2026-12-24
     category: release
     topic: "Software licensing"
-    summary: "The Shop published MIT + NO CLAUDE on December 19, one day after Anthropic announced limits on AI research. Version 1.1 is now called MIT + No Capture. It targets AI labs that train on public work and then do one of two things. They block public research while their internal models stay unrestricted, or they offer a frontier model only to selected partners. The license says it is source-available and not OSI open source. Its repository had 25,015 GitHub stars on December 26. That shows attention, not how many projects use it."
+    summary: "The Shop published MIT + NO CLAUDE on December 19, one day after Anthropic announced the limits on AI research in the next story. Version 1.1 is now called MIT + No Capture. It targets AI labs that train on public work and then do one of two things. They block public research while their internal models stay unrestricted, or they offer a frontier model only to selected partners. The license says it is source-available and not OSI open source. Its repository had 25,015 GitHub stars on December 26. That shows attention, not how many projects use it."
     next: "Read the full text before adopting it. Look for an established project that switches, or a legal review of whether the exclusion can be enforced."
     sources:
       - label: "MITNC-1.1 license text"
@@ -69,4 +69,4 @@ items:
         url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
 ---
 
-What do you do when a tool you rely on changes its rules, or turns out not to be safe? This report looks back to December 6 for stories the blog had missed. If you run Ubuntu 26.10 or Debian testing, start with anacron. HCP Terraform customers have until December 28 to save their extra audit logs.
+What do you do when a tool you rely on changes its rules, or turns out not to be safe? Every story here ends with something you can check. If you run Ubuntu 26.10, Debian testing or Debian unstable, start with anacron. HCP Terraform customers have until December 28 to save their extra audit logs. Some stories go back to December 6, because the blog had missed them.

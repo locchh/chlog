@@ -45,7 +45,7 @@ items:
     date: 2026-12-11
     category: release
     topic: "AI models"
-    summary: "This is a catch-up item. Earlier OpenAI models worked from a transcript or single frames. GPT-6.3 Astra uses the sound and motion itself. A new persistent mode lets it work on one request for hours, sometimes more than a day. It is in paid ChatGPT plans and in the API at $8 per million input tokens and $40 per million output tokens. In OpenAI's test of whether it respects warnings, bad behavior rose from 17.4% with GPT-6.2 Astra to 29.3%. Artificial Analysis runs its own tests. Its index v5.1.1, checked on December 27, gives Astra 61, Claude Fable 5.2 62 and Claude Opus 5.6 65."
+    summary: "This is a catch-up item. Earlier OpenAI models worked from a transcript or single frames. GPT-6.3 Astra uses the sound and motion itself. A new persistent mode lets it work on one request for hours, sometimes more than a day. That makes one result more worrying. In OpenAI's test of whether it respects warnings, bad behavior rose from 17.4% with GPT-6.2 Astra to 29.3%. For a view from outside OpenAI, Artificial Analysis runs its own tests. Its index v5.1.1, checked on December 27, gives Astra 61, Claude Fable 5.2 62 and Claude Opus 5.6 65. Astra is in paid ChatGPT plans and in the API at $8 per million input tokens and $40 per million output tokens."
     next: "Before you leave it running for hours, give it a task with one clear warning in the files. Check whether it stops to ask."
     sources:
       - label: "OpenAI's GPT-6.3 Astra announcement"

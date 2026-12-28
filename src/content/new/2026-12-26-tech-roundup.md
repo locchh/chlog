@@ -29,7 +29,7 @@ items:
     date: 2026-12-26
     category: release
     topic: "AI training"
-    summary: "ZipSR-MLX 0.1.0 compresses the state AdamW keeps while training a model on Apple silicon. In the team's 100-step Qwen2.5-0.5B run on an M4 Mac mini, peak memory fell from 8.10 GB with standard FP32 AdamW to 6.76 GB. Standard BF16 AdamW used just 4.08 GB and finished each step faster. The smaller optimizer state alone tells you little about how much memory the whole run needs."
+    summary: "ZipSR-MLX 0.1.0 compresses the state AdamW keeps while training a model on Apple silicon. In the team's 100-step Qwen2.5-0.5B run on an M4 Mac mini, peak memory fell from 8.10 GB with standard FP32 AdamW to 6.76 GB. Standard BF16 AdamW used just 4.08 GB and finished each step faster. So the smaller optimizer state alone tells you little about how much memory the whole run needs."
     next: "Repeat a longer fine-tune against BF16 AdamW. Compare peak memory and time to the same validation loss."
     sources:
       - label: "ZipSR-MLX 0.1.0 release and four-way training comparison"
@@ -60,4 +60,4 @@ items:
         url: "https://luongnv.com/news/trending/reports/2026-12-26.html"
 ---
 
-How many database connections do you need while 50 requests wait on an outside service? Today's most useful experiment puts a one-second pause between two queries. That pause explains how ten connections can keep up with fifty.
+How many database connections do you need while 50 requests wait on an outside service? Today's most useful experiment copies that wait with a one-second pause between two queries. Ten connections kept up with fifty, because each one went back to the pool during the pause. The other four stories are separate: a token leak fixed in the Git MCP server, a memory test for training on a Mac, an app that picks photos and a fast-growing set of AI instructions from Google.
