@@ -9,9 +9,7 @@ heroImage: ''
 
 ### Because the generation process itself
 
-- **Probabilistic nature**: A model [picks from several likely next words](https://huggingface.co/learn/llm-course/chapter1/8), with some chance involved. It looks for likely words, not true ones, so an answer can sound right and still be wrong
-
-- **Pattern matching vs reasoning**: Models excel at statistical patterns but lack true understanding of facts
+- **Probabilistic nature**: A model learns to predict the next word, so it looks for likely words, not true ones. Rare facts, such as someone's birthday, don't follow a pattern, so its answer can sound right and still be wrong. Hugging Face's lesson shows how the model then [picks from several likely next words](https://huggingface.co/learn/llm-course/chapter1/8), with some chance involved
 
 ### Because the training and evaluation setup
 
@@ -19,11 +17,17 @@ heroImage: ''
 
 - **Confidence rewarded**: Systems prefer confident wrong answers over uncertain admissions
 
-### Because the data and knowledge limitations
-
-- **Knowledge cutoff**: Models can't access real-time information
+### Because the data limitations
 
 - **No ground truth labels**: Unlike classification tasks with clear right/wrong answers, language models only see text sequences without factual validation
+
+## Other Reasons
+
+These are common explanations too, but they don't come from OpenAI's article.
+
+- **Pattern matching vs reasoning**: Models excel at statistical patterns but lack true understanding of facts
+
+- **Knowledge cutoff**: Models can't access real-time information
 
 - **No fact-checking mechanism**: No built-in process to verify generated content
 
@@ -86,4 +90,4 @@ So the tips to reduce hallucination are:
 
 - Challenging the model, adding rival perspectives
 
-- Or simply just asking twice [Prompt Repetition Improves Non-Reasoning LLMs](https://arxiv.org/pdf/2512.14982)
+- Or simply writing the same prompt twice in one message. In [Prompt Repetition Improves Non-Reasoning LLMs](https://arxiv.org/pdf/2512.14982), this gave more correct answers on tests when the models weren't using reasoning. The paper didn't measure hallucination itself
