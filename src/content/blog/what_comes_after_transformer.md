@@ -118,7 +118,7 @@ Each door answers a different part of the problem. MoE goes after the cost. Worl
 
 The neat part: **these three don't compete, they compose.** The sleep paper grows MoE-style experts as its memory cells. JEPA models have transformers inside. Nothing stops a future model from being all three at once — sparse, predicting in representation space, and consolidating memory while it sleeps. If I had to bet on "the model of 2028," that's the shape I'd sketch.
 
-And notice what all three quietly agree on. The transformer isn't being *replaced* — every one of these still has attention doing what attention is genuinely great at. What's being abandoned is the idea that **one frozen network, answering in a single pass,** is all you need. The bets differ only on which missing piece matters most: cheaper capacity, a grounded model of the world, or a memory that survives the session.
+And notice what all three quietly agree on. The transformer isn't being *replaced* — every one of these still has attention doing what attention is genuinely great at. Where they part is the idea that **one frozen network, answering in a single pass,** is all you need. MoE keeps that idea and makes it cheaper. World models drop the single pass, because they test plans before acting. The memory line drops the frozen part, because the model keeps learning after training. So the bets differ on which missing piece matters most: cheaper capacity, a grounded model of the world, or a memory that survives the session.
 
 ---
 
