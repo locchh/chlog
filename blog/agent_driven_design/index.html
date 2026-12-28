@@ -435,7 +435,7 @@
 <hr>
 <h2 id="crossing-into-figma">Crossing into Figma</h2>
 <p>If your team lives in Figma, the open-source pipeline above is only useful insofar as you can hand the result off. So: how does a Penpot file get into Figma?</p>
-<p>The blunt answer is <strong>there’s no <code>.penpot</code> import in Figma</strong>, and there probably won’t be — Adobe has no incentive to build one. What does work in 2026:</p>
+<p>The blunt answer is <strong>there’s no <code>.penpot</code> import in Figma</strong>, and there probably won’t be — Figma has no incentive to build one. What does work in 2026:</p>
 <h3 id="route-a--svg--dtcg-tokens-lossy-two-minutes">Route A — SVG + DTCG tokens (lossy, two minutes)</h3>
 <p>Penpot exports SVG cleanly. From the editor: select a board → <strong>File → Export</strong> → choose SVG → drop the file into a Figma page. Figma treats it as editable vector. What survives the crossing: the visual fidelity, basic groups, fills, strokes. What doesn’t: components, auto-layout containers, styles, anything tied to Penpot’s library.</p>
 <p>For the design <em>system</em> — colors, typography, spacing — Penpot’s local library exports as W3C-DTCG JSON. The <a href="https://tokens.studio/">Tokens Studio</a> plugin in Figma imports DTCG. Tokens travel cleanly even when layouts don’t.</p>
@@ -517,7 +517,7 @@
 <tr>
 <td>Vendor / format lock-in</td>
 <td>None</td>
-<td>Adobe owns the format and roadmap</td>
+<td>Figma owns the format and roadmap</td>
 </tr>
 </tbody>
 </table>
