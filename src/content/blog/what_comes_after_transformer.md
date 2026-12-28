@@ -36,6 +36,8 @@ So: three doors out. Let's take them in order of ambition.
 
 The mechanism is simple to say. A transformer block is attention plus one big feed-forward network. MoE replaces that single network with **many smaller "expert" networks plus a router**. For each token, the router picks the top few experts — say 8 out of 128 — and only those run. The rest sit idle.
 
+The word "expert" can mislead. It isn't a math expert or a French expert. It's a small piece of the network that training taught to handle some of the tokens. When Google researchers [looked inside their own MoE models](https://arxiv.org/abs/2202.08906), some experts handled simple things such as punctuation, verbs or counting. Many had no clear job, and none belonged to one language.
+
 The consequence is the whole point: **the parameters that store knowledge and the compute each token costs are no longer the same number.** DeepSeek-V3 holds 671B parameters but activates 37B per token. The other big open models make the same trade — one of them holds a full trillion parameters and wakes up about 3% of them per token. Google's own report [confirms Gemini is a sparse MoE](https://arxiv.org/abs/2403.05530); GPT-4 was widely rumored to be one too, though OpenAI never confirmed it. By now, essentially every serious large model is sparse. Dense frontier models are quietly over.
 
 My one-line intuition for it: the brain does the same trick. Your cortex keeps [only about one in a hundred neurons strongly active at once](https://www.cell.com/current-biology/fulltext/S0960-9822(03)00135-0) — it can't afford more, energy-wise. Huge capacity, sparse activation.
@@ -169,6 +171,7 @@ I don't know which door wins. Maybe none does and scale finds another gear. But 
 - [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](https://arxiv.org/abs/1701.06538) (Shazeer et al., 2017)
 - [Switch Transformers](https://arxiv.org/abs/2101.03961) (Fedus, Zoph & Shazeer, 2021)
 - [Mixtral of Experts](https://arxiv.org/abs/2401.04088) (Mistral AI, 2024) · [DeepSeek-V3](https://arxiv.org/abs/2412.19437) (2024)
+- [ST-MoE: Designing Stable and Transferable Sparse Expert Models](https://arxiv.org/abs/2202.08906) (Zoph et al., Google, 2022). It looks at what single experts learn
 
 **Door 2 — World models:**
 - [A Path Towards Autonomous Machine Intelligence](https://openreview.net/forum?id=BZ5a1r-kVsf) (LeCun, 2022)
