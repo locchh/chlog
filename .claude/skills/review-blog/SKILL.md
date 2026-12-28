@@ -35,7 +35,7 @@ A new reader should be able to follow one line of thought from the opening to th
 
 ## Plan and edit the post
 
-**Search learning sites first.** Before outlining a new post that explains how something works, use the [learning sources](../../../assets/blog_learning_sources.md) to search a tutorial site for the simple version and a university course for the reason behind it. Note the usual words, the first example and what the lessons leave out. Check the facts in official docs, papers or code, write a new example, and link the clearest lesson for the reader. Do the same for a section that a fresh reader found hard to follow. Skip this step for personal reflections and small edits.
+**Search learning sites first.** Before outlining a new post that explains how something works, use the [learning sources](../../../assets/blog_learning_sources.md) to search an active update site for the simple version and a specific course for the reason behind it. Note the usual words, the first example and what the lessons leave out. Check the facts in official docs, papers or code, write a new example, and link the clearest lesson for the reader. Do the same for a section that a fresh reader found hard to follow. Skip this step for personal reflections and small edits.
 
 1. For a new post or rewrite, outline the H2 and H3 headings with one line of purpose each. Mark personal reflections separately. For a rewrite, map cuts and moves from the original location to the new home so no idea disappears by accident.
 
