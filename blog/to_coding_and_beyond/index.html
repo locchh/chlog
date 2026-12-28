@@ -74,7 +74,7 @@
 <tr>
 <td>Circuit boards</td>
 <td>KiCad’s electrical rule check (ERC)</td>
-<td>It missed one wiring error in a board Claude laid out, in a trial by <a href="https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code">JLCPCB</a>, a circuit-board maker. Someone found it by comparing the netlist (the list of which pins connect to which) pin by pin</td>
+<td>It gave only a warning, not an error, for a wiring mistake in a circuit Claude drew, in a trial by <a href="https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code">JLCPCB</a>, a circuit-board maker. The mistake was found by comparing the netlist (the list of which pins connect to which) pin by pin</td>
 </tr>
 <tr>
 <td>Interface design</td>
@@ -92,7 +92,7 @@
     D -->|"not right"| A
 </code></pre>
 <p>So a machine checker helps, but it only catches the kinds of error it was written to catch. In 3D and in interface design, no machine checker is built into the usual workflow. Those fields depend on a person’s eye.</p>
-<p><strong>A good eye is not enough, because the work also needs domain knowledge.</strong> In the same JLCPCB trial, Claude laid out a board for a 5A buck converter (a power-supply circuit) from a sample netlist. That netlist had 4 errors against the parts’ datasheets. The MCP server builds exactly what the netlist says, so someone who understands the parts has to check it before the agent starts.</p>
+<p><strong>A good eye is not enough, because the work also needs domain knowledge.</strong> In the same JLCPCB trial, Claude redesigned a common 5A buck converter (a power-supply circuit). The original design had 4 problems when it was checked against the parts’ datasheets. The MCP server builds exactly what the netlist says, so someone who understands the parts has to check the design before the agent starts.</p>
 <p>CAD shows the same gap. A <a href="https://www.fabbaloo.com/?p=238331">Fabbaloo article</a> (2026) concludes that text-to-CAD systems can sometimes follow machining instructions, but do not yet behave like an experienced engineer.</p>
 <p>In 3D, the evidence points to the value of review. <a href="https://arxiv.org/abs/2601.05016">A study</a> (January 2026) found that adding a critic agent (a second agent that reviews the work) and a human supervisor gave better results than giving Blender MCP one command and taking what came back. Other evidence for 3D is thin: the speed claims for 3D-Agent come from their own developer, and nobody else has checked them.</p>
 <p>So in all these fields, a person still checks the result and brings the knowledge the agent lacks. Yet even a right result does not mean a company will use it.</p>
@@ -763,7 +763,7 @@
 <li><a href="https://www.fabbaloo.com/?p=238331">Fabbaloo: text-to-CAD is getting more real, but it’s not there yet</a>. Text-to-CAD can follow some machining instructions but does not yet act like an experienced engineer.</li>
 <li><a href="https://tresca.app/tools/autocad">AutoCAD MCP servers (Tresca)</a>. A list of community MCP servers for AutoCAD.</li>
 <li><a href="https://solidboris.com/our-blog/tpost/does-autocad-have-an-mcp">Does AutoCAD have an MCP? (Solidboris)</a>. The limits of AutoCAD 2027’s official preview MCP server.</li>
-<li><a href="https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code">KiCad MCP: design a PCB with Claude Code in KiCad 10 (JLCPCB)</a>. The buck-converter trial where ERC missed a wiring error.</li>
+<li><a href="https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code">KiCad MCP: design a PCB with Claude Code in KiCad 10 (JLCPCB)</a>. The buck-converter trial where ERC only warned about a wiring mistake.</li>
 <li><a href="https://github.com/mixelpixx/KiCAD-MCP-Server">mixelpixx/KiCAD-MCP-Server</a>. A community MCP server for KiCad.</li>
 <li><a href="https://github.com/oaslananka/kicad-mcp-pro">oaslananka/kicad-mcp-pro</a>. KiCad MCP Pro, which calls itself a first-pass design and review assistant, not an automated sign-off authority.</li>
 <li><a href="https://microsoft.com/en-us/microsoft-365/blog/2026/04/22/copilots-agentic-capabilities-in-word-excel-and-powerpoint-are-generally-available/">Microsoft: Copilot’s agentic capabilities in Word, Excel, and PowerPoint (22 April 2026)</a>. Agent Mode becomes generally available.</li>
