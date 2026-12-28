@@ -26,6 +26,8 @@ First, is the wall real? Four pieces of evidence, and one honest counter.
 
 The honest counter: OpenAI leadership still insists the scaling laws hold, and models *do* keep improving. The wall is contested. But watch what the labs **do**, not what they say. Every one of them is funding architecture research that would make no sense if scale alone were enough. Sutskever again, late 2025: the field is leaving the "age of scaling" and returning to the *"age of research... just with big computers."*
 
+There is also a second limit, and more scale doesn't touch it: **once training ends, the model stops learning.** Its weights are frozen. It can use what you tell it during a conversation, but it won't remember it in the next one unless something outside the model saves it.
+
 So: three doors out. Let's take them in order of ambition.
 
 ---
@@ -104,7 +106,7 @@ Now the punchline I promised. A week before I found these papers, I published [a
 
 ## The three doors, side by side
 
-All three doors open from the same wall: compute cost exploding, data running out, benchmarks bending. The table sets the doors side by side.
+Each door answers a different part of the problem. MoE goes after the cost. World models go after the data, because text is only a thin slice of the world. The memory line goes after the second limit, a model that stops learning when training ends. The table sets the doors side by side.
 
 | | MoE | World models (JEPA) | Titans / Hope / Sleep |
 |---|---|---|---|
@@ -154,7 +156,7 @@ The pattern is impossible to miss, and it echoes the three-door table above: eve
 
 The recurring theme of this blog is that the model is the rented part and the system around it is the job — the memory layers, the knowledge bases, the harnesses. This research wave doesn't contradict that. It does something stranger: it takes the ideas we've been bolting onto the *outside* of models — memory that persists, surprise-driven writing, forgetting as a feature, background consolidation — and pushes them *inside* the weights. The harness is migrating into the model.
 
-I don't know which door wins. Maybe none does and scale finds another gear. But I notice that the three most serious research programs in the field, funded with billions, are all building the same missing organ, each in its own words: a way for the machine to be changed by its own experience. The transformer gave models a way to read everything. What comes after is about letting them *remember* something.
+I don't know which door wins. Maybe none does and scale finds another gear. MoE makes the model cheaper to run, and world models change what it learns. But the missing organ I care about most is the one behind Door 3: a way for the machine to be changed by its own experience. The transformer gave models a way to read everything. I think what comes after is about letting them *remember* something.
 
 ---
 
