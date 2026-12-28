@@ -13,6 +13,24 @@ Match the user’s intent even when they use casual wording, typos or no command
 
 Use context to distinguish tech news from project status. “What changed in this repo today?”, individual factual questions, site maintenance and edits to the skills themselves do not start a news report. When assigned a specific review or research subtask, complete only that part.
 
+## Link every part of the writing
+
+This applies to every blog post and report, for new text and for edits. The reader should never have to ask “why am I reading this now?”
+
+- **Sentence to sentence.** Each sentence builds on the one before it. It gives the reason, the result, an example or the answer.
+- **Paragraph to paragraph.** The first sentence picks up what the last paragraph left behind, such as a question, a problem or a result.
+- **Section to section.** The opening says how this section follows from the last one. If the topic really changes, say so in one plain sentence.
+- **Explain before you point.** Say what a thing is and why it matters before asking the reader to look at it, click it or compare its numbers.
+- **Add the missing idea, not a linking word.** “Also”, “now” and “here’s” can’t join two ideas that don’t connect. Add the idea between them, move the paragraph or cut it.
+- **Keep one voice.** Use plain, direct, short sentences from start to end. Don’t turn an explanation into a story.
+
+For example, a post explained that a tool compares old code with new code. These are two ways to start its next paragraph.
+
+- **Doesn’t link:** “On the homepage, switch between First port and After the fix.” The reader doesn’t know what was ported or what was fixed.
+- **Links:** “Here’s a real example. The team moved the scoring code of Fuse.js, a search library, to Go, and one answer came out different.”
+
+Before showing the text, read the last sentence of each paragraph with the first sentence of the next. Do the same for each section. If you can’t say in a few words how they connect, fix that place. The full guide is in [review-blog](.claude/skills/review-blog/SKILL.md).
+
 ## When to spawn a subagent
 
 Keep quick lookups and small edits in the main session. Delegate when the skill requires an independent reader or when separate research questions can proceed in parallel. Give each helper one question, the minimum context to answer it and a clear result to return.
