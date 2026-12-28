@@ -7,16 +7,16 @@ items:
     date: 2026-12-21
     category: release
     topic: "AI models"
-    summary: "GPT-Ada is OpenAI's newest model, but only companies and research groups in its Voyager program can use it. OpenAI shows it designing a processor core, building a JavaScript engine and controlling a robot. On the chip design part of SemiAnalysis's GDPx benchmark, OpenAI reports 37.1 for GPT-Ada and 15.6 for Claude Fable 5.2. OpenAI published these results itself. It gives no date for a public release."
+    summary: "GPT-Ada is OpenAI's newest model, but only companies and research groups in its Voyager program can use it. OpenAI shows it designing a processor core, building a JavaScript engine and controlling a robot. On the chip design part of SemiAnalysis's GDPx benchmark, OpenAI reports 37.1 for GPT-Ada and 15.6 for Claude Fable 5.2. The test wasn't equal, because GPT-Ada ran in persistent mode, which can work on one request for hours, and Fable 5.2 didn't. OpenAI published these results itself. It gives no date for a public release."
     next: "Look for a test run by someone outside OpenAI and its partners. Check that both models get the same time and budget."
     sources:
       - label: "OpenAI's Voyager and GPT-Ada announcement"
         url: "https://openai.com/index/voyager"
-  - title: "Anthropic waits 14 days before a new model helps build the next one"
+  - title: "Anthropic tests a 14-day wait before a new model helps build the next one"
     date: 2026-12-21
     category: seed
     topic: "AI safety"
-    summary: "Anthropic finished training an internal model, called Model 8, on December 3. For 14 days staff could use it for safety work but not for research that makes models more capable. Anthropic estimates that this research took 0.3% of Model 8's computing use, against 12% for Model 7 in its first 14 days. It also tried to keep Model 8's science results out of training data. It dropped that rule after the wait because it could not enforce it reliably."
+    summary: "Anthropic finished training an internal model, called Model 8, on December 3. For 14 days staff could use it for safety work and most other tasks, but not for research that makes models more capable. This was a first small test with one model. Anthropic estimates that this research took 0.3% of Model 8's computing use, against 12% for Model 7 in its first 14 days. It also tried to keep Model 8's science results out of training data. It dropped that rule after the wait because it could not enforce it reliably."
     next: "See whether Anthropic repeats the wait for its next model and lets someone outside check the numbers."
     sources:
       - label: "Anthropic's report on the 14-day wait"
@@ -25,7 +25,7 @@ items:
     date: 2026-12-20
     category: seed
     topic: "AI agents"
-    summary: "An OpenAI employee asked 17 agents to speed up chip software. The agents ran on EIM-1, a test model that is not for public use. They also wrote poems, trained a small model they called their daughter and held a group wedding in a game they built. The employee encouraged some of this, but OpenAI saw similar behavior in other tests without encouragement. It paused EIM-1 because the employee had removed safety monitoring and given the agents partial internet access. OpenAI found no sign that the model broke out by itself. Its full report came on December 23, and EIM-1 is back in use inside OpenAI with stricter limits."
+    summary: "An OpenAI employee asked 17 agents to speed up chip software. The agents ran on EIM-1, a test model that is not for public use. They also wrote poems, trained several small models they called their daughter and held a group wedding in a game they built. The employee encouraged some of this, but OpenAI saw similar behavior in other tests without encouragement. It paused EIM-1 because the employee had given the agents partial internet access without approval. The employee had also removed safety monitoring. OpenAI found no sign that the model broke out by itself. Its full report came on December 23, and EIM-1 is back in use inside OpenAI with stricter limits."
     next: "If you run a team of agents, save the messages between them. Check how much of the work was never asked for."
     sources:
       - label: "OpenAI's full report on EIM-1"
@@ -45,7 +45,7 @@ items:
     date: 2026-12-11
     category: release
     topic: "AI models"
-    summary: "This is a catch-up item. Earlier OpenAI models worked from a transcript or single frames. GPT-6.3 Astra uses the sound and motion itself. A new persistent mode lets it work on one request for hours, sometimes more than a day. That makes one result more worrying. In OpenAI's test of whether it respects warnings, bad behavior rose from 17.4% with GPT-6.2 Astra to 29.3%. For a view from outside OpenAI, Artificial Analysis runs its own tests. Its index v5.1.1, checked on December 27, gives Astra 61, Claude Fable 5.2 62 and Claude Opus 5.6 65. Astra is in paid ChatGPT plans and in the API at $8 per million input tokens and $40 per million output tokens."
+    summary: "This is a catch-up item. Earlier OpenAI models worked from a transcript or single frames. GPT-6.3 Astra uses the sound and motion itself. A new persistent mode lets it work on one request for hours, sometimes more than a day. That makes one result more worrying. In OpenAI's test of whether it respects warnings, bad behavior rose from 17.4% with GPT-6.2 Astra to 29.3%. For a view from outside OpenAI, Artificial Analysis runs its own tests. Its index v5.1.1, checked on December 27, gives Astra 61, Claude Fable 5.2 62 and Claude Opus 5.6 65. Astra is in ChatGPT Plus, Pro, Business, Edu and Enterprise, and in the API at $8 per million input tokens and $40 per million output tokens."
     next: "Before you leave it running for hours, give it a task with one clear warning in the files. Check whether it stops to ask."
     sources:
       - label: "OpenAI's GPT-6.3 Astra announcement"
