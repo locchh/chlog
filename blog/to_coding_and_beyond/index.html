@@ -167,7 +167,7 @@
 </tr>
 </tbody>
 </table>
-<p>So adding more agents and automation will not close the gap. <strong>Before an agent can design well, the field must settle what the agent writes and how its output is judged.</strong> Judging needs a target, so the next question is what “done” should mean for design.</p>
+<p>None of these gaps is about how many agents you run, so adding more agents and automation will not close them. <strong>Before an agent can design well, the field must settle what the agent writes and how its output is judged.</strong> Judging needs a target, so the next question is what “done” should mean for design.</p>
 <h2 id="what-design-needs-before-it-can-call-a-job-done">What design needs before it can call a job done</h2>
 <p>A check loop needs a goal to check against. Here are four goals. The first three are about the product, ordered from easy to check by machine to hard. The fourth is about the process:</p>
 <ol>
@@ -454,14 +454,14 @@
 <blockquote>
 <p>Note: of the tools named in this post, only Open Design and Penpot MCP have been run by hand (in the Agent-Driven Design post). The others were not installed. Licenses, versions, and star counts were checked against GitHub and official pages on 2026-12-21. Most judgments about quality come from blogs and comparison pages.</p>
 </blockquote>
-<p>Whichever tool a team picks, those four goals stay open. It is tempting to close them by adding more agents and more automation, the way coding did. But coding’s own outer layers are not finished either.</p>
+<p>Whichever tool a team picks, those four goals stay open. It is tempting to close them by adding more agents and more automation, the way coding did. But coding’s own automation is not finished either.</p>
 <h2 id="coding-is-not-finished-either">Coding is not finished either</h2>
 <p>Coding is solid at the core action, but its <strong>automation layer</strong> (the system that runs many agents at once) is still young. <a href="https://github.com/gastownhall/gastown">Gas Town</a>, an open-source system for running many coding agents together, has all the parts of that layer: watcher agents at three levels, a merge queue (a line that merges finished work one change at a time), and telemetry (usage data sent back for monitoring).</p>
 <p>But “done” in Gas Town only means passing the project’s own tests. If <code>test_command</code> (the setting that names those tests) is left empty, that step is skipped, so “done” can mean that no test ran at all. Nothing outside those tests measures whether the result is what was wanted.</p>
 <p>The watcher agents do not close that gap by default. They run on the same model and settings as the worker agents, so they share the workers’ blind spots, although each role can be configured differently.</p>
 <p>The Toward an Agent Fleet post put numbers on two problems: the system around the agent, and shared blind spots. First, of the 15 problems that cost points or time, only 4 were the agent failing to follow instructions. The other 11 came from the system built around the agent. Second, a backup agent with the same model and the same brief tended to make the same mistakes as the first, and in the records we could read, it never once turned a wrong answer into a right one before submission.</p>
 <p>The score shows what a weak setup costs. Even my team, which won, lost 221 of the final match’s 1000 points, and 202 of those came from three faults of our own setup, not from the code. In two of the three, a worker went wrong and nothing around it caught the mistake.</p>
-<p>So even in coding, the setup around the agents brings its own faults, and it does not catch what the agents get wrong unless someone builds a check for it. <strong>That suggests the order in which the layers mature matters more than how many there are.</strong></p>
+<p>So even in coding, the setup around the agents brings its own faults, and it does not catch what the agents get wrong unless someone builds a check for it. <strong>That suggests getting one agent and its check right before adding more agents around it.</strong></p>
 <h2 id="maturity-grows-from-the-inside-out">Maturity grows from the inside out</h2>
 <p>That order runs from the inside out, across three layers: the <strong>model</strong>, the <strong>harness</strong> (everything that turns the model into one working agent), and <strong>automation</strong> (the system that runs many harnesses). At best, automation <strong>multiplies</strong> what is inside it. If the inside is right, you get more right results. If it is still wrong, you get more wrong results, faster. The harness is different. It can correct the model, most reliably when its checks do not depend on the model’s own eye. This diagram shows the nesting:</p>
 <pre><code class="language-mermaid">flowchart TB
@@ -506,13 +506,6 @@
 </tbody>
 </table>
 <p>These benchmarks are the closest thing design has to a <strong>grader</strong>, an automatic judge of the output. But they grade the design → code step (goal 1), not whether the design is good. Figma2Code also touches goals 2 and 3: the code looks like the image but uses hard-coded values and does not adapt to screen size.</p>
-<p>In those benchmarks the model writes web code. <strong>It could also write the drawing itself</strong>, as SVG, a text format for vector graphics. That bears on what the agent should write:</p>
-<ul>
-<li>VGBench (2024), SVGenius (2025), UniSVG (2025), and VectorGym (2026) measure understanding, editing, and generating SVG.</li>
-<li>VGBench found that language models do well at both understanding and generating vector graphics, but worse with low-level formats like SVG. SVGenius tested 22 models and found that every model’s score drops steadily as images get more complex.</li>
-<li>LLM4SVG (CVPR 2025) fine-tunes a language model just for SVG. On the paper’s own benchmark, it beats general-purpose models, and beats optimization-based methods on three of four image-quality measures, while being much faster (12–25 seconds against 5–50 minutes). On the paper’s rating scale, human raters scored its image quality 0.92, against 0.95 for SVGs drawn by designers.</li>
-<li>This links straight to the core-action question. The VGBench result suggests letting the model write at a high level (components, layout) rather than raw coordinates.</li>
-</ul>
 <p><strong>Seeing is not the only gap: the model also has no style of its own.</strong> When nobody steers it, the output drifts to the average of its training data.</p>
 <p>Anthropic’s article on <a href="https://claude.com/resources/articles/improving-frontend-design-through-skills">improving frontend design through skills</a> names the typical result: the Inter font and a purple gradient on a white background. Style can also change from one session to the next. The Agent-Driven Design post found that two Claude sessions can disagree about taste: the one inside Open Design and the one in the user’s chat (see camp D).</p>
 <p>Both style problems can be reduced, because models usually follow a style they are given. A person decides the style, and it comes in from outside through skills, a <code>DESIGN.md</code>, or a design system. That is what camp D is for.</p>
@@ -524,7 +517,7 @@
 <li>GameUIAgent (March 2026) generates editable Figma designs through an intermediate JSON description. It cites earlier results that a language model cannot reliably fix its own work when it is its own judge, so it uses a separate vision model as the critic. It also found that improvement across rounds has a ceiling: the better the first draft, the less the later rounds help.</li>
 </ul>
 <blockquote>
-<p>Numbers in this section were checked against the arXiv abstracts on 2026-12-21. DesignBench, LLM4SVG, GameUIAgent, and Vision-Guided Iterative Refinement were also checked against the full text. The other papers were not read in full.</p>
+<p>Numbers in this section, and in the SVG part of the next one, were checked against the arXiv abstracts on 2026-12-21. DesignBench, LLM4SVG, GameUIAgent, and Vision-Guided Iterative Refinement were also checked against the full text. The other papers were not read in full.</p>
 </blockquote>
 <p>Five lessons follow from this research:</p>
 <ul>
@@ -587,7 +580,14 @@
     G -->|"no"| W
     G -->|"yes"| P["A person reviews&#x3C;br/>intent and taste"]
 </code></pre>
-<p>Once one agent works inside a loop like this, it is natural to want many of them. That is the next layer, and for design it can wait.</p>
+<p>The first box leaves one question open: <strong>which kind of text should the agent write?</strong> Research on SVG, a text format for vector graphics, gives a hint, because there the model writes the drawing itself:</p>
+<ul>
+<li>VGBench (2024), SVGenius (2025), UniSVG (2025), and VectorGym (2026) measure understanding, editing, and generating SVG.</li>
+<li>VGBench found that language models do well at both understanding and generating vector graphics, but worse with low-level formats like SVG. SVGenius tested 22 models and found that every model’s score drops steadily as images get more complex.</li>
+<li>LLM4SVG (CVPR 2025) fine-tunes a language model just for SVG. On the paper’s own benchmark, it beats general-purpose models, and beats optimization-based methods on three of four image-quality measures, while being much faster (12–25 seconds against 5–50 minutes). On the paper’s rating scale, human raters scored its image quality 0.92, against 0.95 for SVGs drawn by designers.</li>
+</ul>
+<p>LLM4SVG had to be trained just for this job. For a general model, the VGBench result suggests writing at a high level (components, layout) rather than raw coordinates. That fits the shared components in the first box.</p>
+<p>Once one agent writes the right kind of text inside a loop like this, it is natural to want many of them. That is the next layer, and for design it can wait.</p>
 <h3 id="automation-can-wait">Automation can wait</h3>
 <p>Automation, as defined above, runs many harnesses. In coding it has eight parts:</p>
 <table>
