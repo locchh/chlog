@@ -88,7 +88,7 @@ A fresh reader sees only the post, so they can’t tell when it describes a proj
 
 3. After drafting each section, have a subagent review it against this guide. Always follow section reviews with the independent whole-post read below.
 
-4. Respect the user's requested scope. When editing an existing post, preserve frontmatter, diagrams, code blocks, inline code, verbatim quotes, links and URLs, table rows and columns, and the placement of personal reflections unless the user requests changes to them. Simplify wording inside cells and reflections without losing ideas. Preserve examples, evidence and citations when shortening prose.
+4. Respect the user's requested scope. When editing an existing post, preserve frontmatter, diagrams, code blocks, inline code, verbatim quotes, links and URLs, table rows and columns, and the placement of personal reflections unless the user requests changes to them. Simplify wording inside cells and reflections without losing ideas. Preserve examples, evidence and citations when shortening prose, unless the depth check below removes them.
 
 5. For rewrites, run `python3 scripts/survive-check.py HEAD <post>` before committing. Use the original revision in place of `HEAD` if needed. Check the report against the move list, verify all original quotes and URLs, and resolve unintended losses.
 
@@ -111,6 +111,15 @@ Write for a wide audience in plain English. Preserve the author's direct, honest
 - Recompute every derived figure. Name the baseline for percentages, ratios and multiples. State the unit, scope, run and whether a number is a total, average or median. Prefer a measure the reader can picture.
 
 - Explain why a comparison is fair and what else changed. Name the two systems or runs consistently. Resolve apparent contradictions. Two people working together for ten minutes spend twenty minutes of staff time while only ten minutes pass on the clock.
+
+### Check the depth
+
+The rule is “Keep only what the reader needs” in [AGENTS.md](../../../AGENTS.md). Run these four checks before the fresh read.
+
+1. Count the words in each section. In a roundup, shorten or move any project over 250 words.
+2. For each number, command and setting, name the point it supports. If there isn't one, remove it.
+3. Find every test plan in a roundup and cut it to one sentence.
+4. Ask the fresh reader: “Which details could you skip and still understand the point?”
 
 ### Lists, diagrams and worked examples
 
@@ -142,7 +151,7 @@ Finish “Check what each thing is” before this read. The fresh reader tests h
 
 Use this prompt, substituting the path.
 
-> Read the entire current working copy of `<post>` in order as an interested newcomer. Do not edit it. In your own words, what question did the opening raise, how did the evidence change your answer, and what did the ending resolve? Identify the first place you lost the thread and any later jumps, repetitions or contradictions. Check every join between sentences, paragraphs and sections, and list each one where the next part does not follow from the one before it. Flag unexplained terms, vague claims or references, numbers with unclear units, and examples that silently change assumptions. For each problem give a line or heading, what you thought it meant, and the smallest useful repair. Personal reflections may stand alone. If the thread holds, say why.
+> Read the entire current working copy of `<post>` in order as an interested newcomer. Do not edit it. In your own words, what question did the opening raise, how did the evidence change your answer, and what did the ending resolve? Identify the first place you lost the thread and any later jumps, repetitions or contradictions. Check every join between sentences, paragraphs and sections, and list each one where the next part does not follow from the one before it. Flag unexplained terms, vague claims or references, numbers with unclear units, and examples that silently change assumptions. Which details could you skip and still understand the point? For each problem give a line or heading, what you thought it meant, and the smallest useful repair. Personal reflections may stand alone. If the thread holds, say why.
 
 Compare the reader's account with the intended argument. Fix structural breaks first, then sentences. Address each finding or explain why it does not apply. After a substantive revision, repeat with a different fresh reader. Section reviews and fact checks cannot replace the full read.
 

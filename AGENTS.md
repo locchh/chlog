@@ -47,6 +47,23 @@ For example, a post explained that a tool compares old code with new code. These
 
 Before showing the text, read the last sentence of each paragraph with the first sentence of the next. Do the same for each section. If you can’t say in a few words how they connect, fix that place. The full guide is in [review-blog](.claude/skills/review-blog/SKILL.md).
 
+## Keep only what the reader needs
+
+This applies to every blog post and report.
+
+- **Choose the depth first.** A roundup introduces many things. A guide explains one. Don’t put a guide inside a roundup.
+- **Give each project four things.** Say what it is, why it’s interesting, one example and one thing to try. Aim for 150 words in a roundup, and stop at 250.
+- **Test every detail.** Remove it and read again. If the point is still clear, leave it out.
+- **Keep test plans out of roundups.** One sentence on what to try is enough. Steps, commands, settings and exact scores belong in a guide.
+- **Move big ideas.** If an idea needs more room, give it its own post and link to it.
+
+For example, these are two ways to describe the same result.
+
+- **Too specific:** “The first build matched 3,343 of 3,422 recorded cases.”
+- **Enough:** “Most scores matched. The rest had a tiny difference, because the two languages calculate powers in slightly different ways.”
+
+The check to run before showing the text is in [review-blog](.claude/skills/review-blog/SKILL.md).
+
 ## When to spawn a subagent
 
 Keep quick lookups and small edits in the main session. Delegate when the skill requires an independent reader or when separate research questions can proceed in parallel. Give each helper one question, the minimum context to answer it and a clear result to return.
