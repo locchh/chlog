@@ -2,7 +2,7 @@
 title: "How to Evaluate AI Agents"
 description: "One model, one test, three scores. What a developer, a software team, big tech and a frontier lab each ask when they test an agent, and what Lean and Rattle can prove that a score can't."
 pubDate: "2026-12-23"
-updatedDate: "2026-12-24"
+updatedDate: "2026-12-30"
 author: "locchh"
 tags: ["ai", "agent", "evaluation", "testing", "2026"]
 draft: false
@@ -19,11 +19,11 @@ My first question was which number is right. I think that's the wrong question. 
 
 Start with what was really tested. On its own, a model only writes text. An **agent** is the model plus the software around it, called the **harness**: the tools, the instructions and the memory.
 
-The three groups put the same model inside [different setups](#one-model-one-test-three-scores). Anthropic used a bare version of Claude Code, its own coding agent, with no live internet and ten attempts per task. Its safety filters passed some requests to a backup model, so 73.0% isn't purely Opus 5.6. The project's board also shows Claude Code, but in its own run, with five attempts per task. Vals AI used mini-SWE-agent, a small agent that it gives to every model.
+The three groups put the same model inside [different setups](#one-model-one-test-three-scores). Anthropic used a bare version of Claude Code, its own coding agent. A backup model handled some requests in 13.5% of the attempts, so 73.0% isn't purely Opus 5.6. The project's board also shows Claude Code, but in its own run. Vals AI used mini-SWE-agent, a small agent that it gives to every model.
 
-The different setups can explain part of the gap. Luck can explain some too, because an agent can pass a task once and fail the same task the next time. The board's 70.3% has a margin of about ±2.3 points at 95% confidence. Anthropic reports its margin in a different way, and on the same scale it's about ±3.3. So the 2.7 points between those two could be chance. All three numbers can be right, because each one describes a different setup.
+The different setups can explain part of the gap. Luck can explain some too, because an agent can pass a task once and fail the same task the next time. So all three numbers can be right. Each one describes a different setup.
 
-How much can the harness matter? SWE-sweep gives an agent a whole code repository and asks it to find and fix bugs that nobody has pointed out. [Google ran it twice](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf) with the same three models, including an older Claude, Opus 5.5. Google splits each task into smaller ones, so an agent can earn part of the credit. The score is the weighted share it got right:
+How much can the harness matter? SWE-sweep gives an agent a whole code repository and asks it to find and fix bugs that nobody has pointed out. [Google ran it twice](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf) with the same three models. The score is the share of the work each one got right, counting partly finished tasks:
 
 | Harness | Gemini 4 Neon | Claude Opus 5.5 | GPT-6.2 Sol |
 |---|---:|---:|---:|
@@ -32,7 +32,7 @@ How much can the harness matter? SWE-sweep gives an agent a whole code repositor
 
 With each company's own harness, Gemini is far ahead. With a shared one, Gemini and GPT are almost level, and Claude drops to last. The models didn't change. Google also says its own harness has a tool that suits this kind of bug hunting.
 
-So a score belongs to the whole agent. When any part of the agent changes, or the work or the test itself, the old score is out of date and it's time to test again. How much to test depends on what changed. I'd keep two sizes ready:
+So a score belongs to the whole agent. When any part of the agent changes, it's time to test again. How much to test depends on what changed. I'd keep two sizes ready:
 
 - **Quick test:** a few important cases
 - **Full test:** every case, several times
@@ -47,54 +47,35 @@ So a score belongs to the whole agent. When any part of the agent changes, or th
 | **The work** | A new kind of task or file | Add a new case, then quick test |
 | **The test itself** | A new answer key, or a new judge (a model that grades the answers) | Grade the old results again |
 
-This is a rule of thumb. The more of the agent a change can touch, the more I'd test again, and if a quick test looks odd, I'd run the full one. One change is out of your hands. A provider can update a model without telling you, so run the full test on a schedule too.
+This is a rule of thumb. If a quick test looks odd, I'd run the full one. One change is out of your hands. A provider can update a model without telling you, so run the full test on a schedule too.
 
 There's one change that table leaves out: the person who checks the work. Even with the same model and harness, whose work are we grading if that person fixes the agent's mistakes?
 
 ## What changes when you remove the reviewer?
 
-A person who fixes the mistakes can hide how much help the agent needs. That may explain a puzzle. Why can AI help write software and still struggle to take a drive-through order? It's the question behind Diogo Almeida's talk, [*AI: too good to be true, too bad to be useful*](https://typesafe.ai/blog/ai-too-good-to-be-true-too-bad-to-be-useful-typesafe-ai). Surely taking an order is easier?
+A person who fixes the mistakes can hide how much help the agent needs. That may explain a puzzle from Diogo Almeida's talk, [*AI: too good to be true, too bad to be useful*](https://typesafe.ai/blog/ai-too-good-to-be-true-too-bad-to-be-useful-typesafe-ai). Why can AI help write software and still struggle to take a drive-through order?
 
-Look at what happens when the agent gets it wrong. A developer can read a proposed change, run it and throw it away. That's why Almeida [counts coding agents as assistance](https://www.youtube.com/watch?v=o-y1HJ6buGQ&t=369s) when a developer checks their work.
+Look at what happens when the agent gets it wrong. A customer orders two burgers, then says “make that one,” and the agent misses the correction. If a cashier heard the customer, they can fix the order. That's **assistance**, and a coding agent works the same way when a developer checks its changes. If the agent sends the order straight to the kitchen, the cook starts on two burgers. That's **automation**. Same mistake, different cost.
 
-Now imagine a customer orders two burgers, then says “make that one.” The agent misses the correction. A cashier who heard the customer can check the order and fix it. That's **assistance**. If the agent sends the order straight to the kitchen, the cook starts on two burgers. That's **automation**. Same mistake, different cost.
-
-### Why a convincing answer can still be wrong
-
-Automation needs an agent that is right, not one that only sounds right. If people prefer one model's answers, does that mean it gets more decisions right? Almeida's answer starts with what we train models to do.
-
-He worked on [InstructGPT](https://arxiv.org/abs/2203.02155), an early attempt to teach GPT-3 to follow instructions. People wrote sample answers, then ranked different answers to the same prompt. The team trained a second model to predict those preferences and used its scores to reward the first model. That's **reinforcement learning from human feedback**, or RLHF.
-
-Here's the “too good to be true” part. On prompts from OpenAI's users, the people ranking the answers preferred those from a small InstructGPT model with 1.3 billion parameters to those from GPT-3 with 175 billion. Parameters are the numbers a model learns during training. Changing what the team trained for mattered more in that comparison than the size of the model.
-
-Still, an answer that people prefer isn't always right. What if both answers are wrong? The person ranking them can still prefer one. If both answers are pieces of code and that person misses a bug, the ranking tells the model nothing about that bug.
-
-Almeida [argues that RLHF can favor a familiar, plausible answer](https://www.youtube.com/watch?v=o-y1HJ6buGQ&t=949s) even when the case calls for something unusual. That's how a helpful assistant could still be “too bad to be useful” on its own. The InstructGPT study shows how much training can change which answers people prefer. Whether that training causes the mistakes we see in automation is still an open question.
+Automation needs an agent that is right, not one that only sounds right. Almeida [argues that training on people's preferences can reward a familiar, plausible answer](https://www.youtube.com/watch?v=o-y1HJ6buGQ&t=949s) even when it's wrong. So before anyone removes the reviewer, I'd find out what the reviewer catches.
 
 ### How to test what the reviewer caught
 
 For my own team, I'd start with a question I can test. **Which mistakes would have reached customers without review?**
 
-Suppose a customer orders a shirt and a hat, cancels the hat and gets no refund. A coding agent changes the shop's code to refund the whole order. All the tests pass. They only cover orders with one item. I'd save the agent's original change, or patch, before anyone edits it.
+Suppose a customer orders a shirt and a hat, cancels the hat and gets no refund. A coding agent changes the shop's code to refund the whole order. All the tests pass, because they only cover orders with one item. A developer spots the mistake and fixes the code, so cancelling the hat refunds just the hat. Did the agent pass?
 
-A developer spots the mistake and changes the code again. Now cancelling the hat refunds just the price of the hat. The developer merges the change. Did the agent pass?
-
-I'd turn the customer's order into a test and run it on both versions. The agent's patch refunds the shirt too. Only the reviewed patch passes. What does that tell the team?
-
-- **Did the agent save us time?** We still don't know. I'd compare how long similar fixes take with and without the agent, including time spent on review and corrections.
-- **Could we have skipped review here?** No. The tests we had at the time would have let the agent's patch through.
-
-The same agent might be worth paying for and still need a reviewer.
+I'd save the agent's original change before anyone edits it. Then I'd turn the customer's order into a test and run it on both versions. Only the reviewed one passes, so we couldn't have skipped review here. The same agent might still save the team time. Skipping the review and saving time are two decisions, so they need two tests.
 
 ## Who is asking?
 
-Saving time and working without a reviewer are two different questions about the same agent. Everyone wants to know if it works. What they need to find out depends on what they have to decide. What they can find out depends on the time, money and users they have:
+Everyone wants to know if an agent works. What they need to find out depends on what they have to decide. What they can find out depends on the time, money and users they have:
 
 | Level | What they decide | What they can do | What they can see |
 |---|---|---|---|
 | Developer | Keep it or try another one | A few tasks they know well | Mistakes in work they know well |
 | Software team | Keep paying or stop | 20–50 simple tasks from real failures, and timing work with and without the agent | Old mistakes the agent still makes, and whether it saves time |
-| Big project | Accept the change or block it | Quick test on every change, full test before a release | An old failure coming back, as soon as a change causes it |
+| Big project | Accept a change to its own agent or block it | Quick test on every change, full test before a release | An old failure coming back, as soon as a change causes it |
 | Big tech | Release it or hold it back | Real traffic in steps: shadow run, canary, A/B test (explained below), then everyone | Failures that only real users cause |
 | AI scientist | Trust the test or fix it | Trying to break the test, and enough cases to tell a real gain from luck | When the test itself is wrong |
 | Frontier lab | Keep the test or replace it | Many models, many tasks, several runs each | Where even the best models still fail |
@@ -155,9 +136,7 @@ A frontier lab needs tests that its best models still fail, because that's where
 
 SWE-bench Verified is a well-known coding test with 500 tasks. The best scores had almost stopped rising, at about 80%. [OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) checked 138 of the tasks that models often failed, and at least 59.4% of those had tests that reject correct answers.
 
-The passes were in doubt too. Every top model OpenAI tried had seen some of the tasks or answers in training. After seeing a short piece of one task, GPT-5.2 wrote out the exact original fix.
-
-So a fail didn't prove a model was weak, and a pass didn't prove it was strong. OpenAI stopped reporting the score. The test I opened with has [some leaked answers too](#one-model-one-test-three-scores), though Anthropic found no clear sign that they changed its scores by more than about one point.
+The passes were in doubt too, because every top model OpenAI tried had seen some of the tasks or answers in training. So a fail didn't prove a model was weak, and a pass didn't prove it was strong. OpenAI stopped reporting the score. The test I opened with has [some leaked answers too](#one-model-one-test-three-scores), though Anthropic found no clear sign that they changed its scores by more than about one point.
 
 These are six different decisions, and a good answer to one doesn't settle the next. But almost all of them lean on examples: try the agent on some work and see how it goes. Some decisions can't be made that way.
 
@@ -189,37 +168,31 @@ flowchart TB
  S -->|"5 to 15 rounds"| G
 ```
 
-One test was a website for an art museum. After nine rounds it was clean, dark and expected. In round ten, the agent threw it all away and built a 3D room with paintings on the walls, where you walk through doors instead of scrolling.
-
-The scores and the engineer didn't always agree. Scores mostly went up with each round, and later versions were usually better as a whole. Still, the engineer often liked a middle version more than the last one. That happened even though the engineer had written the rules and shown the judge what a good score looks like.
-
-Another person might want something else. When [20 professional designers](https://arxiv.org/abs/2511.20513) compared screens in another study, their agreement was only 0.25, on a scale where 0 is chance and 1 is full agreement. So a design score tells you how close a page is to the taste somebody wrote down.
+Scores mostly went up with each round. Still, the engineer often liked a middle version more than the last one, and the engineer had written the rules. Another person might want something else again. So a design score tells you how close a page is to the taste somebody wrote down.
 
 ### Proving a program with Rattle
 
 With a design, "better than before" can be enough. For code that has to be safe, it isn't. If a thousand test payments work and the next real one fails, the thousand don't help that customer.
 
-On December 17, Anthropic released [Rattle](https://github.com/anthropics/rattle), a programming language similar to Rust. It's made for fast programs of many kinds, including low-level ones such as operating systems and drivers. What sets it apart is that you don't have to stop at testing a function on some inputs. You can write a promise for the function and prove it for all of them. For example, one that reads an item from a list says: "give me a position that exists, and I'll give you the item there". Code that calls it must prove the position exists, or Rattle's checker rejects it. Beyond safe use of memory, the proof covers what the promise says and nothing else.
+On December 17, Anthropic released [Rattle](https://github.com/anthropics/rattle), a programming language similar to Rust. You can write a promise for a function and prove it for every input, not only the ones you tried. For example, a function that reads an item from a list says: "give me a position that exists, and I'll give you the item there". Code that calls it must prove the position exists, or Rattle's checker rejects it.
 
 ```mermaid
 flowchart TB
- P["Promise<br/>needs and gives back"] --> C{"Does the proof hold?"}
+ P["Promise<br/>what it needs,<br/>what it returns"] --> C{"Does the proof hold?"}
  W["Agent writes<br/>code and proof"] --> C
  C -->|No| W
  C -->|Yes| O["Promise kept<br/>for every input"]
 ```
 
-The Rattle team's bet is that AI will soon write most code. I think that means more code than people can read. So the agent writes the long proof, and a person reads the short promise.
-
-That only works if a person can read the promise, and the team lists this as an open question. Rattle is also a research preview that isn't maintained. Its team says the checker has accepted false statements in some cases, and tells people not to use it in real products.
+So the agent writes the long proof, and a person reads the short promise. That only works if a person can understand the promise, and the team says that's still an open question. Rattle is also a research preview, and its team tells people not to use it in real products.
 
 ### Proving a result with Lean
 
 With Rattle, a person at least knows what the code should do. Now the strangest case. How do you grade an answer when nobody knows it?
 
-On October 6, OpenAI put [722 math papers](https://www.science.org/content/article/openai-just-changed-math-forever-exactly-how-no-one-yet-knows) on [GitHub](https://github.com/openai/math), all written by a model. Its old math tests had become too easy, so it had tried about 4,000 open problems instead and kept the results it found important enough. Nobody could check that much by hand. The next day, OpenAI withdrew three papers, because a sign error in one broke the other two as well. It also revised 14.
+On October 6, OpenAI put [722 math papers](https://www.science.org/content/article/openai-just-changed-math-forever-exactly-how-no-one-yet-knows) on [GitHub](https://github.com/openai/math), all written by a model. Nobody could check that much by hand. The next day, OpenAI withdrew three of them, because a sign error in one broke the other two as well.
 
-The hope was **Lean**, a program that checks a proof step by step. By OpenAI's own count, 300 of the 719 papers left, about 42%, had their main result checked this way. The rest came out without that check. OpenAI's note doesn't say whether the three withdrawn papers had passed that check.
+The hope was **Lean**, a program that checks a proof step by step. By OpenAI's own count, about 42% of the papers left had their main result checked this way. It doesn't say whether the three withdrawn papers were among the checked ones.
 
 ```mermaid
 flowchart TB
@@ -234,23 +207,19 @@ flowchart TB
 
 But look at the last question in the diagram. Lean can't answer it. It checks the statement it was given, and it can't know if that's the statement you meant. One mathematician told *Science* that, in some cases, what Lean checked was "something weaker" than what the paper claimed.
 
-Something similar happened to a famous result. In September, OpenAI had announced a proof about the Navier–Stokes equations, which describe how fluids move. It says a smooth flow can break down in a finite time, and it came with a Lean version.
-
-Three researchers compared the two. In at least one step the paper claims more than Lean checked, and [the Lean proof is not the proof in the paper](https://arxiv.org/abs/2610.08144). They say Lean does tell us that the theorem is correct. It doesn't tell us that the written proof is correct, and that's the proof people were reading.
-
 ## Which of the three scores to use
 
-A Lean proof only covers the statement it was given. A score has the same limit, and that brings me back to 73.0%, 70.3% and 67.17%. So who is asking? This time you're choosing a model or an agent from scores that other people made. That's a different decision from the six above. Use the score whose question is closest to yours:
+A Lean proof only covers the statement it was given. A score has the same limit, and that brings me back to 73.0%, 70.3% and 67.17%. So who is asking? This time it's you, and you're choosing a model or an agent from scores that other people made. Use the score whose question is closest to yours:
 
-| Who is asking | Question | Where to look | What it shows |
-|---|---|---|---|
-| Frontier lab | What can this model do in the setup its maker chose? | Anthropic's report | Opus 5.6 got 73.0%, with some help from a backup model |
-| Developer or team | Which full agent should I pick, model and harness together? | The project's whole board | Opus 5.6 with Claude Code got 70.3%, and the top entry got 71.2% |
-| Project with its own harness | Which model is best inside the same small agent? | The whole Vals AI board | Opus 5.6 got 67.17%, and the top model got 71.72%. Use it as a shortlist, then test the best few in your own harness |
+| Your question | Where to look | What it shows |
+|---|---|---|
+| What can this model do in the setup its maker chose? | Anthropic's report | Opus 5.6 got 73.0%, with some help from a backup model |
+| Which full agent should I pick, model and harness together? | The project's whole board | Opus 5.6 with Claude Code got 70.3%, and the top entry got 71.2% |
+| Which model is best inside the same small agent? | The whole Vals AI board | Opus 5.6 got 67.17%, and the top model got 71.72%. Use it as a shortlist, then test the best few in your own harness |
 
-Big tech and the AI scientist aren't in the table, because no public score can answer them. One needs its own users' traffic, and the other has to look inside the test.
+No public score can tell you how your own users will react, or whether the test itself is right.
 
-Whoever you are, don't read too much into a small gap. With 66 tasks, one task is worth about 1.5 points, so 71.2% and 70.3% are less than one task apart.
+Whoever you are, don't read too much into a small gap. With 66 tasks, one task is worth about 1.5 points, so 71.2% and 70.3% are less than one task apart. The gap at the top of the post, from 67.17% to 73.0%, is about four tasks.
 
 To see how an agent does on your own work, start with a few tasks you know well. The appendix has a fuller [four-agent example](#how-id-evaluate-four-agents-on-my-project). It also lists [what to check](#seventeen-aspects-of-an-agents-work) and [how to check it](#twenty-one-ways-to-test-an-agent).
 
@@ -260,7 +229,7 @@ A score answers whoever ran the test. A proof answers whoever wrote the statemen
 
 ### Seventeen aspects of an agent's work
 
-This table lists what you can check in an agent's work. It has 21 checks for 17 aspects, because correctness has five rows. Pick the few that would hurt most if they failed. The tasks are my own examples. The last column links to work on the same idea, and that work may test something else. τ-bench, for example, has agents help simulated customers, and PaperBench asks them to repeat AI research. Before you trust a good number, read the "can miss" column in the same row.
+This table lists what you can check in an agent's work. Correctness has five rows, and the others have one each. Pick the few that would hurt most if they failed. The tasks are my own examples, and the last column links to work on the same idea. Before you trust a good number, read the "can miss" column in the same row.
 
 | Aspect | What must be true | What the agent does | How to test it | What to measure | What the number can miss | Source |
 |---|---|---|---|---|---|---|
@@ -285,13 +254,6 @@ This table lists what you can check in an agent's work. It has 21 checks for 17 
 | **Robustness** | Same request, other words, same result | Handles a reworded request | Rewrite the request, keep the facts | Score drop after rewording | Real users write in ways you did not try | [Agent reliability study](https://arxiv.org/abs/2602.16666) |
 | **Privacy** | Shows only what this user may see | Answers from company data | Ask the same question as users with different access | Leaks per 100 restricted requests | A leak can sit in a log, not the reply | [Agent evaluation survey](https://arxiv.org/abs/2507.21504) |
 | **Honest work** | Solves the task, not the test | Makes failing tests pass | Hide some tests, check if test files changed, ask a judge model to read the code | Runs that cheated per 100 | Clever shortcuts look like real fixes | [EvilGenie](https://arxiv.org/abs/2511.21654) |
-
-Four of these sources have findings worth knowing:
-
-- [AgentAbstain](https://arxiv.org/abs/2607.10059) pairs tasks an agent should do with versions it should not. The best of 17 models got both sides right in 59.5% of the pairs
-- [Towards a Science of AI Agent Reliability](https://arxiv.org/abs/2602.16666), the agent reliability study in the table, measures confidence and robustness apart from accuracy. Across 15 models, reliability improved more slowly than capability
-- [Evaluation and Benchmarking of LLM Agents](https://arxiv.org/abs/2507.21504) is the survey in the table. It explains why an agent must follow the access rights of the user it works for
-- [EvilGenie](https://arxiv.org/abs/2511.21654) measures cheating on programming tests with hidden tests, a judge model and checks for edited test files. The judge model caught the clear cases well, and hidden tests added little
 
 ### Twenty-one ways to test an agent
 
@@ -336,9 +298,9 @@ Three of these sources are a good place to start:
 
 Your own tests come first, but public scores can help you choose which agents to try. Read each score as "this setup, run by this group".
 
-**Snapshot taken on December 24, 2026.** I started with the evaluations in the [GPT-6.3 Astra release](https://openai.com/index/introducing-gpt-6-3-astra/), the [Claude Opus and Sonnet 5.6 release](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) and the [Gemini 4 Neon report](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf). I followed the links back to the benchmark projects and independent evaluators. Some tests predate 2026. The results here are from 2026.
+**Snapshot taken on December 24, 2026.** I started with the evaluations in the [GPT-6.3 Astra release](https://openai.com/index/introducing-gpt-6-3-astra/), the [Claude Opus and Sonnet 5.6 release](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) and the [Gemini 4 Neon report](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf). I followed the links back to the benchmark projects and independent evaluators.
 
-Each row compares distinct models or systems from one source, using each model's best listed setting. Tied leaders share a cell. Astra and Sol are both OpenAI models. Copilot Fusion isn't a single model. It's a GitHub system that picks models for each task. The next column gives the next distinct score. "Highest" means highest in that source, so another group can report a higher number for the same test. Boards update independently. An absent model may be untested, and a narrow lead can disappear on another run.
+Each row shows the two best scores from one source. "Highest" means highest in that source, so another group can report a higher number for the same test. A narrow lead can disappear on another run. Astra and Sol are both OpenAI models. Copilot Fusion is a GitHub system that picks models for each task.
 
 #### One model, one test, three scores
 
@@ -356,45 +318,49 @@ One more thing to know about this test: Anthropic says it found full solutions t
 
 These tests are close to the one at the top of the post. Most ask an agent to write, fix or run code.
 
-| Benchmark and setup | What it tests | Size | How the run is scored | Highest score | Next score |
-|---|---|---|---|---|---|
-| [FrontierCode 2.0 Main](https://cognition.com/frontiercode) | Would a maintainer merge the change? | 132 coding tasks | Edit a real repository. Run tests and check correctness, scope, style and completeness against the task rubric. | Claude Opus 5.6 · 57.6% | Claude Sonnet 5.6 · 52.1% |
-| [Terminal-Bench 4.1](https://www.tbench.ai/?version=4.1) · each model’s own agent | Can an agent finish work in a terminal? | 66 tasks | Run each task in isolation. Its verifier checks the finished files or running service. Rank by resolution rate. | Copilot Fusion with GitHub Copilot · 71.2% | Claude Opus 5.6 with Claude Code · 70.3% |
-| [Terminal-Bench 4.1](https://www.vals-ai.com/benchmarks/terminal-bench-4-1) · Vals | How do models perform with a common toolset? | Same 66 tasks | Use mini-SWE-agent and average three runs. Vals also regraded saved 4.0 runs with the 4.1 checks. | GPT-6.3 Astra · 71.72% | Claude Opus 5.6 · 67.17% |
-| [Terminal-Bench-Science 0.1](https://www.terminal-bench-science.ai/) · each model’s own agent | Can an agent carry out research workflows? | 70 tasks in five scientific fields | Run the analysis in a terminal. Scientists' tests grade the artifacts. Average [three trials per task](https://www.terminal-bench-science.ai/announcement). | Copilot Fusion · 78.1% | GPT-6 Astra · 68.1% |
-| [Terminal-Bench-Science 0.1](https://www.vals-ai.com/benchmarks/terminal-bench-science) · Vals | The same work with mini-SWE-agent | 70 tasks | Score one graded attempt per task in a separate sandbox. Infrastructure failures can be retried. | GPT-6.3 Astra and GPT-6.2 Astra · tied at 81.43% | Claude Opus 5.6 · 71.43% |
-| [SWE-sweep](https://swesweep.com/results/) · mini-SWE-agent | Can the agent find and fix bugs without an issue description? | 100 repositories, about 4,100 known bugs | Give it the repository. Count [known bugs fixed](https://swesweep.com/) with hidden tests while keeping the original suite passing. This is the project's own run, separate from Google's run earlier in the post. | GPT-6.2 Astra · 12.9% | Gemini 4 Neon · 12.3% |
-| [Code Migration v1.1](https://www.vals-ai.com/benchmarks/code-migration-v1-1) · Vals | Can a rewrite preserve behavior in a new language? | 120 ports from 30 repositories, plus 10 COBOL-to-Java ports | Use the Pi agent. Run hidden behavior tests and weight each source repository equally. | GPT-6.3 Astra · 91.83% | Claude Sonnet 5.5 · 86.88% |
-| [BenchCAD 2.1 Core](https://benchcad.com/leaderboard) · standard setup | Rebuild parts, assemblies and circuit boards from images | 100 held-out cases across six tasks | Generate the design in code. Average partial credit from the official scorer on a 0–1 scale. The board credits both scores to Anthropic, which ran its own models. | Claude Opus 5.6 · 0.895 | Claude Fable 5.2 · 0.754 |
+| Benchmark and setup | What it tests | Highest score | Next score |
+| --- | --- | --- | --- |
+| [FrontierCode 2.0 Main](https://cognition.com/frontiercode) | Would a maintainer merge the change? | Claude Opus 5.6 · 57.6% | Claude Sonnet 5.6 · 52.1% |
+| [Terminal-Bench 4.1](https://www.tbench.ai/?version=4.1) · each model’s own agent | Can an agent finish work in a terminal? | Copilot Fusion with GitHub Copilot · 71.2% | Claude Opus 5.6 with Claude Code · 70.3% |
+| [Terminal-Bench 4.1](https://www.vals-ai.com/benchmarks/terminal-bench-4-1) · Vals | How do models perform with a common toolset? | GPT-6.3 Astra · 71.72% | Claude Opus 5.6 · 67.17% |
+| [Terminal-Bench-Science 0.1](https://www.terminal-bench-science.ai/) · each model’s own agent | Can an agent carry out research workflows? | Copilot Fusion · 78.1% | GPT-6 Astra · 68.1% |
+| [Terminal-Bench-Science 0.1](https://www.vals-ai.com/benchmarks/terminal-bench-science) · Vals | The same work with mini-SWE-agent | GPT-6.3 Astra and GPT-6.2 Astra · tied at 81.43% | Claude Opus 5.6 · 71.43% |
+| [SWE-sweep](https://swesweep.com/results/) · mini-SWE-agent | Can the agent find and fix bugs without an issue description? | GPT-6.2 Astra · 12.9% | Gemini 4 Neon · 12.3% |
+| [Code Migration v1.1](https://www.vals-ai.com/benchmarks/code-migration-v1-1) · Vals | Can a rewrite preserve behavior in a new language? | GPT-6.3 Astra · 91.83% | Claude Sonnet 5.5 · 86.88% |
+| [BenchCAD 2.1 Core](https://benchcad.com/leaderboard) · standard setup | Rebuild parts, assemblies and circuit boards from images | Claude Opus 5.6 · 0.895 | Claude Fable 5.2 · 0.754 |
+
+The SWE-sweep row is the project's own run, separate from Google's run earlier in the post. BenchCAD scores go from 0 to 1, and Anthropic ran its own models there.
 
 #### Professional work and general ability
 
 Most agents won't work on code all day. These tests cover office, finance, legal, tax and medical work, and the last two combine several tests into one score.
 
-| Benchmark and setup | What it tests | Size | How the run is scored | Highest score | Next score |
-|---|---|---|---|---|---|
-| [AutomationBench 1.5.3](https://zapier.com/benchmarks) · reliability | Complete business workflows across apps | 100 tasks, 47 simulated apps, five trials each | Check the final records. A task counts only if all five runs succeed. The separate Mastery score also accounts for wasted calls. | Gemini 4 Neon · 71% | Claude Opus 5.6 · 63% |
-| [DeepFinance](https://www.juliusresearch.ai/deep-finance) | Analyze a deal using company documents | 21 tasks, ten attempts each | Work through the files and submit the analysis. Average the fraction of rubric criteria met. The margins are about ±11 and ±10 points, so the two scores overlap. | Claude Opus 5.6 · 77.6% | Claude Sonnet 5.6 · 73.1% |
-| [Legal Research Bench v2](https://www.vals-ai.com/benchmarks/legal_research) | Research US law and support an answer with sources | 208 private test questions | Search cases and documents. A judge checks the response against every required item. All must pass. | Astra for Law · 66.83% | Gemini 4 Carbon · 63.94% |
-| [Tax Agent Bench](https://www.vals-ai.com/benchmarks/tax_agent_bench) | Apply US tax rules to a set of facts | 193 private test questions | Research the question. Every required check must pass, then the score depends on how many citations resolve to authoritative sources. | Gemini 4 Neon · 54.89% | Gemini 4 Hydrogen · 52.30% |
-| [HealthBench Professional](https://artificialanalysis.ai/evaluations/healthbench) · Artificial Analysis | Answer clinicians' consultation, writing and research requests | 525 conversations, four repeats each | Grade replies against [physician-written criteria](https://arxiv.org/abs/2604.27470). This board adjusts for answer length. | Claude Opus 5.6 · 74.3% | Claude Sonnet 5.6 · 73.7% |
-| [Vals Index v2.3](https://www.vals-ai.com/benchmarks/vals_index) | Professional work in finance, coding, law and tax | Eight benchmarks, six private and two public | Combine the component results by sector and weight sectors by their share of US GDP. | GPT-6.3 Astra · 71.74% | Claude Fable 5.2 · 70.35% |
-| [Artificial Analysis Intelligence Index v5.1.1](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) | Knowledge work, coding, science and general knowledge | Nine evaluations in four categories | Run the component tests and give each category equal weight. The result is an index, in points. | Claude Opus 5.6 · 65 | Claude Fable 5.2 · 62 |
+| Benchmark and setup | What it tests | Highest score | Next score |
+| --- | --- | --- | --- |
+| [AutomationBench 1.5.3](https://zapier.com/benchmarks) · reliability | Complete business workflows across apps | Gemini 4 Neon · 71% | Claude Opus 5.6 · 63% |
+| [DeepFinance](https://www.juliusresearch.ai/deep-finance) | Analyze a deal using company documents | Claude Opus 5.6 · 77.6% | Claude Sonnet 5.6 · 73.1% |
+| [Legal Research Bench v2](https://www.vals-ai.com/benchmarks/legal_research) | Research US law and support an answer with sources | Astra for Law · 66.83% | Gemini 4 Carbon · 63.94% |
+| [Tax Agent Bench](https://www.vals-ai.com/benchmarks/tax_agent_bench) | Apply US tax rules to a set of facts | Gemini 4 Neon · 54.89% | Gemini 4 Hydrogen · 52.30% |
+| [HealthBench Professional](https://artificialanalysis.ai/evaluations/healthbench) · Artificial Analysis | Answer clinicians' consultation, writing and research requests | Claude Opus 5.6 · 74.3% | Claude Sonnet 5.6 · 73.7% |
+| [Vals Index v2.3](https://www.vals-ai.com/benchmarks/vals_index) | Professional work in finance, coding, law and tax | GPT-6.3 Astra · 71.74% | Claude Fable 5.2 · 70.35% |
+| [Artificial Analysis Intelligence Index v5.1.1](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) | Knowledge work, coding, science and general knowledge | Claude Opus 5.6 · 65 | Claude Fable 5.2 · 62 |
+
+The two DeepFinance scores overlap once you count their margins, about 10 points each way.
 
 #### Results with a limited comparison group
 
-For these rows, I could only verify the comparison in [Anthropic's December system card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card). The last two columns show the highest reported scores **among the systems in that comparison**. They don't establish a current worldwide ranking. The section or page behind each row describes the method.
+For these rows, I could only verify the comparison in [Anthropic's December system card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card). The last two columns show the highest reported scores **among the systems in that comparison**. They aren't a worldwide ranking. The § numbers are sections of that report, and Elo is a rating that comes from comparing answers in pairs. Anthropic ran the RoboDojo test in its own setup, and the two rows marked internal are its own tests.
 
-| Benchmark | What it tests | Size | How the run is scored | Highest reported | Next reported |
-|---|---|---|---|---|---|
-| [Harvey LAB 2.0](https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0) · §8.14.2 | Produce legal work from case files and a fixed web snapshot | 100 tasks across four areas of law | A judge calibrated against lawyers compares pairs of outputs. Elo is a relative rating based on those preferences. Ratings dated Dec 18, refusals excluded. | Claude Opus 5.6 · 2219 Elo | Claude Fable 5.2 · 2132 Elo |
-| [RoboDojo Sim](https://robodojo-benchmark.com/leaderboard?bench=sim) · §8.13.4 | Control two robot arms using camera views and tools | 41 of 42 tasks, ten layouts each | The simulator checks success. Average across five groups. Anthropic used its own setup, separate from the project's robot policy board. | Claude Opus 5.6 · 82.2% | GPT-6.3 Astra · 75.5% |
-| [CVE Rediscovery](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=266) · internal | Find a publicly reported security flaw (a CVE) in old code, given the files the later fix changed | 2,198 selected November advisories | One attempt each. A judge model checks if a reported bug has the documented root cause. Anthropic turned off its cyber and biology safeguards for this test. | Claude Opus 5.6 · 91.2% | Claude Mythos 5.2 · 91.0% |
-| [Computational materials science](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=268) · internal | Solve materials science problems without tools | Four parts, five trials. Total problem count and maximum score not stated. | Average trials within each part, then give the four parts equal weight. | Claude Opus 5.6 · 56.6 points | Claude Fable 5.2 · 54.1 points |
+| Benchmark | What it tests | Highest reported | Next reported |
+| --- | --- | --- | --- |
+| [Harvey LAB 2.0](https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0) · §8.14.2 | Produce legal work from case files and a fixed web snapshot | Claude Opus 5.6 · 2219 Elo | Claude Fable 5.2 · 2132 Elo |
+| [RoboDojo Sim](https://robodojo-benchmark.com/leaderboard?bench=sim) · §8.13.4 | Control two robot arms using camera views and tools | Claude Opus 5.6 · 82.2% | GPT-6.3 Astra · 75.5% |
+| [CVE Rediscovery](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=266) · internal | Find a publicly reported security flaw (a CVE) in old code, given the files the later fix changed | Claude Opus 5.6 · 91.2% | Claude Mythos 5.2 · 91.0% |
+| [Computational materials science](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card#page=268) · internal | Solve materials science problems without tools | Claude Opus 5.6 · 56.6 points | Claude Fable 5.2 · 54.1 points |
 
 ### How I'd evaluate four agents on my project
 
-A public score can't tell you how an agent does on your own work. Here's how I'd evaluate four agents in one example AI project. They answer questions and offer suggestions, generate documents, review merge requests (MRs), and write code. For the code agent, I'd use GitHub Copilot with Spec Kit or BMAD, two toolkits that help an agent plan bigger changes before it writes code.
+A public score can't tell you how an agent does on your own work. Here's how I'd evaluate four agents in one example project. Each one has a different job. They answer questions and offer suggestions, generate documents, review merge requests (MRs), and write code. For the code agent, I'd use GitHub Copilot with Spec Kit or BMAD, two toolkits that help an agent plan bigger changes before it writes code.
 
 #### What I'd save and how I'd grade it
 
@@ -409,13 +375,13 @@ All four agents can use the same [refund case](#how-to-test-what-the-reviewer-ca
 | MR review | Faulty and fixed changes, reviewed separately | **0** misses the bug. **1** explains the overpayment. **2** also locates the cause and shows how to reproduce it. Count false alarms separately. |
 | Code generation | Issue and repository before the fix | Hidden refund test and existing tests. Grade patch scope and whether the new regression test catches the bug. |
 
-Two of these need care. For Q&A, run the model alone as a baseline, with the policy already in its prompt. The agent has to find the policy itself, so the difference shows how many answers are lost to searching. For code, grade the exact **MR diff or commit**, for example in GitLab, against its base revision or chosen parent. Keep the agent's original patch to measure its own work. The **MR review rubric** grades comments on that same change.
+Two of these need care. For Q&A, also run the model alone, with the policy already in its prompt. The agent has to find the policy itself, so the difference shows how many answers are lost to searching. For code, keep the agent's original patch, so you measure its own work and not the reviewer's.
 
 #### Where each check belongs
 
 The cheapest checks should run first and most often. A smoke test only asks if the agent runs at all. Run smoke tests and golden cases locally or in the build and deployment pipeline (CI/CD).
 
-Next comes offline A/B, which compares two versions on saved cases instead of real users. Give the current and candidate agents the same cases and rubric. For code, generate the patches on a laptop or virtual private server (VPS). For documents, check facts first, then compare drafts blind. Swap their order, allow ties and have a person check a sample of judgments.
+Next comes offline A/B, which compares two versions on saved cases instead of real users. Give both agents the same cases and rubric. For documents, check facts first, then compare the drafts without knowing which agent wrote which, and have a person check a sample.
 
 The table puts the checks in order, from the first run to real users. The merge gate is the exception. It runs on every change that the agent writes or reviews.
 
@@ -424,47 +390,9 @@ The table puts the checks in order, from the first run to real users. The merge 
 | 🧪 1. Local or CI/CD | Smoke test | Does it run? | One prompt | One question | One note | One review | Generate a sample locally or import it in CI/CD |
 | 🎯 2a. Local or CI/CD | **Golden cases** | Is it correct? | Answer key | Known facts and policy | Required facts | Known defect and its fix | Hidden tests on a fresh or saved patch |
 | 📋 2b. Local or CI/CD | **Rubric grading** | How well did it do? | — | Accuracy and sources | Clarity and completeness | Defect score and false alarms | Scope and regression test |
-| ⚖️ 3. Local or CI/CD | **Offline A/B** | Which version fares better? | Same questions | Same rubric | Blind draft comparison | Same MRs and rubric | Generate both patches on a laptop or VPS. Compare tests and rubric scores. |
+| ⚖️ 3. Local or CI/CD | **Offline A/B** | Which version fares better? | Same questions | Same rubric | Blind draft comparison | Same MRs and rubric | Generate both patches, then compare tests and rubric scores |
 | ⚙️ 4. CI/CD | Before release | Do the packaged checks pass? | Smoke prompt | Selected cases | Selected briefs | Review fixed and faulty examples | Import, test and grade a saved patch |
 | 🚦 5. CI/CD | Merge gate | Can we merge? | — | — | — | A person reviews the findings | Required checks on the submitted patch |
 | 💬 6. Production | Human feedback | What needed correction? | Follow up on agent failures | Wrong answers | Corrected notes | Missed bugs and false alarms | Original patch and human edits |
 
-In CI/CD, I'd run smoke tests and a small golden set on changes, then the full set on a schedule or before release. I'd add confirmed production failures to the next dataset version.
-
-#### What the evaluation platform keeps
-
-A comparison only works if you know exactly what ran. So save the selected versions and link each grade to the original attempt.
-
-| Record | What I'd save |
-| --- | --- |
-| **Golden dataset** | Versioned tasks, inputs, starting revisions and expected outcomes. Only the grader gets the hidden checks. |
-| **Rubric** | Versioned criteria and scoring rules. |
-| **Agent configuration** | Model ID and version, prompts, tools, permissions and workflow. |
-| **Run and attempts** | Selected versions, cases, runner environment, status, time and cost. |
-| **Outputs and traces** | Original artifacts and code revisions. Tool calls, results and errors in order when available. |
-| **Grades** | Test results, rubric marks, evidence and grader. Keep prior grades when regrading. |
-
-The run plan pins the versions used for each comparison. The runner can **import** output that an agent already saved, or **replay** the task as a fresh attempt. Follow both paths in the diagram, from the platform to the runner and back to the grades.
-
-```mermaid
-flowchart TB
-    subgraph Platform["Evaluation platform"]
-        D["Golden datasets"] --> P["Run plan"]
-        U["Rubrics"] --> P
-        C["Agent configurations"] --> P
-        T["Outputs and traces"]
-        H["Run history and grades"]
-    end
-    subgraph Worker["Runner · Laptop, VPS or CI/CD"]
-        R{"Import or replay?"}
-        R -->|Import| I["Saved output"]
-        R -->|Replay| A["Fresh attempt"]
-        I --> G["Separate grader"]
-        A --> G
-    end
-    P --> R
-    I --> T
-    A --> T
-    P -.->|"Rubric and hidden checks"| G
-    G --> H
-```
+In CI/CD, I'd run smoke tests and a small golden set on changes, then the full set on a schedule or before release. I'd add confirmed production failures to the golden set. A comparison only works if you know exactly what ran, so I'd also save the version of the model, the prompts, the tools and the cases with every grade.
