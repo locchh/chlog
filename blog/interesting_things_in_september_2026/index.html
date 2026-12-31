@@ -15,9 +15,10 @@
 <style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
 </style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" class="active" aria-current="location" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/news/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> News </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-10-18T00:00:00.000Z"> Oct 18, 2026 </time> <div class="last-updated-on" data-astro-cid-bvzihdzo>
 Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> </div> </div> <h1 data-astro-cid-bvzihdzo>Interesting Things in September 2026</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>The biggest news this month is a new kind of model that doesn’t write text. You give it a situation and a list of choices, and it picks one. Several teams released one at about the same time, so <a href="#decision-models">decision models</a> come first.</p>
-<p>The other projects are separate, so skip to the ones you need. They cover <a href="#improving-an-agents-harness">improving an agent</a>, <a href="#memory-and-search">memory and search</a>, <a href="#models-without-tokens">models without tokens</a>, <a href="#computers-and-models-for-agents">computers and models for agents</a>, <a href="#agent-teams">agent teams</a>, <a href="#looking-inside-software">looking inside software</a> and <a href="#specs-before-code">specs</a>. I updated this post in December 2026, and it says where a project has changed.</p>
+<p>The other projects are separate, so skip to the ones you need. They cover <a href="#improving-an-agents-harness">improving an agent</a>, <a href="#memory-and-search">memory and search</a>, <a href="#models-without-tokens">models without tokens</a>, <a href="#computers-and-models-for-agents">computers and models for agents</a>, <a href="#agent-teams">agent teams</a>, <a href="#looking-inside-software">looking inside software</a> and <a href="#specs-before-code">specs</a>. For most tools, I say why you’d need it, how to start and what makes it special. The research papers have nothing to install, so I only explain the idea. I updated this post in December 2026.</p>
 <h2 id="decision-models">Decision models</h2>
 <p>A <strong>decision model</strong> answers three kinds of question. Is this true? Which option fits? How much, on a scale? It gives a probability with each answer, and your code can use the answer directly. Many teams call this <strong>System One</strong>, after the fast and automatic side of human thinking. A chat model would be the slow side.</p>
+<p>You need one when your program has to make the same small choice many times, such as “Which team should get this message?” A chat model can do that, but it’s slower, and your code has to pull the answer out of a sentence. A few fixed rules are fast, but they miss messages worded in a new way.</p>
 <table>
 <thead>
 <tr>
@@ -30,8 +31,8 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <tbody>
 <tr>
 <td><strong><a href="https://docs.typesafe.ai/introduction">Jev</a></strong> from TypeSafe</td>
-<td>An online service. TypeSafe calls it the first public System One model</td>
-<td>Read its <a href="https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md">agent skill</a></td>
+<td>An online service, so there’s no model to run yourself. It also reads images</td>
+<td>Get a key from TypeSafe and follow its <a href="https://docs.typesafe.ai/introduction">introduction</a></td>
 <td>You write the code that combines the answers</td>
 </tr>
 <tr>
@@ -44,7 +45,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <td><strong><a href="https://github.com/NandhaKishorM/laya">Laya</a></strong></td>
 <td>Runs on your own computer, in more than 100 languages</td>
 <td>Install the Python package</td>
-<td>The English version can be very sure and still wrong in other languages, so let Laya choose the version</td>
+<td>It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so let Laya choose</td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/strands-agents/strands-decider">Strands Decider</a></strong></td>
@@ -61,71 +62,142 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </tbody>
 </table>
 <h3 id="question-design-in-typesafes-skill">Question design in TypeSafe’s skill</h3>
-<p>TypeSafe’s <a href="https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md">skill file</a> is a guide to asking a decision model good questions, and most of it applies to the other models too. The main advice is to ask small questions and let your code make the decision. Instead of “Should this ticket be escalated?”, ask “Does the customer sound frustrated?” and “Which product is this about?”. Then you write the rule yourself, where you can see it and test it.</p>
+<p>TypeSafe’s <a href="https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md">skill file</a> is a guide to asking a decision model good questions.</p>
+<ul>
+<li><strong>Why you need it:</strong> it’s easy to ask too much at once. “Should this ticket be escalated?” hides several choices inside one answer.</li>
+<li><strong>How to use it:</strong> just read it, because most of the advice also fits the other models. Or run <code>npx skills add typesafe-ai/skills --skill typesafe-ai</code> so your coding agent follows it as a <strong>skill</strong>, a file of instructions.</li>
+<li><strong>What’s special:</strong> the model only judges, and your code decides. Ask “Does the customer sound frustrated?” and “Which product is this about?”. Then write the rule yourself, where you can see it and test it.</li>
+</ul>
 <p>The model always picks one of your options, even when none of them fits. So ask a separate yes-or-no question about whether anything fits.</p>
 <h3 id="tool-checks-with-strands-decider">Tool checks with Strands Decider</h3>
-<p><a href="https://strandsagents.com/blog/introducing-strands-decider/">The Strands team</a> shows a good use for a decision model. Before an agent uses a tool, the model checks two things. Did the user really give these details? Is it too early to use this tool? In their <a href="https://github.com/strands-agents/strands-decider/blob/main/examples/strands/README.md">example</a>, an agent that checks the weather asks which city you mean instead of guessing.</p>
-<p>That’s <a href="/chlog/blog/the_seat_needs_a_watcher/">the watcher I keep writing about</a>, and it’s small enough to run on your own computer. I’d put it in front of one risky tool first, such as sending an email.</p>
+<p><a href="https://github.com/strands-agents/strands-decider">Strands Decider</a> is an open decision model for agents. The <a href="https://strandsagents.com/blog/introducing-strands-decider/">Strands team</a> shows how to use it as a check before an agent uses a tool.</p>
+<ul>
+<li><strong>Why you need it:</strong> agents guess. If you ask about the weather and don’t name a city, the agent may pick one for you.</li>
+<li><strong>How to use it:</strong> run <code>pip install strands-decider</code>, then follow the <a href="https://github.com/strands-agents/strands-decider/blob/main/examples/strands/README.md">weather example</a>. I’d put it in front of one risky tool first, such as sending an email.</li>
+<li><strong>What’s special:</strong> it checks two things before the tool runs. Did the user really give these details? Is it too early to use this tool? A line in the prompt can only ask the agent to be careful, but this check can stop it.</li>
+</ul>
+<p>That’s <a href="/chlog/blog/the_seat_needs_a_watcher/">the watcher I keep writing about</a>, and it’s small enough to run on your own computer.</p>
 <h3 id="faster-memory-with-jev-mem">Faster memory with Jev-Mem</h3>
 <p><a href="https://arxiv.org/pdf/2609.23986">Jev-Mem</a> is a research project on memory for AI agents. Many memory systems ask a large model how to file and find every note, and that’s slow. Jev-Mem gives those small choices to a decision model. It calls a large model only for hard questions and for writing the answer.</p>
-<p>On one benchmark, it answered better than the systems it was compared with, and it built its memory several times faster. The authors ran that test themselves. In your own agent, I’d count how many large-model calls only sort or search notes.</p>
+<p>On one benchmark, it answered better than the systems it was compared with, and it built its memory several times faster. The authors ran that test themselves. If your own agent uses a large model just to sort and search its notes, this idea could make it cheaper.</p>
 <h2 id="improving-an-agents-harness">Improving an agent’s harness</h2>
 <p>A <strong>harness</strong> is the code and the instructions around a model. It decides which tools the model has, when it’s called and what it sees.</p>
 <h3 id="harness-learning-on-new-tasks">Harness learning on new tasks</h3>
 <p>A paper on <a href="https://arxiv.org/pdf/2609.35738">harness learning</a> trains one model to improve another agent’s harness. It looks at how a run went, changes the harness and tries again. The agent’s own model stays the same. Training made these changes better, and that carried over to tasks the first model hadn’t seen. The authors tested it only on reasoning and on questions that need several facts.</p>
 <p>If your agent keeps failing at one kind of task, I’d change its instructions and tools before paying for a bigger model. I make a similar point about <a href="/chlog/blog/migration_is_a_harness/">moving old code</a>.</p>
 <h3 id="small-lessons-in-prime-agent">Small lessons in prime-agent</h3>
-<p><a href="https://github.com/PrimeIntellect-ai/prime-agent">prime-agent</a> is an open-source agent for coding and research that I also covered <a href="/chlog/blog/interesting_things_august_2026/">in August</a>. Its <code>/refine</code> command looks back at a run and makes small changes to the agent’s extra instructions, memories and skills. Each change needs evidence from the run, and you can undo it.</p>
-<p>I’d run <code>/refine</code> after one job that went badly and read what it wants to change. The agent runs code with your permissions, so I’d give it a separate environment.</p>
+<p><a href="https://github.com/PrimeIntellect-ai/prime-agent">prime-agent</a> is an open-source agent for coding and research that I also covered <a href="/chlog/blog/interesting_things_august_2026/">in August</a>. Here I look only at its <code>/refine</code> command.</p>
+<ul>
+<li><strong>Why you need it:</strong> after a bad run, you usually change the instructions by hand, or you forget and see the same mistake again.</li>
+<li><strong>How to use it:</strong> on Mac or Linux, install it with <code>curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh</code>. After a job that went badly, type <code>/refine</code> and read what it changed.</li>
+<li><strong>What’s special:</strong> it makes small changes to the agent’s extra instructions, memories and skills. Each change needs evidence from the run, and you can undo it.</li>
+</ul>
+<p>The agent runs code with your permissions, so I’d give it a separate environment.</p>
 <h3 id="learned-rules-in-ecc">Learned rules in ECC</h3>
 <p><a href="https://github.com/affaan-m/ecc">ECC</a> is a large collection of instructions, rules and small programs for coding agents, mainly Claude Code.</p>
-<p>The part I’d look at is its <a href="https://github.com/affaan-m/ECC/blob/main/skills/continuous-learning-v2/SKILL.md">continuous learning</a>. It watches your sessions and writes down small rules, such as something you corrected more than once. Each rule has a score for how sure ECC is, and related rules can become a skill.</p>
-<p>The learning is off by default. If you turn it on, read the rules from time to time. A rule with a high score is used without asking you, and <a href="/chlog/blog/start_at_the_cheap_end/">a stale rule is worse than no rule</a>. Install ECC only from its official sources, because the project warns that other copies may contain malware.</p>
+<ul>
+<li><strong>Why you need it:</strong> you correct your agent about the same thing again and again, such as which test command to use.</li>
+<li><strong>How to use it:</strong> run <code>npx ecc-universal@2.2.3 setup</code>, or copy the newest version of that command from its page. In Claude Code, <code>/learn</code> saves a pattern from the current session.</li>
+<li><strong>What’s special:</strong> it can also do this by itself. Its <a href="https://github.com/affaan-m/ECC/blob/main/skills/continuous-learning-v2/SKILL.md">continuous learning</a> watches your sessions and writes down small rules, each with a score for how sure it is. Related rules can become a skill.</li>
+</ul>
+<p>The automatic part is off by default. If you turn it on, read the rules from time to time. A rule with a high score is used without asking you, and <a href="/chlog/blog/start_at_the_cheap_end/">a stale rule is worse than no rule</a>. Install ECC only from its official sources, because the project warns that other copies may contain malware.</p>
 <h2 id="memory-and-search"><span id="3-finding-things--memory-documents-code">Memory and search</span></h2>
 <h3 id="graph-memory-in-selective-forgetting">Graph memory in Selective Forgetting</h3>
 <p>The <a href="https://arxiv.org/pdf/2608.28978">Selective Forgetting</a> paper tests a popular idea. Does an agent remember better if you turn its conversations into a graph of people, things and links? In this test, the graph did worse than a plain search over the text. It was weakest on questions about what the assistant had said earlier, probably because the exact words were lost. Sometimes the raw text is the knowledge, and <a href="/chlog/blog/memory_is_not_intelligence/">memory is not intelligence</a>.</p>
 <p>The paper also tests forgetting, and that worked better. The authors removed about a tenth of the items in the graph, mostly old and rarely used ones, and the answers stayed almost as good. They used one small model and one benchmark, so other graphs may do better.</p>
 <h3 id="long-documents-in-pageindex">Long documents in PageIndex</h3>
-<p><a href="https://github.com/VectifyAI/PageIndex">PageIndex</a> finds answers in long documents. Many tools cut a document into small pieces and look for pieces similar to your question. But a similar piece may not hold the answer. PageIndex builds a tree, like a table of contents, and a model works its way down to the right section.</p>
-<p>I’d try it on a long report or a manual with clear chapters, and check that the page it gives really has the answer. A model has to think during each search, so a search can cost more than a simple lookup.</p>
+<p><a href="https://github.com/VectifyAI/PageIndex">PageIndex</a> finds answers in long documents, such as reports, contracts and manuals.</p>
+<ul>
+<li><strong>Why you need it:</strong> many tools cut a document into small pieces and look for pieces similar to your question. But a similar piece may not hold the answer.</li>
+<li><strong>How to use it:</strong> run <code>pip install -U pageindex</code> and add a key for a model. Give it a long PDF and ask a question.</li>
+<li><strong>What’s special:</strong> it builds a tree, like a table of contents, and a model works its way down to the right section. So you can see which part of the document the answer came from.</li>
+</ul>
+<p>A model has to think during each search, so a search can cost more than a simple lookup. I’d use it for a few long documents, not for thousands of short ones.</p>
 <h3 id="fast-code-search-with-tgrep">Fast code search with tgrep</h3>
-<p><a href="https://github.com/microsoft/tgrep">tgrep</a>, from Microsoft, is a text search for large codebases. It builds an index first, so each search opens only the files that could match. GitHub Copilot CLI already uses it. Coding agents search much more often than people do, so slow searches add up.</p>
-<p>I’d time the same search with your usual tool and with tgrep on your biggest project. The index can be behind your latest edits, so also search for a line you just wrote.</p>
+<p><a href="https://github.com/microsoft/tgrep">tgrep</a>, from Microsoft, is a text search for large codebases.</p>
+<ul>
+<li><strong>Why you need it:</strong> coding agents search much more often than people do. On a very big project, each normal search reads all the files, and the waiting adds up.</li>
+<li><strong>How to use it:</strong> run <code>brew install tgrep</code>, then <code>tgrep serve .</code> in your project. In another terminal, search with <code>tgrep -- "fn main" .</code></li>
+<li><strong>What’s special:</strong> it builds an index first, so each search opens only the files that could match. GitHub Copilot CLI already uses it.</li>
+</ul>
+<p>On a small project, your usual search is already fast enough.</p>
 <h3 id="reference-material-in-xerj">Reference material in XERJ</h3>
 <p><a href="https://github.com/xerj-org/xerj">XERJ</a> is a search engine for AI agents that runs on your own computer. It searches code, documents, logs and tables, by keyword or by meaning.</p>
-<p>I’m more interested in its <a href="https://hub.xerj.org/">Corpus Hub</a>, a library of reference material prepared for agents, such as database code and security rules. An agent can look up how another project solved a problem before writing its own code. That’s close to <a href="/chlog/blog/how_to_build_knowledgebase/#a-hub-of-knowledge">the hub of knowledge</a> I described in July.</p>
-<p>In the project’s <a href="https://xerj.org/case-studies/reference-coding">own study</a>, agents that used XERJ solved the same tasks as agents with a plain text search, and wrote less, which makes each run cheaper. This helps most when the material is new to the model. So I’d try it on a library your model doesn’t know well.</p>
+<ul>
+<li><strong>Why you need it:</strong> your agent has to use a library it doesn’t know well, so it guesses. Or it opens many whole files to find one example.</li>
+<li><strong>How to use it:</strong> install it, connect it to Claude Code or Cursor with <code>xerj init</code>, then run <code>xerj autoindex</code> on the library’s folder. The <a href="https://github.com/xerj-org/xerj">project page</a> has a prompt that lets your agent do all of this.</li>
+<li><strong>What’s special:</strong> the agent gets short passages instead of whole files. In the project’s <a href="https://xerj.org/case-studies/reference-coding">own study</a>, agents with XERJ solved the same tasks as agents with a plain text search, at about half the cost. It doesn’t help with a popular library that the model already knows.</li>
+</ul>
+<p>XERJ also has a <a href="https://hub.xerj.org/">Corpus Hub</a>, a library of material prepared for agents, such as database code and security rules. That’s close to <a href="/chlog/blog/how_to_build_knowledgebase/#a-hub-of-knowledge">the hub of knowledge</a> I described in July.</p>
 <h2 id="models-without-tokens">Models without tokens</h2>
 <h3 id="raw-bytes-in-breaking-the-token-ceiling">Raw bytes in Breaking the Token Ceiling</h3>
 <p>Most language models read text as <strong>tokens</strong>, which are words or pieces of words. The paper <a href="https://arxiv.org/pdf/2609.12303">Breaking the Token Ceiling</a> compares them with small models that read raw bytes, the computer’s basic units of text. The byte models started out worse, but they kept improving and passed the token models in longer training.</p>
 <p>There’s nothing to install here. It’s worth reading if you wonder <a href="/chlog/blog/what_comes_after_transformer/">what comes after the transformer</a>. Maybe the next change isn’t a new design. Maybe it’s the end of the tokenizer. The models were small, though, and the biggest gains in the paper are predictions, not measurements.</p>
 <h2 id="computers-and-models-for-agents">Computers and models for agents</h2>
-<h3 id="sandbox-copies-in-forkd">Sandbox copies in forkd</h3>
-<p>forkd, now called Sandstorm, began as a way to copy a running <strong>sandbox</strong>, a closed-off virtual computer for an agent. A copy took a fraction of a second. So an agent could stop in the middle of a job, make two copies and try two solutions for real. I wrote that <a href="/chlog/blog/you_cant_fork_yourself/">you can’t fork yourself</a>, but an agent can.</p>
-<p>As <a href="https://github.com/deeplethe/sandstorm">Sandstorm</a>, the project has a different goal. It puts unused sandboxes to sleep, so one computer can hold thousands of them. If you want the copying version, use <a href="https://github.com/deeplethe/sandstorm/tree/v0.5.3">the last forkd release</a>.</p>
+<h3 id="sleeping-sandboxes-in-sandstorm">Sleeping sandboxes in Sandstorm</h3>
+<p><a href="https://github.com/deeplethe/sandstorm">Sandstorm</a>, called forkd until recently, runs <strong>sandboxes</strong>, closed-off virtual computers where agents can work safely.</p>
+<ul>
+<li><strong>Why you need it:</strong> agents spend much of their time waiting. If each one has its own sandbox, a computer runs out of memory while most of them do nothing.</li>
+<li><strong>How to use it:</strong> you need a Linux computer. Download the code and follow the quick start, which opens a page where you create sandboxes.</li>
+<li><strong>What’s special:</strong> Sandstorm puts unused sandboxes to sleep and wakes them quickly. The project says that one computer can hold thousands of them.</li>
+</ul>
+<p>In September, as forkd, it did something else. It copied a running sandbox in a fraction of a second. So an agent could stop in the middle of a job, make two copies and try two solutions for real. I wrote that <a href="/chlog/blog/you_cant_fork_yourself/">you can’t fork yourself</a>, but an agent can. To copy sandboxes like that, use <a href="https://github.com/deeplethe/sandstorm/tree/v0.5.3">the last forkd release</a>.</p>
 <h3 id="desktop-control-in-cua">Desktop control in Cua</h3>
-<p><a href="https://github.com/trycua/cua">Cua</a> lets an agent use desktop apps and browsers. It works on macOS, Windows and Linux, often without moving your mouse. Cua can also give the agent its own virtual computer, so it doesn’t have to work on yours.</p>
-<p>I’d begin with the project’s own first example, where the agent opens the calculator and checks the result. Some of Cua’s older packages are no longer maintained. Its README lists them, so check there before you install one.</p>
+<p><a href="https://github.com/trycua/cua">Cua</a> lets an agent use desktop apps and browsers on macOS, Windows and Linux.</p>
+<ul>
+<li><strong>Why you need it:</strong> many programs have no command line, so an agent can’t use them. Somebody has to click.</li>
+<li><strong>How to use it:</strong> on a Mac, run <code>/bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)"</code>. Then try the project’s first example, where the agent opens the calculator and checks the result. The project page has the commands for Windows and Linux.</li>
+<li><strong>What’s special:</strong> it can often work in the background without moving your mouse, so you can keep using the computer. It can also give the agent its own virtual computer.</li>
+</ul>
+<p>Some of Cua’s older packages are no longer maintained. Its README lists them, so check there before you install one.</p>
 <h3 id="local-model-choice-with-llmfit">Local model choice with llmfit</h3>
-<p><a href="https://github.com/AlexsJones/llmfit">llmfit</a> checks your computer and tells you which open AI models will run well on it. It looks at the processor, the memory and the graphics card, and estimates the speed of each model.</p>
-<p>It’s one command, so I’d run it before paying for a model. That’s <a href="/chlog/blog/start_at_the_cheap_end/">starting at the cheap end</a>. The speeds are only estimates until you run its benchmark. After that, your real numbers replace them.</p>
+<p><a href="https://github.com/AlexsJones/llmfit">llmfit</a> checks your computer and tells you which open AI models will run well on it.</p>
+<ul>
+<li><strong>Why you need it:</strong> there are hundreds of models in different sizes. It’s annoying to download 20 GB and then find out that it’s too slow.</li>
+<li><strong>How to use it:</strong> run <code>curl -fsSL https://llmfit.axjns.dev/install.sh | sh</code>, then type <code>llmfit</code>.</li>
+<li><strong>What’s special:</strong> it looks at your own processor, memory and graphics card, estimates how fast each model will be and ranks them for you. A normal list of models only gives you the sizes, and you have to work out the rest.</li>
+</ul>
+<p>I’d run it before paying for a model. That’s <a href="/chlog/blog/start_at_the_cheap_end/">starting at the cheap end</a>. The speeds are only estimates until you run its benchmark.</p>
 <h3 id="model-comparison-with-llm-stats">Model comparison with LLM Stats</h3>
-<p><a href="https://llm-stats.com/">LLM Stats</a> is a website that compares AI models by test scores, price, speed and how much text they can read at once. You can put two models side by side.</p>
-<p>I’d use it to make a short list. A high score on a public test doesn’t show how a model will do on your work. So I’d try the best two or three on a real task before choosing.</p>
+<p><a href="https://llm-stats.com/">LLM Stats</a> is a website that compares AI models.</p>
+<ul>
+<li><strong>Why you need it:</strong> new models come out every week, and each company shows only the tests where it wins.</li>
+<li><strong>How to use it:</strong> open the site and put two models side by side.</li>
+<li><strong>What’s special:</strong> test scores, price, speed and how much text a model can read at once are all in one place, for models from many companies.</li>
+</ul>
+<p>Use it only to make a short list. A high score on a public test doesn’t show how a model will do on your work, so try the best two or three on a real task.</p>
 <h2 id="agent-teams">Agent teams</h2>
 <h3 id="long-projects-in-openrig">Long projects in OpenRig</h3>
-<p><a href="https://github.com/mvschwarz/openrig">OpenRig</a> runs a team of coding agents, such as Claude Code and Codex, on your own computer. You tell a lead agent what you want. It gives work to specialists, and it comes back with results and with decisions only you can make. The team keeps its work and its context from one day to the next, so the agent that already knows a part of the project can work on it again.</p>
-<p>The project suggests starting with one useful change, and I’d do the same. The agents use your own accounts, so watch the cost while the team grows.</p>
+<p><a href="https://github.com/mvschwarz/openrig">OpenRig</a> runs a team of coding agents, such as Claude Code and Codex, on your own computer.</p>
+<ul>
+<li><strong>Why you need it:</strong> with several agents open, you become the messenger. You copy results between terminals and remember who was doing what.</li>
+<li><strong>How to use it:</strong> run <code>npm install -g @openrig/cli</code>, then <code>rig setup</code>, and <code>rig up starter</code> in your project. That starts a small team with a builder and a reviewer.</li>
+<li><strong>What’s special:</strong> in a bigger team, you talk to one lead agent, and it gives work to the others. It comes back with results and with decisions only you can make. The team also stays from one day to the next, so the agent that already knows a part of the project can work on it again.</li>
+</ul>
+<p>The agents use your own accounts, so each extra agent adds to the cost.</p>
 <h2 id="looking-inside-software">Looking inside software</h2>
 <h3 id="feature-explanations-in-rea">Feature explanations in REA</h3>
-<p><a href="https://github.com/morluto/rea">REA</a>, short for Reverse Engineer Anything, helps a coding agent look inside finished software. That can be an app, a game or a website. The agent explains how a feature works, shows the evidence and says what it couldn’t check.</p>
-<p>I’d point it at a program I wrote myself, because then I can tell whether the explanation is right. Use it only on software you own or are allowed to examine. For some programs you may also need a tool such as Ghidra, which reads compiled code.</p>
+<p><a href="https://github.com/morluto/rea">REA</a>, short for Reverse Engineer Anything, helps a coding agent look inside finished software, such as an app, a game or a website.</p>
+<ul>
+<li><strong>Why you need it:</strong> you like a feature in some program, or you have an old program without its source code, and you want to know how it works.</li>
+<li><strong>How to use it:</strong> run <code>npx rea-agents setup</code> and restart your agent. Then ask how one feature works. For some programs you also need a tool such as Ghidra, which reads compiled code.</li>
+<li><strong>What’s special:</strong> the answer comes with evidence from the program, and REA says what it couldn’t check. Without that, an agent can only guess from the outside.</li>
+</ul>
+<p>Use it only on software you own or are allowed to examine.</p>
 <h2 id="specs-before-code">Specs before code</h2>
-<p>A <strong>spec</strong> says what to build before an agent writes any code. These two tools do that job in different ways, so I compare them.</p>
+<p>A <strong>spec</strong> says what to build before an agent writes any code. You need one when a feature is too big for one prompt. Without it, the agent fills the gaps with guesses, and you notice only after the code is written. These two tools do that job in different ways, so I compare them.</p>
 <h3 id="changes-in-openspec">Changes in OpenSpec</h3>
-<p><a href="https://github.com/Fission-AI/OpenSpec/">OpenSpec</a> works one change at a time. You explore the problem with the agent, and it writes a proposal, the requirements, a design and a task list. After the code is done, the new requirements become part of the project’s main spec. So the spec grows with the code. Its <a href="https://openspec.dev/">website</a> shows the full process.</p>
+<p><a href="https://github.com/Fission-AI/OpenSpec/">OpenSpec</a> works one change at a time.</p>
+<ul>
+<li><strong>How to use it:</strong> run <code>curl -fsSL https://openspec.dev/cli/install.sh | sh</code>, then <code>openspec init</code> in your project. Start with <code>/openspec-explore</code>, which reads your code and discusses the problem with you. When you know what you want, <code>/openspec-propose</code> writes a proposal, the requirements, a design and a task list.</li>
+<li><strong>What’s special:</strong> after the code is done, the new requirements become part of the project’s main spec. So you don’t have to describe the whole old system first. The spec grows with each change.</li>
+</ul>
 <h3 id="phases-in-spec-kit">Phases in Spec Kit</h3>
-<p><a href="https://github.com/github/spec-kit">Spec Kit</a>, from GitHub, has more structure. You first write a <strong>constitution</strong>, a short list of rules for the whole project. Then each feature goes through fixed steps, from the spec and the plan to the code. The last step compares the code with the spec, and you repeat it until they match. Spec Kit also has processes for fixing bugs and for deciding whether an idea is worth building.</p>
+<p><a href="https://github.com/github/spec-kit">Spec Kit</a>, from GitHub, takes each feature through fixed steps, from the spec to the code.</p>
+<ul>
+<li><strong>How to use it:</strong> you need uv, a tool for installing Python programs. Run <code>uv tool install specify-cli</code>, then <code>specify init my-project --integration copilot</code>, or choose another agent. First write a <strong>constitution</strong> with <code>/speckit-constitution</code>. That’s a short list of rules for the whole project.</li>
+<li><strong>What’s special:</strong> everybody on the team follows the same process. The last step compares the code with the spec, and you repeat it until they match. It also has processes for fixing bugs and for deciding whether an idea is worth building.</li>
+</ul>
 <h3 id="openspec-or-spec-kit">OpenSpec or Spec Kit</h3>
 <table>
 <thead>
@@ -158,7 +230,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </tr>
 <tr>
 <td>Needs</td>
-<td>Node</td>
+<td>Nothing extra</td>
 <td>Python and uv</td>
 </tr>
 <tr>

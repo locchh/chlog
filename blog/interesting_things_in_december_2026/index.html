@@ -20,20 +20,41 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <li><strong>Five minutes:</strong> <a href="#go-anything-replays-a-javascript-search">Go Anything</a>, a tool for moving code to the Go language. Its homepage shows one small mistake and the fix.</li>
 <li><strong>An afternoon:</strong> <a href="#gas-town-and-beads-coordinate-coding-agents">Beads</a>, a task list for coding agents, the AI programs that write and run code. You can try a <a href="#a-beads-replay-in-four-tasks">four-task replay</a> in this post first.</li>
 </ul>
-<p>The projects below are separate, so skip to the ones you need. They cover <a href="#desktop-interfaces-and-code-ports">code</a>, <a href="#machine-checked-proofs">proofs</a>, <a href="#models-for-data-and-code">models</a>, <a href="#everyday-devices-as-sensors">sensors</a>, <a href="#open-tools-for-voice-video-animation-and-music">voice, video and music</a>, <a href="#web-apps-for-agents">web apps for agents</a>, <a href="#tools-for-coding-agents">coding agents</a> and <a href="#backend-tools">backends</a>. Where I tried something myself, I say so.</p>
+<p>The projects below are separate, so skip to the ones you need. They cover <a href="#desktop-interfaces-and-code-ports">code</a>, <a href="#machine-checked-proofs">proofs</a>, <a href="#models-for-data-and-code">models</a>, <a href="#everyday-devices-as-sensors">sensors</a>, <a href="#open-tools-for-voice-video-animation-and-music">voice, video and music</a>, <a href="#web-apps-for-agents">web apps for agents</a>, <a href="#tools-for-coding-agents">coding agents</a> and <a href="#backend-tools">backends</a>. For most tools, I say why you’d need it, how to start and what makes it special. Where I tried something myself, I say so.</p>
 <h2 id="desktop-interfaces-and-code-ports">Desktop interfaces and code ports</h2>
 <h3 id="window-updates-in-cpui"><span id="cpui-draws-a-desktop-app-on-the-cpu">Window updates in CPUI</span></h3>
 <p><a href="https://cpui.io/">CPUI</a> is a toolkit for building native desktop apps in Rust. The top of its homepage looks like a screenshot, but it’s a working demo you can type into.</p>
-<p>Its interface is <strong>immediate-mode</strong>. You write one function that describes the whole window from the current data, and CPUI runs it again on each update. In a log viewer, that function finds the matching rows, shows them and counts them, so no separate counter can go out of date. The cost can be speed. With a million log lines, I’d time the filtering before choosing it.</p>
+<ul>
+<li><strong>Why you need it:</strong> many desktop apps carry a whole web browser inside, so even a small one can be big and slow to start.</li>
+<li><strong>How to use it:</strong> try the demo first. Then add <code>cpui = "0.5.0"</code> to a Rust project and copy the counter example from <a href="https://github.com/DEEIX-AI/cpui">its page</a>.</li>
+<li><strong>What’s special:</strong> there’s no browser inside, and it doesn’t need a graphics card. It’s also <strong>immediate-mode</strong>. You write one function that describes the whole window from the current data, and CPUI runs it again after a change. In a log viewer, that function shows the matching rows and counts them, so the count can’t go out of date.</li>
+</ul>
+<p>The cost can be speed. If your function has to filter a million log lines each time, test that first.</p>
 <h3 id="search-scores-in-go-anything"><span id="go-anything-replays-a-javascript-search">Search scores in Go Anything</span></h3>
-<p><a href="https://go-anything.com/">Go Anything</a> helps you or your coding agent move an app to Go and check that it still behaves the same. It runs the same inputs through the old and the new code, and compares the answers. The new version is called a <strong>port</strong>, and it’s done only when every answer matches.</p>
-<p>For example, the team <a href="https://github.com/boracomet/go-anything/blob/main/demo/real-world/fuse-go/README.md">moved the scoring code of Fuse.js</a>, a JavaScript search library. Most scores matched. The rest had a tiny difference, because the two languages calculate powers in slightly different ways. The team changed that calculation, and then every score matched. You can see both versions on the homepage, under <strong>First port</strong> and <strong>After the fix</strong>. The tool itself is still being built.</p>
+<p><a href="https://go-anything.com/">Go Anything</a> helps you or your coding agent move an app, such as one in JavaScript, Python or PHP, to the Go language and check that it still behaves the same.</p>
+<ul>
+<li><strong>Why you need it:</strong> an agent can rewrite your code in Go quickly. But you don’t know whether the new version, called a <strong>port</strong>, gives the same answers.</li>
+<li><strong>How to use it:</strong> the <a href="https://github.com/boracomet/go-anything#quick-start">project page</a> has a short prompt to paste into your coding agent. It installs the tool and starts the move.</li>
+<li><strong>What’s special:</strong> it doesn’t only trust your tests. It records what the old code really returns, runs the same inputs through the new code and compares. The port is done only when every answer matches.</li>
+</ul>
+<p>For example, the team <a href="https://github.com/boracomet/go-anything/blob/main/demo/real-world/fuse-go/README.md">moved the scoring code of Fuse.js</a>, a JavaScript search library. Most scores matched. The rest had a tiny difference, because the two languages calculate powers in slightly different ways. After a fix, every score matched. You can see both versions on the homepage, under <strong>First port</strong> and <strong>After the fix</strong>. The tool is still being built, so expect it to change.</p>
 <h3 id="test-inputs-in-rust-anything">Test inputs in rust-anything</h3>
-<p><a href="https://github.com/erkamyaman/rust-anything">rust-anything</a> helps you move code to Rust and checks it against the original. Go Anything does the same for Go, and it started as a port of this tool.</p>
+<p><a href="https://github.com/erkamyaman/rust-anything">rust-anything</a> helps you move code, such as JavaScript or Python, to Rust and checks it against the original. Go Anything does the same for Go, and it started as a port of this tool.</p>
+<ul>
+<li><strong>Why you need it:</strong> Rust can be much faster, but moving code is risky, and sometimes the gain is too small to be worth it.</li>
+<li><strong>How to use it:</strong> run <code>cargo install rust-anything</code>, then <code>rust-anything analyze .</code> in your project. It suggests what to move first and doesn’t change your code.</li>
+<li><strong>What’s special:</strong> besides comparing the old and new answers, it can measure your program first and tell you the most you could gain.</li>
+</ul>
 <p>Its <a href="https://github.com/erkamyaman/rust-anything/blob/main/docs/examples/first-port.md">first tutorial</a> includes a wrong version on purpose. The original function checks whether a string <strong>contains</strong> an <code>@</code>. The wrong one checks whether it <strong>starts with</strong> one. Test <code>plain</code> and <code>@ab</code>, and the two versions agree. Only <code>a@b</code> shows the mistake. So what matters is finding the inputs that can tell the two versions apart.</p>
 <h2 id="machine-checked-proofs">Machine-checked proofs</h2>
 <h3 id="list-reversal-in-lean">List reversal in Lean</h3>
-<p><a href="https://lean-lang.org/">Lean</a> is a programming language where you can also write proofs, and the computer checks them. I tried it with a function that reverses a list. My first claim was that reversing a list twice gives back the original.</p>
+<p><a href="https://lean-lang.org/">Lean</a> is a programming language where you can also write proofs, and the computer checks them.</p>
+<ul>
+<li><strong>Why you need it:</strong> a test checks only the cases you thought of. A proof covers every case.</li>
+<li><strong>How to use it:</strong> open the <a href="https://live.lean-lang.org/">online playground</a>. You don’t have to install anything.</li>
+<li><strong>What’s special:</strong> Lean checks every step, so you don’t have to trust the person or the AI that wrote the proof. You only have to check that the claim is the right one.</li>
+</ul>
+<p>That last part is harder than it sounds. I tried it with a function that reverses a list. My first claim was that reversing a list twice gives back the original.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="lean"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> flipList</span><span style="color:#E1E4E8"> (xs : List Nat) := xs.reverse</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#F97583">theorem</span><span style="color:#B392F0"> twice</span><span style="color:#E1E4E8"> (xs : List Nat) :</span></span>
@@ -45,12 +66,16 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>You still have to ask for the right promise. A program can be proved never to read past the end of a message, and still return half a message as if it were whole. Rattle is a research preview. It isn’t maintained, and the team says not to deploy it.</p>
 <h2 id="models-for-tables-choices-and-documents"><span id="models-for-data-and-code">Models for tables, choices and documents</span></h2>
 <h3 id="predicting-from-a-table-with-tabpfn"><span id="how-tabpfn-scales-across-custom-datasets">Predicting from a table with TabPFN</span></h3>
-<p><a href="https://github.com/PriorLabs/tabpfn">TabPFN</a> is a model for tables that is already trained. You give it rows with known answers, and it predicts the answers for new rows without a new training run.</p>
-<p>Here’s an example of my own. Say my software serves a hundred shops, and each one wants to know how long a parcel will take. With a conventional model like XGBoost, I’d have to train and check one model per shop. With TabPFN, I’d only change the examples.</p>
-<p>By default, it goes back through the examples each time it predicts. So XGBoost may be cheaper for a shop that needs many predictions. To find out, I’d hide one shop’s last month and compare the two.</p>
+<p><a href="https://github.com/PriorLabs/tabpfn">TabPFN</a> is a model for tables that is already trained. You give it rows with known answers, and it predicts the answers for new rows.</p>
+<ul>
+<li><strong>Why you need it:</strong> you want to predict something from a table, such as how long a parcel will take. Normally you have to choose, train and tune a model first.</li>
+<li><strong>How to use it:</strong> run <code>pip install tabpfn</code>. Then use <code>fit</code> with your known rows and <code>predict</code> with the new ones, as in other Python tools. A graphics card helps.</li>
+<li><strong>What’s special:</strong> there’s no training run for your data. Say my software serves a hundred shops. With a conventional model like XGBoost, I’d have to train and check one model per shop. With TabPFN, I’d only change the examples.</li>
+</ul>
+<p>By default, it goes back through the examples each time it predicts. So XGBoost may be cheaper when you need many predictions.</p>
 <p>The version you can download, 3.5, is free to test, but a paid service needs a commercial <a href="https://github.com/PriorLabs/TabPFN#license">license</a>.</p>
 <h3 id="three-ideas-for-using-jev">Three ideas for using Jev</h3>
-<p><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Jev</a> from TypeSafe is a model that decides instead of writing. I give it a question and a fixed list of choices, and it returns a probability for each one. I’d like to try it in three places.</p>
+<p><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Jev</a> from TypeSafe is a model that decides instead of writing. I give it a question and a fixed list of choices, and it returns a probability for each one. It’s an online service, so you need a key from TypeSafe. To let your coding agent use it, run <code>npx skills add typesafe-ai/skills --skill typesafe-ai</code>, which adds <a href="https://github.com/typesafe-ai/skills">TypeSafe’s guide</a>. I’d like to try Jev in three places.</p>
 <table>
 <thead>
 <tr>
@@ -88,7 +113,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
     F -->|"It isn't"| G["Ask the person"]
 </code></pre>
 <p>So far I’ve tested only the rules, with <a href="https://github.com/lark-parser/lark/blob/master/docs/parsers.md">Lark</a>, a Python library. It found both readings of <code>show bugs from May</code>. Jev could still pick the wrong one, but never one that the rules forbid. In a compiler, the rules would list the possible fixes for an error and Jev would rank them.</p>
-<p>Others have built parts of this with large language models, which choose <a href="https://arxiv.org/abs/2511.16577">the meaning of a word</a>, <a href="https://arxiv.org/abs/2602.12170">the reading of a sentence</a> or <a href="https://arxiv.org/abs/2312.07104">one option inside a program</a>. <a href="https://arxiv.org/abs/2405.08965">Jac</a> is a language with a keyword for calling one. Jev’s makers say it’s much faster than those models and can say when it isn’t sure.</p>
+<p>Others have built parts of this with large language models, which choose <a href="https://arxiv.org/abs/2511.16577">the meaning of a word</a>, <a href="https://arxiv.org/abs/2602.12170">the reading of a sentence</a> or <a href="https://arxiv.org/abs/2312.07104">one option inside a program</a>. <a href="https://arxiv.org/abs/2405.08965">Jac</a> is a language with a keyword for calling a language model. Jev’s makers say it’s much faster than those models and can say when it isn’t sure.</p>
 <h3 id="document-updates-in-rag-cag-and-kag">Document updates in RAG, CAG and KAG</h3>
 <p>These are three ways to give a language model your documents. They differ most when a fact changes, such as when a service moves to another team.</p>
 <table>
@@ -123,12 +148,17 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </table>
 <h2 id="everyday-devices-as-sensors">Everyday devices as sensors</h2>
 <h3 id="movement-from-one-phone">Movement from one phone</h3>
-<p><a href="https://phyphox.org/">phyphox</a> is a free app from RWTH Aachen University that uses your phone’s sensors for physics experiments. It can measure things like motion, sound and magnetic field. With remote access turned on, a computer on the same network can ask the app for its latest values. The app warns you to do this only on a trusted network.</p>
+<p><a href="https://phyphox.org/">phyphox</a> is a free app from RWTH Aachen University that uses your phone’s sensors for physics experiments. It can measure things like motion, sound and magnetic field.</p>
+<ul>
+<li><strong>Why you need it:</strong> you want to measure something real, such as how much a machine shakes, and you don’t want to buy a sensor.</li>
+<li><strong>How to use it:</strong> install the app, open an experiment and press play. Then turn on remote access to see the values on a computer on the same network. The app warns you to do this only on a trusted network.</li>
+<li><strong>What’s special:</strong> a program can read those values too, so you can build something of your own on top.</li>
+</ul>
 <p><strong>What if a small script passed those values to ChatGPT or Claude?</strong> The script would do the math, and the model would say what the numbers mean. The values in this picture are made up.</p>
 <p><img alt="Three made-up motion readings over two seconds, each with what a model could say. A tap is one short spike, &quot;One quick tap.&quot; A shake goes up and down many times, &quot;Someone is shaking it.&quot; A drop falls to zero for 0.4 seconds and then spikes, &quot;It fell about 80 cm.&quot;" loading="lazy" decoding="async" fetchpriority="auto" width="720" height="856" src="/chlog/_astro/phone-sensors.C6oFF8na_17QFqq.svg" ></p>
 <p>I’d start with my washing machine. Is it shaking more than usual? A model that also takes sound and video, such as <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a>, might go further. What number did I roll, judging by the sound of the dice? What am I saying in a video with no sound?</p>
 <h3 id="earthquakes-from-many-phones">Earthquakes from many phones</h3>
-<p>One phone can’t tell an earthquake from a passing truck. Many phones together can check. <a href="https://www.science.org/doi/10.1126/science.ads4779">Android’s earthquake alerts</a> use this idea, and so does <a href="https://arxiv.org/abs/1909.08136">MyShake</a> from UC Berkeley. Each phone notices shaking by itself, and a server checks whether other phones nearby felt it too.</p>
+<p>One phone can’t tell an earthquake from a passing truck. Many phones together can check. <a href="https://www.science.org/doi/10.1126/science.ads4779">Android’s earthquake alerts</a> use this idea, and so does <a href="https://arxiv.org/abs/1909.08136">MyShake</a>, an app from UC Berkeley. Each phone notices shaking by itself, and a server checks whether other phones nearby felt it too.</p>
 <p><img alt="Two maps of the same phones. When one phone feels shaking, the answer is &quot;Probably a passing truck.&quot; When many phones around one point feel it, the answer is &quot;Probably an earthquake.&quot;" loading="lazy" decoding="async" fetchpriority="auto" width="720" height="771" src="/chlog/_astro/many-phones.Dc_bZGxU_ZQhCrl.svg" ></p>
 <p>I’d try a small version at home, with a sensor app on three phones. Could they tell a slammed door from someone walking past?</p>
 <h3 id="sound-from-a-silent-video">Sound from a silent video</h3>
@@ -138,7 +168,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <h3 id="body-poses-from-wi-fi">Body poses from Wi-Fi</h3>
 <p>People change the Wi-Fi signals in a room when they move. <a href="https://arxiv.org/abs/2301.00250">Researchers trained a model</a> to turn those changes into body poses. It learned from video and Wi-Fi together. After that, it needed only the Wi-Fi.</p>
 <p><img alt="Three made-up Wi-Fi signals. A flat signal means nobody is there. A signal that goes up and down means someone is walking. A signal that moves to a new level means someone raised both arms." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="720" src="/chlog/_astro/wifi-pose.Bc50Mhs6_2tTa2j.svg" ></p>
-<p>The model did worse in a room layout it hadn’t seen before. To try Wi-Fi sensing at home, I’d look at <a href="https://github.com/ruvnet/RuView">RuView</a>, an open-source project that uses small Wi-Fi boards to detect people, movement and breathing. Its README says that body poses from a single board don’t work well yet.</p>
+<p>The model did worse in a room layout it hadn’t seen before. To try Wi-Fi sensing at home, I’d look at <a href="https://github.com/ruvnet/RuView">RuView</a>, an open-source project that uses small Wi-Fi boards to detect people, movement and breathing. The cheapest way to start is one ESP32-S3 board, which costs about $9. Its README says that body poses from a single board don’t work well yet.</p>
 <h2 id="open-tools-for-voice-video-animation-and-music">Open tools for voice, video, animation and music</h2>
 <p><strong>Open</strong> here means that the code is public. Some of the tools still limit paid use. I read each project’s page, but I haven’t installed any of them yet.</p>
 <p>Some tools start with the command <code>npx skills add</code>, which needs Node.js. It gives a coding agent, such as Claude Code or Codex, the tool’s instructions, called a <strong>skill</strong>. After that, you ask for what you want in plain words.</p>
@@ -147,7 +177,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p><img alt="A dot chart of 249 projects by number of GitHub stars. Video has 118 tools, animation has 64, voice has 46, and music and sound has 21. Most have fewer than 5,000 stars. HyperFrames and VoiceStudio have more than 100,000. ACE Music leads music with about 8,300." loading="lazy" decoding="async" fetchpriority="auto" width="720" height="887" src="/chlog/_astro/creative-tools.qYYba8lv_186AP5.svg" ></p>
 <p><strong>Video has almost half of the tools. Music and sound has the fewest.</strong> Stars show attention. They don’t show that a tool works well. So I used them only to choose the first tool in each table below. The other two work in a different way.</p>
 <h3 id="voices-from-text">Voices from text</h3>
-<p>All three can copy a voice. Pocket TTS has a demo you can try in the browser.</p>
+<p>You need one when you want a voice for a video or an audiobook and can’t record every line yourself. All three can copy a voice. Pocket TTS has a demo you can try in the browser.</p>
 <table>
 <thead>
 <tr>
@@ -160,13 +190,13 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <tbody>
 <tr>
 <td><strong><a href="https://github.com/debpalash/VoiceStudio">VoiceStudio</a></strong></td>
-<td>Copies a voice, reads text aloud, dubs videos and types what I say</td>
+<td>Copies a voice, reads text aloud, dubs videos and types what I say. One free app does all of it on my own computer</td>
 <td>Install the desktop app</td>
 <td><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/install/windows.md">Windows guide</a></td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/tarpetos/mimvox">Mimvox</a></strong></td>
-<td>Copies my own voice, then reads any text with it in 70 languages</td>
+<td>Copies my own voice, then reads any text with it in 70 languages. It can also train on more recordings, so it sounds closer to me</td>
 <td>Install the app, press <strong>Run setup</strong> and add a recording. A graphics card or an Apple Silicon Mac is recommended</td>
 <td><a href="https://github.com/tarpetos/mimvox/blob/master/docs/usage.md">Usage guide</a></td>
 </tr>
@@ -180,6 +210,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </table>
 <p><strong>Copy only your own voice, or a voice whose owner has said yes.</strong> For paid work, Mimvox sells a license. VoiceStudio’s default voice model is for noncommercial use.</p>
 <h3 id="videos-from-a-prompt">Videos from a prompt</h3>
+<p>You need one when you have something to show but don’t know how to edit a video.</p>
 <table>
 <thead>
 <tr>
@@ -192,13 +223,13 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <tbody>
 <tr>
 <td><strong><a href="https://github.com/heygen-com/hyperframes">HyperFrames</a></strong></td>
-<td>An agent writes a web page, and the tool turns it into a video</td>
+<td>An agent writes a web page, and the tool turns it into a video. So I can change one title without making the whole video again</td>
 <td>Use the <a href="https://hyperframes.studio/agent">browser version</a> with a free account, or run <code>npx skills add heygen-com/hyperframes</code></td>
 <td><a href="https://hyperframes.heygen.com/quickstart">Quickstart</a>, <a href="https://hyperframes.heygen.com/examples">examples</a></td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/OpenMontageInc/OpenMontage">OpenMontage</a></strong></td>
-<td>Plans the video, writes the script, makes the pictures and adds a voice and music</td>
+<td>Plans the video, writes the script, makes the pictures and adds a voice and music. It can copy the rhythm of a video I like, and it tells me the cost first</td>
 <td>Download the Studio app, or open the code in a coding agent and describe the video</td>
 <td><a href="https://openmontage.video/">Project site</a></td>
 </tr>
@@ -211,7 +242,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </tbody>
 </table>
 <h3 id="motion-from-code">Motion from code</h3>
-<p>All three use a coding agent.</p>
+<p>You need img2threejs when you have a photo of an object and want a 3D model of it. The other two make explainers and small animations. AI video models often get words and numbers wrong, but here a coding agent writes code that draws the picture. So the text stays exact, and you can change one detail later.</p>
 <table>
 <thead>
 <tr>
@@ -230,13 +261,13 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </tr>
 <tr>
 <td><strong><a href="https://github.com/doorlessai/explainer-video">Explainer Video</a></strong></td>
-<td>Makes short explainers in the styles of popular YouTube channels</td>
+<td>Makes short explainers in the styles of popular YouTube channels. There’s no bill from a video model</td>
 <td>Run <code>npx skills add doorlessai/explainer-video</code>, then name a style from the gallery</td>
 <td><a href="https://doorlessai.github.io/explainer-video/">Style gallery</a></td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/diffusionstudio/lottie">Text-to-Lottie</a></strong></td>
-<td>Makes small moving pictures for apps and websites</td>
+<td>Makes small moving pictures for apps and websites. They’re saved as Lottie, a small animation file that I can still edit in After Effects</td>
 <td>Run <code>npx skills add diffusionstudio/lottie</code>, then describe the animation. Adding an SVG picture gives better results</td>
 <td><a href="https://github.com/diffusionstudio/lottie#prompt-guide">Prompt guide</a></td>
 </tr>
@@ -244,7 +275,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </table>
 <p>With Explainer Video, I’d change the style enough that nobody thinks a real channel made my video. Text-to-Lottie has had no update since July, so I’d first check that it still works.</p>
 <h3 id="songs-and-sheet-music">Songs and sheet music</h3>
-<p>One writes a song, one listens to a song, and one lets you build a song in code.</p>
+<p>You need one for music in your own video, or to learn a song you only have as a recording. One writes a song, one listens to a song, and one lets you build a song in code.</p>
 <table>
 <thead>
 <tr>
@@ -257,8 +288,8 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <tbody>
 <tr>
 <td><strong><a href="https://github.com/ACE-Music/ACE-Music-V1-Flash">ACE Music V1 Flash</a></strong></td>
-<td>Writes a whole song, with or without singing, from a short description</td>
-<td>Install the desktop app. It needs a graphics card</td>
+<td>Writes a whole song, with or without singing, from a short description. I can edit the melody and chords too</td>
+<td>Install the desktop app. A graphics card or an Apple Silicon Mac is best. Without one, it can use an online service</td>
 <td><a href="https://ace-music.github.io/ACE-Music-V1-Flash/">Samples</a>, <a href="https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md">install guide</a></td>
 </tr>
 <tr>
@@ -278,38 +309,96 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>MuScriptor’s model is for noncommercial use. ACE Music’s <a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE">license</a> allows paid work, but not everything. For example, you need a separate license to sell music generation as a service.</p>
 <h2 id="web-apps-for-agents">Web apps for agents</h2>
 <h3 id="browser-tools-with-webmcp">Browser tools with WebMCP</h3>
-<p><a href="https://github.com/webmachinelearning/webmcp">WebMCP</a> is an experimental browser feature. A site can describe a JavaScript function and the inputs it takes, and make it available to an agent. The site’s own code still performs the action. The aim is to be more reliable than an agent clicking through the page.</p>
-<p>Two entries in the <a href="https://openai.com/webmcp-challenge/">OpenAI WebMCP Challenge</a> show what this looks like. <a href="https://jupyterlite-web-mcp.vercel.app/lab/index.html">JupyterLite WebMCP</a> lets an agent work with the code you’ve selected in a notebook. <a href="https://devpost.com/software/aisle-ai-wedding-seating">Aisle</a> gives a host and an agent a shared wedding seating chart. The page can change while the agent is thinking, so the agent could act on something old. I’d start with a function that only shows a preview.</p>
+<p><a href="https://github.com/webmachinelearning/webmcp">WebMCP</a> is an experimental browser feature that lets a website offer its functions to an AI agent.</p>
+<ul>
+<li><strong>Why you need it:</strong> an agent that uses your site has to look at the page and click like a person. If you move a button, it can get lost.</li>
+<li><strong>How to use it:</strong> in your page’s JavaScript, describe a function and its inputs with <code>window.toolManager.registerTool</code>. The <a href="https://github.com/webmachinelearning/webmcp#quick-start">project page</a> has an example. In Chrome, you need to turn on a test setting first.</li>
+<li><strong>What’s special:</strong> the site’s own code still performs the action, and the person sees the result on the same page. With a normal MCP server, a separate program that gives tools to an agent, you’d have to build and run something next to your site.</li>
+</ul>
+<p>For example, <a href="https://devpost.com/software/aisle-ai-wedding-seating">Aisle</a> gives a host and an agent a shared wedding seating chart, and <a href="https://jupyterlite-web-mcp.vercel.app/lab/index.html">JupyterLite WebMCP</a> lets an agent work with your code in a notebook. Both entered the <a href="https://openai.com/webmcp-challenge/">OpenAI WebMCP Challenge</a>.</p>
+<p>The page can change while the agent is thinking, and then its action may no longer fit. So I’d start with a function that only shows a preview, and let the person confirm it.</p>
 <h3 id="website-usability-for-agents-with-ora">Website usability for agents with Ora</h3>
-<p><a href="https://ora.ai/">Ora</a> studies how agents discover and use web services, and its homepage can scan your site. Its DeepLearning.AI course, <a href="https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/ldoxcw/introduction">Adapting Web Applications for AI Agents</a>, goes from scoring a real site to changing it and testing the result.</p>
-<p>If my site sold software plans, I’d ask an agent to select the cheapest plan that includes data export, and stop before buying. Each mistake would point to something to change in the site.</p>
+<p><a href="https://ora.ai/">Ora</a> has a scanner that checks how well AI agents can find and use your website.</p>
+<ul>
+<li><strong>Why you need it:</strong> some of your visitors are now agents that shop or search for a person. Your site can look fine to people and still be impossible for them.</li>
+<li><strong>How to use it:</strong> type your address into the scanner on its homepage. To learn more, take its DeepLearning.AI course, <a href="https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/ldoxcw/introduction">Adapting Web Applications for AI Agents</a>. It goes from scoring a real site to changing it and testing the result.</li>
+<li><strong>What’s special:</strong> other checks look at speed or at how people use a page. This one looks at what an agent can find and do.</li>
+</ul>
+<p>You can also try it by hand. If my site sold software plans, I’d ask an agent to select the cheapest plan that includes data export, and stop before buying. Each mistake would point to something to change in the site.</p>
 <h3 id="command-approval-in-codex-app-server">Command approval in Codex App Server</h3>
-<p><a href="https://learn.chatgpt.com/docs/app-server">Codex App Server</a> is the interface for building your own app around Codex, OpenAI’s coding agent. For example, an editor in the browser can start a conversation, show the progress and ask the developer to approve a command.</p>
-<p>The approval is the most useful part, because the agent has to stop and wait for a person. If the request includes the folder, I’d show it next to the command, because the same command can do very different things in two folders. I’d build the <strong>decline</strong> button first and check that the command really didn’t run.</p>
+<p><a href="https://learn.chatgpt.com/docs/app-server">Codex App Server</a> is the interface for building your own app around Codex, OpenAI’s coding agent.</p>
+<ul>
+<li><strong>Why you need it:</strong> you want Codex inside your own product, such as an editor in the browser, and not in a separate terminal.</li>
+<li><strong>How to use it:</strong> install Codex and start the server with <code>codex app-server</code>. Your app then sends it messages to start a conversation and show the progress. OpenAI still marks it as experimental.</li>
+<li><strong>What’s special:</strong> Codex can stop and ask your app before it runs a command. If your app only started Codex in the background and read its output, you’d have to build that yourself.</li>
+</ul>
+<p>Here’s one possible run with approval turned on. A <strong>turn</strong> is one request to Codex.</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant App as Your editor
+    participant Codex as Codex App Server
+    App->>Codex: Start a turn
+    Codex-->>App: Stream progress
+    Codex->>App: Request command approval
+    App-->>Codex: Return the developer's decision
+    Codex-->>App: Report the outcome
+</code></pre>
+<p>The developer needs enough information to decide. If the request includes the folder, I’d show it next to the command, because the same command can do very different things in two folders. I’d build the <strong>decline</strong> button first and check that the command really didn’t run.</p>
 <h2 id="tools-for-coding-agents">Tools for coding agents</h2>
-<h3 id="task-dependencies-in-gas-town-and-beads"><span id="gas-town-and-beads-coordinate-coding-agents">Task dependencies in Gas Town and Beads</span></h3>
-<p><a href="https://github.com/gastownhall/gastown">Gas Town</a> coordinates many coding agents and keeps track of their work, even when an agent restarts. Steve Yegge explains the idea in <a href="https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04">Welcome to Gas Town</a>. The team now recommends installing <a href="https://github.com/gastownhall/gascity">Gas City</a>, its newer tool. It includes Gas Town and lets you mix different coding agents.</p>
-<p>Underneath is <a href="https://beads.gascity.com/">Beads</a>, an issue tracker for coding agents that you can also use on its own. You record which task has to wait for another. Then <code>bd ready</code> lists the tasks you can start right now.</p>
+<h3 id="task-dependencies-in-beads-and-gas-town"><span id="gas-town-and-beads-coordinate-coding-agents">Task dependencies in Beads and Gas Town</span></h3>
+<p><a href="https://beads.gascity.com/">Beads</a> is an issue tracker for coding agents.</p>
+<ul>
+<li><strong>Why you need it:</strong> an agent keeps its plan in the conversation or in a text file. When the session ends, it forgets what’s done and what has to wait.</li>
+<li><strong>How to use it:</strong> run <code>brew install beads</code>, then <code>bd init</code> in your project. This also tells your coding agent how to use it.</li>
+<li><strong>What’s special:</strong> in a normal to-do list, every open task looks ready. In Beads, you record which task has to wait for another. Then <code>bd ready</code> lists only the tasks you can start right now.</li>
+</ul>
+<p><a href="https://github.com/gastownhall/gastown">Gas Town</a> is built on Beads. It coordinates many coding agents and keeps track of their work, even when an agent restarts. Steve Yegge explains the idea in <a href="https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04">Welcome to Gas Town</a>. The team now recommends <a href="https://github.com/gastownhall/gascity">Gas City</a>, its newer tool. It includes Gas Town and lets you mix different coding agents. You can install it with <code>brew install gascity</code>. With one or two agents, Beads alone is enough.</p>
 <h3 id="a-beads-replay-in-four-tasks">A Beads replay in four tasks</h3>
-<p>I tried <code>bd ready</code>, the Beads command that lists the tasks you can start now. My project had four tasks: agree on the API, build the client, build the server and test the upload. The client and the server wait for the API, and the test waits for both. I closed one task at a time and recorded the list. I did this twice, finishing the client first and then the server first. Press <strong>Step</strong> three times. Then switch to <strong>Server first</strong> and do the same.</p>
+<p>I tried <code>bd ready</code>, the Beads command that lists the tasks you can start now. My test project, a small upload feature, had four tasks: agree on the API, build the client, build the server and test the upload. The client and the server wait for the API, and the test waits for both.</p>
+<p>I closed one task at a time and recorded the list. I did this twice, once finishing the client first and once the server first. The replay below shows both runs. Press <strong>Step</strong> three times. Then switch to <strong>Server first</strong> and do the same.</p>
 <p><beads-replay>Enable JavaScript to replay both runs. The results are described below.</beads-replay></p>
 <script type="module" src="/chlog/december-2026/beads.js"></script>
 <p>In both runs, at most two tasks were ready at once. So in this little project, <strong>ten coding agents have exactly as much ready work as two</strong>. Before adding agents, I’d look at how often <code>bd ready</code> shows work that nobody has taken.</p>
 <h3 id="comparing-designs-with-archify">Comparing designs with Archify</h3>
-<p><a href="https://github.com/tt-a1i/archify">Archify</a> is a skill, a set of instructions for a coding agent. With it, the agent turns an idea, a document or a codebase into an interactive diagram. It can also compare two versions of an architecture diagram and show what changed.</p>
+<p><a href="https://github.com/tt-a1i/archify">Archify</a> is a skill, a set of instructions for a coding agent. With it, the agent turns an idea, a document or a codebase into an interactive diagram.</p>
+<ul>
+<li><strong>Why you need it:</strong> you need a picture of a system for a review, and drawing it by hand takes too long.</li>
+<li><strong>How to use it:</strong> the <a href="https://github.com/tt-a1i/archify">project page</a> has a one-line prompt that installs it. Then ask your agent, for example, “Use Archify to diagram this project.”</li>
+<li><strong>What’s special:</strong> it can compare two versions of an architecture diagram and show what changed. With two ordinary pictures, you have to find the difference yourself.</li>
+</ul>
 <p>I used it to compare two designs for importing an uploaded file, and it showed that the only difference was one arrow. In the first design, the server plans the import before the file arrives, so it could go looking for a missing file. In the second, the file storage starts the import once the file is there.</p>
 <h3 id="review-coverage-in-codex-security">Review coverage in Codex Security</h3>
-<p><a href="https://github.com/openai/codex-security">Codex Security</a> finds security problems in code, checks that they’re real and helps fix them. It also <a href="https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#understand-scan-scope-and-follow-up-work">saves which code it was asked to check</a>.</p>
+<p><a href="https://github.com/openai/codex-security">Codex Security</a> finds security problems in code, checks that they’re real and helps fix them.</p>
+<ul>
+<li><strong>Why you need it:</strong> many scanners give you a long list of warnings, and somebody has to work out which ones are real.</li>
+<li><strong>How to use it:</strong> run <code>npm install --global @openai/codex-security</code>, then <code>cs login</code>, and <code>cs scan .</code> in your project.</li>
+<li><strong>What’s special:</strong> it tries to prove each problem before it reports it. It also <a href="https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#understand-scan-scope-and-follow-up-work">saves which code it was asked to check</a>.</li>
+</ul>
 <p>That matters when you compare two scans. Suppose ten problems in one scan fall to two in the next. Were the other eight fixed, or was their folder just not scanned?</p>
 <h2 id="backend-tools">Backend tools</h2>
 <h3 id="job-batches-in-laravel">Job batches in Laravel</h3>
-<p><a href="https://laravel.com/">Laravel</a> is a PHP framework for building web apps. Its queues run slow work in the background, so the user can leave the page. With <a href="https://laravel.com/php/docs/queues#job-batching">job batching</a>, you can split a large import into jobs, and a progress page can show how many have finished or failed.</p>
-<p>A job can stop halfway and have to run again. If the import is a list of orders, I’d use the order ID as a unique key, so a repeated row can’t create a second order.</p>
+<p><a href="https://laravel.com/">Laravel</a> is a PHP framework for building web apps. Here I look at its <a href="https://laravel.com/php/docs/queues#job-batching">job batching</a>.</p>
+<ul>
+<li><strong>Why you need it:</strong> a user uploads a list of orders, and the page has to wait until every row is saved. With a big file, it can time out.</li>
+<li><strong>How to use it:</strong> in a Laravel project, run <code>php artisan make:queue-batches-table</code> and <code>php artisan migrate</code>. Then split the import into jobs, small background tasks, and send them with <code>Bus::batch</code>.</li>
+<li><strong>What’s special:</strong> queues in Laravel already run slow work in the background. A batch also knows how many of its jobs have finished or failed. So you can show real progress and do something when all of them are done.</li>
+</ul>
+<p>A job can stop halfway and have to run again. I’d use the order ID as a unique key, so a repeated row can’t create a second order.</p>
 <h3 id="workflow-recovery-in-temporal">Workflow recovery in Temporal</h3>
-<p><a href="https://temporal.io/">Temporal</a> is a platform for code that has to carry on after a crash. It runs a job as a <strong>workflow</strong>, a series of steps, and records its history. If the program running it crashes, another one can replay that history and work out where the job was waiting.</p>
-<p>I’d use it for a job that lasts for days, such as one that needs a person’s approval and a reminder. <a href="https://docs.temporal.io/activity-definition">A step can still run twice</a>, so anything it sends to another system needs a unique key. Then that system can ignore a repeat.</p>
+<p><a href="https://temporal.io/">Temporal</a> is a platform for code that has to carry on after a crash.</p>
+<ul>
+<li><strong>Why you need it:</strong> some jobs last for days, such as one that waits for a person’s approval. If the server restarts in the middle, a normal program forgets where it was.</li>
+<li><strong>How to use it:</strong> on a Mac, run <code>brew install temporal</code>, then <code>temporal server start-dev</code>. That gives you a test server, and you can run one of the <a href="https://github.com/temporalio/temporal#run-the-samples">samples</a> on it.</li>
+<li><strong>What’s special:</strong> you write the job as ordinary code, called a <strong>workflow</strong>, and Temporal records its history. After a crash, another program replays that history and continues where the job was waiting. Without it, you’d have to save and restore every step yourself.</li>
+</ul>
+<p><a href="https://docs.temporal.io/activity-definition">A step can still run twice</a>, so anything it sends to another system needs a unique key. Then that system can ignore a repeat.</p>
 <h3 id="small-files-in-seaweedfs">Small files in SeaweedFS</h3>
-<p><a href="https://seaweedfs.com/">SeaweedFS</a> is a file system that spreads files over many servers. It’s built to store billions of files and serve them fast, and it’s optimized for small ones, such as screenshots and logs. It accepts the same requests as Amazon S3, a common file storage service, so you can test it with the tools you already have. A small team can stay with ordinary storage until that gets slow or expensive.</p>
+<p><a href="https://seaweedfs.com/">SeaweedFS</a> is a file system that spreads files over many servers.</p>
+<ul>
+<li><strong>Why you need it:</strong> you have millions of small files, such as screenshots and logs. Ordinary storage gets slow, because opening each one takes several steps on the disk.</li>
+<li><strong>How to use it:</strong> download the single <code>weed</code> program and start it with the short command on the <a href="https://github.com/seaweedfs/seaweedfs#quick-start">project page</a>. It accepts the same requests as Amazon S3, a common file storage service, so you can test it with the tools you already have.</li>
+<li><strong>What’s special:</strong> it packs many small files into a few big ones and remembers where each one is. So it can read a small file in one step.</li>
+</ul>
+<p>A small team can stay with ordinary storage until that gets slow or expensive.</p>
 <h2 id="why-id-start-with-beads">Why I’d start with Beads</h2>
 <p>If I had only one afternoon, I’d pick <strong>Beads</strong>. It can tell me what I can start next, and when more agents won’t help. In the <a href="/chlog/blog/toward_an_agent_fleet/">coding contest I joined this year</a>, I watched our score, how many credits we spent on model calls and how much time we had left. Finding out what to start next uses some of that time, and Beads could save it.</p>
 <p>I could ask a language model to work that out each time. But the tracker already knows which task waits for which, so I’d let it apply those rules. A person would still choose which job matters most.</p>
