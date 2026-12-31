@@ -7,8 +7,8 @@ items:
     date: 2026-12-24
     category: breaking
     topic: "Linux security"
-    summary: "Google's security team found code in anacron 2.3-46 through 2.3-53 that runs a file from /tmp as root if the file matches one specific hash. An attacker first needs a way to place that file there, so this is not a remote attack by itself. Nobody has said publicly what the file does. Debian testing and unstable, plus Ubuntu 26.10, shipped affected versions. Debian 13 and Ubuntu 26.04 LTS did not. Debian fixed it in 2.3-53.1. Ubuntu 26.10 got 2.3-50ubuntu1.1 on December 25 at 17:51 Vietnam time."
-    next: "On Debian testing, unstable or Ubuntu 26.10, run `dpkg -l anacron` and update. A clean /tmp does not prove the backdoor was never used."
+    summary: "Google's security team found code in anacron 2.3-46 through 2.3-53 that runs a file from /tmp as root if the file matches one specific hash. An attacker first needs a way to place that file there, so this is not a remote attack by itself. Nobody has said publicly what the file does. Debian testing and unstable, plus Ubuntu 26.10, shipped affected versions. Debian 13 and Ubuntu 26.04 LTS did not. Debian fixed it in 2.3-53.1. Ubuntu 26.10 has its own fixed version, 2.3-50ubuntu1.1, released on December 25 at 17:51 Vietnam time. Its number is lower than Debian's, but it's safe."
+    next: "On Debian testing, unstable or Ubuntu 26.10, run `dpkg -l anacron` and update if you don't have the fixed version. A clean /tmp does not prove the backdoor was never used."
     sources:
       - label: "Google's disclosure on oss-security"
         url: "https://www.openwall.com/lists/oss-security/2026/12/24/12"
@@ -31,7 +31,7 @@ items:
     date: 2026-12-24
     category: release
     topic: "Software licensing"
-    summary: "The Shop published MIT + NO CLAUDE on December 19, one day after Anthropic announced the limits on AI research in the next story. Version 1.1 is now called MIT + No Capture. It targets AI labs that train on public work and then do one of two things. They block public research while their internal models stay unrestricted, or they offer a frontier model only to selected partners. The license says it is source-available and not OSI open source. Its repository had 25,015 GitHub stars on December 26. That shows attention, not how many projects use it."
+    summary: "The Shop published MIT + NO CLAUDE on December 19, one day after Anthropic announced the limits on AI research in the next story. Version 1.1 is now called MIT + No Capture. Most people can still use, change and share the work. Some AI labs get no rights to it at all, not even to train on it. These are labs that train on public work and then do one of two things. They block public research while their internal models stay unrestricted, or they offer a frontier model only to selected partners. The license says it is source-available and not OSI open source. Its repository had 25,015 GitHub stars on December 26. That shows attention, not how many projects use it."
     next: "Read the full text before adopting it. Look for an established project that switches, or a legal review of whether the exclusion can be enforced."
     sources:
       - label: "MITNC-1.1 license text"
@@ -62,11 +62,11 @@ items:
     date: 2026-12-07
     category: breaking
     topic: "Cloud infrastructure"
-    summary: "This is a catch-up on an incident first disclosed on December 7. HashiCorp found malicious activity in its build systems on December 5, which exposed internal automation credentials. It then suspended HCP Terraform and restored it by December 15. The latest update, from December 18 at 03:22 Vietnam time, says there is no evidence that customer data was accessed through a compromise of the platform. Some customers' API tokens may have been misused, and HashiCorp says it notified them."
-    next: "Turn auto-apply back on only after reviewing your runs. Standard and Premium customers should export the extra audit logs before the longer retention ends on December 28."
+    summary: "This is a catch-up on an incident first disclosed on December 7. HashiCorp found malicious activity in its build systems on December 5, which exposed internal automation credentials. It then suspended HCP Terraform, its online service for managing cloud systems from code, and restored it by December 15. The service came back with auto-apply off. When it's on, planned changes go ahead without waiting for a person to confirm them. HashiCorp also kept more audit logs than usual for Standard and Premium customers, back to November 26 instead of the last 14 days. The latest update, from December 18 at 03:22 Vietnam time, says there is no evidence that customer data was accessed through a compromise of the platform. Some customers' API tokens may have been misused, and HashiCorp says it notified them."
+    next: "Turn auto-apply back on only after reviewing your runs. Standard and Premium customers should export the extra audit logs before December 28, when the usual 14-day limit returns."
     sources:
       - label: "HashiCorp bulletin HCSEC-2026-64 and its updates"
         url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
 ---
 
-What do you do when a tool you rely on changes its rules, or turns out not to be safe? Every story here ends with something you can check. If you run Ubuntu 26.10, Debian testing or Debian unstable, start with anacron. HCP Terraform customers have until December 28 to save their extra audit logs. Some stories go back to December 6, because the blog had missed them.
+What do you do when a tool you rely on changes its rules, or turns out not to be safe? Every story here ends with something you can check. If you run Ubuntu 26.10, Debian testing or Debian unstable, start with anacron. Standard and Premium customers of HCP Terraform have until December 28 to save the extra audit logs from its security incident. Some stories go back to December 7, because the blog had missed them.

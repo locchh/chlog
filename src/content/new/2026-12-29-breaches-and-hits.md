@@ -20,7 +20,7 @@ items:
     date: 2026-12-28
     category: breaking
     topic: "Privacy"
-    summary: "Claude Desktop is Anthropic's app for using Claude on a computer. A developer who works on an unofficial add-on for it found an encrypted module inside the Windows version. In the developer's test, the module filled a report with 136 fields, including hardware IDs, antivirus status and open network ports. It also counted keyboard and mouse events for five seconds, without recording which keys were pressed. Addy Osmani, an Anthropic engineer, said it was a test on some accounts to catch account farms and people who resell access. He said it didn't read chats and is now turned off. Critics call it spyware. Version 20.3155.2, released on December 28, removes it on Windows and macOS. Gizmodo's report doesn't say how many accounts were tested or what happened to the data."
+    summary: "Claude Desktop is Anthropic's app for using Claude on a computer. A developer who works on an unofficial add-on for it found an encrypted module while checking the Windows version. In the developer's test, the module filled a report with 136 fields, including hardware IDs, antivirus status and open network ports. It also counted keyboard and mouse events for five seconds, without recording which keys were pressed. Addy Osmani, an Anthropic engineer, said it was a test on some accounts to catch account farms and people who resell access. He said it didn't read chats and is now turned off. Critics call it spyware. Version 20.3155.2, released on December 28, removes it from both the Windows and the Mac versions. Gizmodo's report doesn't say how many accounts were tested or what happened to the data."
     next: "Update Claude Desktop to 20.3155.2 or later. Then look for a full statement from Anthropic about which accounts were tested and what happened to the data."
     sources:
       - label: "Gizmodo's report, with both sides' statements"
@@ -47,7 +47,7 @@ items:
     date: 2026-12-17
     category: release
     topic: "Voice"
-    summary: "TinyASR is a speech-to-text library with small models, published by Telegram. It runs on phones, computers and in the browser, and covers 75 languages. Each model is a download of about 30 to 40 MB. In the project's own test on the FLEURS recordings, it got 6.8% of Vietnamese words wrong. Google's ML Kit got 9.9% wrong and Apple Dictation 10.8%. It doesn't win everywhere. In Spanish, Apple Speech got 4.9% wrong and TinyASR 5.7%. The license is GPL-3.0, so if you share an app built with it, you have to share that app's source code too."
+    summary: "TinyASR is a speech-to-text library with small models, published by Telegram. It runs on phones, computers and in the browser, and covers 75 languages. Each model is a download of about 30 to 40 MB. In the project's own test on the FLEURS recordings, it got 6.8% of Vietnamese words wrong. Google's ML Kit got 9.9% wrong and Apple Dictation 10.8%. It doesn't win everywhere. In Spanish, Apple Speech, which the test lists separately from Apple Dictation, got 4.9% wrong and TinyASR 5.7%. The license is GPL-3.0, so if you share an app built with it, you have to share that app's source code too."
     next: "Try the web demo with your own voice, some background noise and a few unusual names. Count the wrong words."
     sources:
       - label: "TinyASR's README, with results for each language"
@@ -116,11 +116,11 @@ items:
     date: 2026-12-17
     category: seed
     topic: "Hardware"
-    summary: "NoModem is software that makes the Wi-Fi radio of an ESP32-S3, a $5 chip, work as a 4G phone. There's no modem chip and no SIM card. The SIM is a file that you get from a provider with a data plan, and you can't copy your own SIM into it. So far the team has connected it only in a shielded lab, over a cable, to base stations they're allowed to use. It says this is the only way it supports, because transmitting on an operator's frequencies without permission is illegal almost everywhere. Transmitting is off by default."
+    summary: "NoModem is software that makes the Wi-Fi radio of an ESP32-S3, a $5 chip, work as a 4G phone. There's no modem chip and no SIM card. The SIM is a file from a provider that offers them, because you can't copy your own SIM into it. So far the team has connected it only in a shielded lab, over a cable, to base stations they're allowed to use. It says this is the only way it supports, because transmitting on an operator's frequencies without permission is illegal almost everywhere. Transmitting is off by default."
     next: "With just a board and a USB cable, you can try the scanner, which only listens for nearby 4G and 5G cells. The open question is whether an operator would ever allow a chip like this on its network."
     sources:
       - label: "NoModem's README, with lab results and legal limits"
         url: "https://github.com/jonathanmuller/NoModem"
 ---
 
-What should you check first this week? If you use Ansible, start with what you downloaded from Galaxy since December 7, because the break-in stayed hidden for almost three weeks. If you run Windows servers or Claude Desktop, those two stories ask you to update something as well. The rest is less urgent. Many of the projects share one idea, which is running something where it was never meant to run, such as Windows on a phone or 4G on a $5 chip. All seven software projects were updated on December 28 or 29, but most of them came out this month, so test them before you depend on them. Six of the twelve items are from before this week. They're here because chlog had missed them.
+What should you check first this week? If you use Ansible, start with what you downloaded from Galaxy since December 7, because the break-in stayed hidden for almost three weeks. If you run Windows servers or Claude Desktop, those two stories ask you to update something as well. The rest is less urgent. Many of the projects share one idea, which is running something where it was never meant to run, such as Windows on a phone or 4G on a $5 chip. Of the eight projects, GLM-5.4 is a model. The other seven are software, and all of them were updated on December 28 or 29. Most of them came out this month, so test them before you depend on them. Six of the twelve items are from before this week. They're here because chlog had missed them.

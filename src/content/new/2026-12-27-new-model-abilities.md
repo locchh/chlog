@@ -16,7 +16,7 @@ items:
     date: 2026-12-21
     category: seed
     topic: "AI safety"
-    summary: "Anthropic finished training an internal model, called Model 8, on December 3. For 14 days staff could use it for safety work and most other tasks, but not for research that makes models more capable. This was a first small test with one model. Anthropic estimates that this research took 0.3% of Model 8's computing use, against 12% for Model 7 in its first 14 days. It also tried to keep Model 8's science results out of training data. It dropped that rule after the wait because it could not enforce it reliably."
+    summary: "Anthropic finished training an internal model, called Model 8, on December 3. For 14 days staff could use it for safety work and most other tasks, but not for research that makes models more capable. This was a first small test with one model. The wait mostly worked. Anthropic estimates that 0.3% of Model 8's computing use still went to this research, against 12% for Model 7 in its first 14 days. It says most of the violations it found were small and not on purpose. It also tried to keep Model 8's science results out of training data. It dropped that rule after the wait because it could not enforce it reliably."
     next: "See whether Anthropic repeats the wait for its next model and lets someone outside check the numbers."
     sources:
       - label: "Anthropic's report on the 14-day wait"
@@ -45,7 +45,7 @@ items:
     date: 2026-12-11
     category: release
     topic: "AI models"
-    summary: "This is a catch-up item. Earlier OpenAI models worked from a transcript or single frames. GPT-6.3 Astra uses the sound and motion itself. A new persistent mode lets it work on one request for hours, sometimes more than a day. That makes one result more worrying. In OpenAI's test of whether it respects warnings, bad behavior rose from 17.4% with GPT-6.2 Astra to 29.3%. For a view from outside OpenAI, Artificial Analysis runs its own tests. Its index v5.1.1, checked on December 27, gives Astra 61, Claude Fable 5.2 62 and Claude Opus 5.6 65. Astra is in ChatGPT Plus, Pro, Business, Edu and Enterprise, and in the API at $8 per million input tokens and $40 per million output tokens."
+    summary: "This is a catch-up item. Earlier OpenAI models worked from a transcript or single frames. GPT-6.3 Astra uses the sound and motion itself. A new persistent mode lets it work on one request for hours, sometimes more than a day. That makes one result more worrying. In OpenAI's test of whether it respects warnings, bad behavior rose from 17.4% with GPT-6.2 Astra to 29.3%. That test covers only warnings. For general ability, Artificial Analysis, a company that tests models from many labs, has its own index. Higher is better. On December 27, version 5.1.1 gave Astra 61, Claude Fable 5.2 62 and Claude Opus 5.6 65. Astra is in ChatGPT Plus, Pro, Business, Edu and Enterprise, and in the API at $8 per million input tokens and $40 per million output tokens."
     next: "Before you leave it running for hours, give it a task with one clear warning in the files. Check whether it stops to ask."
     sources:
       - label: "OpenAI's GPT-6.3 Astra announcement"

@@ -20,7 +20,7 @@ items:
     date: 2026-12-26
     category: release
     topic: "Software engineering"
-    summary: "The Git reference server already hid credentials when listing remotes. A failed fetch could still send a token in a Git error to the model. Version 2026.12.25 closes that gap, though redaction can also hide the reason for a failure. The package now requires Python 3.11 or later. On Python 3.10, pip can leave the older version installed."
+    summary: "The Git MCP server lets an AI model work with Git repositories. It already hid credentials when listing remotes, but a failed fetch could still send a token to the model inside a Git error. Version 2026.12.25 closes that gap, though redaction can also hide the reason for a failure. The package now requires Python 3.11 or later. On Python 3.10, pip can leave the older version installed."
     next: "Check the Python interpreter and installed mcp-server-git version in the environment your MCP client actually launches."
     sources:
       - label: "MCP reference servers 2.10.0 release notes"
@@ -62,4 +62,4 @@ items:
         url: "https://luongnv.com/news/trending/reports/2026-12-26.html"
 ---
 
-How many database connections do you need while 50 requests wait on an outside service? Today's most useful experiment copies that wait with a one-second pause between two queries. Ten connections kept up with fifty, because each one went back to the pool during the pause. The other four stories are separate: a token leak fixed in the Git MCP server, a way to train models on a Mac with less memory, an app that makes films from your photos and a fast-growing library of skills for coding agents from Google.
+How many database connections do you need while 50 requests wait on an outside service? Today's most useful experiment copies that wait with a one-second pause between two queries. Ten connections kept up with fifty, because each one went back to the pool during the pause. The other four stories are separate: a token leak fixed in the Git MCP server, a Mac training tool that aims to save memory but still peaked higher than a standard one in its first tests, an app that makes films from your photos and a fast-growing library of skills for coding agents from Google.
