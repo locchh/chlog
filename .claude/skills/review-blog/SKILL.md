@@ -1,6 +1,6 @@
 ---
 name: review-blog
-description: Review blog posts for reading flow, evidence, voice and publication readiness. Use for feedback on a draft, writing or revising a post, and before publishing or committing blog posts under src/content/blog/.
+description: Review blog posts for coherence, evidence, voice and publication readiness. Use for feedback on a draft, writing or revising a post, and before publishing or committing blog posts under src/content/blog/.
 ---
 
 # Review blog post
@@ -15,14 +15,26 @@ For section reviews and fresh reads in Claude Code, delegate to `blog-reviewer`.
 
 If you are the assigned section reviewer or fresh reader, return your observations directly to the writer. Do not start another review or modify files.
 
+## Coherence decides whether a post is ready
+
+Check this before anything else, in every draft, edit and review. The rule is “Coherence comes first” in [AGENTS.md](../../../AGENTS.md). Give each post one of these results, and put it at the top of the review.
+
+| Result | What it means | What to do |
+| --- | --- | --- |
+| **Coherent** | The reader never gets lost, and the post agrees with itself | It can be published. Small wording points don’t stop it |
+| **Mostly coherent** | The main idea is clear, but in one or more places the reader gets lost or would believe something wrong | Fix those places before publishing |
+| **Not coherent** | The reader can’t say what the post is about or how it gets to its ending | Rework the outline before the sentences |
+
+A correct, short or well-written post can still fail this check. Run it again after shortening. Two contradictions in one December post appeared when we shortened it.
+
 ## First decide what kind of post it is
 
 - **An argument, guide or explanation** answers one question from start to end. Use every check below.
-- **A roundup** lists separate tools, like the monthly “Interesting Things” posts. Follow “Keep roundup projects separate” in [AGENTS.md](../../../AGENTS.md). Skip the next section, “a natural reading thread”. In “Check every link”, check only the joins inside each project. Use the roundup prompt for the fresh read.
+- **A roundup** lists separate tools, like the monthly “Interesting Things” posts. Follow “Keep roundup projects separate” in [AGENTS.md](../../../AGENTS.md). Skip the next section, “A natural reading thread”. In “Check every link”, check only the joins inside each project. Do all of “Check that the post agrees with itself”. Use the roundup prompt for the fresh read.
 
 In a roundup, a new project that starts without a link to the last one is correct. Don’t report it, and don’t add a bridge.
 
-## First criterion — a natural reading thread
+## A natural reading thread
 
 A new reader should be able to follow one line of thought from the opening to the last sentence. Test this before polishing wording or adding material. A collection of accurate, well-written sections can still fail as a post.
 
@@ -61,6 +73,28 @@ A post can have a good outline and still jump from one sentence to the next. The
 3. Check each name, label, button and number where it first appears. The reader should already know what it is and why it matters.
 4. Report the broken joins in a table with the line, the two parts that don’t connect, the missing idea and the smallest repair. Say so if there are none.
 5. After an edit, check the joins before and after the changed text again.
+
+### Check that the post agrees with itself
+
+Every join can work while two distant parts still disagree. Do this check after the links, and again after the last edit.
+
+1. Write the main point in one sentence. Compare the title, description, headings and ending with it. A roundup or news report has no single point, so compare its title, introduction and ending with the items instead.
+2. Put each table, diagram and list beside the text about it. Then find every name, number and date that appears more than once. The same thing should be described the same way each time.
+3. Find the strong words, such as “nobody”, “always”, “first”, “only”, “less” and “best”. Search the rest of the post for anything that says otherwise.
+4. Compare the introduction and the ending with the evidence. They can’t claim more than it shows.
+5. Read each “do this” sentence. Everything it names should already be explained.
+6. When two true statements only look opposite, add the missing reason.
+
+These problems came from our own December posts.
+
+| Problem | What the reader saw | Repair |
+| --- | --- | --- |
+| **Text against table** | The text put the check inside the agent’s harness. The table put it in the automation layer, which the post said could wait | Keep the check in one place in both |
+| **Ending against evidence** | The ending promised training with less memory. The numbers showed a standard method using less | Say what the test really showed |
+| **Two true statements** | Task length doubles every 3.6 months, but there is “no strong acceleration” | Say that the growth is fast but steady |
+| **Action from nowhere** | “Turn auto-apply back on”, with no word on what it does | Explain it before asking for the action |
+
+Report each problem with both places, what the reader would wrongly believe and the smallest repair.
 
 ### Check what each thing is
 
@@ -158,13 +192,13 @@ Finish “Check what each thing is” before this read. The fresh reader tests h
 
 Use this prompt, substituting the path.
 
-> Read the entire current working copy of `<post>` in order as an interested newcomer. Do not edit it. In your own words, what question did the opening raise, how did the evidence change your answer, and what did the ending resolve? Identify the first place you lost the thread and any later jumps, repetitions or contradictions. Check every join between sentences, paragraphs and sections, and list each one where the next part does not follow from the one before it. Flag unexplained terms, vague claims or references, numbers with unclear units, and examples that silently change assumptions. Which details could you skip and still understand the point? For each problem give a line or heading, what you thought it meant, and the smallest useful repair. Personal reflections may stand alone. If the thread holds, say why.
+> Read the entire current working copy of `<post>` in order as an interested newcomer. Do not edit it. Start with one result: coherent, mostly coherent or not coherent. In your own words, what question did the opening raise, how did the evidence change your answer, and what did the ending resolve? Identify the first place you lost the thread and any later jumps, repetitions or contradictions. Check every join between sentences, paragraphs and sections, and list each one where the next part does not follow from the one before it. Compare the text with each table, diagram and number, and the ending with the evidence, and list each place where they disagree. Flag unexplained terms, vague claims or references, numbers with unclear units, and examples that silently change assumptions. Which details could you skip and still understand the point? For each problem give a line or heading, what you thought it meant, and the smallest useful repair. Mark it as “blocks understanding” or “polish”. Use “blocks understanding” only when a reader would lose the thread or believe something contradictory. Personal reflections may stand alone. If the thread holds, say why.
 
 For a roundup, use this prompt instead.
 
-> Read the entire current working copy of `<post>` as someone looking for a useful tool. Do not edit it. This post is a list of separate projects, so they don't need to connect. For each project, say in one line what it is, why it's interesting and what you could try. Name every project where you couldn't tell. List any sentence that makes sense only if you read a different project first, and any bridge between tools that have nothing to do with each other. Inside each project, list the sentences that don't follow from the one before. Flag unexplained terms, vague claims, contradictions and numbers with unclear units. Which details could you skip and still understand the point? For each problem give a line or heading and the smallest useful repair. Mark it as “blocks understanding” or “polish”. Use “blocks understanding” only when a reader could not work out what a project is, or would believe something contradictory.
+> Read the entire current working copy of `<post>` as someone looking for a useful tool. Do not edit it. Start with one result: coherent, mostly coherent or not coherent. This post is a list of separate projects, so they don't need to connect. For each project, say in one line what it is, why it's interesting and what you could try. Name every project where you couldn't tell. List any sentence that makes sense only if you read a different project first, and any bridge between tools that have nothing to do with each other. Inside each project, list the sentences that don't follow from the one before. Flag unexplained terms, vague claims, contradictions and numbers with unclear units. Which details could you skip and still understand the point? For each problem give a line or heading and the smallest useful repair. Mark it as “blocks understanding” or “polish”. Use “blocks understanding” only when a reader could not work out what a project is, or would believe something contradictory.
 
-Compare the reader's account with the intended argument, or with what each project really does in a roundup. Fix structural breaks first, then sentences. Address each finding or explain why it does not apply. After a substantive revision, repeat with a different fresh reader. Section reviews and fact checks cannot replace the full read.
+Compare the reader's account with the intended argument, or with what each project really does in a roundup. Publish only when the result is “coherent” and nothing blocks understanding. Fix structural breaks first, then sentences. Address each finding or explain why it does not apply. After a substantive revision, repeat with a different fresh reader. Section reviews and fact checks cannot replace the full read.
 
 ## Publishing and commits
 

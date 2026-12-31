@@ -13,6 +13,24 @@ Match the user’s intent even when they use casual wording, typos or no command
 
 Use context to distinguish tech news from project status. “What changed in this repo today?”, individual factual questions, site maintenance and edits to the skills themselves do not start a news report. When assigned a specific review or research subtask, complete only that part.
 
+## Coherence comes first
+
+This is the most important writing rule. It applies to every blog post, report and news item. A piece is **coherent** when its ideas follow each other and agree with each other, so the reader never gets lost. If it isn’t coherent, it isn’t ready, even when every fact is right and every sentence reads well. Fix this before you polish the wording or add anything.
+
+- **Each part follows from the last one.** “Link every part of the writing” below explains how.
+- **The piece agrees with itself.** The text, tables, diagrams and numbers all say the same thing. If a later part changes an earlier point, it says so and gives the reason.
+- **Nothing comes from nowhere.** Explain a name, setting or number before you use it or ask the reader to act on it.
+- **The ending matches the middle.** It answers the question from the opening and claims no more than the evidence shows.
+
+A roundup is coherent when each project makes sense on its own. The projects don’t need to connect.
+
+For example, a post described a run that didn’t test how well AI turns designs into code. The next section used a study that did. These are two ways to write the sentence about the run.
+
+- **Contradicts the study:** “Nobody measured that step.”
+- **Agrees with it:** “This run didn’t measure that step.”
+
+After the last edit, read the whole piece again from start to end, because a change in one place can break another. Do this after shortening too. The sentence you cut may be the one that joined two ideas. The full check is in [review-blog](.claude/skills/review-blog/SKILL.md).
+
 ## Read the source before you write about it
 
 This applies to every tool, model, project, paper or company you describe in a post, a report or a chat answer. It covers new text and any edit that changes what the text says about it. A post can link well from start to end and still describe the wrong thing.

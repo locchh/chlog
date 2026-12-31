@@ -51,6 +51,8 @@ If nothing is verifiable, explain the gap and do not create an empty report. For
 
 Use the frontmatter below and a short Markdown introduction connecting the items. Replace the example values. Each item needs a plain-language summary, a concrete next check and one or more descriptive source links. Keep the two dates separate. The report's `pubDate` is the day it is added to chlog. Each item's `date` is the day the news became public, taken from the primary source, even when that is days earlier. For a trend, use the date of the newest measurement cited. Never use the added date as a stand-in. If the public date cannot be verified, leave the item out and mention it in chat. Keep the introduction useful when a reader filters by category.
 
+Before showing or saving a report, follow “Coherence comes first” in [AGENTS.md](../../../AGENTS.md). Read each summary on its own, as someone who hasn’t seen the source. Then check that `next` names nothing the summary didn’t explain, that no two items seem to disagree, and that the introduction claims no more than the summaries do.
+
 ```markdown
 ---
 title: "Short report title"
