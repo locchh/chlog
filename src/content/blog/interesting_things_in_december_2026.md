@@ -2,7 +2,7 @@
 title: "Interesting Things in December 2026"
 description: "Notes for this month: projects to open first, three ideas for using a decision model, and tools for proofs, voice, video, coding agents and slow jobs."
 pubDate: "2026-12-02"
-updatedDate: "2026-12-30"
+updatedDate: "2026-12-31"
 author: "locchh"
 tags: ["ai-agents", "tooling", "security", "openai", "2026"]
 draft: false
@@ -100,7 +100,7 @@ To try it, I'd take version 3.5, hide one shop's last month and see whether it p
 
 TabPFN needs a table of examples. Sometimes I have no table, only a list of possible answers. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a model made for that kind of decision. It can do more, but here I only need one thing. I give it a question and a fixed list of choices, and it returns a probability for each one.
 
-[In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly models like Jev could make a decision. This time I'm asking where in a program that decision belongs. I have three ideas. The first is a use its makers describe, and the other two are my own. I haven't built any of them yet. They differ in who makes the list of choices, and in what Jev decides.
+[In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly models like Jev could make a decision. This time I'm asking where in a program that decision belongs. I have three ideas. The first is a use its makers describe. Others have built parts of the other two with large language models, and I'd like to try them with Jev. I haven't built any of them yet. They differ in who makes the list of choices, and in what Jev decides.
 
 | Idea | Who makes the list | What Jev decides |
 | --- | --- | --- |
@@ -157,11 +157,13 @@ flowchart TD
 
 Jev can still pick the wrong option, but never one that the rules forbid. So I'd keep it away from the rules themselves, such as checking whether a program is correct.
 
-Something close to this has been tried. In [a 2025 paper](https://arxiv.org/abs/2511.16577), exact rules list the possible meanings of a word and a language model chooses one. To try it with Jev, I'd start with Lark, because it can return every reading.
+Using a model to settle what the rules can't isn't new. In [a 2025 paper](https://arxiv.org/abs/2511.16577), exact rules list the possible meanings of a word and a language model chooses one. In [a 2026 paper](https://arxiv.org/abs/2602.12170), a model labels the words first, and later ranks the readings that a grammar finds.
+
+What I'd like to add is a fast model that can say when it isn't sure. Jev's makers say it's both, but I haven't tested that. For this idea, I'd start with Lark, because it can return every reading.
 
 #### Jev inside a hybrid language
 
-In those tools, Jev only picks what someone meant, and ordinary code decides what to do about it. What if a program could also ask Jev **which step to take next**?
+In those tools, Jev only picks what someone meant, and ordinary code decides what to do about it. What if each of Jev's answers led **straight to the next step** in the program? It would be the classifier again, but built into the language.
 
 I'm imagining a mostly ordinary language with one extra keyword, `decide`. Here's how a support inbox might use it. The syntax is made up, and `order` is the order the message is about.
 
@@ -177,7 +179,9 @@ decide message as refund | bug | question | none {
 
 Two of these branches are ways out. `none` means Jev thinks the message is something else, and `unsure` means no choice passed the cutoff, which the programmer sets. Every line outside `decide` follows exact rules.
 
-Why not just call Jev from a library? For one program, I would. The keyword helps because the compiler can check that every choice has a branch, so nobody forgets `unsure`.
+Others have built parts of this too. [SGLang](https://arxiv.org/abs/2312.07104) lets a Python program ask a model to pick from a list. [Jac](https://arxiv.org/abs/2405.08965) is a language with a keyword, `by`, that hands work to a model.
+
+So why not just call Jev from a library? For one program, I would. The keyword helps because the compiler can check that every choice has a branch, so nobody forgets `unsure`.
 
 I'd try the three ideas in the order of the table. The classifier needs only a list, and the language would need a whole new compiler.
 
