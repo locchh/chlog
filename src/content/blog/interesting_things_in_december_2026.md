@@ -1,6 +1,6 @@
 ---
 title: "Interesting Things in December 2026"
-description: "Notes for this month: projects to open first, an idea for labeling text by its meaning, and tools for proofs, voice, video, coding agents and slow jobs."
+description: "Notes for this month: projects to open first, two ideas for reading text with a decision model, and tools for proofs, voice, video, coding agents and slow jobs."
 pubDate: "2026-12-02"
 updatedDate: "2026-12-31"
 author: "locchh"
@@ -90,11 +90,13 @@ In code, it works like other Python tools. After `pip install tabpfn`, use `fit`
 
 The version you can download, 3.5, is free to test, but a paid service needs a commercial [license](https://github.com/PriorLabs/TabPFN#license).
 
-### Semantic tokens with Jev
+### Semantic tokens and parsing with Jev
 
 [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a System One model, which decides instead of writing. I give it a question and a fixed list of choices, and it returns a probability for each one. It's an online service, so you need a key from TypeSafe. To let your coding agent use it, run `npx skills add typesafe-ai/skills --skill typesafe-ai`, which adds [TypeSafe's guide](https://github.com/typesafe-ai/skills).
 
-I'd like to use it to make **semantic tokens**. The first step in reading code is to cut the text into tokens and label each one by its spelling. A semantic token is labeled by its meaning instead. It can cover a whole phrase, and very different words can get the same label.
+A program reads a text in two steps. A **lexer** cuts it into pieces called tokens and labels each one. A **parser** joins the tokens into a tree. Both follow exact rules, and I'd use Jev in each step when those rules aren't enough.
+
+**Use 1: label a token by its meaning.** A normal lexer goes by spelling. A **semantic token** is labeled by what it means, so very different words can get the same label. Jev would pick the label from a list that I write.
 
 | Text | Semantic token |
 | --- | --- |
@@ -103,11 +105,13 @@ I'd like to use it to make **semantic tokens**. The first step in reading code i
 | “wants their money back” | `refund_request` |
 | “if she's quiet for a day” | `timeout` |
 
-The first two are COBOL, from two programs in [CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo), a sample credit card system from AWS. They share no names, so a text search can't tell that both check the credit limit. With the same label, you'd compare them and see that they use different balances. The same payment can pass one check and fail the other.
+The first two are COBOL, from two programs in [CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo), a sample credit card system from AWS. They share no names, so a text search can't tell that both check the credit limit. With the same label, you'd notice that they use different balances, so the same payment can pass one check and fail the other.
 
-The labels also let ordinary code build a tree from a message like this one.
+**Use 2: choose between two readings.** Sometimes every token is clear, but they still fit together in more than one way. Take this message.
 
 > If someone wants their money back, check the order. Under $50, just pay it. Otherwise ask Anna, and if she's quiet for a day, ask Tom. Either way, tell the customer.
+
+“Either way, tell the customer” fits in two places, A and B.
 
 ```text
 on refund_request
@@ -117,13 +121,14 @@ on refund_request
 │  └─ no: ask anna
 │     ├─ she says yes: refund
 │     ├─ after 1 day: ask tom
+│     │  └─ A: notify customer
 │     └─ she says no: ???
-└─ always: notify customer
+└─ B: notify customer
 ```
 
-Nobody said what happens if Anna refuses. That's easy to miss in the message, but the tree shows the gap before anything runs.
+Both follow the rules. A parser made with a tool such as [ANTLR](https://github.com/antlr/antlr4/blob/master/doc/predicates.md) takes the first rule that fits, even when it's the wrong one. Jev should pick B, because the customer needs an answer every time. The tree also shows a gap that's easy to miss in the message. Nobody said what happens if Anna refuses.
 
-Jev isn't the only way to choose a label. This chart goes from **explicit**, where you write the rules, to **implicit**, where the model decides. The costs are my own estimate. LLM is a large language model, and SLM is a [small one](https://arxiv.org/abs/2506.02153) that can run on your own computer.
+Jev isn't the only way to make these choices. This chart goes from **explicit**, where you write the rules, to **implicit**, where the model decides. The costs are my own estimate. LLM is a large language model, and SLM is a [small one](https://arxiv.org/abs/2506.02153) that can run on your own computer.
 
 <figure class="cost-map" role="img" aria-label="Cost per run for six ways to work, ordered from explicit to implicit. Code costs almost nothing. Code plus Jev is low. LLM plus code is high. SLM plus instruction is low. LLM plus SLM is medium. LLM alone is high.">
 <div class="cost-map-title">Cost per run</div>
@@ -148,8 +153,8 @@ I haven't built this yet, and I found no paper that does all of it. These cover 
 
 | Paper | The useful part |
 | --- | --- |
-| [Word meanings](https://arxiv.org/abs/2511.16577) | Rules list the possible meanings, and a language model picks one |
-| [Sentence structure](https://arxiv.org/abs/2602.12170) | A model settles the unclear words, and a grammar builds the tree |
+| [Word meanings](https://arxiv.org/abs/2511.16577) | For use 1. Rules list the possible meanings, and a language model picks one |
+| [Sentence structure](https://arxiv.org/abs/2602.12170) | For use 2. A grammar builds the trees, and a language model helps choose the right one |
 | [SGLang](https://arxiv.org/abs/2312.07104) | A program can make a model pick from a fixed list |
 | [Meaning-typed programming](https://arxiv.org/abs/2405.08965) | The names in your code tell the model what you mean |
 | [AgentModernize](https://arxiv.org/abs/2605.17535) | Rules from old code go into a graph you can check before new code is written. Tested on eight made-up cases |
