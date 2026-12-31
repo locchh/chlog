@@ -126,7 +126,7 @@ So how close do today's tools get to these four goals? First, it helps to see wh
 
 The camps differ in what the agent writes, and so in how much translation is left. A and B are the main roles. C and D sit beside them.
 
-- **(A) Generate a first draft from a brief.** [Open Design](https://github.com/nexu-io/open-design), [Claude Design](https://claude.com/product/design), [Google Stitch](https://stitch.google.com/) and [Figma Make](https://www.figma.com/make/) turn a written brief into a first design. They all produce a draft. None of them produces the product.
+- **(A) Generate a first draft from a brief.** [Open Design](https://github.com/nexu-io/open-design), [Claude Design](https://claude.com/product/design), [Google Stitch](https://stitch.google.com/) and [Figma Make](https://www.figma.com/make/) turn a written brief into a first design. They all produce a draft. None of them produces the product. Open Design's draft is a web page, but another agent still has to turn it into your product's code.
 - **(B) Let an agent read and write a design canvas over MCP.** [Penpot MCP](https://penpot.app/penpot-mcp-server), [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/), [pen.dev](https://www.pencil.dev/) and [OpenPencil](https://github.com/open-pencil/open-pencil) carry the draft into a real design file. That file still sits between the agent and the product.
 - **(C) Go straight to code.** With [v0](https://v0.app/) and [Lovable](https://lovable.dev/), the output is code. [Onlook](https://github.com/onlook-dev/onlook) opens your own repo and lets your agent change it on a canvas, so what you design is the real product. This is way 2 in tool form.
 - **(D) Share a file that describes the design.** This is [`DESIGN.md`](https://getdesign.md/what-is-design-md), and it works beside the other three.
@@ -161,7 +161,7 @@ By eye, the Penpot version was missing roughly 3% of the card's visible surface:
 
 </div>
 
-So pieces went missing at the one translation that was tried. It ran from code into a design file, so it only hints at what gets lost the other way, from design to code. Nobody measured that step. Together with the tools above, the run shows three weaknesses:
+So pieces went missing at the one translation that was tried. It ran from code into a design file, so it only hints at what gets lost the other way, from design to code. This run didn't measure that step. Together with the tools above, the run shows three weaknesses:
 
 - **The core action is not settled.** Open Design writes an HTML page. Penpot's agent writes a script that draws shapes, and its first three attempts failed. With pen.dev, the agent writes the design file itself as text. The field hasn't agreed on one of these.
 - **Looking back is not the default.** The tools can take a screenshot, but nothing forces the agent to look at it before it says it is done. I found no tool here that blocks "done" when the design misses a state, the way a failing test blocks a coding agent.
@@ -175,13 +175,13 @@ The four camps are not ranked, so the choice depends on the project. Start with 
 
 > "Building got cheap. Owning didn't."
 
-So the real choice is between a path that is cheap to build and a path that is cheap to own. The project's size decides which one wins. Size here means how long the project lives, how many screens repeat, how often the design changes, how many people edit it, and where people review the output.
+So the real choice is between a path that is cheap to build and a path that is cheap to own. The project's size decides which one wins. Size here means how long the project lives, how many screens repeat, how often the design changes, how many people edit it, and where people review the output. For large projects, one thing matters even more than the cost: where people review the work.
 
 | Project | Path | Why |
 |---|---|---|
 | Small and short-lived (a landing page, a demo, a prototype) | Generate a draft or code directly (camp A or C), then throw it away | There is no maintenance phase, so this is the cheapest |
 | Medium, with an unknown lifetime | Generate directly first. When screens start to repeat, pull them into design tokens, components, and a `DESIGN.md` (camp D) | You pay for structure only once you see the need |
-| Large, long-lived, with many people | The AI writes into a design file (camp B), goes through the design system (camp D), and only then becomes code | The design file is where users and stakeholders review, comment, and keep versions. Going straight to code skips that place. The last step is still weak, though, because code that models write from a design file is hard to maintain ([Figma2Code](https://arxiv.org/abs/2604.13648)) |
+| Large, long-lived, with many people | The AI writes into a design file (camp B), goes through the design system (camp D), and only then becomes code | The design file is where users and stakeholders review, comment, and keep versions. Going straight to code skips that place. This path isn't cheap to own yet, though, because code that models write from a design file is still hard to maintain ([Figma2Code](https://arxiv.org/abs/2604.13648)) |
 
 The large-project row holds the main point for big companies. **"Done" is decided by whoever receives the output.** In a large company, that is often the person who reviews in a design tool such as Figma, not the person who reads code. **So for large companies that review this way, camp B is the one that must mature, not camp C.**
 
@@ -280,7 +280,7 @@ A good harness does not replace a person in this work. **It only makes sure that
 
 > **Draft, a suggestion only.** This architecture has not been built or tested. It shows one way the three layers could fit together in a design demo. Every part, and every choice of tool, is open to change.
 
-The table gives each layer a job, a part a demo could use, and what could replace it. The last row is the canvas the agent works on:
+The table gives each layer a job, a part a demo could use, and what could replace it. The last row is the canvas the agent works on. The check gate is the same check as in the harness section. With one worker, it runs as a hook inside the harness. With many workers, the automation layer runs it for all of them:
 
 | Layer | Job | Suggested part | Could be replaced by |
 |---|---|---|---|
@@ -305,7 +305,7 @@ graph TB
     A -->|"passed work,<br/>or stuck work"| P["A person reviews<br/>intent and taste"]
 ```
 
-The worker sends back a screenshot with every result, so the gate checks the image and the design file, not the agent's word. Work that passes still goes to a person, who reviews intent and taste. **The worker and its check matter most, so a first demo could start with one worker and no queue at all.** This demo tests the check loop, not what the agent should write. So it still uses a design file, and the step from there to product code stays open.
+The worker sends back a screenshot with every result, so the gate checks the image and the design file, not the agent's word. Work that passes still goes to a person, who reviews intent and taste. **The worker and its check matter most, so a first demo could start with one worker, its check and no queue at all.** This demo tests the check loop, not what the agent should write. So it still uses a design file, and the step from there to product code stays open.
 
 You do not need any of this to begin. The first step is much smaller, and it works on code you already have.
 
