@@ -191,13 +191,14 @@ This map shows where each kind of tool sits around an agent. You don't need all 
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 20}}}%%
-graph TD
-    User[You] --> WF[Workflow<br/>superpowers]
-    WF --> Agent[Your agent<br/>hermes-agent, or one<br/>built with deepagents]
-    Agent --> Mem[Memory<br/>claude-mem<br/>mem0<br/>cognee]
-    Agent --> KG[Maps and notes<br/>GitNexus<br/>graphify<br/>tolaria]
-    Agent --> Route[Routing<br/>free-claude-code<br/>ccflare]
-    Route --> Models[(LLM providers)]
+flowchart TD
+    You["You"] --> WF["Workflow<br/>superpowers"]
+    WF --> Agent["Your agent<br/>Claude Code,<br/>hermes-agent or one<br/>built with deepagents"]
+    Agent --> Route["Routing<br/>free-claude-code<br/>ccflare"]
+    Agent --> Mem["Memory<br/>claude-mem<br/>mem0<br/>cognee"]
+    Route --> LLM["LLM providers"]
+    Mem ~~~ KG["Maps and notes<br/>GitNexus<br/>graphify<br/>tolaria"]
+    Agent --> KG
 ```
 
 </div>
