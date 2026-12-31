@@ -220,6 +220,8 @@ Compare the reader's account with the intended argument, or with what each proje
 
 - Check links and rendering. Run `npm run build`. For posts with diagrams, also run `bash scripts/mermaid-check.sh <post>` and confirm every diagram parses and renders in headless Chrome. The Astro build cannot catch browser-side Mermaid errors.
 
+- Look at every diagram at phone width, about 390 pixels. If its text is much smaller than the post’s text, make the diagram narrower. Shorten the labels, break them with `<br/>` or stack the boxes. For a flowchart, `%%{init: {"flowchart": {"nodeSpacing": 20}}}%%` as the first line of the Mermaid block brings the boxes closer. For a sequence diagram, use `%%{init: {"sequence": {"width": 100, "actorMargin": 30}}}%%`.
+
 - After the final review and fixes, run `scripts/clarity-stamp.sh <post>` on the exact file to commit. It records the content hash in `.claude/clarity/`. Any further edit requires another fresh read and a new stamp.
 
 - The Claude Code hook in `.claude/settings.json` runs `scripts/clarity-gate.sh` before commits. It blocks published Markdown posts with missing or stale stamps. Drafts are exempt. In a genuine emergency only, prefix the commit command with `CLARITY_SKIP=1` and do the review immediately afterward.

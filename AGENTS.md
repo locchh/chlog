@@ -114,7 +114,7 @@ Sentences like “I’d test…” show how to check a tool, not how to use it. 
 Some tools are easier to see than to read about. Draw a diagram when the reader has to picture steps, a conversation, connections or a before and after. Skip it when one sentence is enough, such as for a tool you run once to get a number.
 
 - **Choose the form.** Use Mermaid for steps, decisions and conversations. Use a simple picture for a shape, a place or a signal.
-- **Keep it small and vertical.** It has to be readable on a phone. Use about seven boxes or fewer, with short labels.
+- **Keep it small and vertical.** It has to be readable on a phone. Use about seven boxes or fewer, with short labels. Put at most two boxes side by side, because a wide diagram shrinks to fit the screen and its text gets tiny.
 - **Let it replace words.** Say in one line what it shows, then cut the sentences that only repeat it.
 - **Check it like text.** Every box and arrow is a claim, so compare it with the project’s page. Say when an example is made up.
 
