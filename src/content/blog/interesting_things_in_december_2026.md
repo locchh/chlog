@@ -98,14 +98,38 @@ A program reads a text in two steps. A **lexer** cuts it into pieces called toke
 
 **Use 1: label a token by its meaning.** A normal lexer goes by spelling. A **semantic token** is labeled by what it means, so very different words can get the same label. Jev would pick the label from a list that I write.
 
+Here's COBOL from two programs in [CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo), a sample credit card system from AWS. I shortened both, and the second shows one of its two branches.
+
+```cobol
+*> Post the day's transactions
+COMPUTE WS-TEMP-BAL
+  = ACCT-CURR-CYC-CREDIT
+  - ACCT-CURR-CYC-DEBIT
+  + DALYTRAN-AMT
+IF ACCT-CREDIT-LIMIT >= WS-TEMP-BAL
+  CONTINUE
+ELSE
+  MOVE 'OVERLIMIT TRANSACTION'
+
+*> Approve a card payment
+COMPUTE WS-AVAILABLE-AMT
+  = ACCT-CREDIT-LIMIT
+  - ACCT-CURR-BAL
+IF WS-TRANSACTION-AMT
+     > WS-AVAILABLE-AMT
+  SET INSUFFICIENT-FUND TO TRUE
+```
+
+Both `IF` lines check the credit limit, but they share no names. By meaning, they get the same token. The same works for ordinary words.
+
 | Text | Semantic token |
 | --- | --- |
-| `IF ACCT-CREDIT-LIMIT >= WS-TEMP-BAL` | `credit_limit` |
-| `IF WS-TRANSACTION-AMT > WS-AVAILABLE-AMT` | `credit_limit` |
+| The first `IF` | `credit_limit` |
+| The second `IF` | `credit_limit` |
 | “wants their money back” | `refund_request` |
 | “if she's quiet for a day” | `timeout` |
 
-The first two are COBOL, from two programs in [CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo), a sample credit card system from AWS. They share no names, so a text search can't tell that both check the credit limit. With the same label, you'd notice that they use different balances, so the same payment can pass one check and fail the other.
+With one label on both, you'd compare them and notice a difference. The first counts only this billing cycle, and the second uses the full balance. So the same payment can pass one check and fail the other.
 
 **Use 2: choose between two readings.** Sometimes every token is clear, but they still fit together in more than one way. Take this message.
 
@@ -128,10 +152,10 @@ on refund_request
 
 Both follow the rules. A parser made with a tool such as [ANTLR](https://github.com/antlr/antlr4/blob/master/doc/predicates.md) takes the first rule that fits, even when it's the wrong one. Jev should pick B, because the customer needs an answer every time. The tree also shows a gap that's easy to miss in the message. Nobody said what happens if Anna refuses.
 
-Jev isn't the only way to make these choices. This chart goes from **explicit**, where you write the rules, to **implicit**, where the model decides. The costs are my own estimate. LLM is a large language model, and SLM is a [small one](https://arxiv.org/abs/2506.02153) that can run on your own computer.
+Jev isn't the only way to make these choices. This chart goes from **explicit**, where you write the rules, to **implicit**, where the model decides. The costs are my own estimate. LLM is a large language model, and SLM is a [small one](https://arxiv.org/abs/2506.02153) that can run on your own computer. In LLM + code, code checks the model's answer. In LLM + SLM, the small model does the easy work.
 
-<figure class="cost-map" role="img" aria-label="Cost per run for six ways to work, ordered from explicit to implicit. Code costs almost nothing. Code plus Jev is low. LLM plus code is high. SLM plus instruction is low. LLM plus SLM is medium. LLM alone is high.">
-<div class="cost-map-title">Cost per run</div>
+<figure class="cost-map" role="img" aria-label="Cost per choice for six ways to work, ordered from explicit to implicit. Code costs almost nothing. Code plus Jev is low. LLM plus code is high. SLM plus instruction is low. LLM plus SLM is medium. LLM alone is high.">
+<div class="cost-map-title">Cost per choice</div>
 <div class="cost-map-plot">
 <span class="level" style="grid-row:1">High</span><i style="grid-row:1"></i>
 <span class="level" style="grid-row:2">Medium</span><i style="grid-row:2"></i>
@@ -149,7 +173,19 @@ Jev isn't the only way to make these choices. This chart goes from **explicit**,
 
 I'd start on the right while I don't know the rules, and move left when the same choice keeps coming back.
 
-I haven't built this yet, and I found no paper that does all of it. These cover parts of it.
+You can also combine them. A **model cascade** tries the cheapest way first and moves up only when it isn't sure.
+
+```mermaid
+flowchart TD
+    R["Try the exact rules"] -->|"One answer"| U["Use the answer"]
+    R -->|"Several, or none"| J["Ask Jev"]
+    J -->|"Sure"| U
+    J -->|"Not sure"| L["Ask a larger<br/>model"]
+    L -->|"Sure"| U
+    L -->|"Not sure"| P["Ask a person"]
+```
+
+I haven't tried either use of Jev yet, and I found no paper that covers both. These cover parts of the idea.
 
 | Paper | The useful part |
 | --- | --- |
