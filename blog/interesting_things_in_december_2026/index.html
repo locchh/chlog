@@ -66,6 +66,25 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Jev</a> from TypeSafe is a System One model, which decides instead of writing. I give it a question and a fixed list of choices, and it returns a probability for each one. It’s an online service, so you need a key from TypeSafe. To let your coding agent use it, run <code>npx skills add typesafe-ai/skills --skill typesafe-ai</code>, which adds <a href="https://github.com/typesafe-ai/skills">TypeSafe’s guide</a>.</p>
 <p>A program reads a text in two steps. A <strong>lexer</strong> cuts it into pieces called tokens and labels each one. A <strong>parser</strong> joins the tokens into a tree. Both follow exact rules, and I’d use Jev in each step when those rules aren’t enough.</p>
 <p><strong>Use 1: label a token by its meaning.</strong> A normal lexer goes by spelling. A <strong>semantic token</strong> is labeled by what it means, so very different words can get the same label. Jev would pick the label from a list that I write.</p>
+<p>Here’s COBOL from two programs in <a href="https://github.com/aws-samples/aws-mainframe-modernization-carddemo">CardDemo</a>, a sample credit card system from AWS. I shortened both, and the second shows one of its two branches.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cobol"><code><span class="line"><span style="color:#6A737D">*> Post the day's transactions</span></span>
+<span class="line"><span style="color:#F97583">COMPUTE</span><span style="color:#E1E4E8"> WS-TEMP-BAL</span></span>
+<span class="line"><span style="color:#F97583">  =</span><span style="color:#E1E4E8"> ACCT-CURR-CYC-CREDIT</span></span>
+<span class="line"><span style="color:#F97583">  -</span><span style="color:#E1E4E8"> ACCT-CURR-CYC-DEBIT</span></span>
+<span class="line"><span style="color:#F97583">  +</span><span style="color:#E1E4E8"> DALYTRAN-AMT</span></span>
+<span class="line"><span style="color:#F97583">IF</span><span style="color:#E1E4E8"> ACCT-CREDIT-LIMIT </span><span style="color:#F97583">>=</span><span style="color:#E1E4E8"> WS-TEMP-BAL</span></span>
+<span class="line"><span style="color:#F97583">  CONTINUE</span></span>
+<span class="line"><span style="color:#F97583">ELSE</span></span>
+<span class="line"><span style="color:#F97583">  MOVE</span><span style="color:#9ECBFF"> 'OVERLIMIT TRANSACTION'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">*> Approve a card payment</span></span>
+<span class="line"><span style="color:#F97583">COMPUTE</span><span style="color:#E1E4E8"> WS-AVAILABLE-AMT</span></span>
+<span class="line"><span style="color:#F97583">  =</span><span style="color:#E1E4E8"> ACCT-CREDIT-LIMIT</span></span>
+<span class="line"><span style="color:#F97583">  -</span><span style="color:#E1E4E8"> ACCT-CURR-BAL</span></span>
+<span class="line"><span style="color:#F97583">IF</span><span style="color:#E1E4E8"> WS-TRANSACTION-AMT</span></span>
+<span class="line"><span style="color:#F97583">     ></span><span style="color:#E1E4E8"> WS-AVAILABLE-AMT</span></span>
+<span class="line"><span style="color:#F97583">  SET</span><span style="color:#E1E4E8"> INSUFFICIENT-FUND </span><span style="color:#F97583">TO</span><span style="color:#79B8FF"> TRUE</span></span></code></pre>
+<p>Both <code>IF</code> lines check the credit limit, but they share no names. By meaning, they get the same token. The same works for ordinary words.</p>
 <table>
 <thead>
 <tr>
@@ -75,11 +94,11 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </thead>
 <tbody>
 <tr>
-<td><code>IF ACCT-CREDIT-LIMIT >= WS-TEMP-BAL</code></td>
+<td>The first <code>IF</code></td>
 <td><code>credit_limit</code></td>
 </tr>
 <tr>
-<td><code>IF WS-TRANSACTION-AMT > WS-AVAILABLE-AMT</code></td>
+<td>The second <code>IF</code></td>
 <td><code>credit_limit</code></td>
 </tr>
 <tr>
@@ -92,7 +111,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </tr>
 </tbody>
 </table>
-<p>The first two are COBOL, from two programs in <a href="https://github.com/aws-samples/aws-mainframe-modernization-carddemo">CardDemo</a>, a sample credit card system from AWS. They share no names, so a text search can’t tell that both check the credit limit. With the same label, you’d notice that they use different balances, so the same payment can pass one check and fail the other.</p>
+<p>With one label on both, you’d compare them and notice a difference. The first counts only this billing cycle, and the second uses the full balance. So the same payment can pass one check and fail the other.</p>
 <p><strong>Use 2: choose between two readings.</strong> Sometimes every token is clear, but they still fit together in more than one way. Take this message.</p>
 <blockquote>
 <p>If someone wants their money back, check the order. Under $50, just pay it. Otherwise ask Anna, and if she’s quiet for a day, ask Tom. Either way, tell the customer.</p>
@@ -109,9 +128,9 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <span class="line"><span>│     └─ she says no: ???</span></span>
 <span class="line"><span>└─ B: notify customer</span></span></code></pre>
 <p>Both follow the rules. A parser made with a tool such as <a href="https://github.com/antlr/antlr4/blob/master/doc/predicates.md">ANTLR</a> takes the first rule that fits, even when it’s the wrong one. Jev should pick B, because the customer needs an answer every time. The tree also shows a gap that’s easy to miss in the message. Nobody said what happens if Anna refuses.</p>
-<p>Jev isn’t the only way to make these choices. This chart goes from <strong>explicit</strong>, where you write the rules, to <strong>implicit</strong>, where the model decides. The costs are my own estimate. LLM is a large language model, and SLM is a <a href="https://arxiv.org/abs/2506.02153">small one</a> that can run on your own computer.</p>
-<figure class="cost-map" role="img" aria-label="Cost per run for six ways to work, ordered from explicit to implicit. Code costs almost nothing. Code plus Jev is low. LLM plus code is high. SLM plus instruction is low. LLM plus SLM is medium. LLM alone is high.">
-<div class="cost-map-title">Cost per run</div>
+<p>Jev isn’t the only way to make these choices. This chart goes from <strong>explicit</strong>, where you write the rules, to <strong>implicit</strong>, where the model decides. The costs are my own estimate. LLM is a large language model, and SLM is a <a href="https://arxiv.org/abs/2506.02153">small one</a> that can run on your own computer. In LLM + code, code checks the model’s answer. In LLM + SLM, the small model does the easy work.</p>
+<figure class="cost-map" role="img" aria-label="Cost per choice for six ways to work, ordered from explicit to implicit. Code costs almost nothing. Code plus Jev is low. LLM plus code is high. SLM plus instruction is low. LLM plus SLM is medium. LLM alone is high.">
+<div class="cost-map-title">Cost per choice</div>
 <div class="cost-map-plot">
 <span class="level" style="grid-row:1">High</span><i style="grid-row:1"></i>
 <span class="level" style="grid-row:2">Medium</span><i style="grid-row:2"></i>
@@ -127,7 +146,16 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <div class="cost-map-axis"><span>Explicit</span><span>Implicit</span></div>
 </figure>
 <p>I’d start on the right while I don’t know the rules, and move left when the same choice keeps coming back.</p>
-<p>I haven’t built this yet, and I found no paper that does all of it. These cover parts of it.</p>
+<p>You can also combine them. A <strong>model cascade</strong> tries the cheapest way first and moves up only when it isn’t sure.</p>
+<pre><code class="language-mermaid">flowchart TD
+    R["Try the exact rules"] -->|"One answer"| U["Use the answer"]
+    R -->|"Several, or none"| J["Ask Jev"]
+    J -->|"Sure"| U
+    J -->|"Not sure"| L["Ask a larger&#x3C;br/>model"]
+    L -->|"Sure"| U
+    L -->|"Not sure"| P["Ask a person"]
+</code></pre>
+<p>I haven’t tried either use of Jev yet, and I found no paper that covers both. These cover parts of the idea.</p>
 <table>
 <thead>
 <tr>
