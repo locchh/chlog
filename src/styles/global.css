@@ -320,6 +320,62 @@ date {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+/* A small map with cost on one side and explicit to implicit on the other. Used in the December 2026 roundup. */
+.cost-map {
+	margin: 2em 0;
+	font-size: 0.78em;
+	line-height: 1.3;
+}
+.cost-map-title,
+.cost-map-axis,
+.cost-map .level {
+	color: rgb(var(--gray));
+}
+.cost-map-title {
+	margin-bottom: 1.2em;
+}
+.cost-map-plot {
+	display: grid;
+	grid-template-columns: 4em repeat(6, minmax(0, 1fr));
+	grid-template-rows: repeat(4, 4.4em);
+}
+.cost-map .level {
+	grid-column: 1;
+}
+.cost-map i {
+	grid-column: 2 / -1;
+	margin-top: 0.65em;
+	border-top: 1px solid rgb(var(--border-color));
+}
+.cost-map b {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-self: center;
+	gap: 0.35em;
+	font-weight: 400;
+	white-space: nowrap;
+}
+.cost-map b::before {
+	content: '';
+	width: 0.9em;
+	height: 0.9em;
+	margin-block: 0.2em;
+	border-radius: 50%;
+	background: var(--accent);
+}
+.cost-map-axis {
+	display: flex;
+	align-items: center;
+	gap: 0.8em;
+	margin-left: 4em;
+}
+.cost-map-axis span:first-child {
+	flex: 1;
+}
+.cost-map-axis span:first-child::after {
+	content: ' →';
+}
 
 /* Example box: a story that proves the point made just above it.
    In a post: <div class="example"> + blank line + **Example · Name** + blank line + markdown + blank line + </div> */
