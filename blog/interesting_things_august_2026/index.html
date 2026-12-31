@@ -15,20 +15,16 @@
 <style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
 </style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" class="active" aria-current="location" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/news/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> News </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-08-06T00:00:00.000Z"> Aug 6, 2026 </time> <div class="last-updated-on" data-astro-cid-bvzihdzo>
 Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> </div> </div> <h1 data-astro-cid-bvzihdzo>Interesting Things in August 2026</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>These are ten tools from my August notes. Most of them work with <strong>coding agents</strong>, AI programs that read your files, change code and run commands.</p>
-<p>The tools are separate, so skip to the ones you need. They cover <a href="#files-and-documents">files and documents</a>, <a href="#tests-and-documentation">tests and documentation</a>, <a href="#running-agents">running agents</a> and <a href="#openai-tools-for-agent-development">OpenAI’s developer tools</a>. For each one, I say why you’d need it, how to start and what makes it special. I updated this post in December 2026.</p>
+<p>The tools are separate, so skip to the ones you need. They cover <a href="#files-and-documents">files and documents</a>, <a href="#tests-and-documentation">tests and documentation</a>, <a href="#running-agents">running agents</a> and <a href="#openai-tools-for-agent-development">OpenAI’s developer tools</a>. For each one, I say who needs it and how to start. I updated this post in December 2026.</p>
 <h2 id="files-and-documents">Files and documents</h2>
 <h3 id="persistent-files-in-cloudflare-computer">Persistent files in Cloudflare Computer</h3>
-<p><a href="https://github.com/cloudflare/computer">Cloudflare Computer</a> gives an AI agent on Cloudflare’s servers a place to keep its files and run programs on them.</p>
-<ul>
-<li><strong>Why you need it:</strong> an agent in the cloud often works in a temporary machine. When that machine stops, its files are gone.</li>
-<li><strong>How to use it:</strong> add <code>@cloudflare/computer</code> to a Cloudflare project and follow <a href="https://github.com/cloudflare/computer/blob/main/packages/computer/README.md">its guide</a>. It comes with ready-made tools for an agent to read, write and search files.</li>
-<li><strong>What’s special:</strong> the files live in a <strong>Durable Object</strong>, a small Cloudflare service with its own storage, and not inside the program that wrote them. So the program can stop, and another one can open the same file.</li>
-</ul>
+<p><a href="https://github.com/cloudflare/computer">Cloudflare Computer</a> gives an AI agent on Cloudflare’s servers a place to keep its files and run programs on them. An agent in the cloud often works in a temporary machine, and when that machine stops, its files are gone. Here, the files live in a <strong>Durable Object</strong>, a small Cloudflare service with its own storage. So one program can stop, and another can open the same file.</p>
 <p>In this picture, a command-line shell saves a file and stops. Then a JavaScript program opens it.</p>
-<pre><code class="language-mermaid">sequenceDiagram
+<pre><code class="language-mermaid">%%{init: {"sequence": {"width": 100, "actorMargin": 30}}}%%
+sequenceDiagram
     participant S as Shell
     participant W as Workspace
-    participant J as JavaScript worker
+    participant J as JavaScript
     S->>W: Write rows.csv
     W-->>S: Confirm write
     Note over S: Shell exits
@@ -36,14 +32,9 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
     W-->>J: Return saved bytes
 </code></pre>
 <p>Only saved files stay. Anything the shell kept in memory is gone, as I explain in <a href="/chlog/blog/state-engineering/">my post on state</a>.</p>
-<p>Storing files is ready for production, but two ways to run programs on them, the shell and the Linux containers, are still experimental.</p>
+<p>To use it, add <code>@cloudflare/computer</code> to a Cloudflare project and follow <a href="https://github.com/cloudflare/computer/blob/main/packages/computer/README.md">its guide</a>. It comes with ready-made tools for an agent to read, write and search files. Storing files is ready for production, but two ways to run programs on them, the shell and the Linux containers, are still experimental.</p>
 <h3 id="document-conversion-with-anydoc">Document conversion with anydoc</h3>
-<p><a href="https://github.com/firecrawl/anydoc">anydoc</a>, from Firecrawl, turns Word, PowerPoint, Excel, CSV, PDF and other documents into Markdown, plain text that AI models can read.</p>
-<ul>
-<li><strong>Why you need it:</strong> AI tools work best with plain text, but the real information is often in office files.</li>
-<li><strong>How to use it:</strong> run <code>npx @firecrawl/anydoc report.docx</code>. To let your coding agent do this by itself, run <code>npx skills add firecrawl/anydoc</code>.</li>
-<li><strong>What’s special:</strong> it reads old office files such as <code>.doc</code> and <code>.ppt</code> as well as new ones, and always gives the same kind of result. <a href="https://github.com/microsoft/markitdown">MarkItDown</a>, from Microsoft, is a similar tool that also handles images and audio. In anydoc’s own test, it read all 14 document formats and MarkItDown read six.</li>
-</ul>
+<p><a href="https://github.com/firecrawl/anydoc">anydoc</a>, from Firecrawl, turns Word, PowerPoint, Excel, CSV, PDF and other documents into Markdown, plain text that AI models can read. For one file, <code>npx @firecrawl/anydoc report.docx</code> is enough. To let your coding agent do it by itself, run <code>npx skills add firecrawl/anydoc</code>.</p>
 <p>I tried its Python version, which you install with <code>pip install firecrawl-anydoc</code>, on a small table of warehouses.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> anydoc</span></span>
 <span class="line"></span>
@@ -54,78 +45,84 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <span class="line"><span>| 1 | North\|West | 0 |</span></span>
 <span class="line"><span>| 2 | South |  |</span></span></code></pre>
 <p>The first warehouse has zero items, and the second gave no number. Those are different facts, and anydoc kept them different.</p>
+<p><a href="https://github.com/microsoft/markitdown">MarkItDown</a>, from Microsoft, is a similar tool that also handles images and audio. anydoc is stronger on old office files such as <code>.doc</code> and <code>.ppt</code>. In its own test, it read all 14 document formats and MarkItDown read six.</p>
 <p>It can’t read scanned pages by itself. You can turn on Firecrawl’s online service for those, but then the document leaves your computer.</p>
 <h2 id="tests-and-documentation">Tests and documentation</h2>
 <h3 id="browser-and-api-tests-with-testsprite">Browser and API tests with TestSprite</h3>
-<p><a href="https://www.testsprite.com/">TestSprite</a> opens your web app, uses it like a real user and reports what broke.</p>
-<ul>
-<li><strong>Why you need it:</strong> a coding agent can say “done” when the button doesn’t work. Somebody has to click through the app after every change.</li>
-<li><strong>How to use it:</strong> run <code>npm install -g @testsprite/testsprite-cli</code>, then <code>testsprite setup</code> in your project. You need a key from TestSprite. After that, your agent can run the tests itself.</li>
-<li><strong>What’s special:</strong> the report is made for the agent. It names the step that failed, the cause and a possible fix, so the agent can repair its own work. TestSprite can also write the tests, and it keeps each one to run again later.</li>
-</ul>
-<p>It can test an API, the part of an app without a screen, in the same way. The <a href="https://github.com/TestSprite/testsprite-cli">command-line tool</a> is open source, but the tests run on TestSprite’s own cloud service.</p>
+<p><a href="https://www.testsprite.com/">TestSprite</a> opens your web app, uses it like a real user and reports what broke. A coding agent can say “done” when the button doesn’t work, and then somebody has to click through the app after every change. TestSprite does the clicking, and the agent gets a report it can use to repair its own work.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["The agent changes&#x3C;br/>the code"] --> B["TestSprite&#x3C;br/>tests the app"]
+    B -->|"Something broke"| C["Report: step, cause&#x3C;br/>and possible fix"]
+    C --> A
+    B -->|"Everything works"| D["Keep the tests&#x3C;br/>for next time"]
+</code></pre>
+<p>Run <code>npm install -g @testsprite/testsprite-cli</code>, then <code>testsprite setup</code> in your project. You need a key from TestSprite. After that, ask your coding agent to test one feature, and TestSprite can write the test for it. It can also test an API, the part of an app without a screen. The <a href="https://github.com/TestSprite/testsprite-cli">command-line tool</a> is open source, but the tests run on TestSprite’s own cloud service.</p>
 <p>Check which result each test expects. If TestSprite learned that result from a page with a bug, the test will protect the bug.</p>
 <h3 id="documentation-updates-with-openwiki">Documentation updates with OpenWiki</h3>
-<p><a href="https://github.com/langchain-ai/openwiki">OpenWiki</a>, from LangChain, writes a wiki about your code and keeps it up to date.</p>
-<ul>
-<li><strong>Why you need it:</strong> the code changes and nobody updates the documents. Soon people and agents follow a page that’s wrong.</li>
-<li><strong>How to use it:</strong> run <code>npm install -g openwiki</code>. Then connect your agent, for example with <code>openwiki integrations install claude</code>, and ask it to write the wiki. You can also run updates on a schedule.</li>
-<li><strong>What’s special:</strong> each page remembers which lines of code its facts came from. When those lines change, OpenWiki knows which facts to check again. If you only asked an agent to “update the docs”, it would have to guess.</li>
-</ul>
-<p>A person should still review each update. If that takes a week, the wrong page stays online all week.</p>
+<p><a href="https://github.com/langchain-ai/openwiki">OpenWiki</a>, from LangChain, writes a wiki about your code and keeps it up to date. If you ask an ordinary agent to “update the docs”, it has to guess which pages are now wrong. In OpenWiki, each page remembers which lines of code its facts came from.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Some lines of&#x3C;br/>code change"] --> B["Find the facts that&#x3C;br/>came from those lines"]
+    B --> C["Check them again"]
+    C --> D["Suggest an update&#x3C;br/>to the page"]
+    D --> E["A person reviews it"]
+</code></pre>
+<p>To start, run <code>npm install -g openwiki</code>. Then connect your agent, for example with <code>openwiki integrations install claude</code>, and ask it to write the wiki. Updates can also run on a schedule. A person should still review each one, and that’s the slow part. If the review takes a week, the wrong page stays in the wiki all week.</p>
 <h2 id="running-agents">Running agents</h2>
 <h3 id="issue-assignment-and-review-in-multica">Issue assignment and review in Multica</h3>
-<p><a href="https://github.com/multica-ai/multica">Multica</a> is a shared task board for people and coding agents.</p>
-<ul>
-<li><strong>Why you need it:</strong> if your team runs several agents, each one sits in its own terminal. Nobody sees who is doing what.</li>
-<li><strong>How to use it:</strong> sign up online or download the desktop app, which finds the coding agents on your computer. Then create an issue and assign it to an agent, as you would to a person.</li>
-<li><strong>What’s special:</strong> it isn’t tied to one company’s agent. Claude Code, Codex and others share one board, and each posts its result in the issue. You can also see what each run cost.</li>
-</ul>
-<p>Its own page says that one developer with a few agents probably doesn’t need it.</p>
+<p><a href="https://github.com/multica-ai/multica">Multica</a> is a shared task board for people and coding agents. You create an issue and assign it to an agent, as you would to a person. Claude Code, Codex and others share one board, each posts its result in the issue, and you can see what each run cost.</p>
+<p>It’s for teams that run several agents, each in its own terminal, where nobody sees who is doing what. Its own page says that one developer with a few agents probably doesn’t need it. You can sign up online, or download the desktop app, which finds the coding agents on your computer.</p>
 <p>Agents can finish faster than people can review, and a person still has to check the work. That’s <a href="/chlog/blog/the_seat_needs_a_watcher/">the seat that needs a watcher</a>.</p>
 <p>If you want to sell a service based on Multica, read its <a href="https://github.com/multica-ai/multica/blob/main/LICENSE">license</a> first. It adds conditions to Apache 2.0, a common open-source license.</p>
 <h3 id="session-state-in-prime-agent">Session state in Prime Agent</h3>
-<p><a href="https://github.com/PrimeIntellect-ai/prime-agent">Prime Agent</a>, from Prime Intellect, is an agent for coding and research.</p>
-<ul>
-<li><strong>Why you need it:</strong> on a long job, many agents put every log and file into the conversation. It fills up, and the agent starts to forget.</li>
-<li><strong>How to use it:</strong> on Mac or Linux, run <code>curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh</code>. Then type <code>prime-agent</code> in your project and use <code>/login</code> to choose a model.</li>
-<li><strong>What’s special:</strong> it works inside a Python session that stays open. It can keep a long log in a variable and search it with code, so only the useful lines reach the conversation. It can also start helper agents from that code. The team calls the whole design a <strong>recursive language model</strong>.</li>
-</ul>
-<p>After a run, the <code>/refine</code> command can save a lesson for next time, and you can undo it.</p>
+<p><a href="https://github.com/PrimeIntellect-ai/prime-agent">Prime Agent</a>, from Prime Intellect, is an agent for coding and research. On a long job, many agents put every log and file into the conversation. It fills up, and the agent starts to forget. Prime Agent works inside a Python session that stays open, so most of a long log never reaches the conversation.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["A very long log"] --> B["Saved in Python"]
+    B --> C["Searched with code"]
+    C --> D["A few useful lines"]
+    D --> E["The conversation"]
+</code></pre>
+<p>It can also start helper agents from that code. The team calls the whole design a <strong>recursive language model</strong>.</p>
+<p>On Mac or Linux, run <code>curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh</code>. Then type <code>prime-agent</code> in your project and use <code>/login</code> to choose a model. After a run, the <code>/refine</code> command can save a lesson for next time, and you can undo it.</p>
 <p>Prime Agent runs the code it writes with your permissions, so give it a separate environment with only the files it needs.</p>
 <h2 id="openai-tools-for-agent-development">OpenAI tools for agent development</h2>
 <h3 id="permissions-and-approvals-in-codex">Permissions and approvals in <a href="https://github.com/openai/codex">Codex</a></h3>
-<p>Codex is OpenAI’s coding agent. It runs in a terminal, a code editor or a desktop app.</p>
-<ul>
-<li><strong>Why you need it:</strong> in a normal chat, you copy code back and forth. Codex reads the project, changes the files and runs the tests itself.</li>
-<li><strong>How to use it:</strong> on Mac or Linux, run <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code>. Then type <code>codex</code> in your project, sign in with your ChatGPT account and ask it to fix something small.</li>
-<li><strong>What’s special:</strong> its limits are clear. An instruction like “don’t touch other folders” is only a request, but Codex has <a href="https://developers.openai.com/codex/agent-approvals-security/">two settings</a> that work as real limits. The <strong>sandbox</strong> sets what a command can touch, such as only the project folder. The <strong>approval policy</strong> sets whether Codex can ask you for more.</li>
-</ul>
-<p>The approval policy <code>never</code> is easy to misread. It doesn’t mean “allow everything”. It means that Codex never asks, so a blocked command stays blocked. With <code>on-request</code>, it can ask you.</p>
+<p>Codex is OpenAI’s coding agent. It runs in a terminal, a code editor or a desktop app. In a normal chat, you copy code back and forth. Codex reads the project, changes the files and runs the tests itself.</p>
+<p>An agent that runs commands needs limits. An instruction like “don’t touch other folders” is only a request, so Codex has <a href="https://developers.openai.com/codex/agent-approvals-security/">two settings</a> that work as real ones. The <strong>sandbox</strong> sets what a command can touch, such as only the project folder. The <strong>approval policy</strong> sets whether Codex can ask you for more.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Codex wants to&#x3C;br/>run a command"] --> B{"Does the sandbox&#x3C;br/>allow it?"}
+    B -->|"Yes"| C["It runs"]
+    B -->|"No"| D{"What's the&#x3C;br/>approval policy?"}
+    D -->|"on-request"| E["Codex can ask you"]
+    D -->|"never"| F["It stays blocked"]
+</code></pre>
+<p>The approval policy <code>never</code> is easy to misread. It doesn’t mean “allow everything”. It means that Codex never asks. With <code>on-request</code>, it can.</p>
+<p>On Mac or Linux, run <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code>. Then type <code>codex</code> in your project, sign in with your ChatGPT account and ask it to fix something small.</p>
 <h3 id="review-coverage-in-codex-security">Review coverage in <a href="https://github.com/openai/codex-security">Codex Security</a></h3>
-<p>Codex Security finds security problems in code, checks that they’re real and helps fix them.</p>
-<ul>
-<li><strong>Why you need it:</strong> many scanners give you a long list of warnings, and somebody has to work out which ones are real.</li>
-<li><strong>How to use it:</strong> run <code>npm install --global @openai/codex-security</code>, then <code>cs login</code>. In your project, run <code>cs scan .</code> and open the report it names at the end.</li>
-<li><strong>What’s special:</strong> it tries to prove each problem before it reports it. It’s also careful when a problem disappears. If today’s report is shorter than yesterday’s, maybe the scan only skipped a file. So when you <a href="https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#matching-saved-scans">compare two saved scans</a>, it says <strong>not observed</strong> or <strong>unknown</strong>, and not “fixed”, until somebody has checked.</li>
-</ul>
-<p>Before you mark a problem as fixed, look at the original place in the code.</p>
+<p>Codex Security finds security problems in code, checks that they’re real and helps fix them. Many scanners give you a long list of warnings and leave the checking to you. This one tries to prove each problem before it reports it.</p>
+<p>Run <code>npm install --global @openai/codex-security</code>, then <code>cs login</code>. In your project, run <code>cs scan .</code> and open the report it names at the end.</p>
+<p>It’s also careful when a problem disappears. If today’s report is shorter than yesterday’s, maybe the scan only skipped a file. So when you <a href="https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#matching-saved-scans">compare two saved scans</a>, it says <strong>not observed</strong> or <strong>unknown</strong>, and not “fixed”, until somebody has checked. Before you mark a problem as fixed, look at the original place in the code.</p>
 <h3 id="handoffs-in-the-agents-sdk">Handoffs in <a href="https://github.com/openai/openai-agents-python">the Agents SDK</a></h3>
-<p>The Agents SDK is OpenAI’s Python library for building apps with one or more AI agents.</p>
-<ul>
-<li><strong>Why you need it:</strong> one agent with every tool and every rule can get confused. You’d like several small ones, but then you have to write the code that connects them.</li>
-<li><strong>How to use it:</strong> run <code>pip install openai-agents</code> and set your OpenAI key. Give each agent a name and instructions, and start one with <code>Runner.run_sync</code>.</li>
-<li><strong>What’s special:</strong> it has <a href="https://openai.github.io/openai-agents-python/agents/">two ready ways</a> to bring in a specialist. As a <strong>tool</strong>, the specialist gives its answer to the first agent, which replies to the user. With a <strong>handoff</strong>, the specialist takes over the conversation. It also works with models from other companies.</li>
-</ul>
-<p>Suppose a customer asks why a package is late and whether the address can change. I’d use a tool, so one agent can answer both questions. I’d use a handoff when the specialist needs a longer talk with the customer.</p>
+<p>The Agents SDK is OpenAI’s Python library for building apps with one or more AI agents. One agent with every tool and every rule can get confused, so you may want several small ones. You could write the code that connects them yourself, but the library has <a href="https://openai.github.io/openai-agents-python/agents/">two ready ways</a>. The first agent can use a specialist as a tool and reply itself, or it can hand the conversation over.</p>
+<pre><code class="language-mermaid">%%{init: {"sequence": {"width": 100, "actorMargin": 30}}}%%
+sequenceDiagram
+    participant C as Customer
+    participant A as First agent
+    participant S as Specialist
+    Note over C,S: As a tool
+    C->>A: Question
+    A->>S: Ask for help
+    S-->>A: Answer
+    A-->>C: Reply
+    Note over C,S: With a handoff
+    C->>A: Question
+    A->>S: Take over
+    S-->>C: Reply
+</code></pre>
+<p>Suppose a customer asks why a package is late and whether the address can change. I’d use a <strong>tool</strong>, so one agent can answer both questions. I’d use a <strong>handoff</strong> when the specialist needs a longer talk with the customer.</p>
+<p>To try it, run <code>pip install openai-agents</code> and set your OpenAI key. Give each agent a name and instructions, and start one with <code>Runner.run_sync</code>. It also works with models from other companies.</p>
 <h3 id="json-token-counts-with-tiktoken">JSON token counts with <a href="https://github.com/openai/tiktoken">tiktoken</a></h3>
-<p>tiktoken counts the <strong>tokens</strong> in a text, the small pieces of text that a model reads and that you pay for.</p>
-<ul>
-<li><strong>Why you need it:</strong> you want to know what a prompt costs, or whether it fits, before you send it.</li>
-<li><strong>How to use it:</strong> run <code>pip install tiktoken</code>, then count with a few lines of Python like the ones below.</li>
-<li><strong>What’s special:</strong> it’s the tokenizer made for OpenAI’s own models, so you get the real count and not a guess from the number of words. The counting runs on your computer.</li>
-</ul>
-<p>I used it to count the same hundred records in two layouts.</p>
+<p>tiktoken counts the <strong>tokens</strong> in a text, the small pieces of text that a model reads and that you pay for. So you can find out what a prompt costs, or whether it fits, before you send it. It’s the tokenizer made for OpenAI’s own models, so you get the real count and not a guess from the number of words.</p>
+<p>There’s little to set up. Run <code>pip install tiktoken</code>, and the counting happens on your computer. I used it to count the same hundred records in two layouts.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> json</span></span>
 <span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> tiktoken</span></span>
 <span class="line"></span>

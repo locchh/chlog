@@ -15,118 +15,112 @@
 <style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
 </style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" class="active" aria-current="location" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/news/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> News </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-07-19T00:00:00.000Z"> Jul 19, 2026 </time> <div class="last-updated-on" data-astro-cid-bvzihdzo>
 Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> </div> </div> <h1 data-astro-cid-bvzihdzo>Interesting Things in July 2026</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>These are the fourteen projects from my July notes. Most of them help you run AI agents, programs that use a model to do a job in several steps. A few are ordinary developer tools.</p>
-<p>The projects are separate, so skip to the ones you need. They cover <a href="#agents-and-notes">agents and notes</a>, <a href="#automating-a-workflow">workflows</a>, <a href="#reviewing-code-changes">code review</a>, <a href="#shared-records-and-memory">shared memory</a>, <a href="#learning-from-past-runs">past runs</a>, <a href="#running-a-model-locally">local models</a>, <a href="#a-job-application-workflow">job applications</a> and <a href="#testing-across-systems">testing</a>. For most of them, I say why you’d need it, how to start and what makes it special. I updated this post in December 2026, and two of the projects have changed a lot or stopped since July.</p>
+<p>The projects are separate, so skip to the ones you need. They cover <a href="#agents-and-notes">agents and notes</a>, <a href="#automating-a-workflow">workflows</a>, <a href="#reviewing-code-changes">code review</a>, <a href="#shared-records-and-memory">shared memory</a>, <a href="#learning-from-past-runs">past runs</a>, <a href="#running-a-model-locally">local models</a>, <a href="#a-job-application-workflow">job applications</a> and <a href="#testing-across-systems">testing</a>. For most of them, I say who needs it and how to start. I updated this post in December 2026, and two of the projects have changed a lot or stopped since July.</p>
 <h2 id="agents-and-notes">Agents and notes</h2>
 <h3 id="how-a-coding-agent-works-in-tau">How a coding agent works in <a href="https://github.com/huggingface/tau">Tau</a></h3>
-<p>Tau, from Hugging Face, is a small coding agent for the terminal. It can read files, edit code and run commands.</p>
-<ul>
-<li><strong>Why you need it:</strong> you use a coding agent every day, but you don’t know what happens inside it.</li>
-<li><strong>How to use it:</strong> run <code>uv tool install tau</code>, go to one of your projects and type <code>tau</code>. Use <code>/login</code> to connect a model, then ask Tau to “explain what this project does”. After that, open Tau’s own code and start with <code>tau_agent</code>, the part that runs the agent step by step.</li>
-<li><strong>What’s special:</strong> it’s a working tool and a lesson at the same time. The code is short and meant to be read, while most coding agents are too big for that.</li>
-</ul>
+<p>Tau, from Hugging Face, is a small coding agent for the terminal. Its code is short and meant to be read, while most coding agents are too big for that. So it suits anyone who uses an agent every day and wonders what happens inside. The main part is this loop.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Your request"] --> B["Ask the model"]
+    B --> C{"Does it want&#x3C;br/>to use a tool?"}
+    C -->|"Yes"| D["Read a file, edit code&#x3C;br/>or run a command"]
+    D --> B
+    C -->|"No"| E["Show the answer"]
+</code></pre>
+<p>Run <code>uv tool install tau</code>, go to one of your projects and type <code>tau</code>. Use <code>/login</code> to connect a model, then ask Tau to “explain what this project does”. After that, open Tau’s own code and look for the loop in <code>tau_agent</code>.</p>
 <h3 id="a-group-chat-for-agents-in-rowboat">A group chat for agents in <a href="https://github.com/rowboatlabs/rowboat">Rowboat</a></h3>
 <p>Rowboat is now a group chat where people and AI agents work together. In July it was a desktop assistant that remembered your work.</p>
-<ul>
-<li><strong>Why you need it:</strong> you use several agents and copy results from one to another by hand.</li>
-<li><strong>How to use it:</strong> download the app and start an agent, or connect one you already use, such as Claude Code. Then add your agents to a group chat and give them a shared goal.</li>
-<li><strong>What’s special:</strong> the agents can mention each other and hand over work. You see every step and can stop them.</li>
-</ul>
+<p>If you use several agents today, you probably copy results from one to another by hand. In Rowboat, you add them to one chat and give them a shared goal. They can mention each other and hand over work, while you see every step and can stop them. Download the app and start an agent there, or connect one you already use, such as Claude Code.</p>
 <p>I still like one idea from <a href="https://github.com/rowboatlabs/rowboat/blob/63a99e5fe4bf6349c6411f918be4b8836a72d802/README.md">the July version</a>. It kept what it learned as Markdown files on your own computer, so you could read them and keep them when you changed the model.</p>
 <h2 id="automating-a-workflow">Automating a workflow</h2>
 <h3 id="code-reuse-with-ponytail">Code reuse with <a href="https://github.com/DietrichGebert/ponytail">Ponytail</a></h3>
-<p>Ponytail is a <strong>skill</strong>, a set of instructions for a coding agent, that makes the agent write less code.</p>
-<ul>
-<li><strong>Why you need it:</strong> agents often write too much. Ask for a date picker, and you may get a new library or a whole calendar to maintain.</li>
-<li><strong>How to use it:</strong> in Claude Code, run <code>/plugin marketplace add DietrichGebert/ponytail</code> and then <code>/plugin install ponytail@ponytail</code>. After that, work as usual.</li>
-<li><strong>What’s special:</strong> the agent first checks whether your project or the browser can already do the job. For the date picker, it uses the date field that every browser has. In the project’s <a href="https://github.com/DietrichGebert/ponytail/blob/16f29800fd2681bdf24f3eb4ccffe38be3baec6b/benchmarks/results/2026-06-18-agentic.md">June test</a>, the agent added about half as many lines as it did without Ponytail.</li>
-</ul>
-<p>Its motto is <strong>“The best code is the code you never wrote.”</strong></p>
+<p>Ponytail is a <strong>skill</strong>, a set of instructions for a coding agent, that makes the agent write less code. Its motto is <strong>“The best code is the code you never wrote.”</strong></p>
+<p>Ask for a date picker, and an agent may give you a new library or a whole calendar to maintain. With Ponytail, it first checks whether your project or the browser can already do the job. Every browser has a date field, so it uses that. In the project’s <a href="https://github.com/DietrichGebert/ponytail/blob/16f29800fd2681bdf24f3eb4ccffe38be3baec6b/benchmarks/results/2026-06-18-agentic.md">June test</a>, the agent added about half as many lines as it did without Ponytail.</p>
+<p>Two commands in Claude Code add it, and then you work as usual. The first is <code>/plugin marketplace add DietrichGebert/ponytail</code>, and the second is <code>/plugin install ponytail@ponytail</code>.</p>
 <h3 id="yaml-workflows-in-archon">YAML workflows in <a href="https://github.com/coleam00/Archon">Archon</a></h3>
-<p>Archon runs coding agents through a workflow that you write.</p>
-<ul>
-<li><strong>Why you need it:</strong> the same agent can remember to run the tests on Monday and forget on Tuesday, so you have to watch every run.</li>
-<li><strong>How to use it:</strong> run <code>brew install coleam00/archon/archon</code>, then <code>archon setup</code>. In your project’s <code>.archon/workflows/</code> folder, write the steps in YAML, a plain text format. For example: plan, change the code, run the tests, review and open a pull request. <code>archon workflow run</code> starts it.</li>
-<li><strong>What’s special:</strong> the order is fixed. The agent does the thinking inside each step, but it can’t skip one. An instruction file such as <code>AGENTS.md</code> can only ask.</li>
-</ul>
-<p>A run has the same permissions as your own user account, so the project says not to put Archon on a server that’s open to the internet.</p>
+<p>Archon runs coding agents through a workflow that you write. You decide the order, such as plan, change the code, run the tests, review and open a pull request. The agent does the thinking inside each step, but it can’t skip one.</p>
+<p>An instruction file such as <code>AGENTS.md</code> can only ask. The same agent can remember the tests on Monday and forget them on Tuesday, so you have to watch every run.</p>
+<p>To try Archon, run <code>brew install coleam00/archon/archon</code>, then <code>archon setup</code>. The steps go in your project’s <code>.archon/workflows/</code> folder, in a plain text format called YAML, and <code>archon workflow run</code> starts them. A run has the same permissions as your own user account, so the project says not to put Archon on a server that’s open to the internet.</p>
 <h3 id="scheduled-runs-with-loop-engineering">Scheduled runs with <a href="https://github.com/cobusgreyling/loop-engineering">loop-engineering</a></h3>
-<p>loop-engineering is a collection of patterns and small tools for running a coding agent again and again.</p>
-<ul>
-<li><strong>Why you need it:</strong> some jobs come back every day, such as reading new issues. Starting the agent by hand each time is easy to forget.</li>
-<li><strong>How to use it:</strong> in your project, run <code>npx @cobusgreyling/loop init . --pattern daily-triage --tool claude</code>. This adds the files for a daily look at your issues, tests and dependencies. To repeat it every day, the project suggests <code>/loop 1d</code> in Claude Code or a scheduled GitHub Action.</li>
-<li><strong>What’s special:</strong> it’s more than a timer. The agent saves what it has already seen, so it doesn’t report the same issue every morning. The project also says to let it only write reports in the first week, before it changes any code.</li>
-</ul>
+<p>loop-engineering is a collection of patterns and small tools for running a coding agent again and again. It’s for jobs that come back every day, such as reading new issues. A plain timer could start the agent too, but then it would report the same issue every morning. Here, the agent saves what it has already seen.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Read yesterday's notes"] --> B["Look at issues, tests&#x3C;br/>and dependencies"]
+    B --> C["Report what's new"]
+    C --> D["Save today's notes"]
+    D -->|"Next day"| A
+</code></pre>
+<p>In your project, <code>npx @cobusgreyling/loop init . --pattern daily-triage --tool claude</code> adds the files for this loop. To repeat it every day, the project suggests <code>/loop 1d</code> in Claude Code or a scheduled GitHub Action. It also says to let the agent only write reports in the first week, before it changes any code.</p>
 <h2 id="reviewing-code-changes">Reviewing code changes</h2>
 <h3 id="function-level-diffs-with-sem">Function-level diffs with <a href="https://github.com/ataraxy-labs/sem">sem</a></h3>
-<p>sem works on top of Git and shows which functions and classes changed, instead of which lines.</p>
-<ul>
-<li><strong>Why you need it:</strong> small changes hide in big diffs. Suppose you move a function to the bottom of a file and also change one <code>&#x3C;</code> to <code>&#x3C;=</code>. Git may show a large deletion and a large addition.</li>
-<li><strong>How to use it:</strong> on a Mac, run <code>brew install sem-cli</code>. Other systems have their own installers. Then type <code>sem diff</code> in any Git project.</li>
-<li><strong>What’s special:</strong> it points you to the one function that changed. <code>sem impact</code> also shows which other code depends on it, and Git can’t tell you that.</li>
-</ul>
+<p>sem works on top of Git and shows which functions and classes changed, instead of which lines. Suppose you move a function to the bottom of a file and also change one <code>&#x3C;</code> to <code>&#x3C;=</code>. The second change is the one that matters, and it’s hard to find in a long list of lines.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["You move a function&#x3C;br/>and change one sign"] --> B["Git: 40 lines removed&#x3C;br/>and 40 lines added"]
+    A --> C["sem: one function&#x3C;br/>changed"]
+</code></pre>
+<p>The numbers are made up, but that’s the difference. On a Mac, run <code>brew install sem-cli</code>. Other systems have their own installers. Then type <code>sem diff</code> in any Git project. <code>sem impact</code> also shows which other code depends on the function, and Git can’t tell you that.</p>
 <p>sem shows where to look, but a person still has to decide whether the change is right.</p>
 <h2 id="shared-records-and-memory">Shared records and memory</h2>
 <h3 id="graph-branches-in-omnigraph">Graph branches in <a href="https://github.com/ModernRelay/omnigraph">Omnigraph</a></h3>
-<p>Omnigraph is a database for facts that several agents share, such as customers and who looks after them.</p>
-<ul>
-<li><strong>Why you need it:</strong> when many agents write to one database, a wrong fact from one agent reaches all the others.</li>
-<li><strong>How to use it:</strong> the <a href="https://github.com/ModernRelay/omnigraph#install">project page</a> has a prompt to paste into your coding agent. It installs Omnigraph and builds a small first graph with you. Then give each agent its own branch with <code>omnigraph branch create --from main agent/ingest-42</code>. A person looks at the changes, and <code>omnigraph branch merge</code> makes them official.</li>
-<li><strong>What’s special:</strong> Git has branches for code, and Omnigraph has them for facts. An agent can only propose a change until somebody accepts it. The facts are stored as a graph, so you can also follow the links between them.</li>
-</ul>
+<p>Omnigraph is a database for facts that several agents share, such as customers and who looks after them. It stores them as a graph, so you can follow the links between them. When many agents write to one database, a wrong fact from one of them reaches all the others. So Omnigraph gives each agent a branch, as Git does for code.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Shared facts"] --> B["An agent's own branch"]
+    B --> C["The agent adds facts"]
+    C --> D{"A person&#x3C;br/>checks them"}
+    D -->|"Right"| E["Merge into the&#x3C;br/>shared facts"]
+    D -->|"Wrong"| F["The shared facts&#x3C;br/>stay the same"]
+</code></pre>
+<p>The <a href="https://github.com/ModernRelay/omnigraph#install">project page</a> has a prompt to paste into your coding agent. It installs Omnigraph and builds a small first graph with you. After that, <code>omnigraph branch create --from main agent/ingest-42</code> starts a branch, and <code>omnigraph branch merge</code> makes its facts official.</p>
 <h3 id="facts-that-change-in-synap">Facts that change in <a href="https://www.maximem.ai/">Synap</a></h3>
-<p>Synap, from Maximem, is a memory service for AI agents.</p>
-<ul>
-<li><strong>Why you need it:</strong> facts change. Lin looked after an account in June, and Mai took over in July. A simple memory may return both names, and the agent can’t tell which one is right today.</li>
-<li><strong>How to use it:</strong> sign up for the online service. Or run <a href="https://github.com/maximem-ai/maximem_synap_core">Synap Core</a>, the open-source version, on your own computer with Docker. Its page has a setup prompt that you can paste into your coding agent.</li>
-<li><strong>What’s special:</strong> many memory tools only store pieces of text and search them. Synap turns a conversation into facts and events, works out who they’re about and replaces what’s no longer true.</li>
-</ul>
+<p>Synap, from Maximem, is a memory service for AI agents. You can sign up for the online version. Or run <a href="https://github.com/maximem-ai/maximem_synap_core">Synap Core</a>, the open-source one, on your own computer with Docker, a program that runs apps in containers. Its page has a setup prompt that you can paste into your coding agent.</p>
+<p>Many memory tools only store pieces of text and search them. So when an account moves from Lin to Mai, a search may bring back both names, and the agent can’t tell which one is right today. Synap turns each conversation into facts and replaces what’s no longer true.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["June chat: Lin looks&#x3C;br/>after the account"] --> B["Synap saves Lin"]
+    B --> C["July chat: Mai&#x3C;br/>takes over"]
+    C --> D["Synap replaces&#x3C;br/>Lin with Mai"]
+    D --> E["Who looks after it?&#x3C;br/>Mai"]
+</code></pre>
 <h2 id="learning-from-past-runs">Learning from past runs</h2>
 <h3 id="replays-in-kitaru">Replays in <a href="https://github.com/zenml-io/kitaru">Kitaru</a></h3>
-<p>Kitaru, from the team behind ZenML, records what an agent does so you can run it again.</p>
-<ul>
-<li><strong>Why you need it:</strong> your agent gave a bad answer, so you changed the prompt. Did that fix it, or did it break something else?</li>
-<li><strong>How to use it:</strong> in your agent’s project, run <code>curl -fsSL https://kitaru.ai/install | bash</code>. Bring in the runs you already record with a tool such as Langfuse, or record new ones. Then replay the failed runs, and a few good ones, with the new prompt and compare.</li>
-<li><strong>What’s special:</strong> during a replay, the tools answer from the recording, so no customer is charged or emailed twice. Kitaru can also look for patterns across many runs, while many tools that record runs show one at a time.</li>
-</ul>
+<p>Kitaru, from the team behind ZenML, records what an agent does so you can run it again. Say your agent gave a bad answer, and you changed the prompt. Did that fix it, or did it break something else? Kitaru runs the old cases again with the new prompt.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Pick old runs:&#x3C;br/>the failed ones and&#x3C;br/>a few good ones"] --> B["Change the prompt"]
+    B --> C["Run the agent again"]
+    C --> D["Its tools answer&#x3C;br/>from the recording"]
+    D --> E["Compare the old and&#x3C;br/>new answers"]
+</code></pre>
+<p>Since the tools answer from the recording, no customer is charged or emailed twice.</p>
+<p>In your agent’s project, run <code>curl -fsSL https://kitaru.ai/install | bash</code>. You can bring in the runs you already record with a tool such as Langfuse, or record new ones. Many of those tools show one run at a time, while Kitaru can also look for patterns across all of them.</p>
 <h3 id="reusable-instructions-in-evolver">Reusable instructions in <a href="https://github.com/EvoMap/evolver">Evolver</a></h3>
-<p>Evolver reads an agent’s logs, looks for failures and successful fixes, and turns them into short instructions for later runs.</p>
-<ul>
-<li><strong>Why you need it:</strong> an agent can make the same mistake every week, because nobody turns the old logs into a rule.</li>
-<li><strong>How to use it:</strong> the older version 1 is the easiest to try. Run <code>npm install -g @evomap/evolver@^1.94.0</code>, then type <code>evolver</code> in a Git project. It reads the logs in the project’s <code>memory</code> folder, which it creates if you don’t have one, and prints an instruction for you to paste into your agent. Version 2 connects to the agent directly, but it needs more setup.</li>
-<li><strong>What’s special:</strong> the instructions are very short. Evolver calls each one a <strong>Gene</strong>. In the team’s <a href="https://arxiv.org/abs/2604.15097">own study</a>, they helped more on average than longer documents.</li>
-</ul>
-<p>A rule that fits only yesterday’s bug can make tomorrow’s answer worse, so try each one on a new problem.</p>
+<p>Evolver reads an agent’s logs, looks for failures and successful fixes, and turns them into short instructions for later runs. Without that, an agent can make the same mistake every week, because nobody turns the old logs into a rule.</p>
+<p>Each instruction is called a <strong>Gene</strong>, and it’s very short. In the team’s <a href="https://arxiv.org/abs/2604.15097">own study</a>, Genes helped more on average than longer documents. But a rule that fits only yesterday’s bug can make tomorrow’s answer worse, so try each one on a new problem.</p>
+<p>The older version 1 is the easiest to try. Run <code>npm install -g @evomap/evolver@^1.94.0</code>, then type <code>evolver</code> in a Git project. Put your agent’s logs in the project’s <code>memory</code> folder first. Evolver reads them and prints an instruction for you to paste into your agent. Version 2 connects to the agent directly, but it needs more setup.</p>
 <p>Check the license too. The team plans to make later versions source-available, so you can read the code but there are limits on using it.</p>
 <h2 id="running-a-model-locally">Running a model locally</h2>
 <h3 id="very-large-models-in-colibri">Very large models in <a href="https://github.com/JustVugg/colibri">Colibri</a></h3>
-<p>Colibri runs very large AI models on an ordinary computer.</p>
-<ul>
-<li><strong>Why you need it:</strong> the biggest open models don’t fit in a normal computer’s memory, and with an online service your text leaves your computer.</li>
-<li><strong>How to use it:</strong> download the desktop app and choose a model. If you prefer a terminal, <code>colibri launch</code> tells you whether your computer has enough memory for it.</li>
-<li><strong>What’s special:</strong> it keeps only the parts of the model it needs in memory and reads the rest from disk. This works with <strong>mixture-of-experts</strong> models, which use a few of their parts for each word. I explain them in <a href="/chlog/blog/what_comes_after_transformer/"><em>What Comes After the Transformer?</em></a>.</li>
-</ul>
+<p>Colibri runs very large AI models on an ordinary computer. The biggest open models don’t fit in a normal computer’s memory, so you’d normally use an online service, and your text would leave your computer.</p>
+<p>Some models, called <strong>mixture-of-experts</strong>, use only a few of their parts for each word. Colibri keeps those parts in memory and reads others from the disk when the model asks for them. I explain these models in <a href="/chlog/blog/what_comes_after_transformer/"><em>What Comes After the Transformer?</em></a>.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Disk: the whole model"] -->|"Only the parts it needs"| B["Memory: a few parts"]
+    B --> C["The next word"]
+    C -->|"May need other parts"| A
+</code></pre>
 <p>The price is speed. In <a href="https://github.com/JustVugg/colibri/blob/570deac8554fa90be372c1846bb6368c53328686/README.md">July</a>, a laptop with 25 GB of memory needed 10 to 20 seconds for each word or piece of a word with GLM-5.2, a very large model. That’s fine for a job that runs overnight, but too slow for a chat. Smaller models answer faster.</p>
+<p>The desktop app on the project page is the easy way to start. In a terminal, <code>colibri launch</code> tells you whether your computer has enough memory to run a model this way.</p>
 <h2 id="a-job-application-workflow">A job application workflow</h2>
 <h3 id="drafting-and-review-in-ai-job-search">Drafting and review in <a href="https://github.com/MadsLorentzen/ai-job-search">ai-job-search</a></h3>
-<p>ai-job-search turns Claude Code, a coding agent, into a helper for job applications.</p>
-<ul>
-<li><strong>Why you need it:</strong> a good application needs a CV and a letter that fit the job. Writing them again for every job takes hours.</li>
-<li><strong>How to use it:</strong> make a private copy of the project, as its page explains, and open Claude Code in it. Don’t fork it on GitHub, because a fork is always public and this copy holds your personal data. Run <code>/setup</code> to build your profile, then <code>/apply</code> with the link to a job ad.</li>
-<li><strong>What’s special:</strong> one agent writes the draft, and a second one reviews it in a fresh conversation. The author built it for a real job search, sent 69 applications with it, got 20 first interviews and found a job.</li>
-</ul>
+<p>ai-job-search turns Claude Code, a coding agent, into a helper for job applications. One agent writes a CV and a letter that fit the job, and a second one reviews them in a fresh conversation. The author built it for a real job search, sent 69 applications with it, got 20 first interviews and found a job.</p>
+<p>It runs inside your own copy of the project. Make that copy private, as the project page explains. A fork on GitHub is always public, and this copy will hold your personal data. Then open Claude Code there and use <code>/setup</code> once to build your profile. For each job, type <code>/apply</code> with the link to the ad.</p>
 <p>Both agents can repeat something that isn’t true. Check that “mentored one intern” hasn’t become “led a team”.</p>
 <h2 id="testing-across-systems">Testing across systems</h2>
 <h3 id="cross-device-tests-with-opentest">Cross-device tests with <a href="https://github.com/mcdcorp/opentest">OpenTest</a></h3>
 <p>OpenTest, from McDonald’s, tested websites, mobile apps and APIs together. The team no longer maintains it, and the code was archived in August 2026, so I wouldn’t install it now.</p>
 <p>The idea is still worth copying. One test placed an order on the website and checked that the same order appeared in the phone app. Two separate tests could both pass while looking at different orders.</p>
 <h3 id="aws-emulation-with-floci">AWS emulation with <a href="https://github.com/floci-io/floci">Floci</a></h3>
-<p>Floci imitates AWS services on your own computer.</p>
-<ul>
-<li><strong>Why you need it:</strong> testing on the real AWS, Amazon’s cloud, needs an account, can cost money and can change real data.</li>
-<li><strong>How to use it:</strong> run <code>brew install floci-io/floci/floci</code>, then <code>floci start</code> and <code>eval $(floci env)</code>. It needs Docker, a program that runs apps in containers. After that, your usual AWS tools talk to Floci instead of the cloud.</li>
-<li><strong>What’s special:</strong> it’s free and needs no account. According to Floci, LocalStack, the tool many people used for this, now asks for one. Floci also says that it starts faster and uses less memory than LocalStack.</li>
-</ul>
-<p>An imitation can behave differently, so keep a few tests on the real AWS.</p>
+<p>Floci imitates AWS, Amazon’s cloud, on your own computer. You can test your code there without an account, without a bill and without changing real data.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">brew</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> floci-io/floci/floci</span></span>
+<span class="line"><span style="color:#B392F0">floci</span><span style="color:#9ECBFF"> start</span></span>
+<span class="line"><span style="color:#79B8FF">eval</span><span style="color:#E1E4E8"> $(</span><span style="color:#B392F0">floci</span><span style="color:#9ECBFF"> env</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>After the last line, your usual AWS tools talk to Floci instead of the cloud. It needs Docker, a program that runs apps in containers.</p>
+<p>Many people used LocalStack for this. According to Floci, LocalStack now asks for an account. Floci doesn’t, and it says that it also starts faster and uses less memory. An imitation can behave differently, so keep a few tests on the real AWS.</p>
 <h2 id="repeating-a-good-run">Repeating a good run</h2>
 <p>In July I kept asking one question. When an agent does a job well, how do I find out why? Maybe the model made a good decision. Maybe somebody left the right file open.</p>
 <p>My answer is to <strong>save the evidence, then repeat the check</strong>. This week I’d take one job that went well and save the input, the tool results and one test that shows the answer is right. Then I’d run the job again a few times. If a run fails, I’d look for the first step that’s different.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
