@@ -82,14 +82,31 @@ For example, these are two ways to introduce a tool for finding security problem
 
 To check, imagine moving a project to another place in the post. If a sentence stops making sense, rewrite it.
 
+## Show why the reader needs a tool
+
+A description isn’t enough. After you say what a tool is, answer three questions. This applies to roundups and to any other list of tools.
+
+- **Why you need it.** Name the problem and who has it. Say what goes wrong without the tool.
+- **How to use it.** Give the first step, such as the install command, and one real thing to do with it. Copy the command from the project’s own page.
+- **What’s special.** Compare it with what the reader would use without it, such as a text search, a built-in feature or a similar tool. If nothing is special, say so or leave the tool out.
+
+Most tools in a roundup need all three, with these labels, so a reader can scan them. Not every one does. A paper, an idea or a stopped project may have nothing to install, and a table can hold the answers. Never invent an answer to fill the format.
+
+For example, these are two ways to describe claude-mem, which gives a coding agent a memory.
+
+- **Only a description:** “It helps an agent remember earlier sessions. I’d test it on a bug that takes more than one day.” The reader knows how to check it, but not why to install it or how.
+- **Useful:** “A new session doesn’t know what you did yesterday, so you explain it all again. Run `npx claude-mem install` and work as usual. You don’t write the notes yourself, because a second agent does.”
+
+Sentences like “I’d test…” show how to check a tool, not how to use it. Keep one only when it warns about a real limit.
+
 ## Keep only what the reader needs
 
 This applies to every blog post and report.
 
 - **Choose the depth first.** A roundup introduces many things. A guide explains one. Don’t put a guide inside a roundup.
-- **Give each project four things.** Say what it is, why it’s interesting, one example and one thing to try. Aim for 80 words in a roundup, and stop at 150. Only one project in the post can have more, up to 250.
+- **Keep each project short.** Say what it is, then answer the three questions above. Aim for 100 words in a roundup, and stop at 150. Only one project in the post can have more, up to 250.
 - **Test every detail.** Remove it and read again. If the point is still clear, leave it out.
-- **Keep test plans out of roundups.** One sentence on what to try is enough. Steps, commands, settings and exact scores belong in a guide.
+- **Keep test plans out of roundups.** One first step, such as an install command, is enough. Longer steps, settings and exact scores belong in a guide.
 - **Move big ideas.** If an idea needs more room, give it its own post and link to it.
 
 For example, these are two ways to describe the same result.
