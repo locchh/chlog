@@ -89,7 +89,7 @@ These problems came from our own December posts.
 
 | Problem | What the reader saw | Repair |
 | --- | --- | --- |
-| **Text against table** | The text put the check inside the agent’s harness. The table put it in the automation layer, which the post said could wait | Keep the check in one place in both |
+| **Text against table** | The text put the check inside the agent’s harness. The table put it in the automation layer, which the post said could wait | Keep the check in one place, or say how the two fit together |
 | **Ending against evidence** | The ending promised training with less memory. The numbers showed a standard method using less | Say what the test really showed |
 | **Two true statements** | Task length doubles every 3.6 months, but there is “no strong acceleration” | Say that the growth is fast but steady |
 | **Action from nowhere** | “Turn auto-apply back on”, with no word on what it does | Explain it before asking for the action |
