@@ -100,60 +100,68 @@ To try it, I'd take version 3.5, hide one shop's last month and see whether it p
 
 TabPFN needs a table of examples. Sometimes I have no table, only a list of possible answers. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a model made for that kind of decision. It can do more, but here I only need one thing. I give it a question and a fixed list of choices, and it returns a probability for each one.
 
-[In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly models like Jev could make a decision. This time I'm asking where in a program that decision belongs. I have three ideas. The first is a use its makers describe, and the other two are my own. I haven't built any of them yet. In each one, exact rules do what they can and Jev gets the question that's left.
+[In September](/chlog/blog/interesting_things_in_september_2026/) I was interested in how quickly models like Jev could make a decision. This time I'm asking where in a program that decision belongs. I have three ideas. The first is a use its makers describe, and the other two are my own. I haven't built any of them yet. They differ in who makes the list of choices, and in what Jev decides.
 
-| Idea | What the exact rules do | What Jev decides |
+| Idea | Who makes the list | What Jev decides |
 | --- | --- | --- |
-| **General classifier** | Ordinary code collects the text and applies my cutoff, the lowest probability I'll accept | Which label from my list fits |
-| **Parser helper** | A **parser**, which works out how a text is structured, reads the text its rules cover | The meaning of text the parser can't read |
-| **Hybrid language** | The compiler checks that every choice is handled | Which branch to run |
+| **General classifier** | I write it | Which label fits |
+| **Language tools**, such as a compiler | The tool's exact rules find it | Which one was meant |
+| **Hybrid language**, ordinary code that can ask Jev | The programmer writes it in the code | What the program does next |
 
 #### Jev as a general classifier
 
-I first thought of Jev as a **bug classifier**. A test fails and I ask whether the cause is a bad test setup or a product bug, or whether there's too little evidence to tell. Then I noticed that nothing in that question is special to tests. With a different list, the same steps can sort customer messages, pull requests or lines from a server log. TypeSafe's [own first example](https://pypi.org/project/typesafe-sdk/) sorts a support ticket.
+I first thought of Jev as a **bug classifier**. A test fails and I ask whether the cause is a bad test setup or a product bug, or whether there's too little evidence to tell. Then I noticed that nothing in that question is special to tests. With a different list, the same idea can sort customer messages, pull requests or lines from a server log. TypeSafe's [own first example](https://pypi.org/project/typesafe-sdk/) sorts a support ticket.
 
-The steps stay the same each time. Every list also needs a way out, such as "none of these". Without one, Jev can only choose between answers that may all be wrong.
+Each time, I write the list, ask Jev, and use its top choice only if it passes a **cutoff**, the lowest probability I'll accept. Every list also needs a way out, such as "none of these". Without one, Jev can only choose between answers that may all be wrong.
 
 ```mermaid
 flowchart TD
     A["Anything I can describe in text"] --> B{"Jev: which choice fits?"}
     L["My list of choices"] --> B
-    B -->|"One passes my cutoff"| C["Use that label"]
-    B -->|"None does, or a way out wins"| D["Ask a person"]
+    B -->|"The top choice passes my cutoff"| C["Use that label"]
+    B -->|"It doesn't, or a way out wins"| D["Ask a person"]
 ```
 
 A label can pass my cutoff and still be wrong. So before trusting a new list, I'd compare Jev's labels with some that a person made.
 
-#### Jev as a parser helper
+#### Jev inside a lexer, parser or compiler
 
-The classifier gives one label to a whole piece of text. Some programs need to know how the pieces of a text fit together, and that is the job of a parser. Could Jev help there too?
+For the classifier, I have to write the list myself. Some tools already have one. A **lexer** cuts text into words and labels them. A **parser** works out how the words fit together. A **compiler** turns code into a program. All three follow exact rules, and sometimes the rules leave more than one option.
 
-Take a ticket filter such as `status = open AND age > 7`, with age in days. I write the rules for a valid filter, and the parser follows them. That works until someone types `older than 7 days`. I can add a rule for every phrase I think of, and someone will type the next one.
+| Tool | Example | The options |
+| --- | --- | --- |
+| **Lexer** | `show bugs from May` | May is a person, or a month |
+| **Parser** | `close tickets from customers with no reply` | The tickets have no reply, or the customers don't |
+| **Compiler** | Rust code that uses `Error` without saying which one | Three fixes, because the compiler finds three items with that name |
 
-So I'd let Jev help only where the rules get stuck. Two common parsers get stuck in different ways, so each would ask Jev a different question.
+I ran these examples without Jev. For the first two, I wrote a few rules for [Lark](https://github.com/lark-parser/lark/blob/master/docs/parsers.md), a Python library that does the work of both a lexer and a parser. It found both readings each time. The Rust compiler stopped with an error and listed all three fixes, but it didn't say which one I meant.
 
-- **[ANTLR](https://www.antlr.org/) works top-down.** It starts with the rule it wants, such as "a filter goes here", and then looks for text that fits. It would ask what to **expect** next.
-- **[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) works bottom-up.** It starts with the words and joins them into bigger pieces. It would ask what the pieces it has **make** together.
+That's the question I'd give to Jev, because the answer depends on meaning.
+
+- **Lexer.** Jev labels a word by what it means in the sentence. I call this a **semantic lexer**. The rules say which labels the word could have, and Jev picks one. The example is an ordinary sentence, so this isn't only for code.
+- **Parser.** Jev picks which way to read the sentence.
+- **Compiler.** Jev puts the most likely fix first, and the programmer still chooses.
+
+For the lexer and the parser, the steps look like this.
 
 ```mermaid
 flowchart TD
-    A["older than 7 days"] --> B["ANTLR: I need a filter, but no kind of filter fits"]
-    A --> C["Tree-sitter: I have a 7 and some words I can't join"]
-    B --> D{"Jev: which kind of filter should I expect?"}
-    C --> E{"Jev: what do these pieces make together?"}
-    D -->|"Older-than filter"| F["Ordinary code copies the 7, writes age > 7 and parses again"]
-    E -->|"Older-than filter"| F
-    F -->|"Fits"| G["Show the finished filter"]
-    F -->|"Does not fit"| H["Ask the user"]
-    D -->|"None of these, or unsure"| H
-    E -->|"None of these, or unsure"| H
+    A["Text"] --> B["Exact rules find every valid option"]
+    B --> C{"How many are there?"}
+    C -->|"None"| D["Show an error"]
+    C -->|"One"| E["Use it"]
+    C -->|"Several"| F{"Jev: which one was meant?"}
+    F -->|"The top choice passes my cutoff"| E
+    F -->|"It doesn't"| G["Ask the person"]
 ```
 
-Both can reach the same filter, but Tree-sitter looks easier to try. It leaves a mark around the text it doesn't recognize, so I can send that part to Jev afterward without changing the parser. When Jev isn't sure, I'd ask the person, because a wrong filter quietly hides tickets.
+Jev can still pick the wrong option, but never one that the rules forbid. So I'd keep it away from the rules themselves, such as checking whether a program is correct.
+
+Something close to this has been tried. In [a 2025 paper](https://arxiv.org/abs/2511.16577), exact rules list the possible meanings of a word and a language model chooses one. To try it with Jev, I'd start with Lark, because it can return every reading.
 
 #### Jev inside a hybrid language
 
-The parser helper only works out what someone typed. It has no say in what the program does next. What if the language itself could ask Jev a question **while the program runs**?
+In those tools, Jev only picks what someone meant, and ordinary code decides what to do about it. What if a program could also ask Jev **which step to take next**?
 
 I'm imagining a mostly ordinary language with one extra keyword, `decide`. Here's how a support inbox might use it. The syntax is made up, and `order` is the order the message is about.
 
@@ -169,7 +177,9 @@ decide message as refund | bug | question | none {
 
 Two of these branches are ways out. `none` means Jev thinks the message is something else, and `unsure` means no choice passed the cutoff, which the programmer sets. Every line outside `decide` follows exact rules.
 
-Why not just call Jev from a library? For one program, I would. The keyword helps because the compiler can check that every choice has a branch, so nobody forgets `unsure`. It could also help when a large language model (LLM) writes the code, because a reviewer could find every one of Jev's decisions by searching for `decide`.
+Why not just call Jev from a library? For one program, I would. The keyword helps because the compiler can check that every choice has a branch, so nobody forgets `unsure`.
+
+I'd try the three ideas in the order of the table. The classifier needs only a list, and the language would need a whole new compiler.
 
 ### Document updates in RAG, CAG and KAG
 
