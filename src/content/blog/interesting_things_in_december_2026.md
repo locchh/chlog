@@ -104,7 +104,11 @@ Top down (LL)     Bottom up (LR)
 └─ 3 refund       └─ 2 refund
 ```
 
-[ANTLR](https://github.com/antlr/antlr4) turns rules that you write into a top-down parser. When several rules fit, it takes the first one. [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) makes a bottom-up parser, which can follow several paths at once and drop the ones that fail. Both let you add your own code where the rules aren't enough, through [semantic predicates](https://github.com/antlr/antlr4/blob/master/doc/predicates.md) in ANTLR and [external scanners](https://tree-sitter.github.io/tree-sitter/creating-parsers/4-external-scanners.html) in Tree-sitter. That's where I'd call Jev. TypeSafe says one answer takes 70 to 500 milliseconds, so I'd ask only when the rules can't settle it.
+In both names, the first L means reading from left to right. The second letter is the order of the steps. In **LL**, it stands for leftmost. The parser opens the big piece, then fills in its parts from the left. In **LR**, it stands for rightmost, but the parser runs that order backwards, so it finishes the small pieces first.
+
+[ANTLR](https://github.com/antlr/antlr4) turns rules that you write into a top-down parser. Its method is **ALL(\*)**, or adaptive LL. When several rules fit, it takes the first one. [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) makes a bottom-up parser with **GLR**, or generalized LR. It can follow several paths at once and drop the ones that fail.
+
+Both let you add your own code where the rules aren't enough, through [semantic predicates](https://github.com/antlr/antlr4/blob/master/doc/predicates.md) in ANTLR and [external scanners](https://tree-sitter.github.io/tree-sitter/creating-parsers/4-external-scanners.html) in Tree-sitter. That's where I'd call Jev. TypeSafe says one answer takes 70 to 500 milliseconds, so I'd ask only when the rules can't settle it.
 
 #### One rule, written twice in COBOL
 
