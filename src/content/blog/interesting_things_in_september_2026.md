@@ -10,37 +10,47 @@ draft: false
 
 The biggest news this month is a new kind of model that doesn't write text. You give it a situation and a list of choices, and it picks one. Several teams released one at about the same time, so [decision models](#decision-models) come first.
 
-The other projects are separate, so skip to the ones you need. They cover [improving an agent](#improving-an-agents-harness), [memory and search](#memory-and-search), [models without tokens](#models-without-tokens), [computers and models for agents](#computers-and-models-for-agents), [agent teams](#agent-teams), [looking inside software](#looking-inside-software) and [specs](#specs-before-code). I updated this post in December 2026, and it says where a project has changed.
+The other projects are separate, so skip to the ones you need. They cover [improving an agent](#improving-an-agents-harness), [memory and search](#memory-and-search), [models without tokens](#models-without-tokens), [computers and models for agents](#computers-and-models-for-agents), [agent teams](#agent-teams), [looking inside software](#looking-inside-software) and [specs](#specs-before-code). For most tools, I say why you'd need it, how to start and what makes it special. The research papers have nothing to install, so I only explain the idea. I updated this post in December 2026.
 
 ## Decision models
 
 A **decision model** answers three kinds of question. Is this true? Which option fits? How much, on a scale? It gives a probability with each answer, and your code can use the answer directly. Many teams call this **System One**, after the fast and automatic side of human thinking. A chat model would be the slow side.
 
+You need one when your program has to make the same small choice many times, such as “Which team should get this message?” A chat model can do that, but it's slower, and your code has to pull the answer out of a sentence. A few fixed rules are fast, but they miss messages worded in a new way.
+
 | Model | What's different | How to start | Watch out for |
 | --- | --- | --- | --- |
-| **[Jev](https://docs.typesafe.ai/introduction)** from TypeSafe | An online service. TypeSafe calls it the first public System One model | Read its [agent skill](https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md) | You write the code that combines the answers |
+| **[Jev](https://docs.typesafe.ai/introduction)** from TypeSafe | An online service, so there's no model to run yourself. It also reads images | Get a key from TypeSafe and follow its [introduction](https://docs.typesafe.ai/introduction) | You write the code that combines the answers |
 | **[CLM](https://github.com/Contrastive-LM/CLM)** | The code and the model are open. It can reuse work when the same situation or choice comes back | Run its server on your own graphics card | It cuts off long texts unless you raise the limit |
-| **[Laya](https://github.com/NandhaKishorM/laya)** | Runs on your own computer, in more than 100 languages | Install the Python package | The English version can be very sure and still wrong in other languages, so let Laya choose the version |
+| **[Laya](https://github.com/NandhaKishorM/laya)** | Runs on your own computer, in more than 100 languages | Install the Python package | It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so let Laya choose |
 | **[Strands Decider](https://github.com/strands-agents/strands-decider)** | A small open model, made for decisions inside agents | Install the command-line tool and ask one question | When it's less than 90% sure, its guide says to check or ask a person |
 | **[OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions)** | An online service that also reads images. You pay only for the input | Read the guide | It was a public beta in October. Test it on your own examples |
 
 ### Question design in TypeSafe's skill
 
-TypeSafe's [skill file](https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md) is a guide to asking a decision model good questions, and most of it applies to the other models too. The main advice is to ask small questions and let your code make the decision. Instead of “Should this ticket be escalated?”, ask “Does the customer sound frustrated?” and “Which product is this about?”. Then you write the rule yourself, where you can see it and test it.
+TypeSafe's [skill file](https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md) is a guide to asking a decision model good questions.
+
+- **Why you need it:** it's easy to ask too much at once. “Should this ticket be escalated?” hides several choices inside one answer.
+- **How to use it:** just read it, because most of the advice also fits the other models. Or run `npx skills add typesafe-ai/skills --skill typesafe-ai` so your coding agent follows it as a **skill**, a file of instructions.
+- **What's special:** the model only judges, and your code decides. Ask “Does the customer sound frustrated?” and “Which product is this about?”. Then write the rule yourself, where you can see it and test it.
 
 The model always picks one of your options, even when none of them fits. So ask a separate yes-or-no question about whether anything fits.
 
 ### Tool checks with Strands Decider
 
-[The Strands team](https://strandsagents.com/blog/introducing-strands-decider/) shows a good use for a decision model. Before an agent uses a tool, the model checks two things. Did the user really give these details? Is it too early to use this tool? In their [example](https://github.com/strands-agents/strands-decider/blob/main/examples/strands/README.md), an agent that checks the weather asks which city you mean instead of guessing.
+[Strands Decider](https://github.com/strands-agents/strands-decider) is an open decision model for agents. The [Strands team](https://strandsagents.com/blog/introducing-strands-decider/) shows how to use it as a check before an agent uses a tool.
 
-That's [the watcher I keep writing about](/chlog/blog/the_seat_needs_a_watcher/), and it's small enough to run on your own computer. I'd put it in front of one risky tool first, such as sending an email.
+- **Why you need it:** agents guess. If you ask about the weather and don't name a city, the agent may pick one for you.
+- **How to use it:** run `pip install strands-decider`, then follow the [weather example](https://github.com/strands-agents/strands-decider/blob/main/examples/strands/README.md). I'd put it in front of one risky tool first, such as sending an email.
+- **What's special:** it checks two things before the tool runs. Did the user really give these details? Is it too early to use this tool? A line in the prompt can only ask the agent to be careful, but this check can stop it.
+
+That's [the watcher I keep writing about](/chlog/blog/the_seat_needs_a_watcher/), and it's small enough to run on your own computer.
 
 ### Faster memory with Jev-Mem
 
 [Jev-Mem](https://arxiv.org/pdf/2609.23986) is a research project on memory for AI agents. Many memory systems ask a large model how to file and find every note, and that's slow. Jev-Mem gives those small choices to a decision model. It calls a large model only for hard questions and for writing the answer.
 
-On one benchmark, it answered better than the systems it was compared with, and it built its memory several times faster. The authors ran that test themselves. In your own agent, I'd count how many large-model calls only sort or search notes.
+On one benchmark, it answered better than the systems it was compared with, and it built its memory several times faster. The authors ran that test themselves. If your own agent uses a large model just to sort and search its notes, this idea could make it cheaper.
 
 ## Improving an agent's harness
 
@@ -54,17 +64,23 @@ If your agent keeps failing at one kind of task, I'd change its instructions and
 
 ### Small lessons in prime-agent
 
-[prime-agent](https://github.com/PrimeIntellect-ai/prime-agent) is an open-source agent for coding and research that I also covered [in August](/chlog/blog/interesting_things_august_2026/). Its `/refine` command looks back at a run and makes small changes to the agent's extra instructions, memories and skills. Each change needs evidence from the run, and you can undo it.
+[prime-agent](https://github.com/PrimeIntellect-ai/prime-agent) is an open-source agent for coding and research that I also covered [in August](/chlog/blog/interesting_things_august_2026/). Here I look only at its `/refine` command.
 
-I'd run `/refine` after one job that went badly and read what it wants to change. The agent runs code with your permissions, so I'd give it a separate environment.
+- **Why you need it:** after a bad run, you usually change the instructions by hand, or you forget and see the same mistake again.
+- **How to use it:** on Mac or Linux, install it with `curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh`. After a job that went badly, type `/refine` and read what it changed.
+- **What's special:** it makes small changes to the agent's extra instructions, memories and skills. Each change needs evidence from the run, and you can undo it.
+
+The agent runs code with your permissions, so I'd give it a separate environment.
 
 ### Learned rules in ECC
 
 [ECC](https://github.com/affaan-m/ecc) is a large collection of instructions, rules and small programs for coding agents, mainly Claude Code.
 
-The part I'd look at is its [continuous learning](https://github.com/affaan-m/ECC/blob/main/skills/continuous-learning-v2/SKILL.md). It watches your sessions and writes down small rules, such as something you corrected more than once. Each rule has a score for how sure ECC is, and related rules can become a skill.
+- **Why you need it:** you correct your agent about the same thing again and again, such as which test command to use.
+- **How to use it:** run `npx ecc-universal@2.2.3 setup`, or copy the newest version of that command from its page. In Claude Code, `/learn` saves a pattern from the current session.
+- **What's special:** it can also do this by itself. Its [continuous learning](https://github.com/affaan-m/ECC/blob/main/skills/continuous-learning-v2/SKILL.md) watches your sessions and writes down small rules, each with a score for how sure it is. Related rules can become a skill.
 
-The learning is off by default. If you turn it on, read the rules from time to time. A rule with a high score is used without asking you, and [a stale rule is worse than no rule](/chlog/blog/start_at_the_cheap_end/). Install ECC only from its official sources, because the project warns that other copies may contain malware.
+The automatic part is off by default. If you turn it on, read the rules from time to time. A rule with a high score is used without asking you, and [a stale rule is worse than no rule](/chlog/blog/start_at_the_cheap_end/). Install ECC only from its official sources, because the project warns that other copies may contain malware.
 
 ## <span id="3-finding-things--memory-documents-code">Memory and search</span>
 
@@ -76,23 +92,33 @@ The paper also tests forgetting, and that worked better. The authors removed abo
 
 ### Long documents in PageIndex
 
-[PageIndex](https://github.com/VectifyAI/PageIndex) finds answers in long documents. Many tools cut a document into small pieces and look for pieces similar to your question. But a similar piece may not hold the answer. PageIndex builds a tree, like a table of contents, and a model works its way down to the right section.
+[PageIndex](https://github.com/VectifyAI/PageIndex) finds answers in long documents, such as reports, contracts and manuals.
 
-I'd try it on a long report or a manual with clear chapters, and check that the page it gives really has the answer. A model has to think during each search, so a search can cost more than a simple lookup.
+- **Why you need it:** many tools cut a document into small pieces and look for pieces similar to your question. But a similar piece may not hold the answer.
+- **How to use it:** run `pip install -U pageindex` and add a key for a model. Give it a long PDF and ask a question.
+- **What's special:** it builds a tree, like a table of contents, and a model works its way down to the right section. So you can see which part of the document the answer came from.
+
+A model has to think during each search, so a search can cost more than a simple lookup. I'd use it for a few long documents, not for thousands of short ones.
 
 ### Fast code search with tgrep
 
-[tgrep](https://github.com/microsoft/tgrep), from Microsoft, is a text search for large codebases. It builds an index first, so each search opens only the files that could match. GitHub Copilot CLI already uses it. Coding agents search much more often than people do, so slow searches add up.
+[tgrep](https://github.com/microsoft/tgrep), from Microsoft, is a text search for large codebases.
 
-I'd time the same search with your usual tool and with tgrep on your biggest project. The index can be behind your latest edits, so also search for a line you just wrote.
+- **Why you need it:** coding agents search much more often than people do. On a very big project, each normal search reads all the files, and the waiting adds up.
+- **How to use it:** run `brew install tgrep`, then `tgrep serve .` in your project. In another terminal, search with `tgrep -- "fn main" .`
+- **What's special:** it builds an index first, so each search opens only the files that could match. GitHub Copilot CLI already uses it.
+
+On a small project, your usual search is already fast enough.
 
 ### Reference material in XERJ
 
 [XERJ](https://github.com/xerj-org/xerj) is a search engine for AI agents that runs on your own computer. It searches code, documents, logs and tables, by keyword or by meaning.
 
-I'm more interested in its [Corpus Hub](https://hub.xerj.org/), a library of reference material prepared for agents, such as database code and security rules. An agent can look up how another project solved a problem before writing its own code. That's close to [the hub of knowledge](/chlog/blog/how_to_build_knowledgebase/#a-hub-of-knowledge) I described in July.
+- **Why you need it:** your agent has to use a library it doesn't know well, so it guesses. Or it opens many whole files to find one example.
+- **How to use it:** install it, connect it to Claude Code or Cursor with `xerj init`, then run `xerj autoindex` on the library's folder. The [project page](https://github.com/xerj-org/xerj) has a prompt that lets your agent do all of this.
+- **What's special:** the agent gets short passages instead of whole files. In the project's [own study](https://xerj.org/case-studies/reference-coding), agents with XERJ solved the same tasks as agents with a plain text search, at about half the cost. It doesn't help with a popular library that the model already knows.
 
-In the project's [own study](https://xerj.org/case-studies/reference-coding), agents that used XERJ solved the same tasks as agents with a plain text search, and wrote less, which makes each run cheaper. This helps most when the material is new to the model. So I'd try it on a library your model doesn't know well.
+XERJ also has a [Corpus Hub](https://hub.xerj.org/), a library of material prepared for agents, such as database code and security rules. That's close to [the hub of knowledge](/chlog/blog/how_to_build_knowledgebase/#a-hub-of-knowledge) I described in July.
 
 ## Models without tokens
 
@@ -104,57 +130,87 @@ There's nothing to install here. It's worth reading if you wonder [what comes af
 
 ## Computers and models for agents
 
-### Sandbox copies in forkd
+### Sleeping sandboxes in Sandstorm
 
-forkd, now called Sandstorm, began as a way to copy a running **sandbox**, a closed-off virtual computer for an agent. A copy took a fraction of a second. So an agent could stop in the middle of a job, make two copies and try two solutions for real. I wrote that [you can't fork yourself](/chlog/blog/you_cant_fork_yourself/), but an agent can.
+[Sandstorm](https://github.com/deeplethe/sandstorm), called forkd until recently, runs **sandboxes**, closed-off virtual computers where agents can work safely.
 
-As [Sandstorm](https://github.com/deeplethe/sandstorm), the project has a different goal. It puts unused sandboxes to sleep, so one computer can hold thousands of them. If you want the copying version, use [the last forkd release](https://github.com/deeplethe/sandstorm/tree/v0.5.3).
+- **Why you need it:** agents spend much of their time waiting. If each one has its own sandbox, a computer runs out of memory while most of them do nothing.
+- **How to use it:** you need a Linux computer. Download the code and follow the quick start, which opens a page where you create sandboxes.
+- **What's special:** Sandstorm puts unused sandboxes to sleep and wakes them quickly. The project says that one computer can hold thousands of them.
+
+In September, as forkd, it did something else. It copied a running sandbox in a fraction of a second. So an agent could stop in the middle of a job, make two copies and try two solutions for real. I wrote that [you can't fork yourself](/chlog/blog/you_cant_fork_yourself/), but an agent can. To copy sandboxes like that, use [the last forkd release](https://github.com/deeplethe/sandstorm/tree/v0.5.3).
 
 ### Desktop control in Cua
 
-[Cua](https://github.com/trycua/cua) lets an agent use desktop apps and browsers. It works on macOS, Windows and Linux, often without moving your mouse. Cua can also give the agent its own virtual computer, so it doesn't have to work on yours.
+[Cua](https://github.com/trycua/cua) lets an agent use desktop apps and browsers on macOS, Windows and Linux.
 
-I'd begin with the project's own first example, where the agent opens the calculator and checks the result. Some of Cua's older packages are no longer maintained. Its README lists them, so check there before you install one.
+- **Why you need it:** many programs have no command line, so an agent can't use them. Somebody has to click.
+- **How to use it:** on a Mac, run `/bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)"`. Then try the project's first example, where the agent opens the calculator and checks the result. The project page has the commands for Windows and Linux.
+- **What's special:** it can often work in the background without moving your mouse, so you can keep using the computer. It can also give the agent its own virtual computer.
+
+Some of Cua's older packages are no longer maintained. Its README lists them, so check there before you install one.
 
 ### Local model choice with llmfit
 
-[llmfit](https://github.com/AlexsJones/llmfit) checks your computer and tells you which open AI models will run well on it. It looks at the processor, the memory and the graphics card, and estimates the speed of each model.
+[llmfit](https://github.com/AlexsJones/llmfit) checks your computer and tells you which open AI models will run well on it.
 
-It's one command, so I'd run it before paying for a model. That's [starting at the cheap end](/chlog/blog/start_at_the_cheap_end/). The speeds are only estimates until you run its benchmark. After that, your real numbers replace them.
+- **Why you need it:** there are hundreds of models in different sizes. It's annoying to download 20 GB and then find out that it's too slow.
+- **How to use it:** run `curl -fsSL https://llmfit.axjns.dev/install.sh | sh`, then type `llmfit`.
+- **What's special:** it looks at your own processor, memory and graphics card, estimates how fast each model will be and ranks them for you. A normal list of models only gives you the sizes, and you have to work out the rest.
+
+I'd run it before paying for a model. That's [starting at the cheap end](/chlog/blog/start_at_the_cheap_end/). The speeds are only estimates until you run its benchmark.
 
 ### Model comparison with LLM Stats
 
-[LLM Stats](https://llm-stats.com/) is a website that compares AI models by test scores, price, speed and how much text they can read at once. You can put two models side by side.
+[LLM Stats](https://llm-stats.com/) is a website that compares AI models.
 
-I'd use it to make a short list. A high score on a public test doesn't show how a model will do on your work. So I'd try the best two or three on a real task before choosing.
+- **Why you need it:** new models come out every week, and each company shows only the tests where it wins.
+- **How to use it:** open the site and put two models side by side.
+- **What's special:** test scores, price, speed and how much text a model can read at once are all in one place, for models from many companies.
+
+Use it only to make a short list. A high score on a public test doesn't show how a model will do on your work, so try the best two or three on a real task.
 
 ## Agent teams
 
 ### Long projects in OpenRig
 
-[OpenRig](https://github.com/mvschwarz/openrig) runs a team of coding agents, such as Claude Code and Codex, on your own computer. You tell a lead agent what you want. It gives work to specialists, and it comes back with results and with decisions only you can make. The team keeps its work and its context from one day to the next, so the agent that already knows a part of the project can work on it again.
+[OpenRig](https://github.com/mvschwarz/openrig) runs a team of coding agents, such as Claude Code and Codex, on your own computer.
 
-The project suggests starting with one useful change, and I'd do the same. The agents use your own accounts, so watch the cost while the team grows.
+- **Why you need it:** with several agents open, you become the messenger. You copy results between terminals and remember who was doing what.
+- **How to use it:** run `npm install -g @openrig/cli`, then `rig setup`, and `rig up starter` in your project. That starts a small team with a builder and a reviewer.
+- **What's special:** in a bigger team, you talk to one lead agent, and it gives work to the others. It comes back with results and with decisions only you can make. The team also stays from one day to the next, so the agent that already knows a part of the project can work on it again.
+
+The agents use your own accounts, so each extra agent adds to the cost.
 
 ## Looking inside software
 
 ### Feature explanations in REA
 
-[REA](https://github.com/morluto/rea), short for Reverse Engineer Anything, helps a coding agent look inside finished software. That can be an app, a game or a website. The agent explains how a feature works, shows the evidence and says what it couldn't check.
+[REA](https://github.com/morluto/rea), short for Reverse Engineer Anything, helps a coding agent look inside finished software, such as an app, a game or a website.
 
-I'd point it at a program I wrote myself, because then I can tell whether the explanation is right. Use it only on software you own or are allowed to examine. For some programs you may also need a tool such as Ghidra, which reads compiled code.
+- **Why you need it:** you like a feature in some program, or you have an old program without its source code, and you want to know how it works.
+- **How to use it:** run `npx rea-agents setup` and restart your agent. Then ask how one feature works. For some programs you also need a tool such as Ghidra, which reads compiled code.
+- **What's special:** the answer comes with evidence from the program, and REA says what it couldn't check. Without that, an agent can only guess from the outside.
+
+Use it only on software you own or are allowed to examine.
 
 ## Specs before code
 
-A **spec** says what to build before an agent writes any code. These two tools do that job in different ways, so I compare them.
+A **spec** says what to build before an agent writes any code. You need one when a feature is too big for one prompt. Without it, the agent fills the gaps with guesses, and you notice only after the code is written. These two tools do that job in different ways, so I compare them.
 
 ### Changes in OpenSpec
 
-[OpenSpec](https://github.com/Fission-AI/OpenSpec/) works one change at a time. You explore the problem with the agent, and it writes a proposal, the requirements, a design and a task list. After the code is done, the new requirements become part of the project's main spec. So the spec grows with the code. Its [website](https://openspec.dev/) shows the full process.
+[OpenSpec](https://github.com/Fission-AI/OpenSpec/) works one change at a time.
+
+- **How to use it:** run `curl -fsSL https://openspec.dev/cli/install.sh | sh`, then `openspec init` in your project. Start with `/openspec-explore`, which reads your code and discusses the problem with you. When you know what you want, `/openspec-propose` writes a proposal, the requirements, a design and a task list.
+- **What's special:** after the code is done, the new requirements become part of the project's main spec. So you don't have to describe the whole old system first. The spec grows with each change.
 
 ### Phases in Spec Kit
 
-[Spec Kit](https://github.com/github/spec-kit), from GitHub, has more structure. You first write a **constitution**, a short list of rules for the whole project. Then each feature goes through fixed steps, from the spec and the plan to the code. The last step compares the code with the spec, and you repeat it until they match. Spec Kit also has processes for fixing bugs and for deciding whether an idea is worth building.
+[Spec Kit](https://github.com/github/spec-kit), from GitHub, takes each feature through fixed steps, from the spec to the code.
+
+- **How to use it:** you need uv, a tool for installing Python programs. Run `uv tool install specify-cli`, then `specify init my-project --integration copilot`, or choose another agent. First write a **constitution** with `/speckit-constitution`. That's a short list of rules for the whole project.
+- **What's special:** everybody on the team follows the same process. The last step compares the code with the spec, and you repeat it until they match. It also has processes for fixing bugs and for deciding whether an idea is worth building.
 
 ### OpenSpec or Spec Kit
 
@@ -164,7 +220,7 @@ A **spec** says what to build before an agent writes any code. These two tools d
 | Starting point  | Explore the existing code            | Write the project rules first           |
 | Best for        | Code you already have                | New projects and a shared team process  |
 | Also handles    | Specs shared by several projects     | Bug fixes and checking new ideas        |
-| Needs           | Node                                 | Python and uv                           |
+| Needs           | Nothing extra                        | Python and uv                           |
 | License         | MIT                                  | MIT                                     |
 
 **My pick:** I'd use **OpenSpec** for a codebase I already have, because real work arrives one change at a time. I'd use **Spec Kit** when a whole team has to follow the same steps.
