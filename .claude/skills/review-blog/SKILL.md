@@ -15,6 +15,13 @@ For section reviews and fresh reads in Claude Code, delegate to `blog-reviewer`.
 
 If you are the assigned section reviewer or fresh reader, return your observations directly to the writer. Do not start another review or modify files.
 
+## First decide what kind of post it is
+
+- **An argument, guide or explanation** answers one question from start to end. Use every check below.
+- **A roundup** lists separate tools, like the monthly “Interesting Things” posts. Follow “Keep roundup projects separate” in [AGENTS.md](../../../AGENTS.md). Skip the next section, “a natural reading thread”. In “Check every link”, check only the joins inside each project. Use the roundup prompt for the fresh read.
+
+In a roundup, a new project that starts without a link to the last one is correct. Don’t report it, and don’t add a bridge.
+
 ## First criterion — a natural reading thread
 
 A new reader should be able to follow one line of thought from the opening to the last sentence. Test this before polishing wording or adding material. A collection of accurate, well-written sections can still fail as a post.
@@ -116,7 +123,7 @@ Write for a wide audience in plain English. Preserve the author's direct, honest
 
 The rule is “Keep only what the reader needs” in [AGENTS.md](../../../AGENTS.md). Run these four checks before the fresh read.
 
-1. Count the words in each section. In a roundup, shorten or move any project over 250 words.
+1. Count the words in each section. In a roundup, shorten or move any project over 150 words. Only one project can have more, up to 250.
 2. For each number, command and setting, name the point it supports. If there isn't one, remove it.
 3. Find every test plan in a roundup and cut it to one sentence.
 4. Ask the fresh reader: “Which details could you skip and still understand the point?”
@@ -153,7 +160,11 @@ Use this prompt, substituting the path.
 
 > Read the entire current working copy of `<post>` in order as an interested newcomer. Do not edit it. In your own words, what question did the opening raise, how did the evidence change your answer, and what did the ending resolve? Identify the first place you lost the thread and any later jumps, repetitions or contradictions. Check every join between sentences, paragraphs and sections, and list each one where the next part does not follow from the one before it. Flag unexplained terms, vague claims or references, numbers with unclear units, and examples that silently change assumptions. Which details could you skip and still understand the point? For each problem give a line or heading, what you thought it meant, and the smallest useful repair. Personal reflections may stand alone. If the thread holds, say why.
 
-Compare the reader's account with the intended argument. Fix structural breaks first, then sentences. Address each finding or explain why it does not apply. After a substantive revision, repeat with a different fresh reader. Section reviews and fact checks cannot replace the full read.
+For a roundup, use this prompt instead.
+
+> Read the entire current working copy of `<post>` as someone looking for a useful tool. Do not edit it. This post is a list of separate projects, so they don't need to connect. For each project, say in one line what it is, why it's interesting and what you could try. Name every project where you couldn't tell. List any sentence that makes sense only if you read a different project first, and any bridge between tools that have nothing to do with each other. Inside each project, list the sentences that don't follow from the one before. Flag unexplained terms, vague claims, contradictions and numbers with unclear units. Which details could you skip and still understand the point? For each problem give a line or heading and the smallest useful repair. Mark it as “blocks understanding” or “polish”. Use “blocks understanding” only when a reader could not work out what a project is, or would believe something contradictory.
+
+Compare the reader's account with the intended argument, or with what each project really does in a roundup. Fix structural breaks first, then sentences. Address each finding or explain why it does not apply. After a substantive revision, repeat with a different fresh reader. Section reviews and fact checks cannot replace the full read.
 
 ## Publishing and commits
 

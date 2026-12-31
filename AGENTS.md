@@ -31,7 +31,7 @@ Before showing the text, compare every sentence about the project with the page 
 
 ## Link every part of the writing
 
-This applies to every blog post and report, for new text and for edits. The reader should never have to ask “why am I reading this now?”
+This applies to every blog post and report, for new text and for edits. The one exception is a roundup, which follows “Keep roundup projects separate” below. The reader should never have to ask “why am I reading this now?”
 
 - **Sentence to sentence.** Each sentence builds on the one before it. It gives the reason, the result, an example or the answer.
 - **Paragraph to paragraph.** The first sentence picks up what the last paragraph left behind, such as a question, a problem or a result.
@@ -47,12 +47,29 @@ For example, a post explained that a tool compares old code with new code. These
 
 Before showing the text, read the last sentence of each paragraph with the first sentence of the next. Do the same for each section. If you can’t say in a few words how they connect, fix that place. The full guide is in [review-blog](.claude/skills/review-blog/SKILL.md).
 
+## Keep roundup projects separate
+
+A roundup is a list of separate tools, like the monthly “Interesting Things” posts. Readers skip to the tool they need. So don’t connect tools that have nothing to do with each other.
+
+- **Start fresh each time.** The first sentence says what the project is. It doesn’t mention the project before it.
+- **Give each project its own example.** Don’t carry one story through several tools.
+- **Connect two projects only when they really belong together**, such as when one is built on the other.
+- **Group with a plain heading.** Leave out the introduction, unless every tool in the group needs the same note.
+- **Keep the links inside a project.** Its own sentences still follow from each other.
+
+For example, these are two ways to introduce a tool for finding security problems.
+
+- **Forced:** “An upload that works can still be unsafe. Codex Security finds security problems in code.” The upload came from a different tool.
+- **Separate:** “Codex Security finds security problems in code, checks that they’re real and helps fix them.”
+
+To check, imagine moving a project to another place in the post. If a sentence stops making sense, rewrite it.
+
 ## Keep only what the reader needs
 
 This applies to every blog post and report.
 
 - **Choose the depth first.** A roundup introduces many things. A guide explains one. Don’t put a guide inside a roundup.
-- **Give each project four things.** Say what it is, why it’s interesting, one example and one thing to try. Aim for 150 words in a roundup, and stop at 250.
+- **Give each project four things.** Say what it is, why it’s interesting, one example and one thing to try. Aim for 80 words in a roundup, and stop at 150. Only one project in the post can have more, up to 250.
 - **Test every detail.** Remove it and read again. If the point is still clear, leave it out.
 - **Keep test plans out of roundups.** One sentence on what to try is enough. Steps, commands, settings and exact scores belong in a guide.
 - **Move big ideas.** If an idea needs more room, give it its own post and link to it.
