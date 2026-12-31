@@ -1,6 +1,6 @@
 ---
 title: "Interesting Things in December 2026"
-description: "Notes for this month: projects to open first, an idea for a decision model inside a parser, and tools for proofs, voice, video, coding agents and slow jobs."
+description: "Notes for this month: projects to open first, an idea for labeling text by its meaning, and tools for proofs, voice, video, coding agents and slow jobs."
 pubDate: "2026-12-02"
 updatedDate: "2026-12-31"
 author: "locchh"
@@ -90,85 +90,40 @@ In code, it works like other Python tools. After `pip install tabpfn`, use `fit`
 
 The version you can download, 3.5, is free to test, but a paid service needs a commercial [license](https://github.com/PriorLabs/TabPFN#license).
 
-### Jev inside a parser
+### Semantic tokens with Jev
 
 [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) from TypeSafe is a System One model, which decides instead of writing. I give it a question and a fixed list of choices, and it returns a probability for each one. It's an online service, so you need a key from TypeSafe. To let your coding agent use it, run `npx skills add typesafe-ai/skills --skill typesafe-ai`, which adds [TypeSafe's guide](https://github.com/typesafe-ai/skills).
 
-I'd like to put it inside a **parser**, the program that works out the structure of a text such as code. A parser cuts the text into pieces called **tokens**, labels each one and joins them into a tree. It can build the tree from the top down or from the bottom up. Here, both read `if amount < 50 refund`, and the numbers show the order.
+I'd like to use it to make **semantic tokens**. The first step in reading code is to cut the text into tokens and label each one by its spelling. A semantic token is labeled by its meaning instead. It can cover a whole phrase, and very different words can get the same label.
 
-```text
-Top down (LL)     Bottom up (LR)
-
-1 if              3 if
-├─ 2 amount < 50  ├─ 1 amount < 50
-└─ 3 refund       └─ 2 refund
-```
-
-In both names, the first L means reading from left to right. The second letter is the order of the steps. In **LL**, it stands for leftmost. The parser opens the big piece, then fills in its parts from the left. In **LR**, it stands for rightmost, but the parser runs that order backwards, so it finishes the small pieces first.
-
-[ANTLR](https://github.com/antlr/antlr4) turns rules that you write into a top-down parser. Its method is **ALL(\*)**, or adaptive LL. When several rules fit, it takes the first one. [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) makes a bottom-up parser with **GLR**, or generalized LR. It can follow several paths at once and drop the ones that fail.
-
-Both let you add your own code where the rules aren't enough, through [semantic predicates](https://github.com/antlr/antlr4/blob/master/doc/predicates.md) in ANTLR and [external scanners](https://tree-sitter.github.io/tree-sitter/creating-parsers/4-external-scanners.html) in Tree-sitter. That's where I'd call Jev. TypeSafe says one answer takes 70 to 500 milliseconds, so I'd ask only when the rules can't settle it.
-
-#### One rule, written twice in COBOL
-
-Old systems often write one business rule in several ways. [CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo) is a sample mainframe system for credit cards from AWS, and two of its programs check the credit limit. I shortened both. This one posts the day's transactions.
-
-```cobol
-COMPUTE WS-TEMP-BAL
-  = ACCT-CURR-CYC-CREDIT
-  - ACCT-CURR-CYC-DEBIT
-  + DALYTRAN-AMT
-IF ACCT-CREDIT-LIMIT >= WS-TEMP-BAL
-  CONTINUE
-ELSE
-  MOVE 'OVERLIMIT TRANSACTION'
-```
-
-This one approves a card payment. It's the part that runs when the account has no earlier approvals saved.
-
-```cobol
-COMPUTE WS-AVAILABLE-AMT
-  = ACCT-CREDIT-LIMIT
-  - ACCT-CURR-BAL
-IF WS-TRANSACTION-AMT
-     > WS-AVAILABLE-AMT
-  SET INSUFFICIENT-FUND TO TRUE
-```
-
-One calls the problem `OVERLIMIT`, and the other calls it `INSUFFICIENT-FUND`. A text search for either name misses the other program, and a search for `CREDIT-LIMIT` finds 85 lines in 12 files. A COBOL parser such as [ProLeap](https://github.com/uwol/proleap-cobol-parser), which is built with ANTLR, can find every `IF`. It can't tell that these two are the same rule.
-
-That's a question about meaning, so I'd give it to Jev. The parser would send each `IF`, the calculation above it and the error message. Jev would pick from a list that I write, such as `credit_limit`, `expiry_date` or `none`. Then ordinary code puts the answers in a tree, with the balance each check uses.
-
-```text
-a card transaction
-├─ approve a payment (COPAUA0C)
-│  ├─ credit_limit: full balance
-│  └─ expiry_date: no check
-├─ post the daily file (CBTRN02C)
-│  ├─ credit_limit: this cycle only
-│  └─ expiry_date: checked
-└─ add one by hand (COTRN02C)
-   ├─ credit_limit: no check
-   └─ expiry_date: no check
-```
-
-This tree comes from reading the code, not from running Jev. It shows two things that are easy to miss. The same payment can fail one limit check and pass the other, because they use different balances. And a transaction added by hand gets neither check. That's fine in a sample, but in a real bank I'd ask about both before moving the code to a new system.
-
-#### From written rules to a model's guess
-
-When the rules can't settle a choice, a model can. The question is how much to leave to it. **Explicit** means you wrote the decision down, and **implicit** means the model makes it. LLM is a large language model, and SLM is a [small one](https://arxiv.org/abs/2506.02153) that can run on your own computer.
-
-| Way to work | What the model decides |
+| Text | Semantic token |
 | --- | --- |
-| **Code** | Nothing. You wrote every rule |
-| **Code + Jev** | One choice from your list |
-| **LLM + code** | The draft. The checks you wrote decide whether it passes |
-| **SLM + instruction** | Anything your instruction doesn't say |
-| **LLM + SLM** | Almost everything. The small model does the easy work, and the large one does the hard part |
-| **LLM** | Everything you didn't say |
+| `IF ACCT-CREDIT-LIMIT >= WS-TEMP-BAL` | `credit_limit` |
+| `IF WS-TRANSACTION-AMT > WS-AVAILABLE-AMT` | `credit_limit` |
+| “wants their money back” | `refund_request` |
+| “if she's quiet for a day” | `timeout` |
 
-Cost doesn't follow the same order. The positions here are my own estimate, not a measurement.
+The first two are COBOL, from two programs in [CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo), a sample credit card system from AWS. They share no names, so a text search can't tell that both check the credit limit. With the same label, you'd compare them and see that they use different balances. The same payment can pass one check and fail the other.
+
+The labels also let ordinary code build a tree from a message like this one.
+
+> If someone wants their money back, check the order. Under $50, just pay it. Otherwise ask Anna, and if she's quiet for a day, ask Tom. Either way, tell the customer.
+
+```text
+on refund_request
+├─ check_order
+├─ if amount < 50
+│  ├─ yes: refund
+│  └─ no: ask anna
+│     ├─ she says yes: refund
+│     ├─ after 1 day: ask tom
+│     └─ she says no: ???
+└─ always: notify customer
+```
+
+Nobody said what happens if Anna refuses. That's easy to miss in the message, but the tree shows the gap before anything runs.
+
+Jev isn't the only way to choose a label. This chart goes from **explicit**, where you write the rules, to **implicit**, where the model decides. The costs are my own estimate. LLM is a large language model, and SLM is a [small one](https://arxiv.org/abs/2506.02153) that can run on your own computer.
 
 <figure class="cost-map" role="img" aria-label="Cost per run for six ways to work, ordered from explicit to implicit. Code costs almost nothing. Code plus Jev is low. LLM plus code is high. SLM plus instruction is low. LLM plus SLM is medium. LLM alone is high.">
 <div class="cost-map-title">Cost per run</div>
@@ -187,59 +142,18 @@ Cost doesn't follow the same order. The positions here are my own estimate, not 
 <div class="cost-map-axis"><span>Explicit</span><span>Implicit</span></div>
 </figure>
 
-An SLM is cheap, but it still guesses a lot. LLM + code costs more, but you can check what comes out. If the LLM writes the code itself, you pay for the model once, and after that you're only running code.
+I'd start on the right while I don't know the rules, and move left when the same choice keeps coming back.
 
-So I'd move work to the left over time. Start with an LLM while you don't know the rules yet. When the same choice keeps coming back, give it to Jev as a list. When you can write the rule, make it code.
+I haven't built this yet, and I found no paper that does all of it. These cover parts of it.
 
-I wouldn't let a model build the whole tree. In [a small test](https://arxiv.org/abs/2602.12170) with older GPT models, one chose the right reading for 19 of 20 sentences. Another had to build whole trees, and only 12% of its links between words were right, against 91% for an ordinary parser.
-
-You can also combine several of these ways in one run. Try the cheapest first, and move up only when it isn't sure. That's called a **model cascade**.
-
-```mermaid
-flowchart TD
-    R["Try the exact rules"] -->|"One answer"| U["Use the answer"]
-    R -->|"Several, or none"| J["Ask Jev"]
-    J -->|"Sure"| U
-    J -->|"Not sure"| L["Ask a larger<br/>model"]
-    L -->|"Sure"| U
-    L -->|"Not sure"| P["Ask a person"]
-```
-
-Jev can be sure and still be wrong. When models graded answers in [another test](https://arxiv.org/abs/2610.33775), larger models repeated almost all of Jev's confident mistakes. So I'd also check the result with a compiler or tests.
-
-#### A workflow from one message
-
-Now put the pieces together. Suppose someone on your team writes this.
-
-> If someone wants their money back, check the order. Under $50, just pay it. Otherwise ask Anna, and if she's quiet for a day, ask Tom. Either way, tell the customer.
-
-The part of a parser that makes the tokens is called a **lexer**. A normal one matches exact words, but a **semantic lexer** would label each phrase by its meaning. Here are five of the tokens.
-
-| Words | Token |
+| Paper | The useful part |
 | --- | --- |
-| someone wants their money back | `TRIGGER refund_request` |
-| Under $50 | `IF amount < 50` |
-| ask Anna | `APPROVAL anna` |
-| she's quiet for a day | `TIMEOUT 1 day` |
-| Either way | `ALWAYS` |
-
-Jev picks the kind of token, and ordinary code copies the names and numbers. Then the parser builds the tree. “Either way” could belong only to Tom or to the whole refund. Both fit the grammar, so Jev picks the one that makes sense.
-
-```text
-on refund_request
-├─ check_order
-├─ if amount < 50
-│  ├─ yes: refund
-│  └─ no: ask anna
-│     ├─ she says yes: refund
-│     ├─ after 1 day: ask tom
-│     └─ she says no: ???
-└─ always: notify customer
-```
-
-The `???` is the useful part. Nobody said what happens if Anna refuses. That's easy to miss in the message, but in the tree a compiler can see the gap before anything runs.
-
-I haven't built any of this yet. Others have let a language model choose [the meaning of a word](https://arxiv.org/abs/2511.16577), while exact rules do the rest.
+| [Word meanings](https://arxiv.org/abs/2511.16577) | Rules list the possible meanings, and a language model picks one |
+| [Sentence structure](https://arxiv.org/abs/2602.12170) | A model settles the unclear words, and a grammar builds the tree |
+| [SGLang](https://arxiv.org/abs/2312.07104) | A program can make a model pick from a fixed list |
+| [Meaning-typed programming](https://arxiv.org/abs/2405.08965) | The names in your code tell the model what you mean |
+| [AgentModernize](https://arxiv.org/abs/2605.17535) | Rules from old code go into a graph you can check before new code is written. Tested on eight made-up cases |
+| [Limits of Jev](https://arxiv.org/abs/2610.33775) | Larger models repeated almost all of its confident mistakes, so check the result with tests too |
 
 ### Document updates in RAG, CAG and KAG
 
