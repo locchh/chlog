@@ -162,15 +162,17 @@ The rule is “Keep only what the reader needs” in [AGENTS.md](../../../AGENTS
 3. Find every test plan in a roundup and cut it to one sentence.
 4. Ask the fresh reader: “Which details could you skip and still understand the point?”
 
-### Check why, how and what’s special
+### Check why, how and what’s different
 
 The rule is “Show why the reader needs a tool” in [AGENTS.md](../../../AGENTS.md). Check every tool in a roundup or a list before the fresh read.
 
-1. Read only the first two sentences. Could a reader say whether they have this problem? If not, name the problem.
+1. Read only the first few sentences. Could a reader say whether they have this problem? If not, name the problem.
 2. Find the first step and the first real use. Open the project’s page and compare the command, because install commands change.
 3. Find what the tool is compared with. “Fast”, “powerful” and “easy” say nothing without it.
 4. Remove each “I’d test…” sentence that doesn’t warn about a real limit.
 5. If an answer is missing because the project has none, such as a paper with nothing to install, leave it out. Don’t invent one.
+6. Search the post for repeated labels, such as “Why you need it”, and remove them. Then read three neighbouring tools aloud. If they have the same shape, rewrite one.
+7. Find each place where the reader has to picture steps or connections. The rule is “Draw what the reader has to picture” in AGENTS.md. Check every box and arrow against the project’s page.
 
 ### Lists, diagrams and worked examples
 
@@ -206,7 +208,7 @@ Use this prompt, substituting the path.
 
 For a roundup, use this prompt instead.
 
-> Read the entire current working copy of `<post>` as someone looking for a useful tool. Do not edit it. Start with one result: coherent, mostly coherent or not coherent. This post is a list of separate projects, so they don't need to connect. For each project, say in one line what it is, what problem it solves, how you would start and what makes it different from what you'd use without it. Name every tool where you couldn't answer one of these. Some projects, such as papers and stopped projects, have nothing to install. List any sentence that makes sense only if you read a different project first, and any bridge between tools that have nothing to do with each other. Inside each project, list the sentences that don't follow from the one before. Flag unexplained terms, vague claims, contradictions and numbers with unclear units. Which details could you skip and still understand the point? For each problem give a line or heading and the smallest useful repair. Mark it as “blocks understanding” or “polish”. Use “blocks understanding” only when a reader could not work out what a project is, or would believe something contradictory.
+> Read the entire current working copy of `<post>` as someone looking for a useful tool. Do not edit it. Start with one result: coherent, mostly coherent or not coherent. This post is a list of separate projects, so they don't need to connect. For each project, say in one line what it is, what problem it solves, how you would start and what makes it different from what you'd use without it. Name every tool where you couldn't answer one of these. Say whether the writing feels natural or like a filled-in form, and name any three neighbouring tools that are built the same way. For each diagram, say whether it agrees with the text and whether it helps you. Some projects, such as papers and stopped projects, have nothing to install. List any sentence that makes sense only if you read a different project first, and any bridge between tools that have nothing to do with each other. Inside each project, list the sentences that don't follow from the one before. Flag unexplained terms, vague claims, contradictions and numbers with unclear units. Which details could you skip and still understand the point? For each problem give a line or heading and the smallest useful repair. Mark it as “blocks understanding” or “polish”. Use “blocks understanding” only when a reader could not work out what a project is, or would believe something contradictory.
 
 Compare the reader's account with the intended argument, or with what each project really does in a roundup. Publish only when the result is “coherent” and nothing blocks understanding. Fix structural breaks first, then sentences. Address each finding or explain why it does not apply. After a substantive revision, repeat with a different fresh reader. Section reviews and fact checks cannot replace the full read.
 

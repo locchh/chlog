@@ -84,20 +84,39 @@ To check, imagine moving a project to another place in the post. If a sentence s
 
 ## Show why the reader needs a tool
 
-A description isn’t enough. After you say what a tool is, answer three questions. This applies to roundups and to any other list of tools.
+A description isn’t enough. After you say what a tool is, the text has to answer three questions. This applies to roundups and to any other list of tools.
 
-- **Why you need it.** Name the problem and who has it. Say what goes wrong without the tool.
-- **How to use it.** Give the first step, such as the install command, and one real thing to do with it. Copy the command from the project’s own page.
-- **What’s special.** Compare it with what the reader would use without it, such as a text search, a built-in feature or a similar tool. If nothing is special, say so or leave the tool out.
+- **Why would I need it?** Name the problem and who has it. Say what goes wrong without the tool.
+- **How do I start?** Give the first step, such as the install command, and one real thing to do with it. Copy the command from the project’s own page.
+- **What’s different about it?** Compare it with what the reader would use without it, such as a text search, a built-in feature or a similar tool. If nothing is special, say so or leave the tool out.
 
-Most tools in a roundup need all three, with these labels, so a reader can scan them. Not every one does. A paper, an idea or a stopped project may have nothing to install, and a table can hold the answers. Never invent an answer to fill the format.
+Most tools need all three answers. Not every one does. A paper, an idea or a stopped project may have nothing to install, and a table can hold the answers. Never invent one.
 
-For example, these are two ways to describe claude-mem, which gives a coding agent a memory.
+**Never print the questions as labels.** They’re a check for the writer. When every tool has the same three bullets, the page reads like a form. There are many ways to say the same thing, so choose the one that suits the tool.
+
+- Start from the problem, a small example, the command, the result or a tool the reader already knows.
+- Answer in the order that’s clearest for this tool. Two answers can share a sentence.
+- Use a code block, a table or a diagram where it’s clearer than sentences.
+- Read any three tools in a row. If they begin the same way or are built the same way, change one.
+
+Different doesn’t mean decorated. The first sentence still says what the tool is. Keep the words plain and don’t tell a story.
+
+For example, these are three ways to describe claude-mem, which gives a coding agent a memory.
 
 - **Only a description:** “It helps an agent remember earlier sessions. I’d test it on a bug that takes more than one day.” The reader knows how to check it, but not why to install it or how.
-- **Useful:** “A new session doesn’t know what you did yesterday, so you explain it all again. Run `npx claude-mem install` and work as usual. You don’t write the notes yourself, because a second agent does.”
+- **A form:** “**Why you need it:** a new session forgets. **How to use it:** run the installer. **What’s special:** a second agent writes the notes.” The answers are there, but the next ten tools look exactly the same.
+- **Useful:** “Normally a new session doesn’t know what you did yesterday, so you explain it all again. With claude-mem, a second agent writes notes while you work. Run `npx claude-mem install` once and work as usual.”
 
 Sentences like “I’d test…” show how to check a tool, not how to use it. Keep one only when it warns about a real limit.
+
+## Draw what the reader has to picture
+
+Some tools are easier to see than to read about. Draw a diagram when the reader has to picture steps, a conversation, connections or a before and after. Skip it when one sentence is enough, such as for a tool you run once to get a number.
+
+- **Choose the form.** Use Mermaid for steps, decisions and conversations. Use a simple picture for a shape, a place or a signal.
+- **Keep it small and vertical.** It has to be readable on a phone. Use about seven boxes or fewer, with short labels.
+- **Let it replace words.** Say in one line what it shows, then cut the sentences that only repeat it.
+- **Check it like text.** Every box and arrow is a claim, so compare it with the project’s page. Say when an example is made up.
 
 ## Keep only what the reader needs
 
