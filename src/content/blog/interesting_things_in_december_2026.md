@@ -391,11 +391,24 @@ I closed one task at a time and recorded the list. I did this twice, once finish
 
 In both runs, at most two tasks were ready at once. So in this little project, **ten coding agents have exactly as much ready work as two**. Before adding agents, I'd look at how often `bd ready` shows work that nobody has taken.
 
-### Comparing designs with Archify
+### <span id="comparing-designs-with-archify">Diagrams from a description with Archify</span>
 
-[Archify](https://github.com/tt-a1i/archify) is a skill, a set of instructions for a coding agent. With it, the agent turns an idea, a document or a codebase into an interactive diagram. That helps when you need a picture of a system for a review and drawing it by hand takes too long. The [project page](https://github.com/tt-a1i/archify) has a one-line prompt that installs it. Then ask your agent, for example, “Use Archify to diagram this project.”
+[Archify](https://github.com/tt-a1i/archify) is a skill, a set of instructions for a coding agent. You describe something, and your agent draws it as an interactive diagram in one HTML file. You don't need a codebase, so you can draw a system before anyone builds it. That helps when an idea is hard to explain in text and drawing it by hand takes too long.
 
-It can also compare two versions of an architecture diagram, so you don't have to find the difference yourself. I used that for two designs for importing an uploaded file, and it showed that the only difference was one arrow. In the first design, the server plans the import before the file arrives, so it could go looking for a missing file. In the second, the file storage starts the import once the file is there.
+To install it, give your agent the one-line prompt from the [project page](https://github.com/tt-a1i/archify#start). Then describe what you want, as in this example from the project.
+
+```text
+Use Archify to draw:
+Browser -> API -> Redis cache
+-> PostgreSQL fallback.
+```
+
+After that, you can ask for changes in the chat or edit the diagram by hand. It has other uses too.
+
+- **Answer a question.** You get one page with the conclusion first, then steps, tables and diagrams.
+- **Plan something.** One user made a [four-day trip plan](https://archify.si/cases/community/shanghai-citywalk.html) with it.
+- **Understand a codebase.** It can map the code, or show what a pull request changes.
+- **Compare two designs.** I tried this with two ways to import an uploaded file, and only one arrow was different. It showed that one design could start the import before the file had arrived.
 
 ### Review coverage in Codex Security
 
