@@ -88,7 +88,7 @@
 <li><strong>Navigator</strong> — points to <em>where the work is</em>: the specific files, methods, and code paths where business logic, coupling, and risk live. It translates the Expert’s architectural picture into concrete locations to change, primarily in Phase 4 (Decomposition) and Phase 5 (Execution).</li>
 <li><strong>Verifier</strong> — proves <em>the new code matches the old</em>: it compares legacy and modernized implementations to confirm behavioral equivalence against the Phase 2 business rules. This is the whole of Phase 6.</li>
 </ul>
-<p>The split maps cleanly onto the harness idea from earlier — <em>understand → locate → verify</em> — and notice none of them decides anything. They inform; the human at each HITL gate commits.</p>
+<p>The split is a simple loop, <em>understand → locate → verify</em>, and the harness later in this post is built on it. Notice that none of the three decides anything. They inform; the human at each HITL gate commits.</p>
 <table>
 <thead>
 <tr>
@@ -171,34 +171,34 @@
 <pre><code class="language-mermaid">flowchart TD
     Start([🚀 Start]) --> P1
 
-    P1[Phase 1: Codebase Assessment&#x3C;br/>Expert · Readiness scoring]
-    P2[Phase 2: Business Rules Extraction&#x3C;br/>Expert · Behavioral inventory]
+    P1[Phase 1: Codebase Assessment&#x3C;br/>Readiness scoring]
+    P2[Phase 2: Business Rules Extraction&#x3C;br/>Behavioral inventory]
     P1 --> P2
 
     P2 --> G1{👤 HITL&#x3C;br/>Go / No-go}
     G1 -->|Approved| P3
 
-    P3[Phase 3: Target Architecture&#x3C;br/>Expert + Navigator · Strategy selection]
+    P3[Phase 3: Target Architecture&#x3C;br/>Strategy selection]
     P3 --> G2{👤 HITL&#x3C;br/>Architecture approval}
     G2 -->|Approved| P4
 
-    P4[Phase 4: Decomposition &#x26; Sequencing&#x3C;br/>Navigator · Work packages]
+    P4[Phase 4: Decomposition &#x26; Sequencing&#x3C;br/>Work packages]
     P4 --> G3{👤 HITL&#x3C;br/>Sequence approval}
     G3 -->|Approved| P5
 
-    P5[Phase 5: Iterative Execution&#x3C;br/>Navigator · Transform + Coexist]
-    P5 --> P6[Phase 6: Behavioral Verification&#x3C;br/>Verifier · Equivalence proof]
+    P5[Phase 5: Iterative Execution&#x3C;br/>Transform + Coexist]
+    P5 --> P6[Phase 6: Behavioral Verification&#x3C;br/>Equivalence proof]
 
     P6 --> G4{👤 HITL&#x3C;br/>Verification sign-off}
     G4 -->|Needs remediation| P5
     G4 -->|Verified| P7
 
-    P7[Phase 7: Cutover&#x3C;br/>Navigator + Verifier · Switch traffic, monitor]
+    P7[Phase 7: Cutover&#x3C;br/>Switch traffic, monitor]
     P7 --> G5{📈 Stable in&#x3C;br/>production?}
     G5 -->|Issues| P7
     G5 -->|Stable| P8
 
-    P8[Phase 8: Decommission&#x3C;br/>Expert · Retire legacy system]
+    P8[Phase 8: Decommission&#x3C;br/>Retire legacy system]
     P8 --> Done([✅ Component Modernized])
 
     P5 -.->|Iterative: each component cycles through&#x3C;br/>execution and verification| P6
@@ -218,10 +218,10 @@
 <li><strong>Verification is tiered, and not every difference is a bug.</strong> Static rule-tracing → golden-master tests → shadow traffic → data reconciliation. Crucially, <em>classify before remediating</em>: differences are intentional improvements, acceptable deviations, or real regressions. The dangerous regressions are the invisible ones — default values, ordering guarantees, error-message formats — that no documented business rule covers.</li>
 <li><strong>The façade is infrastructure, not architecture</strong> — and distributed transactions are the hidden tax. Once a single-database operation spans two services it loses ACID, so you pay for it with saga patterns. Underinvesting in the routing layer (percentage rollout, circuit breaking, request mirroring) is what makes “gradual” migrations stop being gradual.</li>
 </ul>
-<p>There’s also a deeper thread running through CoreStory’s <em>bug-resolution</em> and <em>feature-implementation</em> playbooks: both split the work into an <strong>Expert phase</strong> (how the system works) and a <strong>Navigator phase</strong> (where to change it), insist on <strong>tests before implementation</strong>, and <strong>persist each investigation as institutional knowledge</strong>. That’s the same harness shape applied to everyday work — which is exactly the argument of the next section.</p>
+<p>There’s also a deeper thread running through CoreStory’s <em>bug-resolution</em> and <em>feature-implementation</em> playbooks: both split the work into an <strong>Expert phase</strong> (how the system works) and a <strong>Navigator phase</strong> (where to change it), insist on <strong>tests before implementation</strong>, and <strong>persist each investigation as institutional knowledge</strong>. That’s the same harness shape applied to everyday work — which is the argument of the harness sections below.</p>
 <h3 id="migrate-data-first-logic-follows">Migrate data first, logic follows</h3>
 <p>One hard-won ordering rule: <strong>move the data before the logic.</strong> Data outlives code. Schemas, formats, and the meaning of fields are the most durable thing in any legacy system — and the logic only makes sense in terms of the data it operates on. If you try to port logic onto a data model you haven’t settled yet, every business rule you migrate sits on shifting ground, and you re-do the work each time the schema moves.</p>
-<p>Get the data migrated and stable first, then you have a fixed target to write against. The Strangler Fig grows downward to the ground before it strangles the trunk; migrations work the same way — root yourself in the data, then let the logic follow.</p>
+<p>Get the data migrated and stable first, then you have a fixed target to write against. The Strangler Fig grows downward to the ground before it strangles the trunk; migrations work the same way — root yourself in the data, then let the logic follow. This still fits the rule above: you settle the data model first, but you split a shared database only once the boundary is proven.</p>
 <h2 id="first-look-at-harness">First look at Harness</h2>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Harness = Instructions + Tools + Environment + State + Feedback</span></span></code></pre>
 <p>A harness doesn’t “make the model smarter”; rather, it establishes a closed-loop working system <em>around</em> the model. The model is fixed — what changes is the environment it operates in, the instructions it reads, the tools it can reach, the memory it carries across sessions, and the feedback that tells it whether it actually succeeded. <a href="https://walkinglabs.github.io/learn-harness-engineering/en/">Learn Harness Engineering</a> frames reliability as emerging from four dimensions — environment design, state management, verification, and control — wired into a loop:</p>
@@ -375,7 +375,7 @@
 <h2 id="migration-is-a-harness">Migration is a Harness</h2>
 <h3 id="why-not-just-use-skill">Why not just use skill?</h3>
 <p>Instruction has steadily grown from a single line of text into a structured, reusable subsystem. It starts with the <strong>prompt</strong> — one instruction typed into chat, alive only for that turn. Then come <a href="https://code.claude.com/docs/en/memory#organize-rules-with-claude/rules/"><strong>rules</strong></a> (<code>CLAUDE.md</code> and <code>.claude/rules/</code>), which persist across sessions and define what the agent must <em>always</em> comply with — facts and constraints loaded into context every time, optionally scoped to certain file paths. Next are <a href="https://devin.ai/blog/windsurf-wave-8-cascade-customization-features#custom-workflows"><strong>commands</strong></a> and <a href="https://code.claude.com/docs/en/skills"><strong>skills</strong></a>: both are step-by-step instructions for accomplishing a specific task, invoked with <code>/name</code>. Skills are the more advanced of the two — custom commands have in fact been folded into them — because they follow the <strong>progressive-disclosure principle</strong>: only a skill’s name and description are loaded up front, while its body (<code>SKILL.md</code>) and any bundled files load on demand, the moment the skill is actually invoked or judged relevant. A long procedure therefore costs almost nothing in context until it’s needed, and Claude can pull one in automatically. Most recently, Claude Code added <a href="https://code.claude.com/docs/en/workflows"><strong>workflows</strong></a>, which push instruction one step further: instead of the model deciding what to do turn by turn, the <em>plan itself becomes code</em> — a script that orchestrates dozens or hundreds of subagents, keeps intermediate results in script variables rather than the context window, and can be saved and rerun. That makes them a natural fit for exactly the kind of large, repeatable work a migration is.</p>
-<p>On my migration project, I watched a team use skills and agents as the migration <em>engine</em>. Once they had the strategy, they broke the work into smaller migration units, and for each unit they wrote a skill or an agent to handle it. For low-complexity units with few dependencies, this looked fine. But as they scaled, the output stopped matching expectations. So they did the natural thing: they improved the skill — more instructions, more checklists for both the AI and the humans to comply with. The skill grew and grew, past 500 lines, until they were squarely inside the <a href="https://walkinglabs.github.io/learn-harness-engineering/en/lectures/lecture-04-why-one-giant-instruction-file-fails/#the-vicious-cycle-at-the-root">vicious cycle</a>. Realizing the single skill had become unmanageable, they split it into more skills — generate, review, refine — until they were drowning in a sea of skills and ad-hoc instructions.</p>
+<p>On my migration project, I watched a team use skills and agents as the migration <em>engine</em>. Once they had the strategy, they broke the work into smaller migration units, and they wrote a skill or an agent to run on every unit. For low-complexity units with few dependencies, this looked fine. But as they scaled, the output stopped matching expectations. So they did the natural thing: they improved the skill — more instructions, more checklists for both the AI and the humans to comply with. The skill grew and grew, past 500 lines, until they were squarely inside the <a href="https://walkinglabs.github.io/learn-harness-engineering/en/lectures/lecture-04-why-one-giant-instruction-file-fails/#the-vicious-cycle-at-the-root">vicious cycle</a>. Realizing the single skill had become unmanageable, they split it into more skills — generate, review, refine — until they were drowning in a sea of skills and ad-hoc instructions.</p>
 <p>I think the key problems were these:</p>
 <ul>
 <li><strong>One playbook applied to everything.</strong> They tried to define deterministic, fixed steps and run them on every unit. But migration units don’t share a shape — a script that fits a leaf module falls apart on a tangled, high-coupling one. Determinism is the wrong tool for genuinely varied work.</li>
@@ -443,10 +443,10 @@
 <span class="line"><span>├── TARGET/             # the modernized output — what we migrate to</span></span>
 <span class="line"><span>└── .gitignore          # ignores ASIS/, TARGET/, and other generated/local artifacts</span></span></code></pre>
 <p>Two of these earn special mention.</p>
-<p><strong><code>settings.json</code> is where the guardrails actually live.</strong> This is the distinction that matters: <code>CLAUDE.md</code> is <em>guidance</em> — the model reads it and tries to comply, but nothing forces it to. <code>settings.json</code> is <em>enforced</em>, whether the model cooperates or not. Its <code>permissions</code> key allows, denies, or prompts before specific tools and commands; its <code>hooks</code> key runs your own scripts at fixed points (before a tool call, after a file edit). So the reversibility principle from the guardrails section isn’t a polite request here — <code>permissions.deny</code> blocks the dangerous command outright, and a <code>PreToolUse</code> hook can gate anything touching shared state. For an agent running in auto mode while I’m getting coffee, that enforced boundary <em>is</em> the safety net.</p>
+<p><strong><code>settings.json</code> is where the guardrails actually live.</strong> This is the distinction that matters: <code>CLAUDE.md</code> is <em>guidance</em> — the model reads it and tries to comply, but nothing forces it to. <code>settings.json</code> is <em>enforced</em>, whether the model cooperates or not. Its <code>permissions</code> key allows, denies, or prompts before specific tools and commands; its <code>hooks</code> key runs your own scripts at fixed points (before a tool call, after a file edit). So “never do what can’t be undone” isn’t a polite request here — <code>permissions.deny</code> blocks the dangerous command outright, and a <code>PreToolUse</code> hook can gate anything touching shared state. For an agent running in auto mode while I’m getting coffee, that enforced boundary <em>is</em> the safety net.</p>
 <p><strong><code>workflows/</code> is where the orchestration becomes reusable code.</strong> My three-agent loop started as orchestrator logic living in <code>CLAUDE.md</code>. A <a href="https://code.claude.com/docs/en/workflows">workflow</a> lets that loop become a script — the plan codified, intermediate results kept in script variables instead of the context window, and the whole thing saved and rerun on the next batch of units. It’s the natural home for the doer/checker loop once it stabilizes.</p>
 <p>The plain directories pull their weight too, and each one is an earlier principle made concrete. <code>scripts/</code> holds <code>verify.sh</code> and <code>preview.sh</code> — the feedback loop, kept as committed commands so every agent and every session runs the <em>same</em> checks. <code>docs/</code> is the “map, not a manual” payoff: the lean <code>CLAUDE.md</code> stays short and links here, so detail is revealed on demand instead of bloating the context window. And <code>assets/</code> holds the reference material the verifier leans on — schemas, diagrams, and especially <strong>golden outputs</strong>, which is where you’d put the behavioral-equivalence fixtures that prove the new code does what the old code did.</p>
-<p>The important property of the whole layout is that <strong>everything that <em>is</em> the harness lives in version control, while the code being migrated does not.</strong> <code>ASIS/</code> and <code>TARGET/</code> are gitignored, so the repo carries only the reusable machinery — instructions, enforced settings, skills, subagents, workflows, verification scripts, docs, and reference assets. That’s the answer to the reusability problem from earlier: clone this repo onto the next project, drop in a different <code>ASIS/</code>, adjust the skills, and the orchestration transfers intact. The skills were glued to one codebase; the harness isn’t.</p>
+<p>The important property of the whole layout is that <strong>everything that <em>is</em> the harness lives in this repo, while the code being migrated does not.</strong> <code>ASIS/</code> and <code>TARGET/</code> are gitignored, so the repo carries only the reusable machinery — instructions, enforced settings, skills, subagents, workflows, verification scripts, docs, and reference assets. That’s the answer to the reusability problem from earlier: clone this repo onto the next project, drop in a different <code>ASIS/</code>, adjust the skills, and the orchestration transfers intact. The skills were glued to one codebase; the harness isn’t.</p>
 <h3 id="the-multi-agent-pattern">The multi-agent pattern</h3>
 <p>The three agents I described — orchestrator, generator, evaluator — are enough to get <em>one</em> migration unit done well. But a migration isn’t one unit; it’s hundreds, executed over weeks against a sequenced plan. Running that long-term process needs a fourth role: a <strong>planner</strong>.</p>
 <p>The four roles split cleanly along the <em>understand → locate → verify</em> line, plus one more axis — <em>who holds the long-running plan</em>:</p>
@@ -481,7 +481,7 @@
     classDef plan fill:#e8633a,stroke:#c44d28,color:#fff;
     class Planner plan;
 </code></pre>
-<p>Read left to right: the planner feeds the orchestrator one unit, the orchestrator loops generator and evaluator until the unit verifies (or escalates if it can’t), and the result flows back to the planner, which marks the unit done and releases the next. The inner loop is the <em>doer/checker</em> split that keeps any single unit honest; the outer loop is the <em>planner</em> that keeps the whole migration moving — and recoverable. Notice the human sits outside both loops, touched only twice: once to set strategy and sign off, and again when a unit genuinely needs judgment. That’s the WIP = 1 discipline and the HITL gate from earlier, wired into agents.</p>
+<p>Read left to right: the planner feeds the orchestrator one unit, the orchestrator loops generator and evaluator until the unit verifies (or escalates if it can’t), and the result flows back to the planner, which marks the unit done and releases the next. The inner loop is the <em>doer/checker</em> split that keeps any single unit honest; the outer loop is the <em>planner</em> that keeps the whole migration moving — and recoverable. Notice the human sits outside both loops and steps in only to set the strategy, to judge a unit the loop can’t finish, and to sign off a component before cutover. That’s the WIP = 1 discipline and the HITL gate from earlier, wired into agents.</p>
 <h3 id="the-price">The price</h3>
 <p>The model is the one part of the harness you don’t engineer — you rent it. So the real question is <em>which tier goes where</em>. Anthropic’s lineup, at the time of writing, spans a 10× price range (per million tokens):</p>
 <table>
@@ -520,17 +520,17 @@
 </tr>
 </tbody>
 </table>
-<p>That table <em>is</em> the economics of the multi-agent pattern. You pay top-tier rates only where judgment lives — the orchestrator and planner, which run relatively few tokens making decisions — and you run the token-hungry roles (generator, evaluator, looping until green) on Sonnet, which is a third of Opus’s price and more than capable for scoped work. Spending Opus tokens to write a getter, or Sonnet tokens to make an architectural call, are both mistakes in opposite directions.</p>
+<p>That table <em>is</em> the economics of the multi-agent pattern. You pay top-tier rates only where judgment lives — the orchestrator and planner, which run relatively few tokens making decisions — and you run the token-hungry roles (generator, evaluator, looping until green) on Sonnet, which costs 40% less than Opus and is more than capable for scoped work. Spending Opus tokens to write a getter, or Sonnet tokens to make an architectural call, are both mistakes in opposite directions.</p>
 <p>There’s a caching reason to keep the split too: <strong>switching models mid-session invalidates the prompt cache</strong> (the cache is per-model). Because each role lives in its own subagent with its own model, each one’s cache stays warm across the loop — the tiering is cache-friendly by construction, not just budget-friendly.</p>
-<p>But the sharper point is the one in the heading my draft started with: <strong>a cheap or outdated model wastes both cost <em>and</em> time.</strong> Migration is verification-bound, not generation-bound — a unit isn’t done when code is written, it’s done when the evaluator passes it. A weaker model doesn’t just produce worse code; it produces more <em>rejected</em> attempts, so each unit takes more generate-and-verify loops. More loops means more wall-clock <em>and</em> more tokens. So the model with the lowest per-token price can easily be the most expensive end to end, because rework dominates the bill. You pay for weakness twice — once in tokens, once in the days it adds to the schedule.</p>
+<p>But the sharper point is this: <strong>a cheap or outdated model wastes both cost <em>and</em> time.</strong> Migration is verification-bound, not generation-bound — a unit isn’t done when code is written, it’s done when the evaluator passes it. A weaker model doesn’t just produce worse code; it produces more <em>rejected</em> attempts, so each unit takes more generate-and-verify loops. More loops means more wall-clock <em>and</em> more tokens. So the model with the lowest per-token price can easily be the most expensive end to end, because rework dominates the bill. You pay for weakness twice — once in tokens, once in the days it adds to the schedule.</p>
 <p>And there’s a third cost that doesn’t show up on the pricing page: a model too weak to <em>adapt to the harness</em> — to read the as-is source, recover from a tool error, follow the loop without hand-holding — keeps kicking work back to the human, the most expensive resource in the whole system. A capable model can even improve its own harness as it goes; a weak one needs you to keep patching it. The cheapest migration is the one that finishes, and choosing the model is itself a harness decision: match the tier to the role, and don’t let a cut-rate model turn a one-pass unit into a five-loop one.</p>
 <h3 id="splitting-and-accumulating-the-work">Splitting and accumulating the work</h3>
 <p>The last piece is how work <em>accumulates</em> — how hundreds of finished units add up to a migration without the whole thing turning to mush. The answer is the most boring tool in the stack: <strong>git</strong>.</p>
-<p>A unit boundary should be a commit boundary. While the orchestrator works, its output lives in the working tree as <strong>untracked, unstaged, and staged</strong> changes — the churn of an in-progress attempt. A <strong>commit</strong> is something else entirely: a unit that <em>passed verification</em> and is now kept. The loop is simple:</p>
+<p>A unit boundary should be a commit boundary. These commits go to the new system’s own repo, because the harness repo ignores <code>TARGET/</code>. While the orchestrator works, its output lives in the working tree as <strong>untracked, unstaged, and staged</strong> changes — the churn of an in-progress attempt. A <strong>commit</strong> is something else entirely: a unit that <em>passed verification</em> and is now kept. The loop is simple:</p>
 <ol>
 <li>Orchestrator finishes a unit → evaluator passes it → <strong>commit.</strong></li>
 <li>The working tree is now clean — a known-good baseline for the next unit.</li>
-<li>If the next unit goes wrong, it’s contained: <code>git restore</code> / <code>git clean</code> / <code>git reset</code> wipe the failed attempt back to the last commit, and nothing good is lost.</li>
+<li>If the evaluator finds errors, the generator fixes them. If the unit still never passes, the damage is contained: <code>git restore</code> / <code>git clean</code> / <code>git reset</code> wipe the failed attempt back to the last commit, and nothing good is lost.</li>
 </ol>
 <pre><code class="language-mermaid">flowchart TD
     HEAD["✅ Clean working tree @ HEAD&#x3C;br/>last verified unit"]:::clean
@@ -539,7 +539,8 @@
     Gen["Orchestrator + generator work&#x3C;br/>working tree: untracked · unstaged · staged"]:::dirty
     Gen --> Ver{"Evaluator verifies&#x3C;br/>verify.sh · Playwright"}
 
-    Ver -->|fail| Roll["git restore / clean / reset&#x3C;br/>discard back to HEAD"]:::dirty
+    Ver -->|errors: fix and retry| Gen
+    Ver -->|never passes| Roll["git restore / clean / reset&#x3C;br/>discard back to HEAD"]:::dirty
     Roll --> HEAD
 
     Ver -->|pass| Commit["git commit — keep the unit"]:::clean
@@ -569,7 +570,7 @@
 <p>So where can this harness get <em>better</em>? Two places, and they map onto the two roles that carry the most risk:</p>
 <ul>
 <li><strong>Understand the as-is source more deeply</strong> — strengthen the <em>Expert</em>. The orchestrator is only as good as its grasp of the legacy system, and the hardest legacy systems (mainframe COBOL/JCL/CICS) are exactly where understanding is scarcest.</li>
-<li><strong>Improve how we evaluate the output</strong> — strengthen the <em>Verifier</em>. Recall the gap from earlier: <code>verify.sh</code> proves the new code <em>builds and is clean</em>, not that it <em>behaves</em> like the old. Closing that gap needs a tool that can actually drive the running app.</li>
+<li><strong>Improve how we evaluate the output</strong> — strengthen the <em>Verifier</em>. Recall the gap from earlier: <code>verify.sh</code> proves the new code <em>builds and is clean</em>, not that it <em>behaves</em> like the old. Closing that gap needs a tool that can actually drive the running app, which is why the evaluator above already has Playwright.</li>
 </ul>
 <p>One tool for each.</p>
 <h3 id="understand-anything">Understand Anything</h3>
@@ -600,7 +601,7 @@
 <td><strong>Storage / query</strong></td>
 <td><code>graph.json</code> (+ Neo4j/FalkorDB export); MCP + CLI query</td>
 <td>LadybugDB (graph + vector); Cypher + 16 MCP tools</td>
-<td><code>knowledge-graph.json</code>; interactive dashboard + <code>/understand-*</code> commands</td>
+<td><code>knowledge-graph.json</code>; interactive dashboard + <code>/understand-*</code> commands + optional MCP server</td>
 </tr>
 <tr>
 <td><strong>Where it runs</strong></td>
@@ -640,7 +641,7 @@
 <p>The pattern across all five: the parts we still hand-tune — playbook, guardrails, verifier, memory — are exactly the parts the next wave makes self-improving.</p>
 <h2 id="final-thoughts">Final thoughts</h2>
 <p>I started with the naive picture: feed legacy code into an AI, get a modernized system out. Everything since has been an argument against it — not because the models are weak, but because the model was never the hard part. A migration is hundreds of small, verifiable steps sustained over months against a live system the business depends on. What carries that work isn’t the model’s intelligence in any single turn; it’s the <strong>loop you build around it</strong> — the environment, the instructions, the tools, the verification, the memory, and the control flow that turn a brilliant one-shot answer into a process that survives across sessions and doesn’t quietly drift off the rails. That loop is the harness, and <em>building it</em> is the job.</p>
-<p>The reframe that took me a while to see: the model is the part you <strong>rent</strong>, and the harness is the part you <strong>own</strong>. Models change every few months — you swap <code>claude-sonnet-4-6</code> for the next one, re-tune a prompt, and the orchestration is unchanged. The harness is what persists: version-controlled, reusable across projects, model-agnostic, and increasingly able to improve itself. The skills a team wrote were glued to one codebase; the harness around them wasn’t. If you take one practical thing from this post, let it be where you spend your effort — not on a cleverer prompt, but on the environment, the feedback loop, and the gates around the model.</p>
+<p>The reframe that took me a while to see: the model is the part you <strong>rent</strong>, and the harness is the part you <strong>own</strong>. Models change every few months — you swap <code>claude-sonnet-4-6</code> for the next one, re-tune a prompt, and the orchestration is unchanged. The harness is what persists: version-controlled, reusable across projects, easy to re-tune for the next model, and increasingly able to improve itself. The skills a team wrote were glued to one codebase; the harness around them wasn’t. If you take one practical thing from this post, let it be where you spend your effort — not on a cleverer prompt, but on the environment, the feedback loop, and the gates around the model.</p>
 <p>And those gates are the whole reason it’s safe to let the thing run while you get a coffee. <strong>AI informs; humans commit.</strong> Autonomy isn’t a property of the model — it’s a property of the harness: behavioral verification that won’t let an agent declare victory early, guardrails that block the irreversible command, git that makes every failed attempt a clean <code>reset</code> away from gone, and human sign-off at the moments that actually matter — the cutover, the decommission, the production deploy. Get those right and “I went for coffee” isn’t recklessness; it’s the system working as designed. The cadence underneath it all is simple: <em>understand the as-is, migrate the data first, strangle the system unit by unit, verify behavior rather than just the build, commit what passed, and cut over only once it holds.</em></p>
 <blockquote>
 <p><em>To exist is to change, to change is to mature, to mature is to go on creating oneself endlessly.</em></p>

@@ -75,8 +75,8 @@
 <p><strong>Lesson:</strong> understanding first is cheaper when you already have the structure. Storing first is the only option when you don’t. The mistake is picking one and using it everywhere.</p>
 </blockquote>
 <hr>
-<h2 id="the-machines-make-exactly-this-mistake">The machines make exactly this mistake</h2>
-<p>The confusion isn’t only about people. Look at how we judge models.</p>
+<h2 id="we-confuse-the-two-in-machines-too">We confuse the two in machines too</h2>
+<p>Mixing up storing and understanding isn’t only something we do with people. Look at how we judge models.</p>
 <p>In <a href="https://arxiv.org/abs/1611.03530"><em>Understanding deep learning requires rethinking generalization</em></a> (Zhang, Bengio, Hardt, Recht &#x26; Vinyals, ICLR 2017), the authors took standard image networks and trained them on <strong>randomly shuffled labels</strong>. The networks fit them perfectly. Then they replaced the images with pure noise. The networks fit that too. There is no pattern in random labels — nothing to understand — and capacity alone drove training error to zero anyway.</p>
 <p>That’s Funes, in a network. <strong>The ability to store is effectively unlimited and tells you nothing about whether anything was understood.</strong></p>
 <p>Which is why the way we score models keeps embarrassing us:</p>
@@ -133,7 +133,7 @@
 </tbody>
 </table>
 <p>It’s a good table, and the categories are real ones — Tulving separated episodic from semantic memory back in 1972. But look at what kind of table it is. It classifies memory by <strong>what is stored</strong>. Three boxes and no arrows. Nothing in it says how an experience turns into a fact, or how a fact turns into an instinct.</p>
-<p>In people, those three are not three boxes. They are <strong>one thing at three ages.</strong></p>
+<p>In people, those three are not three boxes. They are usually <strong>one thing at three ages.</strong></p>
 <p><strong>Episodic becomes semantic.</strong> That’s consolidation — the hippocampus-to-neocortex transform from earlier in this post. You know that Paris is the capital of France, and you have no memory of learning it. That fact used to be an episode. The episode wore away and left the fact behind.</p>
 <p><strong>Semantic becomes procedural.</strong> That’s practice. <a href="https://www.semanticscholar.org/paper/Acquisition-of-cognitive-skill.-Anderson/eb324f42d42dc29d9f89e044a76516227e4e2c66">John Anderson’s account</a> (1982), built on Fitts &#x26; Posner’s three stages of skill learning (1967): a skill starts as declarative facts you rehearse to yourself — <em>clutch in, then first gear</em> — passes through what he calls <strong>knowledge compilation</strong>, and comes out procedural. Fast, automatic, and no longer able to explain itself. The information didn’t move to a different drawer. It changed form, and paid for the speed by losing its words.</p>
 <div align="center">
@@ -142,10 +142,10 @@
     S -->|"knowledge compilation&#x3C;br/>repeat until automatic"| P["Procedural&#x3C;br/>what I just do"]
 </code></pre>
 </div>
-<p>That these really are separate systems has one piece of evidence nobody forgets. After surgery in 1953 removed much of his hippocampus, the patient known as <strong>H.M.</strong> could form almost no new lasting memories. In 1962 Brenda Milner sat him down to trace a five-pointed star while seeing only its reflection in a mirror — an awkward task nobody is good at first. He improved within each session, and he improved across days, eventually finishing far faster than on his first attempt. And every single day, Milner had to introduce herself again and explain the task from scratch. <strong>The skill was being learned while the record of learning it never formed.</strong></p>
-<p>Put the two men side by side and you have the argument in full. Funes stored everything and could form nothing. H.M. stored nothing and still learned. Whatever intelligence is, it isn’t the size of the store.</p>
+<p>That is the usual route, not the only one. A skill can also form with no memory of learning it, and one famous patient showed how. After surgery in 1953 removed much of his hippocampus, the patient known as <strong>H.M.</strong> could form almost no new lasting memories. In 1962 Brenda Milner sat him down to trace a five-pointed star while seeing only its reflection in a mirror — an awkward task nobody is good at first. He improved within each session, and he improved across days, eventually finishing far faster than on his first attempt. And every single day, Milner had to introduce herself again and explain the task from scratch. <strong>The skill was being learned while the record of learning it never formed.</strong></p>
+<p>Put the two men side by side and you have the argument in full. Funes stored everything and could form nothing. H.M. kept no record of a single lesson and still learned. Whatever intelligence is, it isn’t the size of the store.</p>
 <p>Now look at the agent column again. In almost every agent I’ve built or read, all three rows are <strong>written by hand or appended by a tool, and nothing ever moves between them.</strong> And to be clear about what I’m complaining about: the pile of episodes is fine. That’s phase one, and this post already argued you can’t skip it. The problem is that phase two never runs. Episodes pile up in a log. Facts get pulled out by a summarizing prompt that runs once, on one conversation. The system prompt is edited by a human being, on purpose, in a text editor. There’s no job that reads a thousand episodes and writes down the one rule that covers them, and no loop that turns a rule the agent has to <em>read</em> into behavior it just <em>has</em>.</p>
-<p>The fair counter: this is starting to change. Prompt-optimizing memory layers — LangMem is the clearest example — let an agent rewrite its own system prompt from accumulated experience, which is exactly the semantic-to-procedural arrow. It’s the most interesting thing in that stack, and it’s still the exception. The other arrow, many episodes slowly blending into one fact, is mostly still a prompt that says “summarize this conversation,” which is a summary, not a consolidation. Summarizing one episode compresses it. Consolidation needs many episodes compared against each other, and that’s the part nobody runs.</p>
+<p>The fair counter: this is starting to change. Prompt-optimizing memory layers — LangMem is the clearest example — let an agent rewrite its own system prompt from accumulated experience, which is a first step along the semantic-to-procedural arrow. It’s the most interesting thing in that stack, and it’s still the exception. The other arrow, many episodes slowly blending into one fact, is mostly still a prompt that says “summarize this conversation,” which is a summary, not a consolidation. Summarizing one episode compresses it. Consolidation needs many episodes compared against each other, and that’s the part nobody runs.</p>
 <blockquote>
 <p><strong>Lesson:</strong> the three memory types aren’t three boxes, they’re one thing at three ages. Every agent memory I’ve built had the boxes and none of the arrows.</p>
 </blockquote>
@@ -154,7 +154,7 @@
 <div align="center">
 <pre><code class="language-mermaid">graph TD
     E["Experience&#x3C;br/>everything arriving"] --> G{"Write gate&#x3C;br/>is this surprising?"}
-    G -->|"no"| X["Dropped"]
+    G -->|"no"| X["No new memory&#x3C;br/>it already fits"]
     G -->|"yes"| M["Raw memory&#x3C;br/>fast, episodic, not understood yet"]
     M --> C["Consolidation&#x3C;br/>offline, replay, compare across cases"]
     C --> K["Knowledge&#x3C;br/>slow, structured, generalizes"]

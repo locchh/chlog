@@ -26,7 +26,7 @@
 <blockquote>
 <p><strong>Lesson 3:</strong> Data first. You cannot do anything without the real data, even while you are still studying the problem. The real data looks different from what you imagine, and from anything on the internet.</p>
 </blockquote>
-<p>So the connector finally gave me some screenshots.</p>
+<p>So the business unit, my broker to the client, finally gave me some screenshots.</p>
 <blockquote>
 <p><strong>Lesson 4:</strong> The real thing is always better, even just a little of it — and you can use AI to generate more from it.</p>
 </blockquote>
@@ -71,7 +71,7 @@
 <tbody>
 <tr>
 <td><strong>The numbers</strong></td>
-<td>Extraction hits <strong>97% overall</strong>, so the team wants to drop human review. Hidden inside the average: one claim type at <strong>85%</strong>. Split by format: tables <strong>94%</strong>, prose <strong>72%</strong>.</td>
+<td>Extraction hits <strong>97% overall</strong>, so the team wants to drop human review. Hidden inside the average: one claim type at <strong>85%</strong>. Split that type by format: tables <strong>94%</strong>, prose <strong>72%</strong>.</td>
 <td>Quote the average. Celebrate.</td>
 <td>Break the numbers down by case type and field <em>before</em> automating. The validation records already hold the data. Fix the weak group with few-shot examples <strong>from that group</strong> (prose-format numbers, unclear clauses). Tune the confidence score on labeled data before it routes a single case.</td>
 </tr>
@@ -103,14 +103,14 @@
 <td><strong>Error handling</strong></td>
 <td>Fraud detection blocks a refund. The system reads it as a glitch and retries <strong>three times</strong> — firing three fraud alerts into compliance.</td>
 <td>Catch everything, apologize, end the chat.</td>
-<td>Errors are typed at the gate: transient / validation / policy, each with <code>isRetryable</code>. Policy blocks stop and explain. Validation failures retry once <strong>with the exact error attached</strong> (“line items sum to X, total says Y”). Same field fails three times → dead-letter queue, and check whether the data is even <em>in</em> the document before anyone schedules retry four.</td>
+<td>Errors are typed at the gate: transient / validation / policy, each with <code>isRetryable</code>. Policy blocks stop and explain. Validation failures retry once <strong>with the exact error attached</strong> (“line items sum to X, total says Y”). Same field fails again → dead-letter queue, and check whether the data is even <em>in</em> the document before anyone schedules another retry.</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
 <p><strong>Lesson 6:</strong> Look down that table — six different questions, six different answers, and not one of them is a tool. <em>That</em> is the lesson, and it reaches far past observability. When someone asks <strong>“how do you do X?”</strong> — observe it, secure it, make it reliable, guarantee it — naming a framework (“we use Langfuse”, “we use Kafka”) is the junior reflex. The senior answer is never a tool. It is a <strong>mechanism you can defend</strong>. And it is a <strong>different answer every time</strong>, because it depends on who is asking and what they actually need: compliance wants a guarantee, operations wants a kind of failure, the delivery lead wants a number. The tool is only where the mechanism happens to live. It is never the answer to “how.”</p>
 </blockquote>
-<p>There is one pattern behind all six rows of that table. It is the last thing this presentation taught me, about what “senior” actually means.</p>
+<p>There is one pattern behind all six rows of that table, and it shows what “senior” actually means.</p>
 <p>A junior engineer (me, at that demo) enjoys one thing: turning the idea into code. And that part <em>is</em> genuinely fun. The model answers, the demo runs, everyone claps. But here is what took me too long to accept: <strong>turning the idea into code is the smallest part of the job, and it is the part a senior enjoys least.</strong> Not because they can’t do it, but because they have learned the code is not where the software lives or dies. Everything that actually decides whether it survives contact with the business sits <em>around</em> the code. This is the checklist a senior carries, and not one line of it is “which framework”:</p>
 <ul>
 <li>
@@ -120,7 +120,7 @@
 <p><strong>Error handling — with a real list of error kinds.</strong> “Errors” is not one bucket, and treating it as one is the junior tell. There are at least four kinds, and each is handled differently: <strong>transient / transition</strong> errors (the network hiccuped, a service was briefly down — safe to retry); <strong>validation</strong> errors (the output is malformed or breaks a rule — retry once, feeding the exact error back); <strong>business</strong> errors (fraud blocked the refund, the policy said no — do <em>not</em> retry, explain and stop); and <strong>logic / coding</strong> errors (our own bug — no retry will <em>ever</em> fix it; it needs a human and a code change). Naming the kind is the real design decision. The handling follows from the name.</p>
 </li>
 <li>
-<p><strong>Handing off — when to pass a case up, and to whom.</strong> A system that cannot hand off fails silently, the worst way to fail. So the path is designed in advance: a human review queue, the on-call engineer, the compliance desk, each with its own trigger. And the trigger is the <strong>acceptable rate</strong>: the error rate or confidence floor below which the system must stop and ask a human. That number is <em>not</em> an engineering choice. The business sets it, near-zero for a payment and generous for a product recommendation. (An explicit “let me talk to a person” hands off <em>right away</em>, no matter how confident the system is.)</p>
+<p><strong>Handing off — when to pass a case up, and to whom.</strong> A system that cannot hand off fails silently, the worst way to fail. So the path is designed in advance: a human review queue, the on-call engineer, the compliance desk, each with its own trigger. And the trigger is the <strong>acceptable rate</strong>: the error rate above which, or the confidence below which, the system must stop and ask a human. That number is <em>not</em> an engineering choice. The business sets it, near-zero for a payment and generous for a product recommendation. (An explicit “let me talk to a person” hands off <em>right away</em>, no matter how confident the system is.)</p>
 </li>
 <li>
 <p><strong>Observability and monitoring — already built.</strong> These are not a separate checklist to add on top. They <em>are</em> the pipeline from Lesson 6. Explainable, reliable, and traceable are properties you get from records that carry their history and from typed gates. They are not words you promise. That is the whole reason the pipeline was worth building.</p>
