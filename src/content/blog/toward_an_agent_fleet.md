@@ -140,9 +140,9 @@ Here is what each numbered part is and what it does during a match.
 
 | # | Part | Where it lives | What it does |
 | --- | --- | --- | --- |
-| 1 | Orchestrator | `agents/team-orchestrator.toml`, `skills/` | One agent session on Codex, the coding-agent platform the contest allows, started by the player app. It reads one skill per message: one to prepare the game (clone, build, create the slots of row 2), one to play it, one to recover after a restart. It reads the backlog, hands each item to a worker, and tells the helper when to merge and submit. It does not fix items itself |
+| 1 | Orchestrator | `agents/team-orchestrator.toml`, `skills/` | One agent session on Codex, the coding-agent platform the contest allows, started by the player app. It reads one skill per message: one to prepare the game (clone, build, create the slots of row 2), one to play it, one to recover after a restart. It reads the backlog, starts the workers, and tells the helper when to merge and submit. It does not fix items itself |
 | 2 | Workers | the other three files in `agents/` | Subagents of that same session. A feature worker owns one item from brief to commit. A scout investigates read-only and gives a second opinion. A checker verifies a finished item. Each worker gets a brief (the item, its slot, and a hand-off checklist) and runs in its own **slot**: one git worktree with its own app, port, and database, so workers never touch each other's files or data |
-| 3 | Helper | `bin/runtime-server.mjs`, `src/runtime-session.mjs`, `src/worker-launcher.mjs` | A small local tool server in plain Node. It makes every call to the organizers' server, writes the progress log, checks each hand-off, and submits. It keeps the credentials in memory only |
+| 3 | Helper | `bin/runtime-server.mjs`, `src/runtime-session.mjs`, `src/worker-launcher.mjs` | A small local tool server in plain Node. It makes every call to the organizers' server, hands each item to a waiting worker, writes the progress log, checks each hand-off, and submits. It keeps the credentials in memory only |
 | 4 | Kit | `src/kit.mjs` | A short JavaScript toolkit the helper sends to each worker. One call replaces several steps: read files, run the checks, start the app, take a screenshot, fill the answer, hand off |
 | 5 | Browser scripts | `bin/browser-*.mjs` | Run by the helper when a worker asks for a page check or a screenshot |
 | 6 | Mutation tool | `src/mutate.mjs` | Breaks the code on purpose to see if a worker's tests notice |
@@ -236,11 +236,11 @@ pie showData
     "Credentials" : 1
 ```
 
-So only 4 of the 15 problems were about the agent not doing what it was told. The other 11 came from the setup around the agent: many agents at once, real services, a clock, our own changes, and secrets. No prompt can reach those. Each kind shows up in its own way and needs its own fix, as the table shows.
+So only 4 of the 15 problems were about how the agent behaved. The other 11 came from the setup around the agent: many agents at once, real services, a clock, our own changes, and secrets. No prompt can reach those. Each kind shows up in its own way and needs its own fix, as the table shows.
 
 | Kind | What it looks like | How to detect it | How to resolve it |
 | --- | --- | --- | --- |
-| **Agent behaviour** | The prompt says it, and the agent does something else or stops early | Read the agent's own session after the match. The deciding fact is often already written there | Move the rule into code: the helper does it, or the gate checks it |
+| **Agent behaviour** | The agent skips a step or stops early, sometimes even when the prompt asks for it | Read the agent's own session after the match. The deciding fact is often already written there | Move the rule into code: the helper does it, or the gate checks it |
 | **Load** | Works with one agent, breaks with ten: crashes, refusals, slow starts | Run at the full number of workers, on the largest data. It never shows in a small test | Give each shared resource a queue, a budget, or an owner. Wait and retry when refused |
 | **Availability** | A service we depend on stops answering: the model, the orchestrator, a git push | Test each service before the match, and watch for an item where nothing happens for minutes | A backup model, a retry, and a helper that acts without the orchestrator |
 | **Deadlines** | Good work arrives seconds too late, or a step no grader reads eats the minutes | Measure each item from release to submission against its deadline | Always keep a valid answer ready. The helper hands off for the worker at a mark before the deadline |
@@ -275,7 +275,7 @@ Those fixes add up to the pack that won the official match. Here are the six fac
 
 | Factor | Reason |
 | --- | --- |
-| **1. Working in parallel** (9 worker slots, at most 10 threads: a thread is one running agent, and the platform allows 10 per session) | Enough capacity to finish the whole backlog in time: all 17 items were submitted by minute 34 of 40. One after another, that cannot be done |
+| **1. Working in parallel** (9 worker slots, at most 10 threads: a thread is one running agent, and the platform allows 10 per session) | Enough capacity to finish the whole backlog before the match ended: all 17 items were submitted by minute 34 of 40, later than our target of minute 25. One after another, that cannot be done |
 | **2. Warm workers** | Items and incidents reach a worker without waiting for the orchestrator's turn. After wave 1, workers started within 0.2 to 1.1 minutes (12 to 66 seconds), and on two incidents we were the first team to submit |
 | **3. The kit** | The worker works in code inside one cell, not one shell command at a time, so each item takes fewer steps. This is plausible from earlier measurements, but the official match has no separate measurement of it |
 | **4. The strongest allowed model** (workers at the highest reasoning effort) | It sets the quality of each step. It is not an advantage of ours alone: the model is on the organizers' allowed list, and any team could use it |
@@ -520,8 +520,8 @@ flowchart LR
 
 Each idea will be one change in one version, tested by the loop above.
 
-In the end, everything here points to the worker, while it works. The helper made it faster, and the checks from outside did not make it smarter. So the key is a worker that uses its resources well and picks its pace by the clock.
+In the end, these experiments point to the worker, while it works. The helper made it faster and can gather more for it, but the checks from outside did not make it smarter. So the key is a worker that uses its resources well and picks its pace by the clock.
 
-When time is not short, it should be careful: follow every rule to its source and test the large and odd cases. When time is short, or being first counts, it should be fast: hand in a valid answer early and improve it later. Either way, it must avoid the traps and hidden tests, because that is where our points went.
+When time is not short, it should be careful: follow every rule to its source and test the large and odd cases. When time is short, or being first counts, it should be fast: hand in a valid answer early and improve it later. Either way, it must watch for the rules and cases that are easy to miss, because that is where most of our points went.
 
 A first step for this week: take one task your agent lost, and ask whether it was too slow or too careless. The answer tells you which mode it was missing.

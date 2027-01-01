@@ -97,9 +97,9 @@ Each style has its own failure, and both are common:
 
 ---
 
-## The machines make exactly this mistake
+## We confuse the two in machines too
 
-The confusion isn't only about people. Look at how we judge models.
+Mixing up storing and understanding isn't only something we do with people. Look at how we judge models.
 
 In [*Understanding deep learning requires rethinking generalization*](https://arxiv.org/abs/1611.03530) (Zhang, Bengio, Hardt, Recht & Vinyals, ICLR 2017), the authors took standard image networks and trained them on **randomly shuffled labels**. The networks fit them perfectly. Then they replaced the images with pure noise. The networks fit that too. There is no pattern in random labels — nothing to understand — and capacity alone drove training error to zero anyway.
 
@@ -143,7 +143,7 @@ If you build agents, you've met this table. It's from the [LangChain memory docs
 
 It's a good table, and the categories are real ones — Tulving separated episodic from semantic memory back in 1972. But look at what kind of table it is. It classifies memory by **what is stored**. Three boxes and no arrows. Nothing in it says how an experience turns into a fact, or how a fact turns into an instinct.
 
-In people, those three are not three boxes. They are **one thing at three ages.**
+In people, those three are not three boxes. They are usually **one thing at three ages.**
 
 **Episodic becomes semantic.** That's consolidation — the hippocampus-to-neocortex transform from earlier in this post. You know that Paris is the capital of France, and you have no memory of learning it. That fact used to be an episode. The episode wore away and left the fact behind.
 
@@ -159,13 +159,13 @@ graph LR
 
 </div>
 
-That these really are separate systems has one piece of evidence nobody forgets. After surgery in 1953 removed much of his hippocampus, the patient known as **H.M.** could form almost no new lasting memories. In 1962 Brenda Milner sat him down to trace a five-pointed star while seeing only its reflection in a mirror — an awkward task nobody is good at first. He improved within each session, and he improved across days, eventually finishing far faster than on his first attempt. And every single day, Milner had to introduce herself again and explain the task from scratch. **The skill was being learned while the record of learning it never formed.**
+That is the usual route, not the only one. A skill can also form with no memory of learning it, and one famous patient showed how. After surgery in 1953 removed much of his hippocampus, the patient known as **H.M.** could form almost no new lasting memories. In 1962 Brenda Milner sat him down to trace a five-pointed star while seeing only its reflection in a mirror — an awkward task nobody is good at first. He improved within each session, and he improved across days, eventually finishing far faster than on his first attempt. And every single day, Milner had to introduce herself again and explain the task from scratch. **The skill was being learned while the record of learning it never formed.**
 
-Put the two men side by side and you have the argument in full. Funes stored everything and could form nothing. H.M. stored nothing and still learned. Whatever intelligence is, it isn't the size of the store.
+Put the two men side by side and you have the argument in full. Funes stored everything and could form nothing. H.M. kept no record of a single lesson and still learned. Whatever intelligence is, it isn't the size of the store.
 
 Now look at the agent column again. In almost every agent I've built or read, all three rows are **written by hand or appended by a tool, and nothing ever moves between them.** And to be clear about what I'm complaining about: the pile of episodes is fine. That's phase one, and this post already argued you can't skip it. The problem is that phase two never runs. Episodes pile up in a log. Facts get pulled out by a summarizing prompt that runs once, on one conversation. The system prompt is edited by a human being, on purpose, in a text editor. There's no job that reads a thousand episodes and writes down the one rule that covers them, and no loop that turns a rule the agent has to *read* into behavior it just *has*.
 
-The fair counter: this is starting to change. Prompt-optimizing memory layers — LangMem is the clearest example — let an agent rewrite its own system prompt from accumulated experience, which is exactly the semantic-to-procedural arrow. It's the most interesting thing in that stack, and it's still the exception. The other arrow, many episodes slowly blending into one fact, is mostly still a prompt that says "summarize this conversation," which is a summary, not a consolidation. Summarizing one episode compresses it. Consolidation needs many episodes compared against each other, and that's the part nobody runs.
+The fair counter: this is starting to change. Prompt-optimizing memory layers — LangMem is the clearest example — let an agent rewrite its own system prompt from accumulated experience, which is a first step along the semantic-to-procedural arrow. It's the most interesting thing in that stack, and it's still the exception. The other arrow, many episodes slowly blending into one fact, is mostly still a prompt that says "summarize this conversation," which is a summary, not a consolidation. Summarizing one episode compresses it. Consolidation needs many episodes compared against each other, and that's the part nobody runs.
 
 > **Lesson:** the three memory types aren't three boxes, they're one thing at three ages. Every agent memory I've built had the boxes and none of the arrows.
 
@@ -178,7 +178,7 @@ The fair counter: this is starting to change. Prompt-optimizing memory layers �
 ```mermaid
 graph TD
     E["Experience<br/>everything arriving"] --> G{"Write gate<br/>is this surprising?"}
-    G -->|"no"| X["Dropped"]
+    G -->|"no"| X["No new memory<br/>it already fits"]
     G -->|"yes"| M["Raw memory<br/>fast, episodic, not understood yet"]
     M --> C["Consolidation<br/>offline, replay, compare across cases"]
     C --> K["Knowledge<br/>slow, structured, generalizes"]

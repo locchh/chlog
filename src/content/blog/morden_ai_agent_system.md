@@ -45,7 +45,7 @@ flowchart TB
 
 6. **Sandbox and special runtime environment.** An agent acts, and a normal machine is often the wrong place for it to act. First, its actions need a sandbox: a safe, throwaway place where they can be checked before they touch anything real. [E2B](https://e2b.dev/) gives every agent session its own small virtual machine for this. Second, some work only runs in a special environment that a normal machine cannot provide. Code for a mainframe needs a mainframe, or a faithful copy of one, to build, run, and test. The same holds for other platforms a normal machine cannot run. Without this block, the agent either acts on the real system or cannot do the work at all.
 
-7. **Checker.** Something must say whether the work is right, and it cannot be the agent. A model that grades its own work is too generous with itself. Without a checker, a run ends when the agent *says* it is done, and nobody can tell finished work from work that only looks finished. That breaks the other six blocks too: memory stores lessons from runs nobody verified, monitoring traces runs that failed quietly, and the person can never leave the loop. So the checker follows three rules. It runs outside the agent's reach, with its own credentials, so the agent can propose a result but never mark it as passed. It checks the result that was handed back, a commit or a filed form, not the agent's working copy. And it records its evidence, what it ran and what it read, so a later change to a rule can mark old results as stale. The tools can be rented, like CI, but the rules cannot: the tests, the business rules, and the reconciliation belong to the organization. [GitHub Agentic Workflows](https://github.github.com/gh-aw/) shows the pattern. The agent only proposes its writes, and a separate job with its own permissions checks them and applies them. [Working Patterns With AI](/chlog/blog/working_patterns_with_ai/) shows how this check moved further from the code as agents got faster.
+7. **Checker.** Something must say whether the work is right, and it cannot be the agent. A model that grades its own work is too generous with itself. Without a checker, a run ends when the agent *says* it is done, and nobody can tell finished work from work that only looks finished. That breaks the other six blocks too: memory stores lessons from runs nobody verified, monitoring traces runs that failed quietly, and the person can never leave the loop. So the checker follows three rules. It runs outside the agent's reach, with its own credentials, so the agent can propose a result but never mark it as passed. It checks the result that was handed back, a commit or a form ready to file, not the agent's working copy. And it records its evidence, what it ran and what it read, so a later change to a rule can mark old results as stale. The tools can be rented, like CI, but the rules cannot: the tests, the business rules, and the reconciliation belong to the organization. [GitHub Agentic Workflows](https://github.github.com/gh-aw/) shows the pattern. The agent only proposes its writes, and a separate job with its own permissions checks them and applies them. [Working Patterns With AI](/chlog/blog/working_patterns_with_ai/) shows how this check moved further from the code as agents got faster.
 
 ## One hub, many sandboxes
 
@@ -104,11 +104,11 @@ flowchart TB
   A["take an item<br/>from the queue"] --> B["set up the sandbox,<br/>clone the team"]
   B --> C["read the rules<br/>knowledge base, decisions, past lessons"]
   C --> D["plan<br/>write down what done looks like"]
-  D --> E["do the work<br/>in the runtime"]
+  D --> E["do the work in the runtime,<br/>then hand it back"]
   E --> F{{"the checker:<br/>does it pass?"}}
   F -->|"no, time left"| E
-  F -->|"yes"| G["hand back the result<br/>with its evidence"]
-  F -->|"stuck or out of time"| H["hand back what is verified,<br/>name what failed"]
+  F -->|"yes"| G["accept the result,<br/>keep its evidence"]
+  F -->|"stuck or out of time"| H["keep what is verified,<br/>name what failed"]
   G --> I["write the lesson,<br/>close the sandbox"]
   H --> I
   class F check
@@ -121,7 +121,7 @@ Two stages matter most. The plan comes before the work and writes down what done
 
 A second agent saves real time only when the queue backs up, that is, when the first agent is busy most of the time. If items arrive well apart, each one is done soon after it arrives. The finish time is then set by when the last item arrives, not by how many agents work, and a second agent buys almost no time. This is old queueing arithmetic. In 1917, [A. K. Erlang](https://en.wikipedia.org/wiki/Agner_Krarup_Erlang) published formulas for lost and delayed calls. Engineers used them to work out how many lines a telephone exchange needs for a given flow of calls. Extra lines pay off when the ones you have are busy most of the time. When they are mostly idle, nobody is waiting, so the new ones sit idle too.
 
-So the work is sequential by default. Spawn a worker only when the open work will not fit before a deadline. This holds for any queue, not only code: support tickets, invoices to match, test runs on phones. A fleet grows by the same rule: it adds a sandbox when a queue backs up, not before.
+So the work inside a team is sequential by default, even though the lead has specialists it could start. Spawn an extra worker only when the open work will not fit before a deadline. This holds for any queue, not only code: support tickets, invoices to match, test runs on phones. A fleet grows by the same rule: it adds a sandbox when a queue backs up, not before.
 
 When you do spawn, five rules keep the workers out of each other's way:
 
@@ -130,16 +130,16 @@ When you do spawn, five rules keep the workers out of each other's way:
 | Isolation | its own workspace: a worktree, port, build cache, and database for code; its own device or test account for other work |
 | Brief | once and complete: the item, the workspace, the deadline, the names of the evidence to return |
 | Report | only when done or blocked |
-| Ownership | one agent writes the final result (a commit and push, a ticket update, a filed form) and hands back |
+| Ownership | one agent writes the final result (a commit, a ticket update, a form ready to file) and hands back |
 | Roles | named profiles whose standing rules travel with them, not a generic worker |
 
 The five rules share one idea: workers never talk to each other. Each one gets a brief and hands back a result, and anything else it learns goes to the memory hub.
 
 ## Do we still need a human in the loop?
 
-A person is needed to check the work only where the target is vague. Say the agent can check the result itself: steps a, b, c, and d are done, or the math problem is solved. Then why do we need a human in the loop? So autonomy has one condition: the target must be clear and checkable. A checkable target also makes autonomy measurable, with two numbers: the cost, in tokens, and the number of results that passed the check.
+A person is needed to check the work only where the target is vague. Say the checker can test the result: steps a, b, c, and d are done, or the math problem is solved. Then why do we need a human in the loop? So autonomy has one condition: the target must be clear and checkable. A checkable target also makes autonomy measurable, with two numbers: the cost, in tokens, and the number of results that passed the check.
 
-Many companies aim for autonomy with goals like "increase sales 100%". That is a moving target. It cannot be checked in time, and the result cannot be traced back to the agent. The fix is to break the goal into targets the agent can check: reply to every lead within five minutes, follow up every deal that has gone quiet. **The human owns the goal; the agent owns the targets.**
+Many companies aim for autonomy with goals like "increase sales 100%". That is a moving target. It cannot be checked in time, and the result cannot be traced back to the agent. The fix is to break the goal into targets the checker can test: reply to every lead within five minutes, follow up every deal that has gone quiet. **The human owns the goal; the agent owns the targets.**
 
 The unattended version takes this all the way: zero people during the run. The person's seat moves to between runs. We read the transcripts and edit the pack (the agent's profile, rules, and skills). We change only a few things per run, so each effect can be traced to its cause. Then we run again. An earlier post, on [migration as a harness](/chlog/blog/migration_is_a_harness/), quotes the rule behind this: *"you don't fix the code — you fix the process that produced the code."*
 
@@ -149,7 +149,7 @@ A clear target takes the person out of checking, not out of approving. What the 
 
 ## Why one harness doesn't fit all
 
-A harness is only as good as the checker you can build for its domain. By harness I mean everything around the model: tools, state, the loop, the checks, the limits. Each kind of work needs its own, because each kind of work is checked in a different way.
+A harness is only as good as the checker you can build for its domain. By harness I mean everything around the model: tools, state, the loop, the checks, the limits. The loop can stay the same, but each kind of work needs its own harness, because each kind of work is checked in a different way.
 
 | Harness for            | Tools                          | State it carries               | How it checks the work                    | Main risk                                 |
 | ---------------------- | ------------------------------ | ------------------------------ | ----------------------------------------- | ----------------------------------------- |

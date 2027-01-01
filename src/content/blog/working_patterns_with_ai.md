@@ -166,9 +166,9 @@ flowchart LR
 
 ## How the leading builders check
 
-The last pattern, agents checked by exception, is where the leading builders already work. Some of them built these tools. Others are simply very good at using them. They use the same Claude Code and Codex as everyone else, but they don't work like most of us. **They don't read less because they trust the AI more. They read less because they built a check they trust more than their own reading.**
+The leading builders mix several of these patterns. Some of them built these tools. Others are simply very good at using them. They use the same Claude Code and Codex as everyone else, but they don't work like most of us. **They don't read less because they trust the AI more. They read less because they built a check they trust more than their own reading.**
 
-Here are seven of them, in the same order as the patterns: from one person with a game to a lab with no code at all.
+Here are seven of them, from one person with a game to a lab with no code at all.
 
 ### Pieter Levels and a vibe-coded game
 
@@ -274,7 +274,7 @@ flowchart LR
 
 ### What these workflows share
 
-Three things repeat across all seven. First, one human runs many agents, so the human's job is to plan and check, not to type. Second, the human owns the check, not the code: live players, a command-line output, a verify loop, guarded tests, a test suite, acceptance criteria, a proof checker. The agent stays away from that check, and Toub's waiver story shows why. Third, reading moves up but doesn't vanish. Steinberger reads the architecture, Toub reads the design, and Sumner reads the old and new code side by side. They read to judge the system, not to find every bug.
+Three things repeat across most of the seven. First, one human runs many agents, so the human's job is to plan and check, not to type. Second, the human owns the check, not the code: live players, a command-line output, a verify loop, guarded tests, a test suite, acceptance criteria, a proof checker. The agent may run that check, but it must not weaken it, and Toub's waiver story shows why. Third, reading moves up but doesn't vanish. Steinberger reads the architecture, Toub reads the design, and Sumner reads the old and new code side by side. They read to judge the system, not to find every bug.
 
 ## Why the check climbs with speed
 

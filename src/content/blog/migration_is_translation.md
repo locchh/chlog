@@ -38,7 +38,7 @@ So which height is right? Translators answer that with purpose. [Skopos theory](
 
 ## What you can still trace
 
-The height you choose decides more than the method. It also decides what you can still trace. Two scales matter here, and they are easy to mix up. The **height** is how you migrate: direct, transfer, or interlingua. The **level** is how big a piece of code is: a business rule, a feature, a module, a class, a function, a variable. Each height can trace down only to a certain level. **Below that level, the trace is no longer one to one.** You can still say which business rule, feature, module, class, and function a piece of old code belonged to. But you can't always name its exact partner in the new code, because some of it vanished.
+The height you choose decides more than the method. It also decides what you can still trace. Two scales matter here, and they are easy to mix up. The **height** is how you migrate: direct, transfer, or interlingua. The **level** is how big a piece of code is: a feature, a module, a class, a function, a variable. A business rule is not a size. It can live at any level, from a whole feature down to a single `IF`. Each height can trace down only to a certain level. **Below that level, the trace is no longer one to one.** You can still say which feature, module, class, and function a piece of old code belonged to. But you can't always name its exact partner in the new code, because some of it vanished.
 
 Take a small piece of COBOL that reads a file of invoices, counts the paid ones, and adds up their amounts:
 
@@ -75,11 +75,11 @@ Translators have a name for this: the [unit of translation](https://en.wikipedia
 
 Computer science found the same pattern when it learned to prove data structures correct. The idea is usually traced to [Tony Hoare's 1972 paper, "Proof of Correctness of Data Representations"](https://www.cs.ox.ac.uk/publications/publication8221-abstract.html): to prove a data structure right, relate the data as the program stores it to the value it stands for. That relation runs one way. Many different ways of storing the data can stand for the same value, so you can go from the stored data to its meaning, but not from the meaning back to one exact set of variables. And some stored variables, like an end-of-file flag or a cache, stand for nothing in that value at all. They are part of how the program works, not part of what it means.
 
-So the lowest level you can still trace depends on the height. A transpiler (direct) keeps variables and lines. A syntax-tree rewrite (transfer) keeps functions and classes. A rebuild from a spec (interlingua) keeps only features and business rules. Read the chart from top to bottom as big to small: a business rule contains features, a feature contains modules, and so on down to variables. Each dotted arrow shows the smallest piece that height can still trace:
+So the lowest level you can still trace depends on the height. A transpiler (direct) keeps variables and lines. A syntax-tree rewrite (transfer) keeps functions and classes. A rebuild from a spec (interlingua) keeps only features, and the business rules you wrote in the spec. Read the chart from top to bottom as big to small: a feature contains modules, a module contains classes, and so on down to variables. Each dotted arrow shows the smallest piece that height can still trace:
 
 ```mermaid
 flowchart TD
-  B["business rule"] --> F["feature"] --> M["module"] --> C["class"] --> FN["function"] --> V["variable"]
+  F["feature"] --> M["module"] --> C["class"] --> FN["function"] --> V["variable"]
   I["interlingua"] -.->|"traces down to"| F
   TR["transfer"] -.->|"traces down to"| FN
   D["direct"] -.->|"traces down to"| V
