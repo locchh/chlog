@@ -183,11 +183,22 @@ You can start with two agents. Claude Code builds and leads, and Codex reviews. 
 
 ## Looking inside software
 
-### Feature explanations in REA
+### Rebuilding a feature with REA
 
-[REA](https://github.com/morluto/rea), short for Reverse Engineer Anything, helps a coding agent look inside finished software, such as an app, a game or a website. Maybe you like a feature in some program. Maybe you have an old program without its source code. Ask how one feature works, and the answer comes with evidence from the program. REA also says what it couldn't check, while an agent without it can only guess from the outside.
+[REA](https://github.com/morluto/rea), short for Reverse Engineer Anything, lets a coding agent take finished software apart, find out how one feature works and build its own version. With a compiled app, you don't get the original source code back. The agent writes new code that should behave the same, so test it against the original.
 
-Run `npx rea-agents setup` and restart your agent. For some programs you also need a tool such as Ghidra, which reads compiled code. Use REA only on software you own or are allowed to examine.
+For example, [a dinosaur game](https://rea.tools/examples/dino-lab/) slowly gets faster. REA showed the rule behind it. The speed goes up a tiny bit each time the game updates, until it reaches a limit. REA's team then built a small version with a speed slider.
+
+Many similar tools connect your agent to one program, such as Ghidra, which reads compiled code. REA covers many kinds of software. It also says where each finding came from and what it couldn't check.
+
+| To look inside | The agent can see | You also need |
+| --- | --- | --- |
+| A website | Scripts and network requests | A browser like Chrome |
+| A JavaScript desktop app | Its modules and how they connect | Nothing extra |
+| A compiled app | Its functions, as readable code | Ghidra, Hopper or IDA |
+| An Android app | Its classes and methods | JADX and Java |
+
+Run `npx rea-agents setup` in a folder outside the project you want to examine, then restart your agent. Use REA only on software you own or are allowed to examine.
 
 ## Specs before code
 
