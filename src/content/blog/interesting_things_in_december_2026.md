@@ -320,11 +320,11 @@ In your page's JavaScript, you describe a function and its inputs with `window.t
 
 ### Website usability for agents with Ora
 
-[Ora](https://ora.ai/) has a scanner that checks how well AI agents can find and use your website. Some of your visitors are now agents that shop or search for a person, and a site can look fine to people and still be impossible for them. Most other checks look at speed or at how people use a page.
+[Ora](https://ora.ai/) has a scanner that checks how well AI agents can find and use your website. Some of your visitors are now agents, and a site can look fine to people and still be impossible for them. Most other checks look at speed or at how people use a page.
 
-Type your address into the scanner on the homepage. To learn more, take Ora's DeepLearning.AI course, [Adapting Web Applications for AI Agents](https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/ldoxcw/introduction). It goes from scoring a real site to changing it and testing the result.
+Type your address into the scanner on the homepage. After about 30 seconds, you get a score out of 100 and a list of what to fix first. The scan is free and needs no account, but it can't see pages behind a login. To learn more, take Ora's DeepLearning.AI course, [Adapting Web Applications for AI Agents](https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/ldoxcw/introduction).
 
-You can also try it by hand. If my site sold software plans, I'd ask an agent to select the cheapest plan that includes data export, and stop before buying. Each mistake would point to something to change in the site.
+A good score doesn't prove that an agent can finish a real job, so I'd also try one by hand. If my site sold software plans, I'd ask an agent to select the cheapest plan that includes data export, and stop before buying.
 
 ### Command approval in Codex App Server
 

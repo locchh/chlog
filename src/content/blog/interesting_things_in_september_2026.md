@@ -33,7 +33,7 @@ flowchart TD
 | --- | --- | --- | --- |
 | **[Jev](https://docs.typesafe.ai/introduction)** from TypeSafe | An online service, so there's no model to run yourself. It also reads images | Get a key from TypeSafe and follow its [introduction](https://docs.typesafe.ai/introduction) | You write the code that combines the answers |
 | **[CLM](https://github.com/Contrastive-LM/CLM)** | The code and the model are open. It can reuse work when the same situation or choice comes back | Run its server on your own graphics card | It cuts off long texts unless you raise the limit |
-| **[Laya](https://github.com/NandhaKishorM/laya)** | Runs on your own computer, in more than 100 languages | Install the Python package | It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so let Laya choose. It can also say that it shouldn't decide |
+| **[Laya](https://github.com/NandhaKishorM/laya)** | Runs on your own computer, in more than 100 languages | Install the Python package | It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so use its `Router`, which chooses for you. It can also say that it shouldn't decide |
 | **[Strands Decider](https://github.com/strands-agents/strands-decider)** | A small open model, made for decisions inside agents | Install the command-line tool and ask one question | When it's less than 90% sure, its guide says to check or ask a person |
 | **[OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions)** | An online service that also reads images. You pay only for the input | Read the guide | It was a public beta in October. Test it on your own examples |
 
@@ -115,7 +115,7 @@ A model has to think during each search, so a search can cost more than a simple
 
 [tgrep](https://github.com/microsoft/tgrep), from Microsoft, is a text search for large codebases. A normal search reads all the files each time. tgrep builds an index first, so each search opens only the files that could match. Coding agents search much more often than people do, so on a very big project this saves a lot of waiting. GitHub Copilot CLI already uses it.
 
-After `brew install tgrep`, you need two terminals. In the first one, run `tgrep serve .` in your project. In the second one, search with `tgrep -- "fn main" .`
+After `brew install tgrep`, run `tgrep index .` in your project, then search with `tgrep -- "fn main" .` The index doesn't see later changes, so run the first command again after you edit. Or keep `tgrep serve .` open in a second terminal, and it updates the index for you.
 
 On a small project, your usual search is already fast enough.
 
@@ -167,7 +167,7 @@ I'd run it before paying for a model. That's [starting at the cheap end](/chlog/
 
 ### Model comparison with LLM Stats
 
-[LLM Stats](https://llm-stats.com/) is a website that compares AI models. Put two of them side by side, and you see their test scores, price, speed and how much text they can read at once. Each company usually shows the tests where it does well, so it helps to see many companies in one place.
+[LLM Stats](https://llm-stats.com/) is a website that compares AI models. Put two of them side by side, and you see their test scores, price, speed and how much text they can read at once. Each company usually shows the tests where it does well, so it helps to see many companies in one place. The site also ranks more than 300 models by a score of its own. Price and speed aren't part of that score, so compare them separately.
 
 Use it only to make a short list. A high score on a public test doesn't show how a model will do on your work, so try the best two or three on a real task.
 
