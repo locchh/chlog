@@ -435,18 +435,71 @@ sequenceDiagram
 <script type="module" src="/chlog/december-2026/beads.js"></script>
 <p>In both runs, at most two tasks were ready at once. So in this little project, <strong>ten coding agents have exactly as much ready work as two</strong>. Before adding agents, I’d look at how often <code>bd ready</code> shows work that nobody has taken.</p>
 <h3 id="diagrams-from-a-description-with-archify"><span id="comparing-designs-with-archify">Diagrams from a description with Archify</span></h3>
-<p><a href="https://github.com/tt-a1i/archify">Archify</a> is a skill, a set of instructions for a coding agent. You describe something, and your agent draws it as an interactive diagram in one HTML file. You don’t need a codebase, so you can draw a system before anyone builds it. That helps when an idea is hard to explain in text and drawing it by hand takes too long.</p>
-<p>To install it, give your agent the one-line prompt from the <a href="https://github.com/tt-a1i/archify#start">project page</a>. Then describe what you want, as in this example from the project.</p>
+<p><a href="https://github.com/tt-a1i/archify">Archify</a> is a skill, a set of instructions for a coding agent. You describe something, and your agent turns it into an interactive diagram. You don’t need a codebase, so you can draw a system before anyone builds it.</p>
+<p>The agent doesn’t draw the picture itself. It writes a small file that says, for example, that the API calls the database. Archify’s own code does the rest, so a mistake comes back as an error the agent can fix.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["You describe it"] --> B["Agent writes&#x3C;br/>a small JSON file"]
+    B --> C["Archify draws&#x3C;br/>and checks it"]
+    C -->|"Problem"| B
+    C -->|"OK"| D["One HTML file&#x3C;br/>to open"]
+</code></pre>
+<p>To install it, give your agent the one-line prompt from the <a href="https://github.com/tt-a1i/archify#start">project page</a>. Then say what to draw, as in this example from the project.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Use Archify to draw:</span></span>
 <span class="line"><span>Browser -> API -> Redis cache</span></span>
 <span class="line"><span>-> PostgreSQL fallback.</span></span></code></pre>
-<p>After that, you can ask for changes in the chat or edit the diagram by hand. It has other uses too.</p>
-<ul>
-<li><strong>Answer a question.</strong> You get one page with the conclusion first, then steps, tables and diagrams.</li>
-<li><strong>Plan something.</strong> One user made a <a href="https://archify.si/cases/community/shanghai-citywalk.html">four-day trip plan</a> with it.</li>
-<li><strong>Understand a codebase.</strong> It can map the code, or show what a pull request changes.</li>
-<li><strong>Compare two designs.</strong> I tried this with two ways to import an uploaded file, and only one arrow was different. It showed that one design could start the import before the file had arrived.</li>
-</ul>
+<p>You can name one of the ten types below, or let the agent choose. The <a href="https://archify.si/gallery">gallery</a> has examples.</p>
+<table>
+<thead>
+<tr>
+<th>To show</th>
+<th>Ask for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parts of a system</td>
+<td>Architecture</td>
+</tr>
+<tr>
+<td>Steps and approvals</td>
+<td>Workflow</td>
+</tr>
+<tr>
+<td>Who calls whom, in order</td>
+<td>Sequence</td>
+</tr>
+<tr>
+<td>Where data moves</td>
+<td>Data flow</td>
+</tr>
+<tr>
+<td>How a status changes</td>
+<td>Lifecycle</td>
+</tr>
+<tr>
+<td>Database tables</td>
+<td>ERD</td>
+</tr>
+<tr>
+<td>Classes and interfaces</td>
+<td>Class</td>
+</tr>
+<tr>
+<td>What contains what</td>
+<td>Tree</td>
+</tr>
+<tr>
+<td>When things happened</td>
+<td>Timeline</td>
+</tr>
+<tr>
+<td>Where the time went</td>
+<td>Waterfall</td>
+</tr>
+</tbody>
+</table>
+<p>Keep each diagram small. For classes, <a href="https://github.com/tt-a1i/archify/blob/main/archify/references/authoring-defaults.md">Archify’s guide</a> suggests four to six main ones, so name one module. To learn a whole codebase, I’d use <a href="https://github.com/Egonex-AI/Understand-Anything">Understand Anything</a>, which maps every file and answers questions about them.</p>
+<p>Archify can also answer a question as one page, and one user made a <a href="https://archify.si/cases/community/shanghai-citywalk.html">four-day trip plan</a> with it. I used it to compare two ways to import an uploaded file. It showed that one could start before the file had arrived.</p>
 <h3 id="review-coverage-in-codex-security">Review coverage in Codex Security</h3>
 <p><a href="https://github.com/openai/codex-security">Codex Security</a> finds security problems in code, checks that they’re real and helps fix them. Many scanners give you a long list of warnings, and somebody has to work out which ones are real. This one tries to prove each problem before it reports it.</p>
 <p>There are three commands to start with. Run <code>npm install --global @openai/codex-security</code>, then <code>cs login</code>, and <code>cs scan .</code> in your project.</p>
