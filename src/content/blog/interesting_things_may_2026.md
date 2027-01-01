@@ -88,7 +88,7 @@ graphify maps a whole project, and not only the code. Documents, PDFs, images an
 
 In the [project's own test](https://github.com/Graphify-Labs/graphify/blob/3922235ebadb58afcd7436479ffb4bdae008133a/docs/how-it-works.md), reading all 52 files took about 70 times as many tokens, the pieces of text a model reads, as one question to the map. A small project saves almost nothing.
 
-Your code is read on your own computer. But documents, images and videos go to a model, so think twice before you map private ones.
+Your code is read on your own computer, and videos are turned into text there. But that text, your documents and your images go to a model, so think twice before you map private ones.
 
 The name of the package has two y's. Run `uv tool install graphifyy` and then `graphify install`. Type `/graphify .` in your coding agent, and ask “How do the main components connect?” Each link in the map says whether it was in the source or worked out by graphify, so you know which ones to check.
 

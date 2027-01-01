@@ -30,11 +30,11 @@ Run `uv tool install tau`, go to one of your projects and type `tau`. Use `/logi
 
 ### A group chat for agents in [Rowboat](https://github.com/rowboatlabs/rowboat)
 
-Rowboat is now a group chat where people and AI agents work together. In July it was a desktop assistant that remembered your work.
+Rowboat is now a group chat where people and AI agents work together. In [July](https://github.com/rowboatlabs/rowboat/blob/63a99e5fe4bf6349c6411f918be4b8836a72d802/README.md) it was only a desktop assistant that remembered your work.
 
 If you use several agents today, you probably copy results from one to another by hand. In Rowboat, you add them to one chat and give them a shared goal. They can mention each other and hand over work, while you see every step and can stop them. Download the app and start an agent there, or connect one you already use, such as Claude Code.
 
-I still like one idea from [the July version](https://github.com/rowboatlabs/rowboat/blob/63a99e5fe4bf6349c6411f918be4b8836a72d802/README.md). It kept what it learned as Markdown files on your own computer, so you could read them and keep them when you changed the model.
+The assistant from July is still part of the app, with the idea I liked most. It keeps what it learns as Markdown files on your own computer, so you can read them, and keep them when you change the model.
 
 ## Automating a workflow
 
@@ -64,7 +64,7 @@ In your project, `npx @cobusgreyling/loop init . --pattern daily-triage --tool c
 
 ### Function-level diffs with [sem](https://github.com/ataraxy-labs/sem)
 
-sem works on top of Git and shows which functions and classes changed, instead of which lines. Suppose you move a function to the bottom of a file and also change one `<` to `<=`. The second change is the one that matters, and it's hard to find in a long list of lines. sem reads the structure of the code, so it can tell that the function moved and show you what changed inside it.
+sem works on top of Git and shows which functions and classes changed, instead of which lines. Suppose you move a function to the bottom of a file and also change one `<` to `<=`. The second change is the one that matters, and it's hard to find in a long list of lines. sem reads the structure of the code and finds the same function again, so it ignores the move and shows you what changed inside.
 
 On a Mac, run `brew install sem-cli`. Other systems have their own installers. Then type `sem diff` in any Git project. `sem impact` also shows which other code depends on the function, and Git can't tell you that.
 
@@ -122,7 +122,7 @@ ai-job-search turns Claude Code, a coding agent, into a helper for job applicati
 
 You need a paid Claude plan or API credits. The tool runs inside your own copy of the project. Make that copy private, as the project page explains. A fork on GitHub is always public, and this copy will hold your personal data. Then open Claude Code there and use `/setup` once to build your profile. For each job, type `/apply` with the link to the ad.
 
-Both agents can repeat something that isn't true. Check that “mentored one intern” hasn't become “led a team”.
+The second agent compares each date, employer, job title and number with your profile. A small change of meaning is easier to miss, so check that “mentored one intern” hasn't become “led a team”.
 
 ## Testing across systems
 
