@@ -18,28 +18,13 @@ The tools are separate, so skip to the ones you need. They cover [files and docu
 
 [Cloudflare Computer](https://github.com/cloudflare/computer) gives an AI agent on Cloudflare's servers a place to keep its files and run programs on them. An agent in the cloud often works in a temporary machine, and when that machine stops, its files are gone. Here, the files live in a **Durable Object**, a small Cloudflare service with its own storage. So one program can stop, and another can open the same file.
 
-In this picture, a command-line shell saves a file and stops. Then a JavaScript program opens it.
-
-```mermaid
-%%{init: {"sequence": {"width": 100, "actorMargin": 30}}}%%
-sequenceDiagram
-    participant S as Shell
-    participant W as Workspace
-    participant J as JavaScript
-    S->>W: Write rows.csv
-    W-->>S: Confirm write
-    Note over S: Shell exits
-    J->>W: Read rows.csv
-    W-->>J: Return saved bytes
-```
-
 Only saved files stay. Anything the shell kept in memory is gone, as I explain in [my post on state](/chlog/blog/state-engineering/).
 
-To use it, add `@cloudflare/computer` to a Cloudflare project and follow [its guide](https://github.com/cloudflare/computer/blob/main/packages/computer/README.md). It comes with ready-made tools for an agent to read, write and search files. Storing files is ready for production, but two ways to run programs on them, the shell and the Linux containers, are still experimental.
+To use it, add `@cloudflare/computer` to a Cloudflare project and follow [its guide](https://github.com/cloudflare/computer/blob/main/packages/computer/README.md). It comes with ready-made tools for an agent to read, write and search files. Storing files and running JavaScript on them are ready for production. The shell and the Linux containers are still experimental.
 
 ### Document conversion with anydoc
 
-[anydoc](https://github.com/firecrawl/anydoc), from Firecrawl, turns Word, PowerPoint, Excel, CSV, PDF and other documents into Markdown, plain text that AI models can read. For one file, `npx @firecrawl/anydoc report.docx` is enough. To let your coding agent do it by itself, run `npx skills add firecrawl/anydoc`.
+[anydoc](https://github.com/firecrawl/anydoc), from Firecrawl, turns Word, PowerPoint, Excel, CSV, PDF and other documents into Markdown, plain text that AI models can read. It's ordinary code and not an AI model, so a file takes only milliseconds. For one file, `npx @firecrawl/anydoc report.docx` is enough. To let your coding agent do it by itself, run `npx skills add firecrawl/anydoc`.
 
 I tried its Python version, which you install with `pip install firecrawl-anydoc`, on a small table of warehouses.
 
@@ -59,7 +44,7 @@ print(anydoc.to_markdown_bytes(data, "csv"))
 
 The first warehouse has zero items, and the second gave no number. Those are different facts, and anydoc kept them different.
 
-[MarkItDown](https://github.com/microsoft/markitdown), from Microsoft, is a similar tool that also handles images and audio. anydoc is stronger on old office files such as `.doc` and `.ppt`. In its own test, it read all 14 document formats and MarkItDown read six.
+[MarkItDown](https://github.com/microsoft/markitdown), from Microsoft, is a similar tool that also handles images and audio. anydoc is stronger on old office files such as `.doc` and `.ppt`.
 
 It can't read scanned pages by itself. You can turn on Firecrawl's online service for those, but then the document leaves your computer.
 
@@ -67,31 +52,15 @@ It can't read scanned pages by itself. You can turn on Firecrawl's online servic
 
 ### Browser and API tests with TestSprite
 
-[TestSprite](https://www.testsprite.com/) opens your web app, uses it like a real user and reports what broke. A coding agent can say “done” when the button doesn't work, and then somebody has to click through the app after every change. TestSprite does the clicking, and the agent gets a report it can use to repair its own work.
+[TestSprite](https://www.testsprite.com/) opens your web app, uses it like a real user and reports what broke. A coding agent can say “done” when the button doesn't work, and then somebody has to click through the app after every change. TestSprite does the clicking, and the agent gets the step that broke, the cause and a possible fix.
 
-```mermaid
-flowchart TD
-    A["The agent changes<br/>the code"] --> B["TestSprite<br/>tests the app"]
-    B -->|"Something broke"| C["Report: step, cause<br/>and possible fix"]
-    C --> A
-    B -->|"Everything works"| D["Keep the tests<br/>for next time"]
-```
-
-Run `npm install -g @testsprite/testsprite-cli`, then `testsprite setup` in your project. You need a key from TestSprite. After that, ask your coding agent to test one feature, and TestSprite can write the test for it. It can also test an API, the part of an app without a screen. The [command-line tool](https://github.com/TestSprite/testsprite-cli) is open source, but the tests run on TestSprite's own cloud service.
+Run `npm install -g @testsprite/testsprite-cli`, then `testsprite setup` in your project. You need a key from TestSprite. Then ask your coding agent to test one feature, and TestSprite can write the test. It can also test an API, the part of an app without a screen. The [command-line tool](https://github.com/TestSprite/testsprite-cli) is open source, but the tests run on TestSprite's own cloud service and cost credits. Add `--dry-run` to see the price first.
 
 Check which result each test expects. If TestSprite learned that result from a page with a bug, the test will protect the bug.
 
 ### Documentation updates with OpenWiki
 
-[OpenWiki](https://github.com/langchain-ai/openwiki), from LangChain, writes a wiki about your code and keeps it up to date. If you ask an ordinary agent to “update the docs”, it has to guess which pages are now wrong. In OpenWiki, each page remembers which lines of code its facts came from.
-
-```mermaid
-flowchart TD
-    A["Some lines of<br/>code change"] --> B["Find the facts that<br/>came from those lines"]
-    B --> C["Check them again"]
-    C --> D["Suggest an update<br/>to the page"]
-    D --> E["A person reviews it"]
-```
+[OpenWiki](https://github.com/langchain-ai/openwiki), from LangChain, writes a wiki about your code and keeps it up to date. If you ask an ordinary agent to “update the docs”, it has to guess which pages are now wrong. In OpenWiki, each page remembers which lines of code its facts came from. When those lines change, it checks the facts again and suggests an update. If nothing changed, it doesn't call the model, so you can run it often.
 
 To start, run `npm install -g openwiki`. Then connect your agent, for example with `openwiki integrations install claude`, and ask it to write the wiki. Updates can also run on a schedule. A person should still review each one, and that's the slow part. If the review takes a week, the wrong page stays in the wiki all week.
 
@@ -110,14 +79,6 @@ If you want to sell a service based on Multica, read its [license](https://githu
 ### Session state in Prime Agent
 
 [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent), from Prime Intellect, is an agent for coding and research. On a long job, many agents put every log and file into the conversation. It fills up, and the agent starts to forget. Prime Agent works inside a Python session that stays open, so most of a long log never reaches the conversation.
-
-```mermaid
-flowchart TD
-    A["A very long log"] --> B["Saved in Python"]
-    B --> C["Searched with code"]
-    C --> D["A few useful lines"]
-    D --> E["The conversation"]
-```
 
 It can also start helper agents from that code. The team calls the whole design a **recursive language model**.
 
@@ -148,7 +109,7 @@ On Mac or Linux, run `curl -fsSL https://chatgpt.com/codex/install.sh | sh`. The
 
 ### Review coverage in [Codex Security](https://github.com/openai/codex-security)
 
-Codex Security finds security problems in code, checks that they're real and helps fix them. Many scanners give you a long list of warnings and leave the checking to you. This one tries to prove each problem before it reports it.
+Codex Security finds security problems in code, checks that they're real and helps fix them. Many scanners look for known patterns, give you a long list of warnings and leave the checking to you. Here, an AI model reads the code and tries to prove each problem before it reports it.
 
 Run `npm install --global @openai/codex-security`, then `cs login`. In your project, run `cs scan .` and open the report it names at the end.
 
@@ -156,7 +117,7 @@ It's also careful when a problem disappears. If today's report is shorter than y
 
 ### Handoffs in [the Agents SDK](https://github.com/openai/openai-agents-python)
 
-The Agents SDK is OpenAI's Python library for building apps with one or more AI agents. One agent with every tool and every rule can get confused, so you may want several small ones. You could write the code that connects them yourself, but the library has [two ready ways](https://openai.github.io/openai-agents-python/agents/). The first agent can use a specialist as a tool and reply itself, or it can hand the conversation over.
+The Agents SDK is OpenAI's Python library for building apps with one or more AI agents. One agent with every tool and every rule can get confused, so you may want several small ones. The library has [two ready ways](https://openai.github.io/openai-agents-python/agents/). The first agent can use a specialist as a tool and reply itself, or it can hand the conversation over.
 
 ```mermaid
 %%{init: {"sequence": {"width": 100, "actorMargin": 30}}}%%
@@ -177,13 +138,15 @@ sequenceDiagram
 
 Suppose a customer asks why a package is late and whether the address can change. I'd use a **tool**, so one agent can answer both questions. I'd use a **handoff** when the specialist needs a longer talk with the customer.
 
-To try it, run `pip install openai-agents` and set your OpenAI key. Give each agent a name and instructions, and start one with `Runner.run_sync`. It also works with models from other companies.
+Run `pip install openai-agents` and set your OpenAI key. Give each agent a name and instructions, and start one with `Runner.run_sync`. Models from other companies work too.
+
+The library records every run, so you can see which agent said what. By default, it [sends these records to OpenAI](https://github.com/openai/openai-agents-python/blob/main/docs/tracing.md), with the text of the conversation. For private data, set `OPENAI_AGENTS_DISABLE_TRACING=1` first.
 
 ### JSON token counts with [tiktoken](https://github.com/openai/tiktoken)
 
-tiktoken counts the **tokens** in a text, the small pieces of text that a model reads and that you pay for. So you can find out what a prompt costs, or whether it fits, before you send it. It's the tokenizer made for OpenAI's own models, so you get the real count and not a guess from the number of words.
+tiktoken counts the **tokens** in a text, the small pieces of text that a model reads and that you pay for. So you can find out what a prompt costs, or whether it fits, before you send it. It's made for OpenAI's own models, so you get the real count and not a guess.
 
-There's little to set up. Run `pip install tiktoken`, and the counting happens on your computer. I used it to count the same hundred records in two layouts.
+Run `pip install tiktoken`, and the counting happens on your computer. I used it to count the same hundred records in two layouts.
 
 ```python
 import json
