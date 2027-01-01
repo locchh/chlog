@@ -145,9 +145,42 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>The team stays from one day to the next, so the agent that already knows a part of the project can work on it again.</p>
 <p>You can start with two agents. Claude Code builds and leads, and Codex reviews. Run <code>npm install -g @openrig/cli</code>, then <code>rig setup</code>, and <code>rig up starter</code> in your project. The agents use your own accounts, so each extra agent adds to the cost.</p>
 <h2 id="looking-inside-software">Looking inside software</h2>
-<h3 id="feature-explanations-in-rea">Feature explanations in REA</h3>
-<p><a href="https://github.com/morluto/rea">REA</a>, short for Reverse Engineer Anything, helps a coding agent look inside finished software, such as an app, a game or a website. Maybe you like a feature in some program. Maybe you have an old program without its source code. Ask how one feature works, and the answer comes with evidence from the program. REA also says what it couldn’t check, while an agent without it can only guess from the outside.</p>
-<p>Run <code>npx rea-agents setup</code> and restart your agent. For some programs you also need a tool such as Ghidra, which reads compiled code. Use REA only on software you own or are allowed to examine.</p>
+<h3 id="rebuilding-a-feature-with-rea">Rebuilding a feature with REA</h3>
+<p><a href="https://github.com/morluto/rea">REA</a>, short for Reverse Engineer Anything, lets a coding agent take finished software apart, find out how one feature works and build its own version. With a compiled app, you don’t get the original source code back. The agent writes new code that should behave the same, so test it against the original.</p>
+<p>For example, <a href="https://rea.tools/examples/dino-lab/">a dinosaur game</a> slowly gets faster. REA showed the rule behind it. The speed goes up a tiny bit each time the game updates, until it reaches a limit. REA’s team then built a small version with a speed slider.</p>
+<p>Many similar tools connect your agent to one program, such as Ghidra, which reads compiled code. REA covers many kinds of software. It also says where each finding came from and what it couldn’t check.</p>
+<table>
+<thead>
+<tr>
+<th>To look inside</th>
+<th>The agent can see</th>
+<th>You also need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A website</td>
+<td>Scripts and network requests</td>
+<td>A browser like Chrome</td>
+</tr>
+<tr>
+<td>A JavaScript desktop app</td>
+<td>Its modules and how they connect</td>
+<td>Nothing extra</td>
+</tr>
+<tr>
+<td>A compiled app</td>
+<td>Its functions, as readable code</td>
+<td>Ghidra, Hopper or IDA</td>
+</tr>
+<tr>
+<td>An Android app</td>
+<td>Its classes and methods</td>
+<td>JADX and Java</td>
+</tr>
+</tbody>
+</table>
+<p>Run <code>npx rea-agents setup</code> in a folder outside the project you want to examine, then restart your agent. Use REA only on software you own or are allowed to examine.</p>
 <h2 id="specs-before-code">Specs before code</h2>
 <p>A <strong>spec</strong> says what to build before an agent writes any code. You need one when a feature is too big for one prompt. Without it, the agent fills the gaps with guesses, and you notice only after the code is written. These two tools do that job in different ways, so I compare them.</p>
 <h3 id="changes-in-openspec">Changes in OpenSpec</h3>
