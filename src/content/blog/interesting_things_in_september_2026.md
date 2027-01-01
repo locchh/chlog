@@ -33,7 +33,7 @@ flowchart TD
 | --- | --- | --- | --- |
 | **[Jev](https://docs.typesafe.ai/introduction)** from TypeSafe | An online service, so there's no model to run yourself. It also reads images | Get a key from TypeSafe and follow its [introduction](https://docs.typesafe.ai/introduction) | You write the code that combines the answers |
 | **[CLM](https://github.com/Contrastive-LM/CLM)** | The code and the model are open. It can reuse work when the same situation or choice comes back | Run its server on your own graphics card | It cuts off long texts unless you raise the limit |
-| **[Laya](https://github.com/NandhaKishorM/laya)** | Runs on your own computer, in more than 100 languages | Install the Python package | It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so let Laya choose |
+| **[Laya](https://github.com/NandhaKishorM/laya)** | Runs on your own computer, in more than 100 languages | Install the Python package | It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so let Laya choose. It can also say that it shouldn't decide |
 | **[Strands Decider](https://github.com/strands-agents/strands-decider)** | A small open model, made for decisions inside agents | Install the command-line tool and ask one question | When it's less than 90% sure, its guide says to check or ask a person |
 | **[OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions)** | An online service that also reads images. You pay only for the input | Read the guide | It was a public beta in October. Test it on your own examples |
 
@@ -41,21 +41,13 @@ flowchart TD
 
 TypeSafe's [skill file](https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md) is a guide to asking a decision model good questions. The advice I'd remember is to ask less at once. “Should this ticket be escalated?” hides several choices inside one answer. Ask “Does the customer sound frustrated?” and “Which product is this about?” instead. Then write the rule yourself in code, where you can see it and test it.
 
-The model always picks one of your options, even when none of them fits. So ask a separate yes-or-no question about whether anything fits.
+Jev always picks one of your options, even when none of them fits. So ask a separate yes-or-no question about whether anything fits.
 
 Most of this also fits the other models, so reading it is already useful. To let your coding agent follow it as a **skill**, a file of instructions, run `npx skills add typesafe-ai/skills --skill typesafe-ai`.
 
 ### Tool checks with Strands Decider
 
-[Strands Decider](https://github.com/strands-agents/strands-decider) is an open decision model for agents. The [Strands team](https://strandsagents.com/blog/introducing-strands-decider/) shows how to use it as a check before an agent uses a tool. Agents guess, and a line in the prompt can only ask them to be careful. This check can stop a guess before it does anything.
-
-```mermaid
-flowchart TD
-    A["You ask about<br/>the weather"] --> B["The agent<br/>guesses a city"]
-    B --> C{"Decider: did the<br/>user name a city?"}
-    C -->|"Yes"| D["Use the weather tool"]
-    C -->|"No"| E["Ask: which city?"]
-```
+[Strands Decider](https://github.com/strands-agents/strands-decider) is an open decision model for agents. The [Strands team](https://strandsagents.com/blog/introducing-strands-decider/) shows how to use it as a check before an agent uses a tool. Agents guess, and a line in the prompt can only ask them to be careful. This check can stop a guess before it does anything. For example, you ask about the weather, and the agent picks a city that you never named. Decider notices, and the agent asks you for the city.
 
 It also asks a second question. Is it too early to use this tool?
 
@@ -115,7 +107,7 @@ flowchart TD
     D ==> E["The answer"]
 ```
 
-So you can see which part of the document the answer came from. Run `pip install -U pageindex`, add a key for a model, give it a long PDF and ask a question.
+So you can see which part of the document the answer came from. Run `pip install -U pageindex`, add a key for a model, give it a long PDF and ask a question. On your own computer, it reads only PDFs with real text. Scanned pages need its online service.
 
 A model has to think during each search, so a search can cost more than a simple lookup. I'd use it for a few long documents, not for thousands of short ones.
 
@@ -131,7 +123,7 @@ On a small project, your usual search is already fast enough.
 
 [XERJ](https://github.com/xerj-org/xerj) is a search engine for AI agents that runs on your own computer. It searches code, documents, logs and tables, by keyword or by meaning, and gives the agent short passages instead of whole files.
 
-It's most useful with a library that your agent doesn't know well. Without help, the agent guesses, or it opens many files to find one example. In the project's [own study](https://xerj.org/case-studies/reference-coding), agents with XERJ solved the same tasks as agents with a plain text search, at about half the cost. It doesn't help with a popular library that the model already knows.
+It's most useful with a library that your agent doesn't know well. Without help, the agent guesses or opens many files. In the project's [own study](https://xerj.org/case-studies/reference-coding), agents with XERJ solved the same tasks as agents with a plain text search, at about half the cost. It doesn't help with a popular library that the model already knows.
 
 The [project page](https://github.com/xerj-org/xerj) has a prompt that lets your agent set everything up. By hand, install it, connect it to Claude Code or Cursor with `xerj init`, then run `xerj autoindex` on the library's folder.
 
@@ -149,19 +141,11 @@ There's nothing to install here. It's worth reading if you wonder [what comes af
 
 ### Sleeping sandboxes in Sandstorm
 
-[Sandstorm](https://github.com/deeplethe/sandstorm), called forkd until recently, runs **sandboxes**, closed-off virtual computers where agents can work safely. Agents spend much of their time waiting, and a waiting sandbox still takes up memory. Sandstorm puts unused ones to sleep and wakes them quickly. The project says that one computer can hold thousands of them.
+[Sandstorm](https://github.com/deeplethe/sandstorm), called forkd until recently, runs **sandboxes**, closed-off virtual computers where agents can work safely. Agents spend much of their time waiting, and a waiting sandbox still takes up memory. Sandstorm first pauses an unused one, and later saves it to the disk, which frees the memory. The project says that a saved one is back in about 0.2 seconds, so one computer can hold thousands.
 
 You need a Linux computer. Download the code and follow the quick start, which opens a page where you create sandboxes.
 
 In September, as forkd, it did something else. It copied a running sandbox in a fraction of a second. So an agent could stop in the middle of a job and try two solutions for real.
-
-```mermaid
-flowchart TD
-    A["One sandbox, in the<br/>middle of a job"] --> B["Copy 1 tries<br/>the first fix"]
-    A --> C["Copy 2 tries<br/>the second fix"]
-    B --> D["Keep the one<br/>that works"]
-    C --> D
-```
 
 I wrote that [you can't fork yourself](/chlog/blog/you_cant_fork_yourself/), but an agent can. To copy sandboxes like that, use [the last forkd release](https://github.com/deeplethe/sandstorm/tree/v0.5.3).
 
@@ -191,16 +175,7 @@ Use it only to make a short list. A high score on a public test doesn't show how
 
 ### Long projects in OpenRig
 
-[OpenRig](https://github.com/mvschwarz/openrig) runs a team of coding agents, such as Claude Code and Codex, on your own computer. When you open several agents yourself, you become the messenger. You copy results between terminals and remember who was doing what. In a bigger OpenRig team, a lead agent does that for you.
-
-```mermaid
-flowchart TD
-    A["You"] -->|"What you want"| B["Lead agent"]
-    B --> C["Builder"]
-    B --> D["Tester"]
-    B --> E["Reviewer"]
-    B -->|"Results, and decisions<br/>only you can make"| A
-```
+[OpenRig](https://github.com/mvschwarz/openrig) runs a team of coding agents, such as Claude Code and Codex, on your own computer. When you open several agents yourself, you become the messenger. You copy results between terminals and remember who was doing what. In a bigger OpenRig team, a lead agent does that and brings you the results and the questions that only you can answer.
 
 The team stays from one day to the next, so the agent that already knows a part of the project can work on it again.
 
@@ -222,15 +197,7 @@ A **spec** says what to build before an agent writes any code. You need one when
 
 [OpenSpec](https://github.com/Fission-AI/OpenSpec/) works one change at a time. You don't have to describe the whole old system first, because the project's main spec grows with each change.
 
-```mermaid
-flowchart TD
-    A["Discuss the problem"] --> B["Write the requirements,<br/>a design and tasks"]
-    B --> C["Write the code"]
-    C --> D["Add the requirements<br/>to the main spec"]
-    D -->|"Next change"| A
-```
-
-Run `curl -fsSL https://openspec.dev/cli/install.sh | sh`, then `openspec init` in your project. In your coding agent, `/openspec-explore` reads your code and discusses the problem with you. When you know what you want, `/openspec-propose` writes a proposal, the requirements, a design and a task list.
+Run `curl -fsSL https://openspec.dev/cli/install.sh | sh`, then `openspec init` in your project. In your coding agent, `/openspec-explore` reads your code and discusses the problem with you. When you know what you want, `/openspec-propose` writes a proposal, the requirements, a design and a task list. `/openspec-apply-change` then writes the code. At the end, `/openspec-archive-change` adds the new requirements to the main spec, so that part of the spec stays up to date.
 
 ### Phases in Spec Kit
 
