@@ -58,7 +58,7 @@ Once you see the four gaps, two rules fall out. They're the whole formula.
 
 **The clock rule: an idea grows up at the speed of its *widest* gap, not its narrowest.**
 
-Hype watches gap 1. Every demo, every benchmark, every "look what it did" clip is about capability. But the technology doesn't land until the *slowest* of the four gaps closes — and that's almost never gap 1. This is exactly why [Amara's Law](https://en.wikipedia.org/wiki/Roy_Amara) is true: *"We tend to overestimate the effect of a technology in the short run and underestimate the effect in the long run."* We see gap 1 close and assume the rest follow next week. They don't. They take years, quietly, while everyone's disappointed.
+Hype watches gap 1. Every demo, every benchmark, every "look what it did" clip is about capability. But the technology doesn't land until the *slowest* of the four gaps closes — and that's often not gap 1. This is exactly why [Amara's Law](https://en.wikipedia.org/wiki/Roy_Amara) is true: *"We tend to overestimate the effect of a technology in the short run and underestimate the effect in the long run."* We see gap 1 close and assume the rest follow next week. They don't. They take years, quietly, while everyone's disappointed.
 
 **The magnitude rule: how much a grown-up idea matters is set by the value pool it sits on.**
 
@@ -83,9 +83,9 @@ Let me run the formula backwards on the thing I actually know. Here's how the fo
 | **Reachable** | 2022 → 2025 | ChatGPT was the moment *language* became reachable; Copilot, then Cursor, then Claude Code were the moment *code* became reachable — you watch it write something and the tests pass |
 | **Embedded** | 2024 → 2026 | The harness: the agent loop, tools, [MCP](/chlog/blog/agent_driven_design/), git as [durable state](/chlog/blog/agents_arent_the_point_state_is/), tests as feedback, skills, `CLAUDE.md` |
 
-Notice the shape. **Capability raced ahead and stopped being the bottleneck around 2020.** The other six years were gaps 2, 3, and 4. The nine-year childhood of this idea was not the idea getting smarter. It was the world building the parts around it.
+Notice the shape. **The idea itself was finished in 2017.** Scale and training closed gap 1 by 2024, and the other three gaps closed after that, in 2025 and 2026. The nine-year childhood of this idea was not the idea changing. It was the world building the parts around it.
 
-That's the clock rule in one story. The widest gap for LLMs was gap 4 — embedding — and it set the pace for everything.
+That's the clock rule in one story. The widest gap for LLMs, meaning the last one to close, was gap 4 — embedding — and it set the pace for everything.
 
 And nine years is the *short* version of this story. The transformer was act three of an idea that had been waiting since 1958, when Rosenblatt's [perceptron](https://en.wikipedia.org/wiki/Perceptron) first learned from examples. Act one had a real flaw — Minsky and Papert proved in 1969 that a perceptron couldn't learn even XOR, one of the simplest functions in logic — and act two, backprop, fixed it by 1986. That part *was* the idea getting better, so let me be honest about it. But after 1986 the idea was done, and it still sat for another 26 years, parked at gap 2: no cheap compute, no big data. GPUs got cheap because gamers wanted better graphics; in 2012, [AlexNet](https://en.wikipedia.org/wiki/AlexNet) borrowed two of them and the wait ended. Twenty-six years of "the idea doesn't work," when the truth was "the world hasn't caught up." And notice *who* closed the gap: not the field that needed it — a market next door, by accident.
 
@@ -123,7 +123,7 @@ This is the part I actually wanted to write. Everyone asks "is quantum computing
 | **Works** | ✅ raced ahead early | ❌ still limited by error correction; a handful of narrow problems |
 | **Cheap** | ✅ collapsed | ❌ cryogenic, capital-heavy, no experience curve at scale |
 | **Reachable** | ✅ the ChatGPT moment | ❌ no way for a normal person to try it and see it work |
-| **Embedded** | ⏳ the slow part | ❌ almost no software, few algorithms, no ecosystem |
+| **Embedded** | ✅ the last to close | ❌ almost no software, few algorithms, no ecosystem |
 
 Look at the *shape*, not just the checks. AI and quantum are almost mirror images.
 
@@ -145,7 +145,7 @@ If you don't believe the clock rule, history has two clean proofs of ideas that 
 
 **The self-driving car.** The opposite failure. We've had impressive demos since the early 2010s, and a confident "next year" every year since. What's stuck? Gap 1 is *jagged* — the car is superhuman on the highway and helpless in a situation it's never seen — and gap 4 is brutal, because the surrounding system here is public trust, regulation, and liability, which move at the speed of law, not code. Ten years of "almost" is Amara's Law wearing a seatbelt.
 
-Two technologies, two different wide gaps, and in both cases the excitement was about a gap that had *already* closed. That's the trap this whole formula is built to avoid.
+Two technologies, two different wide gaps, and in both cases the excitement looked past the widest one. That's the trap this whole formula is built to avoid.
 
 ---
 
@@ -214,7 +214,7 @@ And the honest catch, because the formula cuts both ways: it is equally a cure f
 
 ## Where this leaves us
 
-The transformer was finished in 2017. The impact showed up years later, and when it did, it came from the least glamorous work imaginable: making it cheap, making it reachable, and building the harness around it. That's what growing up looks like for an idea. The breakthrough was the easy part. It's almost always the easy part.
+The transformer was finished in 2017. The impact showed up years later, and when it did, it came from the least glamorous work imaginable: making it reliable, making it cheap, making it reachable, and building the harness around it. That's what growing up looks like for an idea. The breakthrough was the easy part. It's almost always the easy part.
 
 That's the uncomfortable lesson for anyone trying to spot the next big thing. You will be shown gap 1 — the demo, the benchmark, the breakthrough — and asked to bet on impact. Don't. Go find the widest gap instead. Ask what it's waiting on. If it's waiting on engineering and habit, it's coming, slower than the hype and bigger than you think. If it's waiting on physics, no one knows.
 

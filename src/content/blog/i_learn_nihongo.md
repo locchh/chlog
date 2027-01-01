@@ -11,6 +11,10 @@ draft: false
 
 ## Writing systems, and how Japanese ended up with four
 
+Japanese mixes four scripts. **Kanji** are characters that came from China.
+**Hiragana** and **katakana** are two sets of sound signs, together called
+**kana**. **Romaji** is Japanese written in Latin letters.
+
 ### What writing is made of
 
 Before comparing scripts I had to get the vocabulary straight, because I kept
@@ -121,7 +125,7 @@ the meaning arrives with no sounding-out in between.
 This also explains why kanji alone cannot write Japanese. Kanji encode meaning,
 and Japanese grammar is all endings and particles — sound with no meaning of its
 own to hang a character on. Something had to encode sound instead. That is the
-job kana was invented for.
+job kana came to do.
 
 #### Grapheme, character, letter
 
@@ -213,8 +217,9 @@ consonant clusters (`strengths` → ストレングス). Jesuit-era romanization
 
 The competing modern systems disagree because they optimize for opposite things.
 Hepburn (1867) is built around English pronunciation and collapses じ/ぢ to `ji`;
-Nihon-shiki (1885) and Kunrei-shiki (1937) are built around the kana grid and
-keep them as `zi`/`di`. The same split makes し・ち・つ・ふ read *shi, chi, tsu,
+Nihon-shiki (1885) is built around the kana grid and keeps them apart as
+`zi`/`di`. Kunrei-shiki (1937) is a lighter version of it that writes both as
+`zi`. The same split makes し・ち・つ・ふ read *shi, chi, tsu,
 fu* in Hepburn but *si, ti, tu, hu* in Kunrei.
 
 ### The four scripts
@@ -321,7 +326,7 @@ rules:
 strike  →  s · t · r+ai · k  →  ストライク    one syllable in, five morae out
 ```
 
-This decodes katakana reliably; it does **not** reliably generate it. Established
+These rules help you read katakana; they do **not** reliably generate it. Established
 loanwords are conventional and often clipped — スマホ (smartphone), パソコン
 (personal computer) — and many are 和製英語 *wasei-eigo*, English-shaped words
 that are not English: マンション is an apartment, バイキング is a buffet.
@@ -357,8 +362,8 @@ Japanese kana can't blend at all, because there's nothing smaller to blend.
 plus "a" the way an alphabet would. The mouth moves correctly because there's
 only one way to say it. There's no assembly step to be smooth or rough about.
 
-Chinese has no real equivalent. A character's shape doesn't tell you its
-sound, so there's nothing to sound out from the page. The closest thing
+Chinese has no real equivalent. A character's shape only hints at its
+sound, so you can't sound it out from the page with confidence. The closest thing
 history produced was **fanqie**, a method from the 3rd century that spliced
 two characters together — the initial sound of one, the rest of the sound
 from another — to point at how a third, unfamiliar character was pronounced.
@@ -381,7 +386,8 @@ sounds, not to read Japanese.
 The trap runs both ways. Romaji is the trap for a foreigner learning
 Japanese; katakana is the trap for a Japanese person learning English. Both
 put a familiar system between you and the real sounds. They are not equally
-bad, though. Romaji is optional — drop it after a few weeks and it's gone.
+bad, though. Romaji is optional for reading — drop it after a few weeks and
+you only meet it again when you type.
 Katakana can't be dropped, because it isn't a study aid, it's part of
 Japanese: コンピューター is a word you need in order to read a newspaper. And
 the damage lands deeper. Japanese has a single flap sound where English has
@@ -443,7 +449,7 @@ much easier to keep.
 
 **Entry fee, running cost** — the same trade from the top of this post applies
 to *learning* the script, not just writing it. Every hiragana you learn is
-paid once; every word you read with it afterward gets cheaper, and stays
+paid once, as long as you keep reviewing it; every word you read with it afterward gets cheaper, and stays
 cheaper, forever.
 
 ## The same trade, one level down
@@ -473,11 +479,11 @@ the other way. It takes a foreign word and forces it through a fixed
 inventory it can't extend: `strike` goes in as one syllable and comes out
 as ストライク, five morae, because there is no other way to spell it. Sounds
 Japanese doesn't have get mapped onto the nearest one it does. What gets
-lost never comes back, which is exactly why the rules above decode katakana
-reliably but can't generate it reliably. An English-trained tokenizer
+lost never comes back: ライト could be *light* or *right*. An English-trained tokenizer
 meeting a Japanese sentence is doing the same thing with the arrow
 reversed: a fixed vocabulary, no room made for the guest, and a bill for
-the mismatch.
+the mismatch. Only the bill is different: the tokenizer loses nothing, it just splits
+the text into more pieces.
 
 I used to read the quality gap between English and Japanese output as
 proof the model didn't really "understand" Japanese underneath — that
@@ -493,15 +499,14 @@ and those same languages were seen far less often during training. Cost
 and data volume are doing the damage, not comprehension.
 
 So a growing thread of research attacks the cost side directly, by shaping
-the vocabulary around the language instead of importing one built for
-English.
+the vocabulary around the language instead of using one built for English
+as it is.
 [Swallow](https://swallow-llm.github.io/swallow-llama.en.html), a Japanese
 model out of Tokyo Institute of Technology, took an existing tokenizer and
 added over 11,000 Japanese subwords to it, shortening the average sequence
 and speeding up generation without training from nothing.
 [Typhoon](https://arxiv.org/pdf/2312.13951), built for Thai, reports a
-tokenizer roughly 2.6× more token-efficient than the general-purpose one
-it replaced. Neither one starts over. Both extend what already exists,
+tokenizer roughly 2.6× more token-efficient on Thai than GPT-4's. Neither one starts over. Both extend what already exists,
 aimed at a single language.
 
 That's the same trade from the top of this post, in different clothes. A bigger
