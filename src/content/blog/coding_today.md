@@ -6,6 +6,8 @@ author: "locchh"
 tags: ["coding", "reflection", "2026"]
 ---
 
+These are my notes on coding in April 2026. They cover four separate topics: helpful commands, spec-driven development, software lifecycles, and how to improve your AI. You can read them in any order. The conclusions at the end say what I think they mean for developers.
+
 ## 1. Some helpful commands
 
 ### Git commands and workflows
@@ -181,9 +183,9 @@ git checkout feature/your-branch    # back to work
 `merge` combines two histories by creating a new merge commit. In a real workflow you rarely run it by hand — it happens when you click **"Merge pull request"** on GitHub/GitLab.
 
 ```
-main: A - B - C ----------\
-                           \
-feature:      D  -  E  -  [M]   <- merge commit
+main:    A - B - C ----- [M]   <- merge commit
+              \          /
+feature:       D - E ---
 ```
 
 `[M]` has two parents, so the full history is preserved — you can always see where the branch came from. The UI is just running this for you:
@@ -229,9 +231,10 @@ pick def  fix
 pick ghi  fix again
 
 # rewrite to:
-pick   abc  add login feature
-squash def
-squash ghi          # 3 messy commits → 1 clean one
+pick   abc  wip
+squash def  fix
+squash ghi  fix again   # 3 messy commits → 1 clean one
+# save, and git asks for the new message: "add login feature"
 ```
 
 | Command | What it does |
@@ -248,12 +251,14 @@ Use plain `rebase origin/main` when your commits are already clean and you just 
 A conflict happens when two branches edit the **same lines**. Git can't decide which version wins, so it stops and writes markers into the file:
 
 ```
-<<<<<<< HEAD            (your version)
+<<<<<<< HEAD                     (main's version)
 const timeout = 3000;
 =======
 const timeout = 5000;
->>>>>>> origin/main     (the incoming version)
+>>>>>>> fa6f93f (raise timeout)  (your commit)
 ```
+
+This is what you see during a rebase. `HEAD` is main's side, not yours, because git is replaying your commits on top of main.
 
 Edit the file to keep the right code and delete the markers, then:
 
@@ -772,7 +777,7 @@ Another art is how to control development via branches. [A Successful Git Branch
 - `develop` — the integration branch where finished features accumulate
 
 **Supporting branches**
-- `feature/*` — branches off `develop`, merges back to `develop` when done
+- `feature/*` — branches off `develop`, merges back to `develop` when done (my own workflow above is simpler: it has no `develop`, so features start from `main`)
 - `release/*` — branches off `develop` when a release is being prepared; merges into both `main` and `develop`
 - `hotfix/*` — branches off `main` for emergency production fixes; merges into both `main` and `develop`
 
@@ -821,7 +826,7 @@ I think of this as the **SMLC (Software Migration Life Cycle)** — a distinct l
 7. Decommission        ← retire the legacy system only after the new one is stable
 ```
 
-Two industry patterns sit underneath this lifecycle:
+Steps 4 to 6 repeat for each slice. Two industry patterns sit underneath this lifecycle:
 
 - **The [Strangler Fig pattern](https://martinfowler.com/bliki/StranglerFigApplication.html)** (Martin Fowler, named after the rainforest fig that grows around a host tree until the host is gone). You wrap the legacy system with a facade that routes each request either to the old code or the new one. Slice by slice, the new implementation takes over, and the legacy system can be retired when nothing routes to it anymore. This is how you avoid the catastrophic "big bang" rewrite.
 - **The [7 Rs framework](https://www.ibm.com/think/insights/7-rs-cloud-migration)** (originally 5 Rs from Gartner, expanded by AWS). Not every component deserves the same treatment: some you rehost (lift-and-shift), some you refactor, some you retire entirely, some you retain on the old platform because migration isn't worth the cost. The 7 Rs force an honest per-component decision instead of a blanket "rewrite everything."
@@ -989,13 +994,13 @@ graph LR
 
 The cost story is the interesting part. Without memory, an agent spends tokens every session *re-discovering* what it already knew — reading the same files, running the same `grep`s, asking you to re-explain the same constraints. With memory, that discovery cost is paid once and cached. On a large codebase this is not a small optimization: the "exploration tax" of a fresh session can easily run into the hundreds of thousands of tokens before the agent does anything useful. A good memory layer turns that into a lookup, and progressive disclosure means you only inflate the context when the task genuinely needs the detail.
 
-The limitation worth naming: memory is only useful if it stays truthful. A stale note ("the auth module lives in `src/auth`") that was true three months ago but false today is worse than no memory at all — the agent confidently acts on wrong information. Each tool addresses this differently (cognee has an `improve` operation, mem0 v3 uses ADD-only extraction to avoid overwrite conflicts, claude-mem re-derives summaries from live tool usage), but the general rule stands: **trust but verify**. Memory should prime the agent's context, not replace its reading of the current code.
+The limitation worth naming: memory is only useful if it stays truthful. A stale note ("the auth module lives in `src/auth`") that was true three months ago but false today is worse than no memory at all — the agent confidently acts on wrong information. Each tool addresses this differently (cognee has an `improve` operation, mem0 v3 never overwrites, so old and new facts sit side by side, claude-mem re-derives summaries from live tool usage), but the general rule stands: **trust but verify**. Memory should prime the agent's context, not replace its reading of the current code.
 
 A different philosophy worth studying is Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Instead of an opaque vector store, the memory is a folder of plain markdown files the LLM maintains on your behalf — an `index.md` catalog, entity pages with cross-references, and a `log.md` of everything that has been ingested or queried. The core idea is "**compile knowledge once at ingest time, query the compiled wiki forever**": ingestion is where the work happens, not retrieval. Three workflows keep it alive — *ingest* (read a source, extract key points, update relevant pages), *query* (search the wiki and synthesize an answer with citations; valuable answers become new pages), and *lint* (periodic health checks for contradictions, stale claims, and orphan pages). The split of responsibility is the interesting part: the human curates and directs, the LLM handles the tedious bookkeeping. Compared to the three tools above, the tradeoff is transparency for automation — you can read and edit the wiki directly, at the cost of it being a more deliberate, human-in-the-loop system.
 
 ### Improve via feedback loop
 
-Another way to improve an agent is through feedback loops — mechanisms that let it learn from its own execution and get better over time. Early research pointed the way here. **[ReAct](https://arxiv.org/abs/2210.03629)** (2022) introduced a "reasoning + acting" paradigm where the LLM interleaves thoughts ("I need to search for X") with actions (calling a search tool) and observations, creating a tight loop that grounds reasoning in real-world results. **[CodeAct](https://arxiv.org/abs/2303.04917)** (2023) took this further by treating code execution itself as the tool — the agent writes and runs Python code to solve problems, getting immediate feedback from execution errors or outputs. The insight is that code is a precise, executable specification: if the agent writes code that doesn't run or produces the wrong answer, it knows immediately and can iterate. Compared to opaque tool calls, code execution gives the agent a sandbox where it can experiment, test hypotheses, and refine its approach through actual execution rather than speculation.
+Another way to improve an agent is through feedback loops — mechanisms that let it learn from its own execution and get better over time. Early research pointed the way here. **[ReAct](https://arxiv.org/abs/2210.03629)** (2022) introduced a "reasoning + acting" paradigm where the LLM interleaves thoughts ("I need to search for X") with actions (calling a search tool) and observations, creating a tight loop that grounds reasoning in real-world results. **[CodeAct](https://arxiv.org/abs/2402.01030)** (2024) took this further by treating code execution itself as the tool — the agent writes and runs Python code to solve problems, getting immediate feedback from execution errors or outputs. The insight is that code is a precise, executable specification: if the agent writes code that doesn't run or produces the wrong answer, it knows immediately and can iterate. Compared to opaque tool calls, code execution gives the agent a sandbox where it can experiment, test hypotheses, and refine its approach through actual execution rather than speculation.
 
 A loop I've been thinking about lately is narrower but more practical: **incident resolution as a learning loop**. Building an agent that solves *any* problem perfectly is unrealistic, but scoping it down to one platform or one application makes it tractable — the universe of possible issues is finite, and patterns repeat. The mechanism works like this:
 
