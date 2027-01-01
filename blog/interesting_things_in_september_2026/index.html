@@ -53,7 +53,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <td><strong><a href="https://github.com/NandhaKishorM/laya">Laya</a></strong></td>
 <td>Runs on your own computer, in more than 100 languages</td>
 <td>Install the Python package</td>
-<td>It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so let Laya choose</td>
+<td>It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so let Laya choose. It can also say that it shouldn’t decide</td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/strands-agents/strands-decider">Strands Decider</a></strong></td>
@@ -71,16 +71,10 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </table>
 <h3 id="question-design-in-typesafes-skill">Question design in TypeSafe’s skill</h3>
 <p>TypeSafe’s <a href="https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md">skill file</a> is a guide to asking a decision model good questions. The advice I’d remember is to ask less at once. “Should this ticket be escalated?” hides several choices inside one answer. Ask “Does the customer sound frustrated?” and “Which product is this about?” instead. Then write the rule yourself in code, where you can see it and test it.</p>
-<p>The model always picks one of your options, even when none of them fits. So ask a separate yes-or-no question about whether anything fits.</p>
+<p>Jev always picks one of your options, even when none of them fits. So ask a separate yes-or-no question about whether anything fits.</p>
 <p>Most of this also fits the other models, so reading it is already useful. To let your coding agent follow it as a <strong>skill</strong>, a file of instructions, run <code>npx skills add typesafe-ai/skills --skill typesafe-ai</code>.</p>
 <h3 id="tool-checks-with-strands-decider">Tool checks with Strands Decider</h3>
-<p><a href="https://github.com/strands-agents/strands-decider">Strands Decider</a> is an open decision model for agents. The <a href="https://strandsagents.com/blog/introducing-strands-decider/">Strands team</a> shows how to use it as a check before an agent uses a tool. Agents guess, and a line in the prompt can only ask them to be careful. This check can stop a guess before it does anything.</p>
-<pre><code class="language-mermaid">flowchart TD
-    A["You ask about&#x3C;br/>the weather"] --> B["The agent&#x3C;br/>guesses a city"]
-    B --> C{"Decider: did the&#x3C;br/>user name a city?"}
-    C -->|"Yes"| D["Use the weather tool"]
-    C -->|"No"| E["Ask: which city?"]
-</code></pre>
+<p><a href="https://github.com/strands-agents/strands-decider">Strands Decider</a> is an open decision model for agents. The <a href="https://strandsagents.com/blog/introducing-strands-decider/">Strands team</a> shows how to use it as a check before an agent uses a tool. Agents guess, and a line in the prompt can only ask them to be careful. This check can stop a guess before it does anything. For example, you ask about the weather, and the agent picks a city that you never named. Decider notices, and the agent asks you for the city.</p>
 <p>It also asks a second question. Is it too early to use this tool?</p>
 <p>Run <code>pip install strands-decider</code>, then follow the <a href="https://github.com/strands-agents/strands-decider/blob/main/examples/strands/README.md">weather example</a>. I’d put it in front of one risky tool first, such as sending an email. That’s <a href="/chlog/blog/the_seat_needs_a_watcher/">the watcher I keep writing about</a>, and it’s small enough to run on your own computer.</p>
 <h3 id="faster-memory-with-jev-mem">Faster memory with Jev-Mem</h3>
@@ -113,7 +107,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
     B ==>|"Go here"| D["2.2 Ending it early"]
     D ==> E["The answer"]
 </code></pre>
-<p>So you can see which part of the document the answer came from. Run <code>pip install -U pageindex</code>, add a key for a model, give it a long PDF and ask a question.</p>
+<p>So you can see which part of the document the answer came from. Run <code>pip install -U pageindex</code>, add a key for a model, give it a long PDF and ask a question. On your own computer, it reads only PDFs with real text. Scanned pages need its online service.</p>
 <p>A model has to think during each search, so a search can cost more than a simple lookup. I’d use it for a few long documents, not for thousands of short ones.</p>
 <h3 id="fast-code-search-with-tgrep">Fast code search with tgrep</h3>
 <p><a href="https://github.com/microsoft/tgrep">tgrep</a>, from Microsoft, is a text search for large codebases. A normal search reads all the files each time. tgrep builds an index first, so each search opens only the files that could match. Coding agents search much more often than people do, so on a very big project this saves a lot of waiting. GitHub Copilot CLI already uses it.</p>
@@ -121,7 +115,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>On a small project, your usual search is already fast enough.</p>
 <h3 id="reference-material-in-xerj">Reference material in XERJ</h3>
 <p><a href="https://github.com/xerj-org/xerj">XERJ</a> is a search engine for AI agents that runs on your own computer. It searches code, documents, logs and tables, by keyword or by meaning, and gives the agent short passages instead of whole files.</p>
-<p>It’s most useful with a library that your agent doesn’t know well. Without help, the agent guesses, or it opens many files to find one example. In the project’s <a href="https://xerj.org/case-studies/reference-coding">own study</a>, agents with XERJ solved the same tasks as agents with a plain text search, at about half the cost. It doesn’t help with a popular library that the model already knows.</p>
+<p>It’s most useful with a library that your agent doesn’t know well. Without help, the agent guesses or opens many files. In the project’s <a href="https://xerj.org/case-studies/reference-coding">own study</a>, agents with XERJ solved the same tasks as agents with a plain text search, at about half the cost. It doesn’t help with a popular library that the model already knows.</p>
 <p>The <a href="https://github.com/xerj-org/xerj">project page</a> has a prompt that lets your agent set everything up. By hand, install it, connect it to Claude Code or Cursor with <code>xerj init</code>, then run <code>xerj autoindex</code> on the library’s folder.</p>
 <p>XERJ also has a <a href="https://hub.xerj.org/">Corpus Hub</a>, a library of material prepared for agents, such as database code and security rules. That’s close to <a href="/chlog/blog/how_to_build_knowledgebase/#a-hub-of-knowledge">the hub of knowledge</a> I described in July.</p>
 <h2 id="models-without-tokens">Models without tokens</h2>
@@ -130,15 +124,9 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>There’s nothing to install here. It’s worth reading if you wonder <a href="/chlog/blog/what_comes_after_transformer/">what comes after the transformer</a>. Maybe the next change isn’t a new design. Maybe it’s the end of the tokenizer. The models were small, though, and the biggest gains in the paper are predictions, not measurements.</p>
 <h2 id="computers-and-models-for-agents">Computers and models for agents</h2>
 <h3 id="sleeping-sandboxes-in-sandstorm">Sleeping sandboxes in Sandstorm</h3>
-<p><a href="https://github.com/deeplethe/sandstorm">Sandstorm</a>, called forkd until recently, runs <strong>sandboxes</strong>, closed-off virtual computers where agents can work safely. Agents spend much of their time waiting, and a waiting sandbox still takes up memory. Sandstorm puts unused ones to sleep and wakes them quickly. The project says that one computer can hold thousands of them.</p>
+<p><a href="https://github.com/deeplethe/sandstorm">Sandstorm</a>, called forkd until recently, runs <strong>sandboxes</strong>, closed-off virtual computers where agents can work safely. Agents spend much of their time waiting, and a waiting sandbox still takes up memory. Sandstorm first pauses an unused one, and later saves it to the disk, which frees the memory. The project says that a saved one is back in about 0.2 seconds, so one computer can hold thousands.</p>
 <p>You need a Linux computer. Download the code and follow the quick start, which opens a page where you create sandboxes.</p>
 <p>In September, as forkd, it did something else. It copied a running sandbox in a fraction of a second. So an agent could stop in the middle of a job and try two solutions for real.</p>
-<pre><code class="language-mermaid">flowchart TD
-    A["One sandbox, in the&#x3C;br/>middle of a job"] --> B["Copy 1 tries&#x3C;br/>the first fix"]
-    A --> C["Copy 2 tries&#x3C;br/>the second fix"]
-    B --> D["Keep the one&#x3C;br/>that works"]
-    C --> D
-</code></pre>
 <p>I wrote that <a href="/chlog/blog/you_cant_fork_yourself/">you can’t fork yourself</a>, but an agent can. To copy sandboxes like that, use <a href="https://github.com/deeplethe/sandstorm/tree/v0.5.3">the last forkd release</a>.</p>
 <h3 id="desktop-control-in-cua">Desktop control in Cua</h3>
 <p><a href="https://github.com/trycua/cua">Cua</a> lets an agent use desktop apps and browsers on macOS, Windows and Linux. That’s for the many programs with no command line, where a person normally has to do the clicking. Cua can often work in the background without moving your mouse, so you can keep using the computer. It can also give the agent its own virtual computer.</p>
@@ -153,14 +141,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>Use it only to make a short list. A high score on a public test doesn’t show how a model will do on your work, so try the best two or three on a real task.</p>
 <h2 id="agent-teams">Agent teams</h2>
 <h3 id="long-projects-in-openrig">Long projects in OpenRig</h3>
-<p><a href="https://github.com/mvschwarz/openrig">OpenRig</a> runs a team of coding agents, such as Claude Code and Codex, on your own computer. When you open several agents yourself, you become the messenger. You copy results between terminals and remember who was doing what. In a bigger OpenRig team, a lead agent does that for you.</p>
-<pre><code class="language-mermaid">flowchart TD
-    A["You"] -->|"What you want"| B["Lead agent"]
-    B --> C["Builder"]
-    B --> D["Tester"]
-    B --> E["Reviewer"]
-    B -->|"Results, and decisions&#x3C;br/>only you can make"| A
-</code></pre>
+<p><a href="https://github.com/mvschwarz/openrig">OpenRig</a> runs a team of coding agents, such as Claude Code and Codex, on your own computer. When you open several agents yourself, you become the messenger. You copy results between terminals and remember who was doing what. In a bigger OpenRig team, a lead agent does that and brings you the results and the questions that only you can answer.</p>
 <p>The team stays from one day to the next, so the agent that already knows a part of the project can work on it again.</p>
 <p>You can start with two agents, a builder and a reviewer. Run <code>npm install -g @openrig/cli</code>, then <code>rig setup</code>, and <code>rig up starter</code> in your project. The agents use your own accounts, so each extra agent adds to the cost.</p>
 <h2 id="looking-inside-software">Looking inside software</h2>
@@ -171,13 +152,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>A <strong>spec</strong> says what to build before an agent writes any code. You need one when a feature is too big for one prompt. Without it, the agent fills the gaps with guesses, and you notice only after the code is written. These two tools do that job in different ways, so I compare them.</p>
 <h3 id="changes-in-openspec">Changes in OpenSpec</h3>
 <p><a href="https://github.com/Fission-AI/OpenSpec/">OpenSpec</a> works one change at a time. You don’t have to describe the whole old system first, because the project’s main spec grows with each change.</p>
-<pre><code class="language-mermaid">flowchart TD
-    A["Discuss the problem"] --> B["Write the requirements,&#x3C;br/>a design and tasks"]
-    B --> C["Write the code"]
-    C --> D["Add the requirements&#x3C;br/>to the main spec"]
-    D -->|"Next change"| A
-</code></pre>
-<p>Run <code>curl -fsSL https://openspec.dev/cli/install.sh | sh</code>, then <code>openspec init</code> in your project. In your coding agent, <code>/openspec-explore</code> reads your code and discusses the problem with you. When you know what you want, <code>/openspec-propose</code> writes a proposal, the requirements, a design and a task list.</p>
+<p>Run <code>curl -fsSL https://openspec.dev/cli/install.sh | sh</code>, then <code>openspec init</code> in your project. In your coding agent, <code>/openspec-explore</code> reads your code and discusses the problem with you. When you know what you want, <code>/openspec-propose</code> writes a proposal, the requirements, a design and a task list. <code>/openspec-apply-change</code> then writes the code. At the end, <code>/openspec-archive-change</code> adds the new requirements to the main spec, so that part of the spec stays up to date.</p>
 <h3 id="phases-in-spec-kit">Phases in Spec Kit</h3>
 <p><a href="https://github.com/github/spec-kit">Spec Kit</a>, from GitHub, takes each feature through fixed steps, from the spec to the code. The last step compares the code with the spec, and you repeat it until they match. So everybody on a team follows the same process. There are also processes for fixing bugs and for deciding whether an idea is worth building.</p>
 <p>You need uv, a tool for installing Python programs. Run <code>uv tool install specify-cli</code>, then <code>specify init my-project --integration copilot</code>, or choose another agent. The first thing to write is a <strong>constitution</strong>, a short list of rules for the whole project. <code>/speckit-constitution</code> helps you do that.</p>
