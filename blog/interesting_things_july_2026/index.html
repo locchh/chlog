@@ -28,9 +28,9 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </code></pre>
 <p>Run <code>uv tool install tau</code>, go to one of your projects and type <code>tau</code>. Use <code>/login</code> to connect a model, then ask Tau to “explain what this project does”. After that, open Tau’s own code and look for the loop in <code>tau_agent</code>.</p>
 <h3 id="a-group-chat-for-agents-in-rowboat">A group chat for agents in <a href="https://github.com/rowboatlabs/rowboat">Rowboat</a></h3>
-<p>Rowboat is now a group chat where people and AI agents work together. In July it was a desktop assistant that remembered your work.</p>
+<p>Rowboat is now a group chat where people and AI agents work together. In <a href="https://github.com/rowboatlabs/rowboat/blob/63a99e5fe4bf6349c6411f918be4b8836a72d802/README.md">July</a> it was only a desktop assistant that remembered your work.</p>
 <p>If you use several agents today, you probably copy results from one to another by hand. In Rowboat, you add them to one chat and give them a shared goal. They can mention each other and hand over work, while you see every step and can stop them. Download the app and start an agent there, or connect one you already use, such as Claude Code.</p>
-<p>I still like one idea from <a href="https://github.com/rowboatlabs/rowboat/blob/63a99e5fe4bf6349c6411f918be4b8836a72d802/README.md">the July version</a>. It kept what it learned as Markdown files on your own computer, so you could read them and keep them when you changed the model.</p>
+<p>The assistant from July is still part of the app, with the idea I liked most. It keeps what it learns as Markdown files on your own computer, so you can read them, and keep them when you change the model.</p>
 <h2 id="automating-a-workflow">Automating a workflow</h2>
 <h3 id="code-reuse-with-ponytail">Code reuse with <a href="https://github.com/DietrichGebert/ponytail">Ponytail</a></h3>
 <p>Ponytail is a <strong>skill</strong>, a set of instructions for a coding agent, that makes the agent write less code. Its motto is <strong>“The best code is the code you never wrote.”</strong></p>
@@ -45,7 +45,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>In your project, <code>npx @cobusgreyling/loop init . --pattern daily-triage --tool claude</code> adds the files for this loop. To repeat it every day, the project suggests <code>/loop 1d</code> in Claude Code or a scheduled GitHub Action. It also says to let the agent only write reports in the first week, before it changes any code.</p>
 <h2 id="reviewing-code-changes">Reviewing code changes</h2>
 <h3 id="function-level-diffs-with-sem">Function-level diffs with <a href="https://github.com/ataraxy-labs/sem">sem</a></h3>
-<p>sem works on top of Git and shows which functions and classes changed, instead of which lines. Suppose you move a function to the bottom of a file and also change one <code>&#x3C;</code> to <code>&#x3C;=</code>. The second change is the one that matters, and it’s hard to find in a long list of lines. sem reads the structure of the code, so it can tell that the function moved and show you what changed inside it.</p>
+<p>sem works on top of Git and shows which functions and classes changed, instead of which lines. Suppose you move a function to the bottom of a file and also change one <code>&#x3C;</code> to <code>&#x3C;=</code>. The second change is the one that matters, and it’s hard to find in a long list of lines. sem reads the structure of the code and finds the same function again, so it ignores the move and shows you what changed inside.</p>
 <p>On a Mac, run <code>brew install sem-cli</code>. Other systems have their own installers. Then type <code>sem diff</code> in any Git project. <code>sem impact</code> also shows which other code depends on the function, and Git can’t tell you that.</p>
 <p>sem shows where to look, but a person still has to decide whether the change is right.</p>
 <h2 id="shared-records-and-memory">Shared records and memory</h2>
@@ -74,7 +74,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <h3 id="drafting-and-review-in-ai-job-search">Drafting and review in <a href="https://github.com/MadsLorentzen/ai-job-search">ai-job-search</a></h3>
 <p>ai-job-search turns Claude Code, a coding agent, into a helper for job applications. One agent writes a CV and a letter that fit the job, and a second one reviews them in a fresh conversation. The author built it for a real job search, sent 69 applications with it, got 20 first interviews and found a job.</p>
 <p>You need a paid Claude plan or API credits. The tool runs inside your own copy of the project. Make that copy private, as the project page explains. A fork on GitHub is always public, and this copy will hold your personal data. Then open Claude Code there and use <code>/setup</code> once to build your profile. For each job, type <code>/apply</code> with the link to the ad.</p>
-<p>Both agents can repeat something that isn’t true. Check that “mentored one intern” hasn’t become “led a team”.</p>
+<p>The second agent compares each date, employer, job title and number with your profile. A small change of meaning is easier to miss, so check that “mentored one intern” hasn’t become “led a team”.</p>
 <h2 id="testing-across-systems">Testing across systems</h2>
 <h3 id="cross-device-tests-with-opentest">Cross-device tests with <a href="https://github.com/mcdcorp/opentest">OpenTest</a></h3>
 <p>OpenTest, from McDonald’s, tested websites, mobile apps and APIs together. The team no longer maintains it, and the code was archived in August 2026, so I wouldn’t install it now.</p>
