@@ -20,35 +20,25 @@ The projects below are separate, so skip to the ones you need. They cover [code]
 
 ### <span id="cpui-draws-a-desktop-app-on-the-cpu">Window updates in CPUI</span>
 
-[CPUI](https://cpui.io/) is a toolkit for building native desktop apps in Rust. The top of its homepage looks like a screenshot, but it's a working demo you can type into. Many desktop apps carry a whole web browser inside, so even a small one can be big and slow to start. CPUI has no browser inside and doesn't need a graphics card.
+[CPUI](https://cpui.io/) is a toolkit for building native desktop apps in Rust. Many desktop apps carry a whole web browser inside, so even a small one can be big and slow to start. CPUI has no browser inside and doesn't need a graphics card.
 
-It's also **immediate-mode**. You write one function that describes the whole window from the current data, and CPUI runs it again after a change. In a log viewer, that function shows the matching rows and counts them, so the count can't go out of date. The cost can be speed. If your function has to filter a million log lines each time, test that first.
+It's also **immediate-mode**. You write one function that describes the whole window from the current data, and CPUI runs it again after a change. In a log viewer, that function shows the matching rows and counts them, so the count can't go out of date. CPUI then redraws only the parts that changed, and an idle window does nothing. It's made for small tools, such as settings, tables and editors. For video or 3D, choose a toolkit that uses the graphics card.
 
 To build something, add `cpui = "0.5.0"` to a Rust project and copy the counter example from [its page](https://github.com/DEEIX-AI/cpui).
 
 ### <span id="go-anything-replays-a-javascript-search">Search scores in Go Anything</span>
 
-[Go Anything](https://go-anything.com/) helps you or your coding agent move an app, such as one in JavaScript, Python or PHP, to the Go language and check that it still behaves the same. An agent can do the rewriting quickly. The hard part is to know whether the new version, called a **port**, gives the same answers.
+[Go Anything](https://go-anything.com/) helps you or your coding agent move an app, such as one in JavaScript, Python or PHP, to the Go language and check that it still behaves the same. Your agent writes the new version, called a **port**. Go Anything does the checking. It runs the old code, records what each function returns, and then gives the new code the same inputs.
 
-```mermaid
-flowchart TD
-    A["The same inputs"] --> B["Old code"]
-    A --> C["New code in Go"]
-    B --> D{"Same answers?"}
-    C --> D
-    D -->|"Yes"| E["The port is done"]
-    D -->|"No"| F["Fix the new code<br/>and compare again"]
-```
+For example, the team [moved the scoring code of Fuse.js](https://github.com/boracomet/go-anything/blob/main/demo/real-world/fuse-go/README.md), a JavaScript search library. Most scores matched. The rest had a tiny difference, because the two languages calculate powers in slightly different ways. After a fix, every score matched.
 
-For example, the team [moved the scoring code of Fuse.js](https://github.com/boracomet/go-anything/blob/main/demo/real-world/fuse-go/README.md), a JavaScript search library. Most scores matched. The rest had a tiny difference, because the two languages calculate powers in slightly different ways. After a fix, every score matched. You can see both versions on the homepage, under **First port** and **After the fix**.
-
-The [project page](https://github.com/boracomet/go-anything#quick-start) has a short prompt to paste into your coding agent. It installs the tool and starts the move. The tool is still being built, so expect it to change.
+The [project page](https://github.com/boracomet/go-anything#quick-start) has a short prompt to paste into your coding agent. It installs the tool and starts the move. It doesn't compare emails or database writes, so check those by hand. And Go isn't always faster. If your old app keeps calling a small Go function, it can get slower, because every call has to cross from one language to the other.
 
 ### Test inputs in rust-anything
 
 [rust-anything](https://github.com/erkamyaman/rust-anything) helps you move code, such as JavaScript or Python, to Rust and checks it against the original. Go Anything does the same for Go, and it started as a port of this tool.
 
-Rust can be much faster, but moving code is risky, and sometimes the gain is too small to be worth it. So rust-anything can measure your program first and tell you the most you could gain. Run `cargo install rust-anything`, then `rust-anything analyze .` in your project. That suggests what to move first and doesn't change your code.
+Rust can be much faster, but moving code is risky, and sometimes the gain is too small to be worth it. So `rust-anything worth-it` can measure your program first and tell you the most you could gain. Install it with `cargo install rust-anything`, then run `rust-anything analyze .` in your project. That suggests what to move first. It uses no AI and doesn't change your code.
 
 Its [first tutorial](https://github.com/erkamyaman/rust-anything/blob/main/docs/examples/first-port.md) includes a wrong version on purpose. The original function checks whether a string **contains** an `@`. The wrong one checks whether it **starts with** one. Test `plain` and `@ab`, and the two versions agree. Only `a@b` shows the mistake. So what matters is finding the inputs that can tell the two versions apart.
 
@@ -70,7 +60,7 @@ theorem twice (xs : List Nat) :
 
 Lean accepted the proof, but the claim is weaker than it looks. Open [the example in Lean's playground](https://live.lean-lang.org/#code=def%20flipList%20%28xs%20%3A%20List%20Nat%29%20%3A%3D%20xs.reverse%0A%0Atheorem%20twice%20%28xs%20%3A%20List%20Nat%29%20%3A%0A%20%20%20%20flipList%20%28flipList%20xs%29%20%3D%20xs%20%3A%3D%20by%0A%20%20simp%20%5BflipList%5D%0A%0Atheorem%20headGoesLast%20%28x%20%3A%20Nat%29%20%28xs%20%3A%20List%20Nat%29%20%3A%0A%20%20%20%20flipList%20%28x%20%3A%3A%20xs%29%20%3D%20flipList%20xs%20%2B%2B%20%5Bx%5D%20%3A%3D%20by%0A%20%20simp%20%5BflipList%5D%0A) and replace `xs.reverse` on the first line with `xs`. Now the function does nothing, and this proof still passes. The playground has a second claim that catches the change. It says that the first item must end up at the back. For me, choosing the right claim took more thought than the proof.
 
-You can write your own there too, without installing anything. The [online playground](https://live.lean-lang.org/) opens in the browser.
+You can write your own in the [online playground](https://live.lean-lang.org/) too, without installing anything.
 
 ### Proofs and compilation in Rattle
 
@@ -84,11 +74,9 @@ You still have to ask for the right promise. A program can be proved never to re
 
 [TabPFN](https://github.com/PriorLabs/tabpfn) is a model for tables that is already trained. You give it rows with known answers, such as how long past parcels took, and it predicts the answers for new rows.
 
-Normally you have to choose, train and tune a model for each new table. Say my software serves a hundred shops. With a conventional model like XGBoost, I'd have to train and check one model per shop. With TabPFN, I'd only change the examples. But by default, it goes back through those examples each time it predicts. So XGBoost may be cheaper when you need many predictions.
+Normally you have to choose, train and tune a model for each new table. Say my software serves a hundred shops. With a conventional model like XGBoost, I'd have to train and check one model per shop. With TabPFN, I'd only change the examples. But by default, it goes back through those examples each time it predicts. So send all your new rows together. If they arrive one at a time, XGBoost may be cheaper.
 
-In code, it works like other Python tools. After `pip install tabpfn`, use `fit` with your known rows and `predict` with the new ones. A graphics card helps.
-
-The version you can download, 3.5, is free to test, but a paid service needs a commercial [license](https://github.com/PriorLabs/TabPFN#license).
+After `pip install tabpfn`, use `fit` with your known rows and `predict` with the new ones. Without a graphics card, stay under 5,000 rows. The first time, you log in and accept the license. The version you can download, 3.5, is free to test, but a paid service needs a commercial [license](https://github.com/PriorLabs/TabPFN#license).
 
 ### Semantic tokens and parsing with Jev
 
@@ -198,20 +186,7 @@ I haven't tried either use of Jev yet, and I found no paper that covers both. Th
 
 ### Document updates in RAG, CAG and KAG
 
-These are three ways to give a language model your documents. They differ most when a fact changes, such as when a service moves to another team. The picture shows where each one looks when a question comes in.
-
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20}}}%%
-flowchart TD
-    Q["A question"] --> R["RAG<br/>searches<br/>documents"]
-    Q --> C["CAG<br/>uses what<br/>it loaded"]
-    Q --> K["KAG<br/>follows links"]
-    R --> A["The model answers"]
-    C --> A
-    K --> A
-```
-
-The table shows what that means for updates.
+These are three ways to give a language model your documents. They differ most when a fact changes, such as when a service moves to another team.
 
 | Way | How it works | When I'd try it | When a fact changes |
 | --- | --- | --- | --- |
@@ -278,8 +253,8 @@ These help when you want a voice for a video or an audiobook and can't record ev
 | Tool | What it does | How to start | Learn more |
 | --- | --- | --- | --- |
 | **[VoiceStudio](https://github.com/debpalash/VoiceStudio)** | Copies a voice, reads text aloud, dubs videos and types what I say. One free app does all of it on my own computer | Install the desktop app | [Windows guide](https://github.com/debpalash/VoiceStudio/blob/main/docs/install/windows.md) |
-| **[Mimvox](https://github.com/tarpetos/mimvox)** | Copies my own voice, then reads any text with it in 70 languages. It can also train on more recordings, so it sounds closer to me | Install the app, press **Run setup** and add a recording. A graphics card or an Apple Silicon Mac is recommended | [Usage guide](https://github.com/tarpetos/mimvox/blob/master/docs/usage.md) |
-| **[Pocket TTS](https://github.com/kyutai-labs/pocket-tts)** | Reads text aloud and copies a voice on a normal computer, with no graphics card | Try the demo in a browser. Then run `uvx pocket-tts generate`, which needs [uv](https://docs.astral.sh/uv/), a tool for running Python programs | [Demo](https://kyutai.org/pocket-tts) |
+| **[Mimvox](https://github.com/tarpetos/mimvox)** | Copies my own voice from about 20 seconds of speech, then reads any text with it in 70 languages. It can also train on more recordings, so it sounds closer to me | Install the app, press **Run setup** and add a recording. A graphics card or an Apple Silicon Mac is recommended | [Usage guide](https://github.com/tarpetos/mimvox/blob/master/docs/usage.md) |
+| **[Pocket TTS](https://github.com/kyutai-labs/pocket-tts)** | Reads text aloud and copies a voice on a normal computer, with no graphics card. It knows seven European languages | Try the demo in a browser. Then run `uvx pocket-tts generate`, which needs [uv](https://docs.astral.sh/uv/), a tool for running Python programs | [Demo](https://kyutai.org/pocket-tts) |
 
 **Copy only your own voice, or a voice whose owner has said yes.** For paid work, Mimvox sells a license. VoiceStudio's default voice model is for noncommercial use.
 
@@ -290,8 +265,8 @@ Each of these makes a video for someone who doesn't know how to edit one.
 | Tool | What it does | How to start | Learn more |
 | --- | --- | --- | --- |
 | **[HyperFrames](https://github.com/heygen-com/hyperframes)** | An agent writes a web page, and the tool turns it into a video. So I can change one title without making the whole video again | Use the [browser version](https://hyperframes.studio/agent) with a free account, or run `npx skills add heygen-com/hyperframes` | [Quickstart](https://hyperframes.heygen.com/quickstart), [examples](https://hyperframes.heygen.com/examples) |
-| **[OpenMontage](https://github.com/OpenMontageInc/OpenMontage)** | Plans the video, writes the script, makes the pictures and adds a voice and music. It can copy the rhythm of a video I like, and it tells me the cost first | Download the Studio app, or open the code in a coding agent and describe the video | [Project site](https://openmontage.video/) |
-| **[LumReels](https://github.com/lumtekvn/lumreels)** | Turns a short text into a video in one of 160+ styles, with an English or Vietnamese voice | Run the installer from the project page, then connect an AI model such as Claude, or a free one with Ollama, which runs models on my own computer | [Project page](https://github.com/lumtekvn/lumreels#readme) |
+| **[OpenMontage](https://github.com/OpenMontageInc/OpenMontage)** | Plans the video, writes the script, makes the pictures and adds a voice and music. It asks me before each big choice and tells me the cost first. It also works with only free tools | Download the Studio app, or open the code in a coding agent and describe the video | [Project site](https://openmontage.video/) |
+| **[LumReels](https://github.com/lumtekvn/lumreels)** | Writes a new animated scene for a short text, in one of 160+ styles, with an English or Vietnamese voice. The music and the voice are made on my own computer | Run the installer from the project page, then connect an AI model such as Claude, or a free one with Ollama, which runs models on my own computer | [Project page](https://github.com/lumtekvn/lumreels#readme) |
 
 ### Motion from code
 
@@ -299,7 +274,7 @@ You need img2threejs when you have a photo of an object and want a 3D model of i
 
 | Tool | What it does | How to start | Learn more |
 | --- | --- | --- | --- |
-| **[img2threejs](https://github.com/img2threejs/img2threejs)** | Builds a 3D model from one photo, ready to animate on a web page | On macOS or Linux, paste its setup prompt into the agent, then add a photo | [Install guide](https://github.com/img2threejs/img2threejs/blob/main/docs/INSTALL.md) |
+| **[img2threejs](https://github.com/img2threejs/img2threejs)** | Writes code for a 3D model from one photo, part by part, and compares each step with the photo. It has to guess the back, because the photo doesn't show it | On macOS or Linux, paste its setup prompt into the agent, then add a photo | [Install guide](https://github.com/img2threejs/img2threejs/blob/main/docs/INSTALL.md) |
 | **[Explainer Video](https://github.com/doorlessai/explainer-video)** | Makes short explainers in the styles of popular YouTube channels. There's no bill from a video model | Run `npx skills add doorlessai/explainer-video`, then name a style from the gallery | [Style gallery](https://doorlessai.github.io/explainer-video/) |
 | **[Text-to-Lottie](https://github.com/diffusionstudio/lottie)** | Makes small moving pictures for apps and websites. They're saved as Lottie, a small animation file that I can still edit in After Effects | Run `npx skills add diffusionstudio/lottie`, then describe the animation. Adding an SVG picture gives better results | [Prompt guide](https://github.com/diffusionstudio/lottie#prompt-guide) |
 
@@ -312,8 +287,8 @@ Maybe you want music for your own video. Or you want to learn a song that you on
 | Tool | What it does | How to start | Learn more |
 | --- | --- | --- | --- |
 | **[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash)** | Writes a whole song, with or without singing, from a short description. I can edit the melody and chords too | Install the desktop app. A graphics card or an Apple Silicon Mac is best. Without one, it can use an online service | [Samples](https://ace-music.github.io/ACE-Music-V1-Flash/), [install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) |
-| **[MuScriptor](https://github.com/muscriptor/muscriptor)** | Listens to a recording and writes the sheet music | Use the [web version](https://muscriptor.kyutai.org) and add a recording | [Paper](https://arxiv.org/abs/2607.08168) |
-| **[Walzer](https://github.com/DominikScholz/walzer)** | Plays a song written in a few lines of JavaScript, in the browser or inside your own app | Open the [browser editor](https://dominikscholz.github.io/walzer/), change a note and listen | [Language guide](https://github.com/DominikScholz/walzer/blob/main/docs/API.md) |
+| **[MuScriptor](https://github.com/muscriptor/muscriptor)** | Listens to a recording with several instruments and writes the sheet music, or a MIDI file you can edit | Use the [web version](https://muscriptor.kyutai.org) and add a recording | [Paper](https://arxiv.org/abs/2607.08168) |
+| **[Walzer](https://github.com/DominikScholz/walzer)** | Plays a song written in a few lines of JavaScript, in the browser or inside your own app. So a game can carry a small text file instead of a big audio file. It's new, and the language may still change | Open the [browser editor](https://dominikscholz.github.io/walzer/), change a note and listen | [Language guide](https://github.com/DominikScholz/walzer/blob/main/docs/API.md) |
 
 MuScriptor's model is for noncommercial use. ACE Music's [license](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE) allows paid work, but not everything. For example, you need a separate license to sell music generation as a service.
 
@@ -339,9 +314,9 @@ sequenceDiagram
 
 [JupyterLite WebMCP](https://jupyterlite-web-mcp.vercel.app/lab/index.html) does something similar for code in a notebook. Both entered the [OpenAI WebMCP Challenge](https://openai.com/webmcp-challenge/).
 
-In your page's JavaScript, you describe a function and its inputs with `window.toolManager.registerTool`. The [project page](https://github.com/webmachinelearning/webmcp#quick-start) has an example. In Chrome, you need to turn on a test setting first. With MCP, the usual way to give an agent tools, you'd have to build and run a separate program next to your site.
+The usual way to give an agent tools is MCP, a separate program. By itself, it doesn't know who is logged in or what's on the screen. WebMCP runs inside the open page, which already knows both.
 
-The page can change while the agent is thinking, and then its action may no longer fit. So I'd start with a function that only shows a preview, and let the person confirm it.
+In your page's JavaScript, you describe a function and its inputs with `window.toolManager.registerTool`, as in [this example](https://github.com/webmachinelearning/webmcp#quick-start). It works in ChatGPT's desktop app. In Chrome, you need to turn on a test setting first. The page can change while the agent is thinking, so I'd start with a function that only shows a preview, and let the person confirm it.
 
 ### Website usability for agents with Ora
 
@@ -353,7 +328,7 @@ You can also try it by hand. If my site sold software plans, I'd ask an agent to
 
 ### Command approval in Codex App Server
 
-[Codex App Server](https://learn.chatgpt.com/docs/app-server) is the interface for building your own app around Codex, OpenAI's coding agent. With it, Codex can work inside your own product, such as an editor in the browser, and not in a separate terminal. You install Codex and start the server with `codex app-server`. Your app then sends it messages to start a conversation and show the progress. OpenAI still marks it as experimental.
+[Codex App Server](https://learn.chatgpt.com/docs/app-server) is the interface for building your own app around Codex, OpenAI's coding agent. With it, Codex can work inside your own product, such as an editor in the browser, and not in a separate terminal. You install Codex and start the server with `codex app-server`. Your app then sends it messages to start a conversation and show the progress.
 
 The part I like most is that Codex can stop and ask your app before it runs a command. If your app only started Codex in the background and read its output, you'd have to build that yourself. Here's one possible run with approval turned on. A **turn** is one request to Codex.
 
@@ -376,9 +351,9 @@ The developer needs enough information to decide. If the request includes the fo
 
 [Beads](https://beads.gascity.com/) is an issue tracker for coding agents. An agent usually keeps its plan in the conversation or in a text file. When the session ends, it forgets what's done and what has to wait.
 
-In a normal to-do list, every open task looks ready. In Beads, you record which task has to wait for another, and `bd ready` lists only the tasks you can start right now. To use it, run `brew install beads`, then `bd init` in your project. This also tells your coding agent how to use it.
+In Beads, you record which task has to wait for another, and `bd ready` lists only the tasks you can start right now. To use it, run `brew install beads`, then `bd init` in your project. This also tells your coding agent how to use it. The tasks live in a small database in your project, so they're still there after a crash. If several agents will work at once, use `bd init --server`, because the normal setup lets only one program write at a time.
 
-[Gas Town](https://github.com/gastownhall/gastown) is built on Beads. It coordinates many coding agents and keeps track of their work, even when an agent restarts. Steve Yegge explains the idea in [Welcome to Gas Town](https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04). The team now recommends [Gas City](https://github.com/gastownhall/gascity), its newer tool. It includes Gas Town and lets you mix different coding agents. You can install it with `brew install gascity`. With one or two agents, Beads alone is enough.
+[Gas Town](https://github.com/gastownhall/gastown) is built on Beads. It coordinates many coding agents and keeps track of their work, even when an agent restarts. Steve Yegge explains the idea in [Welcome to Gas Town](https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04). The team now recommends its newer tool, [Gas City](https://github.com/gastownhall/gascity), which includes Gas Town and lets you mix different coding agents. Install it with `brew install gascity`. With one or two agents, Beads alone is enough.
 
 ### A Beads replay in four tasks
 
@@ -395,15 +370,7 @@ In both runs, at most two tasks were ready at once. So in this little project, *
 
 [Archify](https://github.com/tt-a1i/archify) is a skill, a set of instructions for a coding agent. You describe something, and your agent turns it into an interactive diagram. You don't need a codebase, so you can draw a system before anyone builds it.
 
-The agent doesn't draw the picture itself. It writes a small file that says, for example, that the API calls the database. Archify's own code does the rest, so a mistake comes back as an error the agent can fix.
-
-```mermaid
-flowchart TD
-    A["You describe it"] --> B["Agent writes<br/>a small JSON file"]
-    B --> C["Archify draws<br/>and checks it"]
-    C -->|"Problem"| B
-    C -->|"OK"| D["One HTML file<br/>to open"]
-```
+The agent doesn't draw the picture itself. It writes a small JSON file that says, for example, that the API calls the database. Archify's own code draws and checks it, so a mistake comes back as an error the agent can fix. At the end, you have one HTML file to open.
 
 To install it, give your agent the one-line prompt from the [project page](https://github.com/tt-a1i/archify#start). Then say what to draw, as in this example from the project.
 
@@ -430,13 +397,13 @@ You can name one of the ten types below, or let the agent choose. The [gallery](
 
 Keep each diagram small. For classes, [Archify's guide](https://github.com/tt-a1i/archify/blob/main/archify/references/authoring-defaults.md) suggests four to six main ones, so name one module. To learn a whole codebase, I'd use [Understand Anything](https://github.com/Egonex-AI/Understand-Anything), which maps every file and answers questions about them.
 
-Archify can also answer a question as one page, and one user made a [four-day trip plan](https://archify.si/cases/community/shanghai-citywalk.html) with it. I used it to compare two ways to import an uploaded file. It showed that one could start before the file had arrived.
+Archify can also answer a question as one page, and one user made a [four-day trip plan](https://archify.si/cases/community/shanghai-citywalk.html) with it. I used it to compare two ways to import an uploaded file. It showed that one could start before the upload had finished.
 
 ### Review coverage in Codex Security
 
-[Codex Security](https://github.com/openai/codex-security) finds security problems in code, checks that they're real and helps fix them. Many scanners give you a long list of warnings, and somebody has to work out which ones are real. This one tries to prove each problem before it reports it.
+[Codex Security](https://github.com/openai/codex-security) finds security problems in code, checks that they're real and helps fix them. Many scanners look for known patterns and give you a long list of warnings, and somebody has to work out which ones are real. Here, an AI model reads the code and tries to prove each problem before it reports it.
 
-There are three commands to start with. Run `npm install --global @openai/codex-security`, then `cs login`, and `cs scan .` in your project.
+There are three commands to start with. Run `npm install --global @openai/codex-security`, then `cs login`, and `cs scan .` in your project. You get a report as a Markdown file. The model's work costs money or uses up your plan, so for daily work, `cs scan . --diff origin/main` checks only what you changed.
 
 It also [saves which code it was asked to check](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#understand-scan-scope-and-follow-up-work). That matters when you compare two scans. Suppose ten problems in one scan fall to two in the next. Were the other eight fixed, or was their folder just not scanned?
 
@@ -446,58 +413,25 @@ It also [saves which code it was asked to check](https://github.com/openai/codex
 
 [Laravel](https://laravel.com/) is a PHP framework for building web apps. Here I look at its [job batching](https://laravel.com/php/docs/queues#job-batching). Say a user uploads a list of orders. If the page has to wait until every row is saved, a big file can time out. With a batch, you split the import into jobs, small background tasks, and Laravel keeps count of them.
 
-```mermaid
-flowchart TD
-    A["A big list of orders"] --> B["Job 1"]
-    A --> C["Job 2"]
-    A --> D["Job 3"]
-    B --> E["Batch: 2 of 3 done"]
-    C --> E
-    D --> E
-    E -->|"All done"| F["Tell the user"]
-```
+That count is the difference from an ordinary background job. You can show real progress and tell the user when it's done. In a Laravel project, `php artisan make:queue-batches-table` and `php artisan migrate` create the table it needs. Then send your jobs with `Bus::batch`.
 
-Laravel's queues can already run slow work in the background. The count is what a batch adds, so you can show real progress and do something at the end.
-
-In a Laravel project, `php artisan make:queue-batches-table` and `php artisan migrate` create the table it needs. Then send your jobs with `Bus::batch`. A job can stop halfway and have to run again. I'd use the order ID as a unique key, so a repeated row can't create a second order.
+Decide early what one bad row should do. By default, one failed job marks the whole batch as cancelled. With `allowFailures`, the others carry on. A job can also stop halfway and run again, so I'd use the order ID as a unique key. Then a repeated row can't create a second order.
 
 ### Workflow recovery in Temporal
 
-[Temporal](https://temporal.io/) is a platform for code that has to carry on after a crash. You write a job as ordinary code, called a **workflow**, and Temporal records its history. If the program crashes in the middle, another copy reads the history and continues from there.
+[Temporal](https://temporal.io/) is a platform for code that has to carry on after a crash. You write a job as ordinary code, called a **workflow**, and Temporal records its history. If the program crashes, another copy runs the workflow again from the start, but takes the results of finished steps from the history. So it gets back to the same place without doing them twice.
 
-```mermaid
-%%{init: {"sequence": {"width": 100, "actorMargin": 30}}}%%
-sequenceDiagram
-    participant A as Program 1
-    participant T as Temporal
-    participant B as Program 2
-    A->>T: Order saved
-    A->>T: Waiting for approval
-    Note over A: Crash
-    T-->>B: Here's the history
-    Note over B: Keeps waiting
-```
-
-That matters for jobs that last for days, such as one that waits for a person's approval. When a server restarts, a normal program forgets where it was. You'd have to save and restore every step yourself.
+That matters for jobs that last for days, such as one that waits for a person's approval. With a normal program, you'd have to save and restore every step yourself.
 
 On a Mac, `brew install temporal` and then `temporal server start-dev` give you a test server. You can run one of the [samples](https://github.com/temporalio/temporal#run-the-samples) on it.
 
-[A step can still run twice](https://docs.temporal.io/activity-definition), so anything it sends to another system needs a unique key. Then that system can ignore a repeat.
+Because it runs again, the workflow must make the same choices every time. So anything that can change, such as a web request or a question to an AI model, goes into a separate step called an **activity**. If the crash comes before its result is saved, [an activity can run twice](https://docs.temporal.io/activity-definition), so give what it sends a unique key. Then the other system can ignore a repeat.
 
 ### Small files in SeaweedFS
 
 [SeaweedFS](https://seaweedfs.com/) is a file system that spreads files over many servers. The whole thing is a single program called `weed`. You download it and start it with the short command on the [project page](https://github.com/seaweedfs/seaweedfs#quick-start). It accepts the same requests as Amazon S3, a common file storage service, so you can test it with the tools you already have.
 
-A small team can stay with ordinary storage until that gets slow or expensive. That happens with millions of small files, such as screenshots and logs, because opening each one takes several steps on the disk. SeaweedFS packs many of them into a few big files and remembers where each one is.
-
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20}}}%%
-flowchart TD
-    A["photo.png"] --> D["One big file<br/>on the disk"]
-    B["log.txt"] --> D
-    C["shot.png"] --> D
-    D -->|"A list in memory says<br/>where shot.png starts"| E["shot.png,<br/>in one read"]
-```
+A small team can stay with ordinary storage until that gets slow or expensive. That happens with millions of small files, such as screenshots and logs, because opening each one takes several steps on the disk. SeaweedFS packs many of them into a few big files and keeps a small list in memory that says where each one starts. So it needs only one read from the disk. If you mostly store a few very large files, you don't need this.
 
 ## Why I'd start with Beads
 
