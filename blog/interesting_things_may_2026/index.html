@@ -24,7 +24,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <h3 id="account-failover-with-ccflare">Account failover with <a href="https://github.com/snipeship/ccflare">ccflare</a></h3>
 <p>ccflare is a proxy for people with several Anthropic or OpenAI accounts. It sits between the coding agent and the model. When one account hits its limit in the middle of your work, ccflare tries another one from the same company. The model stays the same.</p>
 <p>It runs on your own computer and needs <a href="https://bun.sh/">Bun</a>, a program that runs JavaScript. Download the code, then run <code>bun install</code> and <code>bun run start</code>. Add your accounts and watch the usage at <code>localhost:8080</code>. To connect Claude Code, set <code>ANTHROPIC_BASE_URL</code> as the project page shows.</p>
-<p>ccflare keeps a history of every request, so a team should decide who can read it.</p>
+<p>ccflare saves the full text of every request. By default, it deletes what’s older than a week each time it starts. So a team should decide who can read the rest.</p>
 <h2 id="agent-frameworks">Agent frameworks</h2>
 <h3 id="delegating-tasks-with-deepagents">Delegating tasks with <a href="https://github.com/langchain-ai/deepagents">deepagents</a></h3>
 <p>Deep Agents is LangChain’s ready-made agent. You use it as a library to build your own agent app. Planning, file tools and the handling of long conversations are already inside, so you don’t have to write them yourself, and you can replace any part. If you don’t need all that, LangChain’s own <code>create_agent</code> is lighter.</p>
@@ -59,7 +59,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>Your code is read on your own computer, and videos are turned into text there. But that text, your documents and your images go to a model, so think twice before you map private ones.</p>
 <p>The name of the package has two y’s. Run <code>uv tool install graphifyy</code> and then <code>graphify install</code>. Type <code>/graphify .</code> in your coding agent, and ask “How do the main components connect?” Each link in the map says whether it was in the source or worked out by graphify, so you know which ones to check.</p>
 <h3 id="decision-records-in-tolaria">Decision records in <a href="https://github.com/refactoringhq/tolaria">Tolaria</a></h3>
-<p>Tolaria is a free app for keeping notes as plain Markdown files in a Git folder. Most note apps keep your notes in their own format or online, where your coding agent may not be able to read them. With Tolaria, you write in an ordinary editor, and Claude Code, Codex or Gemini CLI can work in the same folder.</p>
+<p>Tolaria is a free app for keeping notes as plain Markdown files in a Git folder. Most note apps keep your notes in their own format or online, where your coding agent may not be able to read them. With Tolaria, you write in an ordinary editor, and Claude Code, Codex or another agent can work in the same folder.</p>
 <p>I’d use it for a team’s decisions, with one note for each and a link to the note it replaces. You can see every old version. But Tolaria doesn’t check whether a note is complete, so somebody still has to review them.</p>
 <p>You can download the app, or run <code>brew install --cask tolaria</code> on a Mac. An app for iPhone and iPad is still in beta.</p>
 <table>

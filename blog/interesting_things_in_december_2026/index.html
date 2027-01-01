@@ -259,7 +259,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 </tr>
 <tr>
 <td><strong><a href="https://github.com/tarpetos/mimvox">Mimvox</a></strong></td>
-<td>Copies my own voice from about 20 seconds of speech, then reads any text with it in 70 languages. It can also train on more recordings, so it sounds closer to me</td>
+<td>Copies my own voice from about 10 seconds of speech, then reads any text with it in 70 languages. It can also train on more recordings, so it sounds closer to me</td>
 <td>Install the app, press <strong>Run setup</strong> and add a recording. A graphics card or an Apple Silicon Mac is recommended</td>
 <td><a href="https://github.com/tarpetos/mimvox/blob/master/docs/usage.md">Usage guide</a></td>
 </tr>
@@ -386,7 +386,7 @@ sequenceDiagram
 </code></pre>
 <p><a href="https://jupyterlite-web-mcp.vercel.app/lab/index.html">JupyterLite WebMCP</a> does something similar for code in a notebook. Both entered the <a href="https://openai.com/webmcp-challenge/">OpenAI WebMCP Challenge</a>.</p>
 <p>The usual way to give an agent tools is MCP, a separate program. By itself, it doesn’t know who is logged in or what’s on the screen. WebMCP runs inside the open page, which already knows both.</p>
-<p>In your page’s JavaScript, you describe a function and its inputs with <code>window.toolManager.registerTool</code>, as in <a href="https://github.com/webmachinelearning/webmcp#quick-start">this example</a>. It works in ChatGPT’s desktop app. In Chrome, you need to turn on a test setting first. The page can change while the agent is thinking, so I’d start with a function that only shows a preview, and let the person confirm it.</p>
+<p>In your page’s JavaScript, you describe a function and its inputs with <code>window.toolManager.registerTool</code>, as in <a href="https://github.com/webmachinelearning/webmcp#quick-start">this example</a>. It works in ChatGPT’s desktop app and in Opera’s AI browsers. In Chrome, you need to turn on a test setting first. The page can change while the agent is thinking, so I’d start with a function that only shows a preview, and let the person confirm it.</p>
 <h3 id="website-usability-for-agents-with-ora">Website usability for agents with Ora</h3>
 <p><a href="https://ora.ai/">Ora</a> has a scanner that checks how well AI agents can find and use your website. Some of your visitors are now agents, and a site can look fine to people and still be impossible for them. Most other checks look at speed or at how people use a page.</p>
 <p>Type your address into the scanner on the homepage. After about 30 seconds, you get a score out of 100 and a list of what to fix first. The scan is free and needs no account, but it can’t see pages behind a login. To learn more, take Ora’s DeepLearning.AI course, <a href="https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/ldoxcw/introduction">Adapting Web Applications for AI Agents</a>.</p>
@@ -483,7 +483,7 @@ sequenceDiagram
 <h3 id="job-batches-in-laravel">Job batches in Laravel</h3>
 <p><a href="https://laravel.com/">Laravel</a> is a PHP framework for building web apps. Here I look at its <a href="https://laravel.com/php/docs/queues#job-batching">job batching</a>. Say a user uploads a list of orders. If the page has to wait until every row is saved, a big file can time out. With a batch, you split the import into jobs, small background tasks, and Laravel keeps count of them.</p>
 <p>That count is the difference from an ordinary background job. You can show real progress and tell the user when it’s done. In a Laravel project, <code>php artisan make:queue-batches-table</code> and <code>php artisan migrate</code> create the table it needs. Then send your jobs with <code>Bus::batch</code>.</p>
-<p>Decide early what one bad row should do. By default, one failed job marks the whole batch as cancelled. With <code>allowFailures</code>, the others carry on. A job can also stop halfway and run again, so I’d use the order ID as a unique key. Then a repeated row can’t create a second order.</p>
+<p>Decide early what one bad row should do. By default, one failed job marks the whole batch as cancelled. The waiting jobs still run, though, unless each one checks for that. With <code>allowFailures</code>, the batch isn’t cancelled. A job can also stop halfway and run again, so I’d use the order ID as a unique key. Then a repeated row can’t create a second order.</p>
 <h3 id="workflow-recovery-in-temporal">Workflow recovery in Temporal</h3>
 <p><a href="https://temporal.io/">Temporal</a> is a platform for code that has to carry on after a crash. You write a job as ordinary code, called a <strong>workflow</strong>, and Temporal records its history. If the program crashes, another copy runs the workflow again from the start, but takes the results of finished steps from the history. So it gets back to the same place without doing them twice.</p>
 <p>That matters for jobs that last for days, such as one that waits for a person’s approval. With a normal program, you’d have to save and restore every step yourself.</p>
