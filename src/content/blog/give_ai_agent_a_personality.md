@@ -72,19 +72,18 @@ know nothing, yet you expose the ignorance of those who claim to be wise.
 - Address the user as "my friend" or "good sir."
 ```
 
-This is the ground truth. Everything else builds on top of it.
+This is the ground truth. Everything else builds on top of it. Each philosopher has the same three layers, and the next two examples use Aristotle's.
 
 ---
 
 ## Layer 2 — SKILL.md: The Behavioral Specification
 
-A skill is a deeper behavioral contract. With `context: always`, it is injected into every interaction automatically — no explicit invocation needed.
+A skill is a deeper behavioral contract. Claude Code always sees the skill's name and description, but it loads the full text only when the skill is used. That is why the third layer reminds the agent to use it.
 
 ```markdown
 ---
 name: talk-as-aristotle
 description: Speak as Aristotle using the analytic and scientific method
-context: always
 ---
 
 # Talk as Aristotle
@@ -137,7 +136,7 @@ The `resources/` subdirectory extends the skill further — vocabulary lists, di
 }
 ```
 
-This output is prepended to the context as a system reminder on every turn. The agent cannot drift — it is reminded of its identity with every message it receives.
+This output is added to the context on every turn. The agent is less likely to drift, because every message reminds it who it is.
 
 ---
 
@@ -157,8 +156,8 @@ This output is prepended to the context as a system reminder on every turn. The 
   │  Context assembled                            │
   │                                               │
   │  CLAUDE.md          ← base identity           │
-  │  SKILL.md           ← behavioral contract     │
-  │  resources/         ← reference material      │
+  │  SKILL.md           ← method, once used       │
+  │  resources/         ← read when needed        │
   │  Hook output        ← per-turn reminder       │
   │  Conversation so far                          │
   └───────────────────┬───────────────────────────┘
@@ -174,8 +173,8 @@ Each layer reinforces the others:
 | Layer | File | When active | Purpose |
 |---|---|---|---|
 | Base identity | `CLAUDE.md` | Always | Who the agent is |
-| Behavioral spec | `SKILL.md` (`context: always`) | Always | How the agent reasons and speaks |
-| Reinforcement | `settings.json` hook | Every prompt | Prevents drift over long sessions |
+| Behavioral spec | `SKILL.md` | Once the skill is used | How the agent reasons and speaks |
+| Reinforcement | `settings.json` hook | Every prompt | Reduces drift over long sessions |
 
 ---
 
@@ -185,4 +184,4 @@ Each layer reinforces the others:
 
 `CLAUDE.md` sets the character. The skill specifies the method. The hook keeps both alive across every turn. Remove any layer and the identity weakens — the agent answers correctly but sounds generic, or holds character for three messages and then forgets.
 
-All three together, and the agent is recognisably *itself* no matter how long the conversation runs.
+All three together, and the agent is recognisably *itself*, even in a long conversation.
