@@ -253,7 +253,7 @@ These help when you want a voice for a video or an audiobook and can't record ev
 | Tool | What it does | How to start | Learn more |
 | --- | --- | --- | --- |
 | **[VoiceStudio](https://github.com/debpalash/VoiceStudio)** | Copies a voice, reads text aloud, dubs videos and types what I say. One free app does all of it on my own computer | Install the desktop app | [Windows guide](https://github.com/debpalash/VoiceStudio/blob/main/docs/install/windows.md) |
-| **[Mimvox](https://github.com/tarpetos/mimvox)** | Copies my own voice from about 20 seconds of speech, then reads any text with it in 70 languages. It can also train on more recordings, so it sounds closer to me | Install the app, press **Run setup** and add a recording. A graphics card or an Apple Silicon Mac is recommended | [Usage guide](https://github.com/tarpetos/mimvox/blob/master/docs/usage.md) |
+| **[Mimvox](https://github.com/tarpetos/mimvox)** | Copies my own voice from about 10 seconds of speech, then reads any text with it in 70 languages. It can also train on more recordings, so it sounds closer to me | Install the app, press **Run setup** and add a recording. A graphics card or an Apple Silicon Mac is recommended | [Usage guide](https://github.com/tarpetos/mimvox/blob/master/docs/usage.md) |
 | **[Pocket TTS](https://github.com/kyutai-labs/pocket-tts)** | Reads text aloud and copies a voice on a normal computer, with no graphics card. It knows seven European languages | Try the demo in a browser. Then run `uvx pocket-tts generate`, which needs [uv](https://docs.astral.sh/uv/), a tool for running Python programs | [Demo](https://kyutai.org/pocket-tts) |
 
 **Copy only your own voice, or a voice whose owner has said yes.** For paid work, Mimvox sells a license. VoiceStudio's default voice model is for noncommercial use.
@@ -316,7 +316,7 @@ sequenceDiagram
 
 The usual way to give an agent tools is MCP, a separate program. By itself, it doesn't know who is logged in or what's on the screen. WebMCP runs inside the open page, which already knows both.
 
-In your page's JavaScript, you describe a function and its inputs with `window.toolManager.registerTool`, as in [this example](https://github.com/webmachinelearning/webmcp#quick-start). It works in ChatGPT's desktop app. In Chrome, you need to turn on a test setting first. The page can change while the agent is thinking, so I'd start with a function that only shows a preview, and let the person confirm it.
+In your page's JavaScript, you describe a function and its inputs with `window.toolManager.registerTool`, as in [this example](https://github.com/webmachinelearning/webmcp#quick-start). It works in ChatGPT's desktop app and in Opera's AI browsers. In Chrome, you need to turn on a test setting first. The page can change while the agent is thinking, so I'd start with a function that only shows a preview, and let the person confirm it.
 
 ### Website usability for agents with Ora
 
@@ -415,7 +415,7 @@ It also [saves which code it was asked to check](https://github.com/openai/codex
 
 That count is the difference from an ordinary background job. You can show real progress and tell the user when it's done. In a Laravel project, `php artisan make:queue-batches-table` and `php artisan migrate` create the table it needs. Then send your jobs with `Bus::batch`.
 
-Decide early what one bad row should do. By default, one failed job marks the whole batch as cancelled. With `allowFailures`, the others carry on. A job can also stop halfway and run again, so I'd use the order ID as a unique key. Then a repeated row can't create a second order.
+Decide early what one bad row should do. By default, one failed job marks the whole batch as cancelled. The waiting jobs still run, though, unless each one checks for that. With `allowFailures`, the batch isn't cancelled. A job can also stop halfway and run again, so I'd use the order ID as a unique key. Then a repeated row can't create a second order.
 
 ### Workflow recovery in Temporal
 

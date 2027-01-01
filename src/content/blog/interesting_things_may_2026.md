@@ -27,7 +27,7 @@ ccflare is a proxy for people with several Anthropic or OpenAI accounts. It sits
 
 It runs on your own computer and needs [Bun](https://bun.sh/), a program that runs JavaScript. Download the code, then run `bun install` and `bun run start`. Add your accounts and watch the usage at `localhost:8080`. To connect Claude Code, set `ANTHROPIC_BASE_URL` as the project page shows.
 
-ccflare keeps a history of every request, so a team should decide who can read it.
+ccflare saves the full text of every request. By default, it deletes what's older than a week each time it starts. So a team should decide who can read the rest.
 
 ## Agent frameworks
 
@@ -94,7 +94,7 @@ The name of the package has two y's. Run `uv tool install graphifyy` and then `g
 
 ### Decision records in [Tolaria](https://github.com/refactoringhq/tolaria)
 
-Tolaria is a free app for keeping notes as plain Markdown files in a Git folder. Most note apps keep your notes in their own format or online, where your coding agent may not be able to read them. With Tolaria, you write in an ordinary editor, and Claude Code, Codex or Gemini CLI can work in the same folder.
+Tolaria is a free app for keeping notes as plain Markdown files in a Git folder. Most note apps keep your notes in their own format or online, where your coding agent may not be able to read them. With Tolaria, you write in an ordinary editor, and Claude Code, Codex or another agent can work in the same folder.
 
 I'd use it for a team's decisions, with one note for each and a link to the note it replaces. You can see every old version. But Tolaria doesn't check whether a note is complete, so somebody still has to review them.
 

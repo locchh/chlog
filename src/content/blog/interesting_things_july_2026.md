@@ -96,11 +96,13 @@ In your agent's project, run `curl -fsSL https://kitaru.ai/install | bash`. You 
 
 ### Reusable instructions in [Evolver](https://github.com/EvoMap/evolver)
 
-Evolver reads an agent's logs, looks for failures and successful fixes, and turns them into short instructions for later runs. Without that, an agent can make the same mistake every week, because nobody turns the old logs into a rule.
+Evolver reads an agent's logs, looks for failures and successful fixes, and turns them into short instructions for later runs. Without a rule from the old logs, an agent can make the same mistake every week.
 
 Each instruction is called a **Gene**, and it's very short. In the team's [own study](https://arxiv.org/abs/2604.15097), Genes helped more on average than longer documents. But a rule that fits only yesterday's bug can make tomorrow's answer worse, so try each one on a new problem.
 
-The older version 1 is the easiest to try, but it gets no new features. Run `npm install -g @evomap/evolver@^1.94.0` and put your agent's logs in the project's `memory` folder. Then type `evolver`, and it prints an instruction for you to paste into your agent. It doesn't edit your code. Version 2 connects to the agent directly, but it needs more setup and may get a stricter license.
+The older version 1 is the easiest to try, but it gets no new features. Run `npm install -g @evomap/evolver@^1.94.0`, put your agent's logs in the project's `memory` folder and type `evolver`. It prints an instruction for you to paste into your agent, and it doesn't edit your code. Version 2 connects to the agent directly, but it needs more setup and may get a stricter license.
+
+Be careful with private logs. If version 1 keeps failing and finds a GitHub token, it can [post part of a log as a public issue](https://github.com/EvoMap/evolver#auto-github-issue-reporting). Set `EVOLVER_AUTO_ISSUE=false` to stop that. Some of its main code is also scrambled, so you can't read what it does.
 
 ## Running a model locally
 

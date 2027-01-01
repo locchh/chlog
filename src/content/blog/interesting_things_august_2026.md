@@ -54,7 +54,7 @@ It can't read scanned pages by itself. You can turn on Firecrawl's online servic
 
 [TestSprite](https://www.testsprite.com/) opens your web app, uses it like a real user and reports what broke. A coding agent can say “done” when the button doesn't work, and then somebody has to click through the app after every change. TestSprite does the clicking, and the agent gets the step that broke, the cause and a possible fix.
 
-Run `npm install -g @testsprite/testsprite-cli`, then `testsprite setup` in your project. You need a key from TestSprite. Then ask your coding agent to test one feature, and TestSprite can write the test. It can also test an API, the part of an app without a screen. The [command-line tool](https://github.com/TestSprite/testsprite-cli) is open source, but the tests run on TestSprite's own cloud service and cost credits. Add `--dry-run` to see the price first.
+Run `npm install -g @testsprite/testsprite-cli`, then `testsprite setup` in your project. You need a key from TestSprite. Then ask your coding agent to test one feature, and TestSprite can write the test. It can also test an API, the part of an app without a screen. The [command-line tool](https://github.com/TestSprite/testsprite-cli) is open source, but the tests run on TestSprite's own cloud service and cost credits. Add `--dry-run` to see the price first. If your app runs only on your computer, `testsprite tunnel start` lets the service reach it.
 
 Check which result each test expects. If TestSprite learned that result from a page with a bug, the test will protect the bug.
 

@@ -51,7 +51,7 @@ Most of this also fits the other models, so reading it is already useful. To let
 
 It also asks a second question. Is it too early to use this tool?
 
-Run `pip install strands-decider`, then follow the [weather example](https://github.com/strands-agents/strands-decider/blob/main/examples/strands/README.md). I'd put it in front of one risky tool first, such as sending an email. That's [the watcher I keep writing about](/chlog/blog/the_seat_needs_a_watcher/), and it's small enough to run on your own computer.
+Run `pip install strands-decider`, then follow the [weather example](https://github.com/strands-agents/strands-decider/blob/main/examples/strands/README.md). The example also needs an AWS account, because its agent uses a model there. I'd put Decider in front of one risky tool first, such as sending an email. That's [the watcher I keep writing about](/chlog/blog/the_seat_needs_a_watcher/), and it's small enough to run on your own computer.
 
 ### Faster memory with Jev-Mem
 
@@ -175,11 +175,11 @@ Use it only to make a short list. A high score on a public test doesn't show how
 
 ### Long projects in OpenRig
 
-[OpenRig](https://github.com/mvschwarz/openrig) runs a team of coding agents, such as Claude Code and Codex, on your own computer. When you open several agents yourself, you become the messenger. You copy results between terminals and remember who was doing what. In a bigger OpenRig team, a lead agent does that and brings you the results and the questions that only you can answer.
+[OpenRig](https://github.com/mvschwarz/openrig) runs a team of coding agents, such as Claude Code and Codex, on your own computer. When you open several agents yourself, you become the messenger. You copy results between terminals and remember who was doing what. In OpenRig, one agent leads the team. It passes the work around and brings you the results and the questions that only you can answer.
 
 The team stays from one day to the next, so the agent that already knows a part of the project can work on it again.
 
-You can start with two agents, a builder and a reviewer. Run `npm install -g @openrig/cli`, then `rig setup`, and `rig up starter` in your project. The agents use your own accounts, so each extra agent adds to the cost.
+You can start with two agents. Claude Code builds and leads, and Codex reviews. Run `npm install -g @openrig/cli`, then `rig setup`, and `rig up starter` in your project. The agents use your own accounts, so each extra agent adds to the cost.
 
 ## Looking inside software
 
