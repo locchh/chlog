@@ -17,18 +17,9 @@ The projects are separate, so skip to the ones you need. They cover [model routi
 
 free-claude-code is a **proxy**, a program that sits between a coding agent and the model. You keep Claude Code, Codex or another agent and change only the model behind it.
 
-That's useful when you pay for a strong model even on small jobs, such as summarizing a test log. Claude has a large, a medium and a small model, called Opus, Sonnet and Haiku. You choose what replaces each one. In this example, only the Opus jobs stay with Claude.
+That's useful when you pay for a strong model even on small jobs, such as summarizing a test log. Claude has a large, a medium and a small model, called Opus, Sonnet and Haiku, and you choose what replaces each one. For example, Opus jobs can stay with Claude, Sonnet jobs can go to a cheaper model, and Haiku jobs can run on your own computer.
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20}}}%%
-flowchart TD
-    A["Claude Code"] --> P["free-claude-code"]
-    P -->|"Opus jobs"| O["Claude<br/>Opus"]
-    P -->|"Sonnet jobs"| S["A cheaper<br/>model"]
-    P -->|"Haiku jobs"| H["Your own<br/>computer"]
-```
-
-To set it up, run the installer from the project page, open the app and add a key for a model provider. It connects to more than 60 of them, and some have a free plan. A model that runs on your own computer works too. Install it only from the official page, because the project warns about copies.
+Run the installer from the project page, open the app and add a key for a model provider. It connects to more than 60 of them, and some have a free plan. You can also list other models to try when the first one fails. Use only the official page, because the project warns about copies.
 
 ### Account failover with [ccflare](https://github.com/snipeship/ccflare)
 
@@ -42,22 +33,11 @@ ccflare keeps a history of every request, so a team should decide who can read i
 
 ### Delegating tasks with [deepagents](https://github.com/langchain-ai/deepagents)
 
-Deep Agents is LangChain's ready-made agent. You use it as a library to build your own agent app. Planning, file tools and the handling of long conversations are already inside, so you don't have to write them yourself, and you can replace any part.
+Deep Agents is LangChain's ready-made agent. You use it as a library to build your own agent app. Planning, file tools and the handling of long conversations are already inside, so you don't have to write them yourself, and you can replace any part. If you don't need all that, LangChain's own `create_agent` is lighter.
 
 After `uv add deepagents`, the smallest version is one call to `create_deep_agent` with a model and a line about the job, such as “You are a research assistant.”
 
-It can also give a task to a **sub-agent**, a helper with its own conversation. The long files stay with the helper, so the main conversation stays short.
-
-```mermaid
-sequenceDiagram
-    participant M as Main agent
-    participant H as Helper
-    M->>H: Find why the test fails
-    Note over H: Reads the long logs
-    H-->>M: One short result
-```
-
-That result can leave out something important. I'd ask each helper for the file and line number, so the main agent can check.
+It can also give a task to a **sub-agent**, a helper with its own conversation. The helper reads the long files and sends back one short result, so the main conversation stays short. That result can leave out something important. I'd ask each helper for the file and line number, so the main agent can check.
 
 ### Reusable skills in [Hermes Agent](https://github.com/nousresearch/hermes-agent)
 
@@ -73,17 +53,7 @@ Install the desktop app, or run the installer for the terminal and type `hermes`
 
 Superpowers gives a coding agent a full development process. It works with Claude Code, Codex, Cursor and several others.
 
-Say you ask for “add CSV export”. Should the file have every row, or only the visible page? A coding agent often starts writing before anybody has answered that. With Superpowers, the code comes only after the questions, a design, a plan and a failing test.
-
-```mermaid
-flowchart TD
-    A["Ask questions"] --> B["Show a design"]
-    B --> C["Write a plan"]
-    C --> D["Write a failing test"]
-    D --> E["Write the code"]
-    E --> F["Review the result"]
-    F -->|"Next task"| D
-```
+Say you ask for “add CSV export”. Should the file have every row, or only the visible page? A coding agent often starts writing before anybody has answered that. With Superpowers, the code comes only after the questions, a design and a plan. Then a fresh helper agent can do each task. It writes a failing test first, and its work is reviewed before the next task starts.
 
 In Claude Code, `/plugin install superpowers@claude-plugins-official` adds it. After that, it starts by itself when you ask for a feature. This is close to [spec-driven development](/chlog/blog/coding_today/), where you agree on what to build first. For a typo, all these steps are too much.
 
@@ -108,17 +78,19 @@ flowchart TD
     C -->|"calls"| D["roundPrice"]
 ```
 
-A text search for `getPrice` also finds the name in comments and unrelated code. GitNexus follows the real calls.
+A text search for `getPrice` also finds the name in comments and unrelated code. GitNexus reads the structure of the code, without an AI model, so it follows the real calls.
 
-In your project, run `npx gitnexus analyze` and then `npx gitnexus setup`, which connects your coding agent. Then ask the agent “What would this change affect?”, or explore the map in a browser. The map can still miss a call. The [free license](https://github.com/abhigyanpatwari/GitNexus#license) is for noncommercial use, so check it before using GitNexus at work.
+In your project, run `npx gitnexus analyze` and then `npx gitnexus setup`, which connects your coding agent. Then ask the agent “What would this change affect?”, or explore the map in a browser. The map gets old when the code changes, so run the first command again, or keep `npx gitnexus analyze --watch` running. It can also miss a call. The [free license](https://github.com/abhigyanpatwari/GitNexus#license) is for noncommercial use, so check it before using GitNexus at work.
 
 ### Indexing code and documents with [graphify](https://github.com/safishamsi/graphify)
 
-graphify maps a whole project, and not only the code. Documents, PDFs, images and videos go into the same map. An agent can then ask the map, and it doesn't have to read the same files again in every session.
+graphify maps a whole project, and not only the code. Documents, PDFs, images and videos go into the same map. An agent can ask the map, so it doesn't read the same files again in every session.
 
 In the [project's own test](https://github.com/Graphify-Labs/graphify/blob/3922235ebadb58afcd7436479ffb4bdae008133a/docs/how-it-works.md), reading all 52 files took about 70 times as many tokens, the pieces of text a model reads, as one question to the map. A small project saves almost nothing.
 
-The name of the package has two y's. Run `uv tool install graphifyy` and then `graphify install`. Type `/graphify .` in your coding agent, and ask something like “Explain how the main components connect.” Each link in the map says whether it was written in the source or worked out by graphify, so you know which ones to check.
+Your code is read on your own computer. But documents, images and videos go to a model, so think twice before you map private ones.
+
+The name of the package has two y's. Run `uv tool install graphifyy` and then `graphify install`. Type `/graphify .` in your coding agent, and ask “How do the main components connect?” Each link in the map says whether it was in the source or worked out by graphify, so you know which ones to check.
 
 ### Decision records in [Tolaria](https://github.com/refactoringhq/tolaria)
 
@@ -132,7 +104,7 @@ You can download the app, or run `brew install --cask tolaria` on a Mac. An app 
 |---|---|---|---|
 | Input | Code | Code, documents and media | Notes you write |
 | Output | A map your agent can ask | A map and a report | Markdown files with history |
-| Best for | “Understand this codebase” | “Understand this folder of stuff” | “Keep good notes for my agent” |
+| Ask it | “What breaks if I change this?” | “Which document explains this code?” | “What did we decide, and why?” |
 
 ## Memory across sessions
 
@@ -140,14 +112,7 @@ I wrote about agent memory in more detail in [another post](/chlog/blog/coding_t
 
 ### Session history in [claude-mem](https://github.com/thedotmack/claude-mem)
 
-claude-mem helps a coding agent remember earlier sessions. Normally a new session doesn't know what you did yesterday, so you explain it all again. With claude-mem, a second agent writes notes while you work, and the next session starts with a short list of them.
-
-```mermaid
-flowchart TD
-    A["You work with<br/>your agent"] --> B["A second agent<br/>writes notes"]
-    B --> C["The next session loads<br/>a short list of notes"]
-    C --> D["It opens a note when<br/>it needs the details"]
-```
+claude-mem helps a coding agent remember earlier sessions. Normally a new session doesn't know what you did yesterday, so you explain it all again. With claude-mem, a second agent writes notes while you work, and the next session starts with a short list of them. The agent opens a note when it needs the details. That second agent uses a model too, so the notes aren't free.
 
 Run `npx claude-mem install` once and work as usual. In the next session, you could ask “Why did we drop the first fix?” It works with Claude Code, Codex, Cursor and others. The code may have changed since a note was written, so test an old answer before you rely on it.
 
@@ -173,9 +138,9 @@ flowchart TD
 
 A search by meaning would find similar notes, but not how they fit together.
 
-Run `uv pip install cognee` and add a key for a model. Then there are two calls to learn. `remember` saves a note, and `recall` asks a question.
+Run `uv pip install cognee` and add a key for a model, or use a small one on your own computer. Then there are two calls to learn. `remember` saves a note, and `recall` asks a question.
 
-Two people with the same name can get mixed up, so give them clear IDs.
+A model reads each note to find the links, and it can get them wrong. Two people with the same name can get mixed up, for example, so give them clear IDs.
 
 | Tool | How it finds a memory | Works with | Best for |
 |---|---|---|---|
