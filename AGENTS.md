@@ -47,6 +47,22 @@ For example, TabPFN is a model that is already trained to make predictions from 
 
 Before showing the text, compare every sentence about the project with the page you opened. The full check is in [review-blog](.claude/skills/review-blog/SKILL.md).
 
+## Study deep, write short
+
+The first lines of a README tell you what a tool promises. They don’t tell you enough to advise somebody. Before you write about a tool, open its docs and its code and answer these questions.
+
+- **How does it work inside?** Which part does the AI do, and which part does ordinary code do?
+- **What do you get?** Name the file, page or answer that comes out.
+- **Where does it stop working well?** Look for its limits, its cost and what it leaves out.
+- **When is something else better?** Name the other tool and the case.
+
+These are study notes. They don’t all go in the post. Keep only what helps the reader choose the tool or use it well, and stay inside the word limits below. Deep study should make the text more exact, not longer.
+
+For example, these are two ways to describe Archify, a tool that draws diagrams.
+
+- **From the first lines:** “It turns an idea, a document or a codebase into an interactive diagram.”
+- **After studying it:** “The agent doesn’t draw the picture itself. It writes a small file, and Archify’s own code draws and checks it. So a mistake comes back as an error the agent can fix.”
+
 ## Link every part of the writing
 
 This applies to every blog post and report, for new text and for edits. The one exception is a roundup, which follows “Keep roundup projects separate” below. The reader should never have to ask “why am I reading this now?”
@@ -109,14 +125,21 @@ For example, these are three ways to describe claude-mem, which gives a coding a
 
 Sentences like “I’d test…” show how to check a tool, not how to use it. Keep one only when it warns about a real limit.
 
-## Draw what the reader has to picture
+## Make every table and diagram earn its place
 
-Some tools are easier to see than to read about. Draw a diagram when the reader has to picture steps, a conversation, connections or a before and after. Skip it when one sentence is enough, such as for a tool you run once to get a number.
+Most tools need no table and no diagram. Add one only when it shows something that the text can’t say as clearly.
 
-- **Choose the form.** Use Mermaid for steps, decisions and conversations. Use a simple picture for a shape, a place or a signal.
-- **Keep it small and vertical.** It has to be readable on a phone. Use about seven boxes or fewer, with short labels. Put at most two boxes side by side, because a wide diagram shrinks to fit the screen and its text gets tiny.
-- **Let it replace words.** Say in one line what it shows, then cut the sentences that only repeat it.
+- **Cover it and read the text.** If nothing is missing, delete it. A diagram that repeats the sentence above it is useless.
+- **Don’t draw a straight line.** Steps that only follow each other are a sentence or a list. Draw when the path splits, comes back, or when several parts talk to each other.
+- **Use a table to choose or compare**, such as which option fits which job. Two facts are a sentence.
+- **Use a simple picture** for a shape, a place or a signal.
+- **Keep it small and vertical.** It has to be readable on a phone. Use about seven boxes or fewer, with short labels, and put at most two side by side.
 - **Check it like text.** Every box and arrow is a claim, so compare it with the project’s page. Say when an example is made up.
+
+For example, these are two diagrams from our own posts.
+
+- **Useless:** “A very long log → saved in Python → searched with code → a few useful lines.” The sentence above it said the same thing.
+- **Useful:** What Codex does when a command isn’t allowed. The path splits twice, and one of the settings is easy to misread.
 
 ## Keep only what the reader needs
 

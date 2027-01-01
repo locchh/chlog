@@ -111,7 +111,11 @@ A fresh reader sees only the post, so they can’t tell when it describes a proj
    | **What is it?** | A model for tables that is already trained |
    | **What does it do?** | Takes rows with known answers and predicts the answers for new rows |
    | **Who is it for?** | People who build models that make predictions from tables |
+   | **How does it work inside?** | It goes back through the known rows each time it predicts |
    | **What are its limits?** | The newest weights have noncommercial terms, and it runs slowly without a GPU |
+   | **When is something else better?** | A normal trained model is cheaper when you need many predictions |
+
+   The rule is “Study deep, write short” in AGENTS.md. A README often isn’t enough for the last three, so open the docs and the code too.
 
 4. Compare every mention with those answers. Include the description, the opening, headings, lists and table cells. The opening needs the most care, because it says the least about each project.
 
@@ -172,15 +176,15 @@ The rule is “Show why the reader needs a tool” in [AGENTS.md](../../../AGENT
 4. Remove each “I’d test…” sentence that doesn’t warn about a real limit.
 5. If an answer is missing because the project has none, such as a paper with nothing to install, leave it out. Don’t invent one.
 6. Search the post for repeated labels, such as “Why you need it”, and remove them. Then read three neighbouring tools aloud. If they have the same shape, rewrite one.
-7. Find each place where the reader has to picture steps or connections. The rule is “Draw what the reader has to picture” in AGENTS.md. Check every box and arrow against the project’s page.
+7. Cover each table and diagram and read the text. If nothing is missing, delete it. The rule is “Make every table and diagram earn its place” in AGENTS.md. Check every box and arrow that stays against the project’s page.
 
 ### Lists, diagrams and worked examples
 
-Keep each paragraph to one idea and about 80 words or fewer. Cut empty introductions, hedges and repeated summaries. Before review, count words and diagrams per section and check the longest paragraph. Break up long stretches of prose where a visual would help.
+Keep each paragraph to one idea and about 80 words or fewer. Cut empty introductions, hedges and repeated summaries. Before review, count words and diagrams per section and check the longest paragraph. Shorten long stretches of prose before you think of adding a visual.
 
 - Introduce each list, table or diagram with what to look for. Follow it with what the reader can infer. Keep prose between adjacent visuals. Avoid repeating the same information in multiple formats.
 
-- Use lists or tables for parallel items, comparisons and mappings. Use Mermaid for processes, decisions, workflows, lifecycles and feedback loops. Aim for a diagram in each H2 that describes a process. If removing the arrows loses no meaning, use a table instead.
+- Use lists or tables for parallel items, comparisons and mappings. Use Mermaid when a path splits, comes back or passes between several parts. There is no target number, and many sections need none. If removing the arrows loses no meaning, use a sentence, a list or a table instead.
 
 - Box only a worked case that follows one situation through several decisions. Use these sparingly, inside the section they support. Keep the introduction above the box and the conclusion below. Keep Mermaid outside it. Leave short examples, hypotheticals, checklists and general descriptions in ordinary prose.
 
