@@ -53,7 +53,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <td><strong><a href="https://github.com/NandhaKishorM/laya">Laya</a></strong></td>
 <td>Runs on your own computer, in more than 100 languages</td>
 <td>Install the Python package</td>
-<td>It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so let Laya choose. It can also say that it shouldn’t decide</td>
+<td>It has an English version and a multilingual one. The English one can be very sure and still wrong in other languages, so use its <code>Router</code>, which chooses for you. It can also say that it shouldn’t decide</td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/strands-agents/strands-decider">Strands Decider</a></strong></td>
@@ -111,7 +111,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>A model has to think during each search, so a search can cost more than a simple lookup. I’d use it for a few long documents, not for thousands of short ones.</p>
 <h3 id="fast-code-search-with-tgrep">Fast code search with tgrep</h3>
 <p><a href="https://github.com/microsoft/tgrep">tgrep</a>, from Microsoft, is a text search for large codebases. A normal search reads all the files each time. tgrep builds an index first, so each search opens only the files that could match. Coding agents search much more often than people do, so on a very big project this saves a lot of waiting. GitHub Copilot CLI already uses it.</p>
-<p>After <code>brew install tgrep</code>, you need two terminals. In the first one, run <code>tgrep serve .</code> in your project. In the second one, search with <code>tgrep -- "fn main" .</code></p>
+<p>After <code>brew install tgrep</code>, run <code>tgrep index .</code> in your project, then search with <code>tgrep -- "fn main" .</code> The index doesn’t see later changes, so run the first command again after you edit. Or keep <code>tgrep serve .</code> open in a second terminal, and it updates the index for you.</p>
 <p>On a small project, your usual search is already fast enough.</p>
 <h3 id="reference-material-in-xerj">Reference material in XERJ</h3>
 <p><a href="https://github.com/xerj-org/xerj">XERJ</a> is a search engine for AI agents that runs on your own computer. It searches code, documents, logs and tables, by keyword or by meaning, and gives the agent short passages instead of whole files.</p>
@@ -137,7 +137,7 @@ Last updated on <time datetime="2026-12-31T00:00:00.000Z"> Dec 31, 2026 </time> 
 <p>Install it with <code>curl -fsSL https://llmfit.axjns.dev/install.sh | sh</code> and type <code>llmfit</code>. It looks at your processor, memory and graphics card, estimates how fast each model will be and ranks them for you. A normal list of models only gives you the sizes, and you have to work out the rest.</p>
 <p>I’d run it before paying for a model. That’s <a href="/chlog/blog/start_at_the_cheap_end/">starting at the cheap end</a>. The speeds are only estimates until you run its benchmark.</p>
 <h3 id="model-comparison-with-llm-stats">Model comparison with LLM Stats</h3>
-<p><a href="https://llm-stats.com/">LLM Stats</a> is a website that compares AI models. Put two of them side by side, and you see their test scores, price, speed and how much text they can read at once. Each company usually shows the tests where it does well, so it helps to see many companies in one place.</p>
+<p><a href="https://llm-stats.com/">LLM Stats</a> is a website that compares AI models. Put two of them side by side, and you see their test scores, price, speed and how much text they can read at once. Each company usually shows the tests where it does well, so it helps to see many companies in one place. The site also ranks more than 300 models by a score of its own. Price and speed aren’t part of that score, so compare them separately.</p>
 <p>Use it only to make a short list. A high score on a public test doesn’t show how a model will do on your work, so try the best two or three on a real task.</p>
 <h2 id="agent-teams">Agent teams</h2>
 <h3 id="long-projects-in-openrig">Long projects in OpenRig</h3>
