@@ -393,9 +393,19 @@ In both runs, at most two tasks were ready at once. So in this little project, *
 
 ### <span id="comparing-designs-with-archify">Diagrams from a description with Archify</span>
 
-[Archify](https://github.com/tt-a1i/archify) is a skill, a set of instructions for a coding agent. You describe something, and your agent draws it as an interactive diagram in one HTML file. You don't need a codebase, so you can draw a system before anyone builds it. That helps when an idea is hard to explain in text and drawing it by hand takes too long.
+[Archify](https://github.com/tt-a1i/archify) is a skill, a set of instructions for a coding agent. You describe something, and your agent turns it into an interactive diagram. You don't need a codebase, so you can draw a system before anyone builds it.
 
-To install it, give your agent the one-line prompt from the [project page](https://github.com/tt-a1i/archify#start). Then describe what you want, as in this example from the project.
+The agent doesn't draw the picture itself. It writes a small file that says, for example, that the API calls the database. Archify's own code does the rest, so a mistake comes back as an error the agent can fix.
+
+```mermaid
+flowchart TD
+    A["You describe it"] --> B["Agent writes<br/>a small JSON file"]
+    B --> C["Archify draws<br/>and checks it"]
+    C -->|"Problem"| B
+    C -->|"OK"| D["One HTML file<br/>to open"]
+```
+
+To install it, give your agent the one-line prompt from the [project page](https://github.com/tt-a1i/archify#start). Then say what to draw, as in this example from the project.
 
 ```text
 Use Archify to draw:
@@ -403,12 +413,24 @@ Browser -> API -> Redis cache
 -> PostgreSQL fallback.
 ```
 
-After that, you can ask for changes in the chat or edit the diagram by hand. It has other uses too.
+You can name one of the ten types below, or let the agent choose. The [gallery](https://archify.si/gallery) has examples.
 
-- **Answer a question.** You get one page with the conclusion first, then steps, tables and diagrams.
-- **Plan something.** One user made a [four-day trip plan](https://archify.si/cases/community/shanghai-citywalk.html) with it.
-- **Understand a codebase.** It can map the code, or show what a pull request changes.
-- **Compare two designs.** I tried this with two ways to import an uploaded file, and only one arrow was different. It showed that one design could start the import before the file had arrived.
+| To show | Ask for |
+| --- | --- |
+| Parts of a system | Architecture |
+| Steps and approvals | Workflow |
+| Who calls whom, in order | Sequence |
+| Where data moves | Data flow |
+| How a status changes | Lifecycle |
+| Database tables | ERD |
+| Classes and interfaces | Class |
+| What contains what | Tree |
+| When things happened | Timeline |
+| Where the time went | Waterfall |
+
+Keep each diagram small. For classes, [Archify's guide](https://github.com/tt-a1i/archify/blob/main/archify/references/authoring-defaults.md) suggests four to six main ones, so name one module. To learn a whole codebase, I'd use [Understand Anything](https://github.com/Egonex-AI/Understand-Anything), which maps every file and answers questions about them.
+
+Archify can also answer a question as one page, and one user made a [four-day trip plan](https://archify.si/cases/community/shanghai-citywalk.html) with it. I used it to compare two ways to import an uploaded file. It showed that one could start before the file had arrived.
 
 ### Review coverage in Codex Security
 
