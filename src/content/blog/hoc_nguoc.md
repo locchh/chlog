@@ -4,7 +4,7 @@ description: "Bây giờ ai cũng nhờ AI viết code được, nhưng có hi�
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
-draft: true
+draft: false
 dense: true
 lang: vi
 ---
@@ -297,7 +297,17 @@ Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm
 
 Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ, học một pattern, rồi thử trả lời câu hỏi "vì sao".
 
-Phần appendix có [một ví dụ với Blood](#học-ngược-với-blood), ngôn ngữ mới ra cuối năm 2026, và liệt kê [cái chung](#cái-chung-của-các-ngôn-ngữ), [cái riêng](#cái-riêng-của-từng-ngôn-ngữ) của 12 ngôn ngữ trong bài. Sau đó là [sự phát triển của tính toán](#sự-phát-triển-của-tính-toán), từ tính nhẩm đến AI, và cuối cùng là [tương lai của ngôn ngữ lập trình](#tương-lai-của-ngôn-ngữ-lập-trình).
+## Tương lai của ngôn ngữ lập trình
+
+Ngày trước, muốn lập trình thì phải biết mã máy, có bài toán phải viết tay cả nghìn lệnh. Sang Fortran, [bài đó chỉ còn 47 lệnh](https://www.ibm.com/history/fortran). Từ đó về sau, phần lớn người lập trình không cần biết mã máy nữa.
+
+Tôi nghĩ chuyện này có thể lặp lại thời AI. Hồi đó compiler viết mã máy thay mình, bây giờ AI viết code thay mình, nên có thể rồi cũng không cần biết cú pháp cụ thể nữa.
+
+Nhưng nói với AI bằng tiếng người thì nó dễ hiểu sai, nên người ta đang tìm một loại ngôn ngữ bậc cao mới. Andrey Breslav, người tạo ra Kotlin, thử làm CodeSpeak: mình viết spec, AI viết code. Được vài tháng thì phải làm lại, vì [không mấy ai muốn viết spec](https://codespeak.dev/blog/spindle-20260713).
+
+Lần trước là Fortran, lần này là gì thì chưa ai biết. Nhưng cú pháp có thay đổi thế nào thì vẫn cần người hiểu vì sao code viết như vậy.
+
+Phần appendix có [một ví dụ với Blood](#học-ngược-với-blood), ngôn ngữ mới ra cuối năm 2026, và liệt kê [cái chung](#cái-chung-của-các-ngôn-ngữ), [cái riêng](#cái-riêng-của-từng-ngôn-ngữ) của 12 ngôn ngữ trong bài. Cuối cùng là [sự phát triển của tính toán](#sự-phát-triển-của-tính-toán), từ tính nhẩm đến AI.
 
 ## Appendix
 
@@ -624,13 +634,3 @@ Máy làm người ta ảo giác từ lâu rồi. Năm 1966, Joseph Weizenbaum l
 </script>
 
 Chỉ năm quy tắc mà đã giống như có ai đang nghe mình nói. Bây giờ phía sau là hàng nghìn tỷ token, nên ảo giác càng khó nhận ra.
-
-## Tương lai của ngôn ngữ lập trình
-
-Ngày trước, muốn lập trình thì phải biết mã máy, có bài toán phải viết tay cả nghìn lệnh. Sang Fortran, [bài đó chỉ còn 47 lệnh](https://www.ibm.com/history/fortran). Từ đó về sau, phần lớn người lập trình không cần biết mã máy nữa.
-
-Tôi nghĩ chuyện này có thể lặp lại thời AI. Hồi đó compiler viết mã máy thay mình, bây giờ AI viết code thay mình, nên có thể rồi cũng không cần biết cú pháp cụ thể nữa.
-
-Nhưng nói với AI bằng tiếng người thì nó dễ hiểu sai, nên người ta đang tìm một loại ngôn ngữ bậc cao mới. Andrey Breslav, người tạo ra Kotlin, thử làm CodeSpeak: mình viết spec, AI viết code. Được vài tháng thì phải làm lại, vì [không mấy ai muốn viết spec](https://codespeak.dev/blog/spindle-20260713).
-
-Lần trước là Fortran, lần này là gì thì chưa ai biết. Nhưng cú pháp có thay đổi thế nào thì vẫn cần người hiểu vì sao code viết như vậy.
