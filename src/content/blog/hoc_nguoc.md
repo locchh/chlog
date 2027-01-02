@@ -4,7 +4,7 @@ description: "Bây giờ ai cũng nhờ AI viết code được, nhưng có hi�
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
-draft: true
+draft: false
 dense: true
 lang: vi
 ---
