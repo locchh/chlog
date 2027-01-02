@@ -157,7 +157,31 @@ Nếu chưa biết nên học ngôn ngữ nào, hãy xem hai hình dưới đây
 
 Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Cột **Video giới thiệu** là video của kênh Người Thành Công, kể về lịch sử của từng ngôn ngữ.
 
-Chọn được ngôn ngữ rồi thì đừng vội đọc hết docs. Docs rất dài, đọc từ đầu đến cuối thì lại quay về cách học cũ. Công thức dưới đây giúp bạn biết nên học cái gì trước.
+## Các câu hỏi chung trước khi học
+
+Học ngôn ngữ nào thì trước khi bắt đầu cũng có chín câu hỏi giống nhau. Bảng và hai hình ở trên mới trả lời được hai câu đầu.
+
+<div align="center">
+
+| No | Câu hỏi | Ví dụ |
+| --- | --- | --- |
+| 1 | Nó sinh ra để làm gì, có hợp với thứ mình muốn làm không? | PHP để làm website, C để viết hệ điều hành |
+| 2 | Có nhiều người dùng, nhiều việc làm không? | JavaScript nhiều người dùng nhất, Python nhiều tin tuyển dụng nhất |
+| 3 | Cài đặt và chạy chương trình đầu tiên thế nào? | Python gõ `python hello.py`, Go gõ `go run hello.go` |
+| 4 | Cài thư viện bằng gì, tìm thư viện ở đâu? | JavaScript dùng npm, Rust dùng Cargo |
+| 5 | Một project được tổ chức ra sao, test và debug bằng gì? | Rust để code trong thư mục `src`, chạy test bằng `cargo test` |
+| 6 | Type được kiểm tra trước khi chạy hay trong lúc chạy? | TypeScript kiểm tra trước, Python kiểm tra trong lúc chạy |
+| 7 | Bộ nhớ tự dọn hay phải tự quản lý? | Go tự dọn, C phải tự quản lý |
+| 8 | Gặp lỗi thì xử lý thế nào? | Python dùng exception, Go trả về lỗi |
+| 9 | Làm nhiều việc cùng lúc bằng cách nào? | JavaScript dùng `await`, Go dùng goroutine |
+
+</div>
+
+<p style="text-align: center"><em>Câu 1 và 2 để chọn ngôn ngữ, câu 3 đến 5 để bắt đầu, câu 6 đến 9 để hiểu cách nó chạy.</em></p>
+
+Câu 3 thì bài nhập môn nào trong docs cũng có. Câu 4 và 5 thì mở một repo thật ra là thấy. Khó nhất là bốn câu cuối, vì đó chính là **fundamental**: trả lời được thì mới hiểu vì sao ngôn ngữ được thiết kế như vậy.
+
+Câu trả lời có trong docs, nhưng docs rất dài, đọc từ đầu đến cuối thì lại quay về cách học cũ. Công thức dưới đây giúp bạn đi từ code thật đến những câu đó.
 
 ## Công thức học ngược
 
@@ -219,7 +243,7 @@ Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Kh
 - **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị có một chủ. Hàm khác muốn dùng thì mượn bằng `&`, để chủ cũ vẫn dùng tiếp được.
 - **Go:** Nhóm làm Go cho rằng exception làm code rối, nên Go [không có exception](https://go.dev/doc/faq#exceptions). Lỗi là một giá trị hàm trả về, bạn phải tự kiểm tra bằng `if`.
 
-Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó.
+Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó. Trong ví dụ trên, Rust trả lời câu 7, Go trả lời câu 8 và JavaScript trả lời câu 9 trong chín câu hỏi chung.
 
 Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.
 
