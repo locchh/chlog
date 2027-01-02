@@ -55,28 +55,30 @@ Trước khi học, phải biết mình học ngôn ngữ nào và tra thông ti
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Bảng dưới đây cho biết 12 ngôn ngữ do ai tạo ra, vì sao ra đời, dùng để làm gì và tra ở đâu. Hai cột quan trọng nhất là **Docs** và **Source code**. Đây là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại.
+Bảng dưới đây cho biết 12 ngôn ngữ do ai tạo ra, vì sao ra đời, dùng để làm gì và tra ở đâu. Bấm vào tên ngôn ngữ để mở trang chủ, riêng SQL không có trang chủ chung.
+
+Hai cột quan trọng nhất là **Docs** và **Source code**. Đây là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại.
 
 <div align="center">
 
 | No | Ngôn ngữ | Ai tạo ra, vì sao | Dùng để làm gì | Docs | Source code | Forum | Video giới thiệu |
 |---|---|---|---|---|---|---|---|
-| 1 | **JavaScript** | [Brendan Eich](https://tc39.es/ecma262/#sec-intro) (Netscape), 1995. Để trang web chạy được code ngay trong trình duyệt | Trang web, backend (Node.js) | [Chuẩn ECMAScript](https://tc39.es/ecma262/) | [V8](https://github.com/v8/v8) | [TC39](https://es.discourse.group/) (bàn về chuẩn) | [Xem](https://youtu.be/TdJrj8Up9Hk) |
+| 1 | **[JavaScript](https://tc39.es/)** | [Brendan Eich](https://tc39.es/ecma262/#sec-intro) (Netscape), 1995. Để trang web chạy được code ngay trong trình duyệt | Trang web, backend (Node.js) | [Chuẩn ECMAScript](https://tc39.es/ecma262/) | [V8](https://github.com/v8/v8) | [TC39](https://es.discourse.group/) (bàn về chuẩn) | [Xem](https://youtu.be/TdJrj8Up9Hk) |
 | 2 | **SQL** | [Don Chamberlin và Raymond Boyce](https://www.ibm.com/history/relational-database) (IBM), những năm 1970. Để lấy dữ liệu bằng câu lệnh gần với tiếng Anh | Truy vấn cơ sở dữ liệu | [PostgreSQL Docs](https://www.postgresql.org/docs/) | [PostgreSQL](https://github.com/postgres/postgres), [SQLite](https://github.com/sqlite/sqlite) | [PostgreSQL Lists](https://lists.postgresql.org/) | – |
-| 3 | **Python** | [Guido van Rossum](https://docs.python.org/3/faq/general.html#why-was-python-created-in-the-first-place), 1989. Để quản trị hệ thống dễ hơn viết C hoặc shell script | AI, dữ liệu, tự động hóa | [Python Docs](https://docs.python.org) | [CPython](https://github.com/python/cpython) | [Python Discuss](https://discuss.python.org/) | [Xem](https://youtu.be/d81BcsZmAW4) |
-| 4 | **TypeScript** | [Anders Hejlsberg và đồng nghiệp](https://learn.microsoft.com/en-us/archive/blogs/somasegar/typescript-javascript-development-at-application-scale) (Microsoft), 2012. Để viết ứng dụng JavaScript lớn dễ hơn | Ứng dụng web lớn, JavaScript có type | [TypeScript Docs](https://www.typescriptlang.org/docs/) | [TypeScript](https://github.com/microsoft/TypeScript) | [Cộng đồng TypeScript](https://www.typescriptlang.org/community/) | – |
-| 5 | **Java** | [James Gosling và đồng nghiệp](https://computerhistory.org/profile/james-gosling/) (Sun), 1991. Để viết code một lần, chạy được trên nhiều loại máy | Phần mềm doanh nghiệp, Android | [Dev.java](https://dev.java/) | [OpenJDK](https://github.com/openjdk/jdk) | [Stack Overflow](https://stackoverflow.com/questions/tagged/java) | [Xem](https://youtu.be/8kEfqi5okKQ) |
-| 6 | **C#** | [Anders Hejlsberg và đồng nghiệp](https://github.com/dotnet/csharpstandard/blob/draft-v8/standard/introduction.md) (Microsoft), 2000. Để có một ngôn ngữ đơn giản, hiện đại cho .NET | Ứng dụng Windows, web, game (Unity) | [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/) | [Roslyn](https://github.com/dotnet/roslyn) | [Cộng đồng .NET](https://dotnet.microsoft.com/en-us/platform/community) | [Java vs .NET](https://youtu.be/2PUPH0wigsU) |
-| 7 | **C++** | [Bjarne Stroustrup](https://www.stroustrup.com/bs_faq.html#invention) (Bell Labs), 1979. Để C có thêm class mà vẫn chạy nhanh | Game, trình duyệt, phần mềm cần tốc độ | [ISO C++](https://isocpp.org/) | [LLVM/Clang](https://github.com/llvm/llvm-project), [GCC](https://github.com/gcc-mirror/gcc) | [ISO C++](https://isocpp.org/std/forums) | [Xem](https://youtu.be/i76xPeDr8QA) |
-| 8 | **C** | [Dennis Ritchie](https://csapp.cs.cmu.edu/2e/docs/chistory.html) (Bell Labs), khoảng 1972. Để viết hệ điều hành Unix | Hệ điều hành, thiết bị nhúng | [ISO C (WG14)](https://www.open-std.org/jtc1/sc22/wg14/) | [GCC](https://github.com/gcc-mirror/gcc), [LLVM/Clang](https://github.com/llvm/llvm-project) | [Stack Overflow](https://stackoverflow.com/questions/tagged/c) | – |
-| 9 | **Rust** | [Graydon Hoare](https://prev.rust-lang.org/en-US/faq.html), 2006. Để viết phần mềm hệ thống vừa nhanh vừa an toàn | Phần mềm hệ thống, CLI | [The Rust Book](https://doc.rust-lang.org/book/) | [rust](https://github.com/rust-lang/rust) | [Rust Users](https://users.rust-lang.org) | [Xem](https://youtu.be/LAy7EfGF_1w) |
-| 10 | **PHP** | [Rasmus Lerdorf](https://www.php.net/manual/en/history.php.php), 1994. Để theo dõi lượt xem CV online của mình | Website, WordPress | [PHP Docs](https://www.php.net/docs) | [php-src](https://github.com/php/php-src) | [Cộng đồng PHP](https://www.php.net/support.php) | [Xem](https://youtu.be/ozTMD4KxqPY) |
-| 11 | **Go** | [Robert Griesemer, Rob Pike và Ken Thompson](https://go.dev/doc/faq#history) (Google), 2007. Để vừa dễ viết, vừa biên dịch nhanh, chạy nhanh | Cloud, backend (Docker, Kubernetes) | [Go Docs](https://go.dev/doc/) | [go](https://github.com/golang/go) | [Go Forum](https://forum.golangbridge.org/) | [Xem](https://youtu.be/iN69QnqCp4M) |
-| 12 | **Pascal** | [Niklaus Wirth](https://cacm.acm.org/magazines/2021/3/250705-50-years-of-pascal/fulltext) (ETH Zurich), 1970. Để có một ngôn ngữ dễ dạy, viết code có cấu trúc | Dạy lập trình, ứng dụng desktop | [Free Pascal](https://www.freepascal.org/docs.html) | [Free Pascal](https://gitlab.com/freepascal.org/fpc/source) | [Lazarus](https://forum.lazarus.freepascal.org/) | [Xem](https://youtu.be/UI0PX0-M6wg) |
+| 3 | **[Python](https://www.python.org/)** | [Guido van Rossum](https://docs.python.org/3/faq/general.html#why-was-python-created-in-the-first-place), 1989. Để quản trị hệ thống dễ hơn viết C hoặc shell script | AI, dữ liệu, tự động hóa | [Python Docs](https://docs.python.org) | [CPython](https://github.com/python/cpython) | [Python Discuss](https://discuss.python.org/) | [Xem](https://youtu.be/d81BcsZmAW4) |
+| 4 | **[TypeScript](https://www.typescriptlang.org/)** | [Anders Hejlsberg và đồng nghiệp](https://learn.microsoft.com/en-us/archive/blogs/somasegar/typescript-javascript-development-at-application-scale) (Microsoft), 2012. Để viết ứng dụng JavaScript lớn dễ hơn | Ứng dụng web lớn, JavaScript có type | [TypeScript Docs](https://www.typescriptlang.org/docs/) | [TypeScript](https://github.com/microsoft/TypeScript) | [Cộng đồng TypeScript](https://www.typescriptlang.org/community/) | – |
+| 5 | **[Java](https://www.java.com/)** | [James Gosling và đồng nghiệp](https://computerhistory.org/profile/james-gosling/) (Sun), 1991. Để viết code một lần, chạy được trên nhiều loại máy | Phần mềm doanh nghiệp, Android | [Dev.java](https://dev.java/) | [OpenJDK](https://github.com/openjdk/jdk) | [Stack Overflow](https://stackoverflow.com/questions/tagged/java) | [Xem](https://youtu.be/8kEfqi5okKQ) |
+| 6 | **[C#](https://dotnet.microsoft.com/en-us/languages/csharp)** | [Anders Hejlsberg và đồng nghiệp](https://github.com/dotnet/csharpstandard/blob/draft-v8/standard/introduction.md) (Microsoft), 2000. Để có một ngôn ngữ đơn giản, hiện đại cho .NET | Ứng dụng Windows, web, game (Unity) | [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/) | [Roslyn](https://github.com/dotnet/roslyn) | [Cộng đồng .NET](https://dotnet.microsoft.com/en-us/platform/community) | [Java vs .NET](https://youtu.be/2PUPH0wigsU) |
+| 7 | **[C++](https://isocpp.org/)** | [Bjarne Stroustrup](https://www.stroustrup.com/bs_faq.html#invention) (Bell Labs), 1979. Để C có thêm class mà vẫn chạy nhanh | Game, trình duyệt, phần mềm cần tốc độ | [ISO C++](https://isocpp.org/) | [LLVM/Clang](https://github.com/llvm/llvm-project), [GCC](https://github.com/gcc-mirror/gcc) | [ISO C++](https://isocpp.org/std/forums) | [Xem](https://youtu.be/i76xPeDr8QA) |
+| 8 | **[C](https://www.open-std.org/jtc1/sc22/wg14/)** | [Dennis Ritchie](https://csapp.cs.cmu.edu/2e/docs/chistory.html) (Bell Labs), khoảng 1972. Để viết hệ điều hành Unix | Hệ điều hành, thiết bị nhúng | [ISO C (WG14)](https://www.open-std.org/jtc1/sc22/wg14/) | [GCC](https://github.com/gcc-mirror/gcc), [LLVM/Clang](https://github.com/llvm/llvm-project) | [Stack Overflow](https://stackoverflow.com/questions/tagged/c) | – |
+| 9 | **[Rust](https://rust-lang.org/)** | [Graydon Hoare](https://prev.rust-lang.org/en-US/faq.html), 2006. Để viết phần mềm hệ thống vừa nhanh vừa an toàn | Phần mềm hệ thống, CLI | [The Rust Book](https://doc.rust-lang.org/book/) | [rust](https://github.com/rust-lang/rust) | [Rust Users](https://users.rust-lang.org) | [Xem](https://youtu.be/LAy7EfGF_1w) |
+| 10 | **[PHP](https://www.php.net/)** | [Rasmus Lerdorf](https://www.php.net/manual/en/history.php.php), 1994. Để theo dõi lượt xem CV online của mình | Website, WordPress | [PHP Docs](https://www.php.net/docs) | [php-src](https://github.com/php/php-src) | [Cộng đồng PHP](https://www.php.net/support.php) | [Xem](https://youtu.be/ozTMD4KxqPY) |
+| 11 | **[Go](https://go.dev/)** | [Robert Griesemer, Rob Pike và Ken Thompson](https://go.dev/doc/faq#history) (Google), 2007. Để vừa dễ viết, vừa biên dịch nhanh, chạy nhanh | Cloud, backend (Docker, Kubernetes) | [Go Docs](https://go.dev/doc/) | [go](https://github.com/golang/go) | [Go Forum](https://forum.golangbridge.org/) | [Xem](https://youtu.be/iN69QnqCp4M) |
+| 12 | **[Pascal](https://www.freepascal.org/)** | [Niklaus Wirth](https://cacm.acm.org/magazines/2021/3/250705-50-years-of-pascal/fulltext) (ETH Zurich), 1970. Để có một ngôn ngữ dễ dạy, viết code có cấu trúc | Dạy lập trình, ứng dụng desktop | [Free Pascal](https://www.freepascal.org/docs.html) | [Free Pascal](https://gitlab.com/freepascal.org/fpc/source) | [Lazarus](https://forum.lazarus.freepascal.org/) | [Xem](https://youtu.be/UI0PX0-M6wg) |
 
 </div>
 
-<p style="text-align: center"><em>Xếp theo số người dùng, từ nhiều đến ít. Dấu – nghĩa là tôi chưa có video.</em></p>
+<p style="text-align: center"><em>12 ngôn ngữ này do tôi chọn, xếp theo số người dùng. Năm là lúc bắt đầu làm hoặc ra mắt. Dấu – nghĩa là tôi chưa có video.</em></p>
 
 Nếu chưa biết nên học ngôn ngữ nào, hãy xem hai hình dưới đây. Số trong mỗi miếng là số **No** trong bảng.
 
@@ -155,7 +157,7 @@ Nếu chưa biết nên học ngôn ngữ nào, hãy xem hai hình dưới đây
 
 **Developer đã dùng** là phần trăm developer dùng ngôn ngữ đó nhiều trong năm qua, lấy từ [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data). **Tin tuyển dụng** là phần trăm tin tuyển dụng có nhắc đến ngôn ngữ đó, lấy từ [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026). Số tuyển dụng thấp hơn nhiều vì tính trên tất cả các ngành nghề, không riêng ngành IT. Tôi chưa có số tuyển dụng của C, PHP, Go và Pascal.
 
-Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Cột **Video giới thiệu** là video của kênh Người Thành Công, kể về lịch sử của từng ngôn ngữ.
+Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Cột **Video giới thiệu** là video của kênh Người Thành Công, kể về lịch sử của từng ngôn ngữ, riêng C# là video về Java và .NET.
 
 ## Các câu hỏi chung trước khi học
 
@@ -167,19 +169,19 @@ Học ngôn ngữ nào thì trước khi bắt đầu cũng có chín câu hỏi
 | --- | --- | --- |
 | 1 | Nó sinh ra để làm gì, có hợp với thứ mình muốn làm không? | PHP để làm website, C để viết hệ điều hành |
 | 2 | Có nhiều người dùng, nhiều việc làm không? | JavaScript nhiều người dùng nhất, Python nhiều tin tuyển dụng nhất |
-| 3 | Cài đặt và chạy chương trình đầu tiên thế nào? | Python gõ `python hello.py`, Go gõ `go run hello.go` |
+| 3 | Cài đặt và chạy chương trình đầu tiên thế nào? | Python gõ `python hello.py`, Java gõ `java Hello.java` |
 | 4 | Cài thư viện bằng gì, tìm thư viện ở đâu? | JavaScript dùng npm, Rust dùng Cargo |
 | 5 | Một project được tổ chức ra sao, test và debug bằng gì? | Rust để code trong thư mục `src`, chạy test bằng `cargo test` |
 | 6 | Type được kiểm tra trước khi chạy hay trong lúc chạy? | TypeScript kiểm tra trước, Python kiểm tra trong lúc chạy |
-| 7 | Bộ nhớ tự dọn hay phải tự quản lý? | Go tự dọn, C phải tự quản lý |
-| 8 | Gặp lỗi thì xử lý thế nào? | Python dùng exception, Go trả về lỗi |
-| 9 | Làm nhiều việc cùng lúc bằng cách nào? | JavaScript dùng `await`, Go dùng goroutine |
+| 7 | Bộ nhớ tự dọn hay phải tự quản lý? | Java tự dọn, C phải tự quản lý |
+| 8 | Gặp lỗi thì xử lý thế nào? | C# dùng exception, Go trả về lỗi |
+| 9 | Làm nhiều việc cùng lúc bằng cách nào? | JavaScript dùng `await`, Java dùng thread |
 
 </div>
 
 <p style="text-align: center"><em>Câu 1 và 2 để chọn ngôn ngữ, câu 3 đến 5 để bắt đầu, câu 6 đến 9 để hiểu cách nó chạy.</em></p>
 
-Câu 3 thì bài nhập môn nào trong docs cũng có. Câu 4 và 5 thì mở một repo thật ra là thấy. Khó nhất là bốn câu cuối, vì đó chính là **fundamental**: trả lời được thì mới hiểu vì sao ngôn ngữ được thiết kế như vậy.
+Câu 3 thì bài nhập môn nào trong docs cũng có. Câu 4 và 5 thì mở một repo thật ra là thấy. Khó nhất là bốn câu cuối, vì đó là phần **fundamental**: trả lời được thì mới hiểu vì sao ngôn ngữ được thiết kế như vậy.
 
 Câu trả lời có trong docs, nhưng docs rất dài, đọc từ đầu đến cuối thì lại quay về cách học cũ. Công thức dưới đây giúp bạn đi từ code thật đến những câu đó.
 
@@ -226,7 +228,7 @@ và generated code.
 
 Có kết quả rồi thì tự đếm lại vài file, xem script đếm có đúng không.
 
-Ví dụ, thử đếm hàm có sẵn trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo). Với Python, **9 hàm** đã chiếm một nửa số lần gọi, nhiều nhất là `isinstance`, `super` và `len`. Với Go là **12 hàm**, nhiều nhất là `fmt.Errorf`, `fmt.Sprintf` và `errors.New`. Vậy nên học những hàm này trước.
+Ví dụ, thử đếm những hàm có sẵn khi cài ngôn ngữ trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo). Với Python, **9 hàm** đã chiếm một nửa số lần gọi, nhiều nhất là `isinstance`, `super` và `len`. Với Go chỉ có **5 hàm**, nhiều nhất là `len`, `fmt.Errorf` và `append`. Vậy nên học những hàm này trước.
 
 ### Tự viết lại
 
@@ -240,10 +242,10 @@ Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Kh
 
 - **JavaScript:** Chương trình JavaScript [chỉ làm một việc tại một thời điểm](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing), đứng chờ việc nào lâu thì cả chương trình bị treo. Vì vậy việc lâu như tải dữ liệu được chạy riêng, còn `await` dùng để lấy kết quả khi xong.
 - **Python:** `self.name` là dữ liệu của object, còn `name` chỉ là biến trong hàm. Python không bắt khai báo biến, nên [phải ghi `self`](https://docs.python.org/3/faq/design.html#why-must-self-be-used-explicitly-in-method-definitions-and-calls) để phân biệt.
-- **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị có một chủ. Hàm khác muốn dùng thì mượn bằng `&`, để chủ cũ vẫn dùng tiếp được.
+- **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị có một chủ, chủ hết scope thì bộ nhớ được dọn. Hàm khác muốn dùng thì mượn bằng `&`, chủ vẫn giữ giá trị đó.
 - **Go:** Nhóm làm Go cho rằng exception làm code rối, nên Go [không có exception](https://go.dev/doc/faq#exceptions). Lỗi là một giá trị hàm trả về, bạn phải tự kiểm tra bằng `if`.
 
-Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó. Trong ví dụ trên, Rust trả lời câu 7, Go trả lời câu 8 và JavaScript trả lời câu 9 trong chín câu hỏi chung.
+Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó. Trong chín câu hỏi chung, ví dụ về Rust trả lời câu 7, Go trả lời câu 8 và JavaScript trả lời câu 9. Còn `self` là chuyện riêng của Python.
 
 Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.
 
@@ -276,6 +278,6 @@ Tóm lại, dùng AI nhiều hay ít không quan trọng bằng việc bạn có
 
 <p style="text-align: center"><em>Bảng này tôi làm theo bảng bốn ô trong bài nói của Tao. Ô "Học ngược" là mục tiêu, chưa được kiểm chứng.</em></p>
 
-Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sau này dùng AI nhiều mà vẫn hiểu.
+Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sớm làm được việc, dùng AI nhiều mà vẫn hiểu.
 
 Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ, học một pattern, rồi thử trả lời câu hỏi "vì sao".
