@@ -1,0 +1,608 @@
+<!DOCTYPE html><html lang="vi" data-astro-cid-bvzihdzo> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>
+	(() => {
+		let theme;
+		try {
+			theme = localStorage.getItem('blog-theme');
+		} catch {
+			// Storage can be blocked in private or restricted browser contexts.
+		}
+		if (!['light', 'dark', 'reading'].includes(theme)) {
+			theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		}
+		document.documentElement.dataset.theme = theme;
+	})();
+</script><link rel="icon" type="image/svg+xml" href="/chlog/favicon.svg?v=21"><link rel="icon" type="image/png" sizes="32x32" href="/chlog/favicon.png?v=21"><link rel="sitemap" href="/chlog/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/chlog/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/chlog/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/chlog/blog/hoc_nguoc/"><!-- Primary Meta Tags --><title>Học ngôn ngữ lập trình thời AI</title><meta name="title" content="Học ngôn ngữ lập trình thời AI"><meta name="description" content="Bây giờ ai cũng nhờ AI viết code được, nhưng có hiểu code hay không lại là chuyện khác. Bài này nói về cách học ngược: đọc code thật trước, rồi mới học đến fundamental."><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/chlog/blog/hoc_nguoc/"><meta property="og:title" content="Học ngôn ngữ lập trình thời AI"><meta property="og:description" content="Bây giờ ai cũng nhờ AI viết code được, nhưng có hiểu code hay không lại là chuyện khác. Bài này nói về cách học ngược: đọc code thật trước, rồi mới học đến fundamental."><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/chlog/blog/hoc_nguoc/"><meta property="twitter:title" content="Học ngôn ngữ lập trình thời AI"><meta property="twitter:description" content="Bây giờ ai cũng nhờ AI viết code được, nhưng có hiểu code hay không lại là chuyện khác. Bài này nói về cách học ngược: đọc code thật trước, rồi mới học đến fundamental."><link rel="stylesheet" href="/chlog/_astro/about.8BgRjJIH.css">
+<style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
+</style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/chlog/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/chlog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/chlog/blog/" class="active" aria-current="location" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/chlog/news/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> News </a>  <a href="/chlog/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main class="dense" data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2027-01-02T00:00:00.000Z"> Jan 2, 2027 </time>  </div> <h1 data-astro-cid-bvzihdzo>Học ngôn ngữ lập trình thời AI</h1> <hr data-astro-cid-bvzihdzo> </div>  <p>Từ trước đến nay, mọi người thường học một ngôn ngữ lập trình theo thứ tự: khái niệm cơ bản, cú pháp, thư viện, rồi mới đến code của dự án thật.</p>
+<p>Hồi chưa có AI, học như vậy là hợp lý. Muốn viết được chương trình thì phải hiểu ngôn ngữ trước, nên ai viết được code thì thường cũng hiểu code.</p>
+<p>Bây giờ thì khác. Một người chưa biết gì về một ngôn ngữ cũng có thể nhờ AI viết ra chương trình chạy được bằng ngôn ngữ đó. Nhưng khi chương trình bị lỗi, vẫn phải có người hiểu code để sửa.</p>
+<p>Vì vậy, theo tôi, thứ quan trọng nhất cần học bây giờ là <strong>fundamental</strong>: hiểu vì sao ngôn ngữ được thiết kế như vậy. Ý này tôi học từ bài nói <a href="https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf">Math 2.0</a> của Terence Tao. Ông nói về toán: giải được bài không phải là mục tiêu cuối cùng, quan trọng hơn là con người có hiểu toán hay không. Khi AI giải được ngày càng nhiều bài, sự khác nhau này càng rõ.</p>
+<p>Cách học cũ vẫn dạy fundamental, nhưng quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết được. Vậy làm sao để sớm làm được việc mà vẫn nắm được fundamental? Có thể thử học theo thứ tự ngược lại, gọi là <strong>học ngược</strong>:</p>
+<div align="center">
+<svg viewBox="0 0 360 330" width="460" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Cách cũ đi từ dưới lên: khái niệm, cú pháp, thư viện, rồi code thật ở bước 4. Học ngược đi từ trên xuống: code thật ở bước 1, rồi pattern, tự làm, vì sao.">
+<text x="85" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="rgb(var(--gray))">Cách cũ</text>
+<rect x="18" y="58" width="134" height="44" rx="6" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"></rect>
+<text x="32" y="86" font-size="16" font-weight="700" fill="rgb(var(--paper))">4</text><text x="52" y="86" font-size="16" fill="rgb(var(--paper))">Code thật</text>
+<path d="M85 124V106M80 112L85 106L90 112" fill="none" stroke="rgb(var(--gray))" stroke-width="2"></path>
+<rect x="18" y="128" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--gray))" stroke-width="1.5"></rect>
+<text x="32" y="156" font-size="16" font-weight="700" fill="rgb(var(--gray))">3</text><text x="52" y="156" font-size="16" fill="rgb(var(--gray))">Thư viện</text>
+<path d="M85 194V176M80 182L85 176L90 182" fill="none" stroke="rgb(var(--gray))" stroke-width="2"></path>
+<rect x="18" y="198" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--gray))" stroke-width="1.5"></rect>
+<text x="32" y="226" font-size="16" font-weight="700" fill="rgb(var(--gray))">2</text><text x="52" y="226" font-size="16" fill="rgb(var(--gray))">Cú pháp</text>
+<path d="M85 264V246M80 252L85 246L90 252" fill="none" stroke="rgb(var(--gray))" stroke-width="2"></path>
+<rect x="18" y="268" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--gray))" stroke-width="1.5"></rect>
+<text x="32" y="296" font-size="16" font-weight="700" fill="rgb(var(--gray))">1</text><text x="52" y="296" font-size="16" fill="rgb(var(--gray))">Khái niệm</text>
+<text x="275" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="rgb(var(--black))">Học ngược</text>
+<rect x="208" y="58" width="134" height="44" rx="6" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"></rect>
+<text x="222" y="86" font-size="16" font-weight="700" fill="rgb(var(--paper))">1</text><text x="242" y="86" font-size="16" fill="rgb(var(--paper))">Code thật</text>
+<path d="M275 106V124M270 118L275 124L280 118" fill="none" stroke="rgb(var(--black))" stroke-width="2"></path>
+<rect x="208" y="128" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"></rect>
+<text x="222" y="156" font-size="16" font-weight="700" fill="rgb(var(--black))">2</text><text x="242" y="156" font-size="16" fill="rgb(var(--black))">Pattern</text>
+<path d="M275 176V194M270 188L275 194L280 188" fill="none" stroke="rgb(var(--black))" stroke-width="2"></path>
+<rect x="208" y="198" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"></rect>
+<text x="222" y="226" font-size="16" font-weight="700" fill="rgb(var(--black))">3</text><text x="242" y="226" font-size="16" fill="rgb(var(--black))">Tự làm</text>
+<path d="M275 246V264M270 258L275 264L280 258" fill="none" stroke="rgb(var(--black))" stroke-width="2"></path>
+<rect x="208" y="268" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"></rect>
+<text x="222" y="296" font-size="16" font-weight="700" fill="rgb(var(--black))">4</text><text x="242" y="296" font-size="16" fill="rgb(var(--black))">Vì sao</text>
+</svg>
+</div>
+<p>Dù học theo cách nào thì cũng có vài câu hỏi phải trả lời.</p>
+<h2 id="các-câu-hỏi-chung-trước-khi-học">Các câu hỏi chung trước khi học</h2>
+<p>Học ngôn ngữ nào cũng có chín câu hỏi giống nhau:</p>
+<div align="center">
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Câu hỏi</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Nó sinh ra để làm gì, có hợp với thứ mình muốn làm không?</td>
+<td>PHP để làm website, C để viết hệ điều hành</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Có nhiều người dùng, nhiều việc làm không?</td>
+<td>JavaScript nhiều người dùng, Python nhiều tin tuyển dụng</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cài đặt và chạy chương trình đầu tiên thế nào?</td>
+<td>Python gõ <code>python hello.py</code>, Java gõ <code>java Hello.java</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cài thư viện bằng gì, tìm thư viện ở đâu?</td>
+<td>JavaScript dùng npm, Rust dùng Cargo</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Một project được tổ chức ra sao, test và debug bằng gì?</td>
+<td>Rust để code trong thư mục <code>src</code>, chạy test bằng <code>cargo test</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Type được kiểm tra trước khi chạy hay trong lúc chạy?</td>
+<td>TypeScript kiểm tra trước, Python kiểm tra trong lúc chạy</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Bộ nhớ tự dọn hay phải tự quản lý?</td>
+<td>Java tự dọn, C phải tự quản lý</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Gặp lỗi thì xử lý thế nào?</td>
+<td>C# dùng exception, Go trả về lỗi</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Làm nhiều việc cùng lúc bằng cách nào?</td>
+<td>JavaScript dùng <code>await</code>, Java dùng thread</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Bốn câu cuối thuộc phần <strong>fundamental</strong>. Với bốn câu này, biết câu trả lời chưa đủ, còn phải hiểu vì sao ngôn ngữ được thiết kế như vậy.</p>
+<h2 id="một-số-loại-ngôn-ngữ-phổ-biến-trong-lập-trình">Một số loại ngôn ngữ phổ biến trong lập trình</h2>
+<p>Ngôn ngữ nào ra đời cũng vì những ngôn ngữ có trước còn thiếu một thứ gì đó.</p>
+<div align="center">
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Ngôn ngữ</th>
+<th>Ai tạo ra, vì sao</th>
+<th>Dùng để làm gì</th>
+<th>Docs</th>
+<th>Source code</th>
+<th>Forum</th>
+<th>Video giới thiệu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong><a href="https://tc39.es/">JavaScript</a></strong></td>
+<td><a href="https://tc39.es/ecma262/#sec-intro">Brendan Eich</a> (Netscape), 1995. HTML chỉ hiển thị được nội dung. JavaScript giúp trang web phản ứng với người dùng, và đủ dễ để người không chuyên cũng viết được</td>
+<td>Trang web, backend (Node.js)</td>
+<td><a href="https://tc39.es/ecma262/">Chuẩn ECMAScript</a></td>
+<td><a href="https://github.com/v8/v8">V8</a></td>
+<td><a href="https://es.discourse.group/">TC39</a> (bàn về chuẩn)</td>
+<td><a href="https://youtu.be/TdJrj8Up9Hk">Xem</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>SQL</strong></td>
+<td><a href="https://www.ibm.com/history/relational-database">Don Chamberlin và Raymond Boyce</a> (IBM), những năm 1970. Trước đó, muốn lấy dữ liệu phải viết cả một chương trình chỉ cách tìm. Với SQL, chỉ cần nói muốn lấy gì, database tự tìm</td>
+<td>Truy vấn cơ sở dữ liệu</td>
+<td><a href="https://www.postgresql.org/docs/">PostgreSQL Docs</a></td>
+<td><a href="https://github.com/postgres/postgres">PostgreSQL</a>, <a href="https://github.com/sqlite/sqlite">SQLite</a></td>
+<td><a href="https://lists.postgresql.org/">PostgreSQL Lists</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong><a href="https://www.python.org/">Python</a></strong></td>
+<td><a href="https://docs.python.org/3/faq/general.html#why-was-python-created-in-the-first-place">Guido van Rossum</a>, 1989. Viết C thì lâu, shell script thì không gọi được hết chức năng của hệ điều hành. Python dễ viết hơn C và làm được nhiều hơn shell script</td>
+<td>AI, dữ liệu, tự động hóa</td>
+<td><a href="https://docs.python.org">Python Docs</a></td>
+<td><a href="https://github.com/python/cpython">CPython</a></td>
+<td><a href="https://discuss.python.org/">Python Discuss</a></td>
+<td><a href="https://youtu.be/d81BcsZmAW4">Xem</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong><a href="https://www.typescriptlang.org/">TypeScript</a></strong></td>
+<td><a href="https://learn.microsoft.com/en-us/archive/blogs/somasegar/typescript-javascript-development-at-application-scale">Anders Hejlsberg và đồng nghiệp</a> (Microsoft), 2012. JavaScript vốn để viết script nhỏ, code lớn lên thì rất khó sửa. TypeScript thêm type để bắt lỗi sớm, mà vẫn dùng được mọi thứ của JavaScript</td>
+<td>Ứng dụng web lớn, JavaScript có type</td>
+<td><a href="https://www.typescriptlang.org/docs/">TypeScript Docs</a></td>
+<td><a href="https://github.com/microsoft/TypeScript">TypeScript</a></td>
+<td><a href="https://www.typescriptlang.org/community/">Cộng đồng TypeScript</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong><a href="https://www.java.com/">Java</a></strong></td>
+<td><a href="https://computerhistory.org/profile/james-gosling/">James Gosling và đồng nghiệp</a> (Sun), 1991. C++ phải biên dịch lại cho từng loại máy. Java chạy trên virtual machine, nên viết một lần là chạy được trên nhiều loại máy</td>
+<td>Phần mềm doanh nghiệp, Android</td>
+<td><a href="https://dev.java/">Dev.java</a></td>
+<td><a href="https://github.com/openjdk/jdk">OpenJDK</a></td>
+<td><a href="https://stackoverflow.com/questions/tagged/java">Stack Overflow</a></td>
+<td><a href="https://youtu.be/8kEfqi5okKQ">Xem</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong><a href="https://dotnet.microsoft.com/en-us/languages/csharp">C#</a></strong></td>
+<td><a href="https://learn.microsoft.com/en-us/archive/msdn-magazine/2000/september/sharp-new-language-csharp-offers-the-power-of-c-and-simplicity-of-visual-basic">Anders Hejlsberg và đồng nghiệp</a> (Microsoft), 2000. C++ mạnh nhưng khó viết, Visual Basic dễ viết nhưng làm được ít hơn. C# muốn vừa mạnh như C++, vừa dễ như Visual Basic</td>
+<td>Ứng dụng Windows, web, game (Unity)</td>
+<td><a href="https://learn.microsoft.com/en-us/dotnet/csharp/">Microsoft Learn</a></td>
+<td><a href="https://github.com/dotnet/roslyn">Roslyn</a></td>
+<td><a href="https://dotnet.microsoft.com/en-us/platform/community">Cộng đồng .NET</a></td>
+<td><a href="https://youtu.be/2PUPH0wigsU">Java vs .NET</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong><a href="https://isocpp.org/">C++</a></strong></td>
+<td><a href="https://www.stroustrup.com/bs_faq.html#invention">Bjarne Stroustrup</a> (Bell Labs), 1979. Simula có class nên dễ tổ chức code, C thì chạy nhanh. C++ đưa class vào C để có cả hai</td>
+<td>Game, trình duyệt, phần mềm cần tốc độ</td>
+<td><a href="https://isocpp.org/">ISO C++</a></td>
+<td><a href="https://github.com/llvm/llvm-project">LLVM/Clang</a>, <a href="https://github.com/gcc-mirror/gcc">GCC</a></td>
+<td><a href="https://isocpp.org/std/forums">ISO C++</a></td>
+<td><a href="https://youtu.be/i76xPeDr8QA">Xem</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong><a href="https://www.open-std.org/jtc1/sc22/wg14/">C</a></strong></td>
+<td><a href="https://csapp.cs.cmu.edu/2e/docs/chistory.html">Dennis Ritchie</a> (Bell Labs), khoảng 1972. Viết hệ điều hành bằng assembly thì quá cực, ngôn ngữ B lại chậm và không có type. C thêm type vào B, đủ nhanh để viết Unix</td>
+<td>Hệ điều hành, thiết bị nhúng</td>
+<td><a href="https://www.open-std.org/jtc1/sc22/wg14/">ISO C (WG14)</a></td>
+<td><a href="https://github.com/gcc-mirror/gcc">GCC</a>, <a href="https://github.com/llvm/llvm-project">LLVM/Clang</a></td>
+<td><a href="https://stackoverflow.com/questions/tagged/c">Stack Overflow</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong><a href="https://rust-lang.org/">Rust</a></strong></td>
+<td><a href="https://prev.rust-lang.org/en-US/faq.html">Graydon Hoare</a>, 2006. C và C++ chạy nhanh nhưng dễ mắc lỗi bộ nhớ. Rust cũng nhanh như vậy, nhưng bắt các lỗi đó ngay lúc biên dịch</td>
+<td>Phần mềm hệ thống, CLI</td>
+<td><a href="https://doc.rust-lang.org/book/">The Rust Book</a></td>
+<td><a href="https://github.com/rust-lang/rust">rust</a></td>
+<td><a href="https://users.rust-lang.org">Rust Users</a></td>
+<td><a href="https://youtu.be/LAy7EfGF_1w">Xem</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong><a href="https://www.php.net/">PHP</a></strong></td>
+<td><a href="https://www.pcworld.com/article/460012/php_creator_extolls_languages_modest_start.html">Rasmus Lerdorf</a>, 1994. Viết web bằng C hay Perl thì phải viết rất nhiều code chỉ để in ra HTML. PHP cho viết thẳng HTML, chỗ nào cần xử lý thì chèn code vào</td>
+<td>Website, WordPress</td>
+<td><a href="https://www.php.net/docs">PHP Docs</a></td>
+<td><a href="https://github.com/php/php-src">php-src</a></td>
+<td><a href="https://www.php.net/support.php">Cộng đồng PHP</a></td>
+<td><a href="https://youtu.be/ozTMD4KxqPY">Xem</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong><a href="https://go.dev/">Go</a></strong></td>
+<td><a href="https://go.dev/doc/faq#history">Robert Griesemer, Rob Pike và Ken Thompson</a> (Google), 2007. Lúc đó phải chọn một trong ba: biên dịch nhanh, chạy nhanh hoặc dễ viết. Go muốn có cả ba</td>
+<td>Cloud, backend (Docker, Kubernetes)</td>
+<td><a href="https://go.dev/doc/">Go Docs</a></td>
+<td><a href="https://github.com/golang/go">go</a></td>
+<td><a href="https://forum.golangbridge.org/">Go Forum</a></td>
+<td><a href="https://youtu.be/iN69QnqCp4M">Xem</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong><a href="https://www.freepascal.org/">Pascal</a></strong></td>
+<td><a href="https://cacm.acm.org/magazines/2021/3/250705-50-years-of-pascal/fulltext">Niklaus Wirth</a> (ETH Zurich), 1970. Fortran và Algol chủ yếu để tính toán khoa học, Algol còn nhiều phần rắc rối. Pascal bỏ bớt phần rắc rối, nên dễ dạy và viết được nhiều loại chương trình</td>
+<td>Dạy lập trình, ứng dụng desktop</td>
+<td><a href="https://www.freepascal.org/docs.html">Free Pascal</a></td>
+<td><a href="https://gitlab.com/freepascal.org/fpc/source">Free Pascal</a></td>
+<td><a href="https://forum.lazarus.freepascal.org/">Lazarus</a></td>
+<td><a href="https://youtu.be/UI0PX0-M6wg">Xem</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>JavaScript có nhiều người dùng nhất, còn tin tuyển dụng nhắc đến Python nhiều nhất.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
+<svg viewBox="0 0 360 320" width="400" style="overflow: visible; max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Developer đã dùng: JavaScript 62,0%, SQL 58,4%, Python 58,0%, TypeScript 43,8%, Java 27,6%, C# 27,1%, C++ 24,3%, C 21,8%, Rust 18,0%, PHP 17,7%, Go 16,5%, Pascal 1,9%">
+<text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Developer đã dùng</text>
+<path d="M180 170L107.5 113.4A92 92 0 0 1 191.5 78.7Z" fill="rgb(var(--black))" fill-opacity="0.95" stroke="rgb(var(--surface))" stroke-width="2"><title>JavaScript 62,0%</title></path>
+<text x="154.8" y="113.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">1</text>
+<text text-anchor="end" font-size="14" fill="rgb(var(--black))"><tspan x="141.1" y="66.3">JavaScript</tspan><tspan x="141.1" y="81.3" fill="rgb(var(--gray))">62,0%</tspan></text>
+<path d="M180 170L191.5 78.7A92 92 0 0 1 261.9 128.1Z" fill="rgb(var(--black))" fill-opacity="0.86" stroke="rgb(var(--surface))" stroke-width="2"><title>SQL 58,4%</title></path>
+<text x="218.1" y="120.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">2</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="238.6" y="78.0">SQL</tspan><tspan x="238.6" y="93.0" fill="rgb(var(--gray))">58,4%</tspan></text>
+<path d="M180 170L261.9 128.1A92 92 0 0 1 261.0 213.6Z" fill="rgb(var(--black))" fill-opacity="0.78" stroke="rgb(var(--surface))" stroke-width="2"><title>Python 58,0%</title></path>
+<text x="246.2" y="175.2" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">3</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="282.0" y="169.2">Python</tspan><tspan x="282.0" y="184.2" fill="rgb(var(--gray))">58,0%</tspan></text>
+<path d="M180 170L261.0 213.6A92 92 0 0 1 211.3 256.5Z" fill="rgb(var(--black))" fill-opacity="0.7" stroke="rgb(var(--surface))" stroke-width="2"><title>TypeScript 43,8%</title></path>
+<text x="223.3" y="224.7" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">4</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="246.6" y="251.3">TypeScript</tspan><tspan x="246.6" y="266.3" fill="rgb(var(--gray))">43,8%</tspan></text>
+<path d="M180 170L211.3 256.5A92 92 0 0 1 169.6 261.4Z" fill="rgb(var(--black))" fill-opacity="0.62" stroke="rgb(var(--surface))" stroke-width="2"><title>Java 27,6%</title></path>
+<text x="187.7" y="240.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">5</text>
+<text x="191.9" y="284.2" text-anchor="middle" font-size="14" fill="rgb(var(--black))">Java <tspan fill="rgb(var(--gray))">27,6%</tspan></text>
+<path d="M180 170L169.6 261.4A92 92 0 0 1 130.8 247.7Z" fill="rgb(var(--black))" fill-opacity="0.56" stroke="rgb(var(--surface))" stroke-width="2"><title>C# 27,1%</title></path>
+<text x="158.0" y="237.0" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">6</text>
+<text x="146.1" y="278.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">C# <tspan fill="rgb(var(--gray))">27,1%</tspan></text>
+<path d="M180 170L130.8 247.7A92 92 0 0 1 104.1 222.1Z" fill="rgb(var(--black))" fill-opacity="0.42" stroke="rgb(var(--surface))" stroke-width="2"><title>C++ 24,3%</title></path>
+<text x="134.0" y="222.2" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">7</text>
+<text x="109.2" y="254.2" text-anchor="end" font-size="14" fill="rgb(var(--black))">C++ <tspan fill="rgb(var(--gray))">24,3%</tspan></text>
+<path d="M180 170L104.1 222.1A92 92 0 0 1 90.6 191.7Z" fill="rgb(var(--black))" fill-opacity="0.36" stroke="rgb(var(--surface))" stroke-width="2"><title>C 21,8%</title></path>
+<text x="119.5" y="201.5" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">8</text>
+<text x="86.9" y="219.8" text-anchor="end" font-size="14" fill="rgb(var(--black))">C <tspan fill="rgb(var(--gray))">21,8%</tspan></text>
+<path d="M180 170L90.6 191.7A92 92 0 0 1 88.2 164.3Z" fill="rgb(var(--black))" fill-opacity="0.3" stroke="rgb(var(--surface))" stroke-width="2"><title>Rust 18,0%</title></path>
+<text x="114.0" y="180.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">9</text>
+<text x="78.4" y="184.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">Rust <tspan fill="rgb(var(--gray))">18,0%</tspan></text>
+<path d="M180 170L88.2 164.3A92 92 0 0 1 93.8 137.9Z" fill="rgb(var(--black))" fill-opacity="0.24" stroke="rgb(var(--surface))" stroke-width="2"><title>PHP 17,7%</title></path>
+<text x="115.2" y="160.7" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">10</text>
+<text x="80.2" y="152.2" text-anchor="end" font-size="14" fill="rgb(var(--black))">PHP <tspan fill="rgb(var(--gray))">17,7%</tspan></text>
+<path d="M180 170L93.8 137.9A92 92 0 0 1 105.7 115.7Z" fill="rgb(var(--black))" fill-opacity="0.18" stroke="rgb(var(--surface))" stroke-width="2"><title>Go 16,5%</title></path>
+<text x="121.7" y="143.1" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">11</text>
+<text x="90.2" y="122.8" text-anchor="end" font-size="14" fill="rgb(var(--black))">Go <tspan fill="rgb(var(--gray))">16,5%</tspan></text>
+<path d="M180 170L105.7 115.7A92 92 0 0 1 107.5 113.4Z" fill="rgb(var(--black))" fill-opacity="0.12" stroke="rgb(var(--surface))" stroke-width="2"><title>Pascal 1,9%</title></path>
+<path d="M105.0 113.3L89.6 93.5" stroke="rgb(var(--gray))" stroke-width="1" fill="none"></path>
+<text x="86.6" y="94.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">12 Pascal <tspan fill="rgb(var(--gray))">1,9%</tspan></text>
+</svg>
+<svg viewBox="0 0 360 320" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Tin tuyển dụng: JavaScript 3,1%, SQL 7,7%, Python 10,7%, TypeScript 2,6%, Java 4,4%, C# 1,5%, C++ 2,7%, Rust 0,7%">
+<text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Tin tuyển dụng</text>
+<path d="M180 170L100.3 124.0A92 92 0 0 1 138.8 87.7Z" fill="rgb(var(--black))" fill-opacity="0.95" stroke="rgb(var(--surface))" stroke-width="2"><title>JavaScript 3,1%</title></path>
+<text x="134.6" y="126.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">1</text>
+<text text-anchor="end" font-size="14" fill="rgb(var(--black))"><tspan x="110.1" y="87.9">JavaScript</tspan><tspan x="110.1" y="102.9" fill="rgb(var(--gray))">3,1%</tspan></text>
+<path d="M180 170L138.8 87.7A92 92 0 0 1 256.6 119.1Z" fill="rgb(var(--black))" fill-opacity="0.86" stroke="rgb(var(--surface))" stroke-width="2"><title>SQL 7,7%</title></path>
+<text x="197.0" y="110.5" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">2</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="206.2" y="61.7">SQL</tspan><tspan x="206.2" y="76.7" fill="rgb(var(--gray))">7,7%</tspan></text>
+<path d="M180 170L256.6 119.1A92 92 0 0 1 193.2 261.0Z" fill="rgb(var(--black))" fill-opacity="0.78" stroke="rgb(var(--surface))" stroke-width="2"><title>Python 10,7%</title></path>
+<text x="240.5" y="201.5" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">3</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="273.1" y="212.9">Python</tspan><tspan x="273.1" y="227.9" fill="rgb(var(--gray))">10,7%</tspan></text>
+<path d="M180 170L193.2 261.0A92 92 0 0 1 148.9 256.6Z" fill="rgb(var(--black))" fill-opacity="0.7" stroke="rgb(var(--surface))" stroke-width="2"><title>TypeScript 2,6%</title></path>
+<text x="173.4" y="240.4" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">4</text>
+<text x="169.8" y="284.4" text-anchor="middle" font-size="14" fill="rgb(var(--black))">TypeScript <tspan fill="rgb(var(--gray))">2,6%</tspan></text>
+<path d="M180 170L148.9 256.6A92 92 0 0 1 95.2 205.7Z" fill="rgb(var(--black))" fill-opacity="0.62" stroke="rgb(var(--surface))" stroke-width="2"><title>Java 4,4%</title></path>
+<text x="134.4" y="222.6" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">5</text>
+<text text-anchor="end" font-size="14" fill="rgb(var(--black))"><tspan x="109.8" y="247.8">Java</tspan><tspan x="109.8" y="262.8" fill="rgb(var(--gray))">4,4%</tspan></text>
+<path d="M180 170L95.2 205.7A92 92 0 0 1 88.6 180.6Z" fill="rgb(var(--black))" fill-opacity="0.56" stroke="rgb(var(--surface))" stroke-width="2"><title>C# 1,5%</title></path>
+<text x="115.9" y="191.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">6</text>
+<text x="81.4" y="203.0" text-anchor="end" font-size="14" fill="rgb(var(--black))">C# <tspan fill="rgb(var(--gray))">1,5%</tspan></text>
+<path d="M180 170L88.6 180.6A92 92 0 0 1 95.0 134.9Z" fill="rgb(var(--black))" fill-opacity="0.42" stroke="rgb(var(--surface))" stroke-width="2"><title>C++ 2,7%</title></path>
+<text x="114.4" y="165.4" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">7</text>
+<text x="79.0" y="159.9" text-anchor="end" font-size="14" fill="rgb(var(--black))">C++ <tspan fill="rgb(var(--gray))">2,7%</tspan></text>
+<path d="M180 170L95.0 134.9A92 92 0 0 1 100.3 124.0Z" fill="rgb(var(--black))" fill-opacity="0.3" stroke="rgb(var(--surface))" stroke-width="2"><title>Rust 0,7%</title></path>
+<text x="88.5" y="126.4" text-anchor="end" font-size="14" fill="rgb(var(--black))">9 Rust <tspan fill="rgb(var(--gray))">0,7%</tspan></text>
+</svg>
+</div>
+<p style="text-align: center"><em>Nguồn: <a href="https://survey.stackoverflow.co/2026/technology/data">Stack Overflow 2026</a> (Pascal tính theo Delphi), <a href="https://www.seekerscore.com/blog/most-requested-programming-languages-2026">SeekerScore 7/2026</a> (mọi ngành nghề, chưa có số của C, PHP, Go và Pascal)</em></p>
+<p>Chọn được ngôn ngữ rồi thì chạy thử một chương trình nhỏ, sau đó làm quen với công cụ của nó.</p>
+<div align="center">
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Ngôn ngữ</th>
+<th>Chạy thử</th>
+<th>Thư viện</th>
+<th>Project, test, debug</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>JavaScript</strong></td>
+<td><span style="white-space: nowrap"><code>node hello.js</code></span></td>
+<td>npm</td>
+<td><code>package.json</code>, <span style="white-space: nowrap"><code>node --test</code></span>, DevTools</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>SQL</strong></td>
+<td><span style="white-space: nowrap"><code>psql -f hello.sql</code></span> (PostgreSQL)</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Python</strong></td>
+<td><span style="white-space: nowrap"><code>python hello.py</code></span></td>
+<td>pip</td>
+<td><code>pyproject.toml</code>, pytest, <code>pdb</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>TypeScript</strong></td>
+<td><span style="white-space: nowrap"><code>tsc hello.ts</code></span> rồi <span style="white-space: nowrap"><code>node hello.js</code></span></td>
+<td>npm</td>
+<td><code>tsconfig.json</code>, còn lại như JavaScript</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Java</strong></td>
+<td><span style="white-space: nowrap"><code>java Hello.java</code></span></td>
+<td>Maven, Gradle</td>
+<td><code>pom.xml</code>, JUnit, <code>jdb</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>C#</strong></td>
+<td><span style="white-space: nowrap"><code>dotnet run</code></span></td>
+<td>NuGet</td>
+<td><code>.csproj</code>, <span style="white-space: nowrap"><code>dotnet test</code></span>, Visual Studio</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>C++</strong></td>
+<td><span style="white-space: nowrap"><code>g++ hello.cpp</code></span> rồi <span style="white-space: nowrap"><code>./a.out</code></span></td>
+<td>vcpkg</td>
+<td><code>CMakeLists.txt</code>, GoogleTest, <code>gdb</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>C</strong></td>
+<td><span style="white-space: nowrap"><code>gcc hello.c</code></span> rồi <span style="white-space: nowrap"><code>./a.out</code></span></td>
+<td>vcpkg</td>
+<td><code>CMakeLists.txt</code>, CTest, <code>gdb</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Rust</strong></td>
+<td><span style="white-space: nowrap"><code>cargo run</code></span></td>
+<td>Cargo</td>
+<td><code>Cargo.toml</code>, <span style="white-space: nowrap"><code>cargo test</code></span>, <span style="white-space: nowrap"><code>rust-gdb</code></span></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>PHP</strong></td>
+<td><span style="white-space: nowrap"><code>php hello.php</code></span></td>
+<td>Composer</td>
+<td><code>composer.json</code>, PHPUnit, Xdebug</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Go</strong></td>
+<td><span style="white-space: nowrap"><code>go run hello.go</code></span></td>
+<td><span style="white-space: nowrap"><code>go get</code></span></td>
+<td><code>go.mod</code>, <span style="white-space: nowrap"><code>go test</code></span>, Delve</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Pascal</strong></td>
+<td><span style="white-space: nowrap"><code>fpc hello.pas</code></span> rồi <span style="white-space: nowrap"><code>./hello</code></span></td>
+<td>fppkg</td>
+<td><code>.lpi</code> (Lazarus), FPCUnit, <code>gdb</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Chạy được rồi thì còn bốn câu cuối, thuộc phần fundamental. Phần này phải gặp trong code thật rồi mới dễ hiểu.</p>
+<h2 id="công-thức-học-ngược">Công thức học ngược</h2>
+<p style="text-align: center"><strong>Code thật → Pattern → Tự làm → Vì sao</strong></p>
+<p>Công thức này dành cho người đã biết ít nhất một ngôn ngữ. Học ngôn ngữ nào cũng làm như nhau, ví dụ:</p>
+<div align="center">
+<table>
+<thead>
+<tr>
+<th>Ngôn ngữ</th>
+<th>Code thật</th>
+<th>Pattern</th>
+<th>Tự làm</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JavaScript</strong></td>
+<td><a href="https://github.com/louislam/uptime-kuma">Uptime Kuma</a>, để theo dõi website</td>
+<td><code>await</code>, hơn 1.100 dòng</td>
+<td>Tải dữ liệu từ một API rồi in ra</td>
+<td>Vì sao phải có <code>await</code>?</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><a href="https://github.com/django/django">Django</a>, để làm web</td>
+<td><code>self</code>, hơn 26.000 dòng</td>
+<td>Viết một class có hàm đổi tên</td>
+<td>Vì sao phải ghi <code>self</code>?</td>
+</tr>
+<tr>
+<td><strong>Rust</strong></td>
+<td><a href="https://github.com/BurntSushi/ripgrep">ripgrep</a>, để tìm chữ trong file</td>
+<td><code>&#x26;</code>, hơn 4.200 dòng</td>
+<td>Viết hàm đếm số từ trong một câu</td>
+<td>Vì sao phải thêm <code>&#x26;</code>?</td>
+</tr>
+<tr>
+<td><strong>Go</strong></td>
+<td><a href="https://github.com/cli/cli">GitHub CLI</a>, để dùng GitHub bằng lệnh</td>
+<td><code>if err != nil</code>, hơn 3.400 dòng</td>
+<td>Viết hàm đọc file, không đọc được thì trả về lỗi</td>
+<td>Vì sao không có exception?</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="chọn-code-thật-để-đọc">Chọn code thật để đọc</h3>
+<p><strong>Code thật</strong> là code của những sản phẩm đang có người dùng. Đọc code thật mới biết khi đi làm người ta dùng ngôn ngữ đó như thế nào. Trên GitHub có rất nhiều dự án open source, mỗi dự án là một <strong>repo</strong>. Bạn nên chọn vài repo giống với thứ mình muốn làm: muốn làm web thì đọc repo về web, muốn làm game thì đọc repo về game.</p>
+<p>Repo lớn thì không ai đọc hết được. Django và GitHub CLI mỗi repo đều có hơn 110.000 dòng code. Nhưng cũng không cần đọc hết, chỉ cần tìm những thứ lặp lại nhiều.</p>
+<h3 id="đếm-để-tìm-pattern">Đếm để tìm pattern</h3>
+<p>Những thứ lặp lại nhiều như vậy gọi là <strong>pattern</strong>. Pattern nào gặp nhiều thì học trước, pattern nào hiếm thì khi gặp mới tra. <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning">Bài của MDN về cách học</a> cũng nói học web chủ yếu là học giải quyết vấn đề và học pattern, không phải học thật nhiều cú pháp. Nhưng bài đó không nói nên học pattern nào trước.</p>
+<p>Muốn biết thì phải đếm. Nếu hỏi AI, có khi nó chỉ đoán. Vì vậy nên bảo AI viết một script để đếm trên code thật:</p>
+<blockquote>
+<p>Viết script tải các repo này về rồi đếm: cú pháp nào và hàm có sẵn nào được dùng nhiều nhất. Bỏ qua file test và generated code.</p>
+</blockquote>
+<p>Có kết quả rồi thì tự đếm lại vài file, xem script đếm có đúng không.</p>
+<p>Ví dụ, đây là những hàm có sẵn khi cài ngôn ngữ, được gọi nhiều nhất trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo), tính theo phần trăm số lần gọi:</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
+<svg viewBox="0 0 360 236" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Python: isinstance 14,8%, super 9,3%, len 7,7%, getattr 4,9%, hasattr 3,9%">
+<text x="180" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Python</text>
+<text x="112" y="64" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">isinstance</text><path d="M120 48h136.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-136.6z" fill="var(--accent)"></path><text x="267.6" y="64" font-size="14" fill="rgb(var(--gray))">14,8%</text>
+<text x="112" y="101" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">super</text><path d="M120 85h84.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-84.4z" fill="var(--accent)"></path><text x="215.4" y="101" font-size="14" fill="rgb(var(--gray))">9,3%</text>
+<text x="112" y="138" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">len</text><path d="M120 122h69.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-69.2z" fill="var(--accent)"></path><text x="200.2" y="138" font-size="14" fill="rgb(var(--gray))">7,7%</text>
+<text x="112" y="175" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">getattr</text><path d="M120 159h42.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-42.6z" fill="var(--accent)"></path><text x="173.6" y="175" font-size="14" fill="rgb(var(--gray))">4,9%</text>
+<text x="112" y="212" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">hasattr</text><path d="M120 196h33.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-33.1z" fill="var(--accent)"></path><text x="164.1" y="212" font-size="14" fill="rgb(var(--gray))">3,9%</text>
+</svg>
+<svg viewBox="0 0 360 236" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Go: len 18,5%, fmt.Errorf 11,0%, append 10,8%, make 6,7%, fmt.Sprintf 4,3%">
+<text x="180" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Go</text>
+<text x="112" y="64" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">len</text><path d="M120 48h171.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-171.8z" fill="var(--accent)"></path><text x="302.8" y="64" font-size="14" fill="rgb(var(--gray))">18,5%</text>
+<text x="112" y="101" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">fmt.Errorf</text><path d="M120 85h100.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-100.5z" fill="var(--accent)"></path><text x="231.5" y="101" font-size="14" fill="rgb(var(--gray))">11,0%</text>
+<text x="112" y="138" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">append</text><path d="M120 122h98.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-98.6z" fill="var(--accent)"></path><text x="229.6" y="138" font-size="14" fill="rgb(var(--gray))">10,8%</text>
+<text x="112" y="175" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">make</text><path d="M120 159h59.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-59.7z" fill="var(--accent)"></path><text x="190.7" y="175" font-size="14" fill="rgb(var(--gray))">6,7%</text>
+<text x="112" y="212" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">fmt.Sprintf</text><path d="M120 196h36.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-36.9z" fill="var(--accent)"></path><text x="167.8" y="212" font-size="14" fill="rgb(var(--gray))">4,3%</text>
+</svg>
+</div>
+<p>Với Go, <strong>5 hàm</strong> này đã chiếm một nửa số lần gọi. Với Python thì cần <strong>9 hàm</strong>. Vậy nên học những hàm như vậy trước.</p>
+<h3 id="tự-viết-lại">Tự viết lại</h3>
+<p>Trước tiên, đọc kỹ một đoạn code có pattern đó, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì <strong>tự làm</strong>: viết một chương trình nhỏ có dùng pattern đó, không nhìn code mẫu, cũng không nhờ AI viết.</p>
+<p>Viết xong mới đưa cho AI review. <a href="https://arxiv.org/abs/2601.20245v3">Một nghiên cứu</a> cho 52 developer học một thư viện mới. Khi làm bài kiểm tra, nhóm dùng AI có điểm thấp hơn nhóm tự làm, chênh nhau nhiều nhất ở phần debug. Cách “viết trước, sửa sau” tôi có nói kỹ hơn trong bài <a href="/chlog/blog/how_to_learn/">How to learn?</a>.</p>
+<h3 id="hỏi-vì-sao">Hỏi vì sao</h3>
+<p>Viết được rồi thì hỏi tiếp: <strong>vì sao</strong> lại viết như vậy? Không trả lời được thì mới chỉ là bắt chước. Những câu hỏi như vậy thì nên tra docs:</p>
+<ul>
+<li><strong>JavaScript:</strong> Chương trình JavaScript <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing">chỉ làm một việc tại một thời điểm</a>, đứng chờ việc nào lâu thì cả chương trình bị treo. Vì vậy việc lâu như tải dữ liệu được chạy riêng, còn <code>await</code> dùng để lấy kết quả khi xong.</li>
+<li><strong>Python:</strong> <code>self.name</code> là dữ liệu của object, còn <code>name</code> chỉ là biến trong hàm. Python không bắt khai báo biến, nên <a href="https://docs.python.org/3/faq/design.html#why-must-self-be-used-explicitly-in-method-definitions-and-calls">phải ghi <code>self</code></a> để phân biệt.</li>
+<li><strong>Rust:</strong> Rust quản lý bộ nhớ bằng <a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html">ownership</a>: mỗi giá trị thuộc về một biến, biến đó hết scope thì bộ nhớ được dọn. Hàm khác muốn dùng thì mượn bằng <code>&#x26;</code>, biến ban đầu vẫn giữ giá trị đó.</li>
+<li><strong>Go:</strong> Nhóm làm Go cho rằng exception làm code rối, nên Go <a href="https://go.dev/doc/faq#exceptions">không có exception</a>. Lỗi là một giá trị hàm trả về, bạn phải tự kiểm tra bằng <code>if</code>.</li>
+</ul>
+<p>Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó.</p>
+<p>Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.</p>
+<h2 id="các-concern-thực-tế-khi-học-ngôn-ngữ">Các concern thực tế khi học ngôn ngữ</h2>
+<p>Dưới đây là một số câu hỏi thực tế hay gặp khi học một ngôn ngữ mới.</p>
+<p><strong>Nên bắt đầu từ đâu?</strong> Mở một repo lớn ra là thấy hàng trăm file, không biết nên đọc file nào. Đừng đọc lần lượt từng file. Cứ đếm pattern trước, rồi chỉ đọc những đoạn có pattern đó. Còn nếu bạn chưa từng viết code, hãy học một khóa nhập môn trước, ví dụ <a href="https://cs50.harvard.edu/x/">CS50</a> của Harvard.</p>
+<p><strong>Thư viện quá nhiều, nên học cái nào?</strong> Không ai đọc hết docs của mọi thư viện được, nên phải chọn. Mỗi repo có một file ghi những thư viện nó dùng, ví dụ <code>package.json</code> của JavaScript hay <code>Cargo.toml</code> của Rust. Thư viện nào được nhiều repo dùng nhất thì học trước. Muốn biết cách dùng, tìm chỗ repo gọi nó rồi học như một pattern.</p>
+<p><strong>Học cú pháp xong lại quên thì sao?</strong> Cú pháp vẫn phải hiểu thì mới đọc được code, nhưng không cần học thuộc. Cú pháp nào hay gặp thì viết vài lần sẽ nhớ, cú pháp nào hiếm thì tra.</p>
+<p><strong>AI trả lời sai mà mình không biết thì sao?</strong> Người mới học rất khó nhận ra, vì câu nào nghe cũng hợp lý. Vì vậy phải so lại với docs, như ở bước cuối. Riêng thư viện thì phải kiểm tra trước khi cài. <a href="https://arxiv.org/abs/2406.10279">Một nghiên cứu năm 2024</a> thử 16 model, model nào cũng có lúc bịa ra thư viện không có thật. Kẻ xấu có thể đăng ký đúng tên đó rồi đưa mã độc vào.</p>
+<p><strong>Dùng AI nhiều có mất kỹ năng không?</strong> Nhiều developer cũng sợ điều này. Theo <a href="https://survey.stackoverflow.co/2026/ai">khảo sát Stack Overflow 2026</a>, lý do phổ biến nhất khiến họ tránh dùng AI là sợ mất kỹ năng, hoặc sợ đang dạy AI để nó thay thế mình. Nếu cái gì cũng để AI viết thì chuyện này dễ xảy ra thật. Vì vậy công thức có bước tự làm.</p>
+<p><strong>Đi làm rồi, không có thời gian học thì sao?</strong> <a href="https://news.ycombinator.com/item?id=50210502">Một developer mới đi làm</a> kể rằng deadline gấp quá nên phải dùng AI, cuối cùng không tích lũy được kinh nghiệm gì. Nếu bạn cũng vậy, hãy học ngay trong lúc làm, mỗi task một pattern: chọn một đoạn code hay gặp mà bạn chưa hiểu, tự viết lại, rồi hỏi vì sao.</p>
+<p>Tóm lại, dùng AI nhiều hay ít không quan trọng bằng việc bạn có hiểu hay không.</p>
+<div align="center">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Dùng AI ít</th>
+<th>Dùng AI nhiều</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hiểu ít</strong></td>
+<td>Người mới</td>
+<td>Phụ thuộc AI</td>
+</tr>
+<tr>
+<td><strong>Hiểu nhiều</strong></td>
+<td>Cách học cũ</td>
+<td><strong>Học ngược</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="text-align: center"><em>Phỏng theo bảng bốn ô trong bài nói của Tao</em></p>
+<p>Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sớm làm được việc: lúc học thì tự làm, lúc đi làm dùng AI nhiều mà vẫn hiểu.</p>
+<p>Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ, học một pattern, rồi thử trả lời câu hỏi “vì sao”.</p>
+<p>Phần <a href="#h%E1%BB%8Dc-ng%C6%B0%E1%BB%A3c-v%E1%BB%9Bi-blood">appendix</a> có một ví dụ với Blood, ngôn ngữ mới ra cuối năm 2026.</p>
+<h2 id="appendix">Appendix</h2>
+<h3 id="học-ngược-với-blood">Học ngược với Blood</h3>
+<p><a href="https://github.com/anomalyco/blood">Blood</a> là ngôn ngữ do nhóm làm OpenCode tạo ra. Nó còn mới nên AI rất dễ đoán mò. Muốn học thì phải đọc code thật và docs.</p>
+<p>Bản compiler đầu tiên của Blood viết bằng Rust. AI agent viết code rất nhanh, nhưng sửa xong lại phải chờ biên dịch và test, càng về sau càng lâu. <a href="https://www.theneuron.ai/explainer-articles/opencodes-creators-just-launched-blood-a-programming-language-built-for-the-ai-era/">Kit Langton</a>, người tạo ra Blood, phải viết lại compiler bằng chính Blood. Với Blood, sửa chỗ nào thì chỉ kiểm tra lại phần liên quan đến chỗ đó. Mục tiêu là <a href="https://github.com/anomalyco/blood/blob/HEAD/AGENTS.md">sửa code xong, vài giây sau biết ngay đúng hay sai</a>.</p>
+<p><strong>Code thật.</strong> <a href="https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep">bgrep</a> là công cụ tìm chữ trong file, giống ripgrep, do chính nhóm Blood viết, dài hơn 26.000 dòng.</p>
+<p><strong>Pattern.</strong> Không tính những thứ quen thuộc như <code>let</code>, <code>if</code>, <code>for</code>, bốn thứ lặp lại nhiều nhất trong bgrep là:</p>
+<div align="center">
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Số dòng</th>
+<th>Để làm gì</th>
+<th>Trong Rust</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mut</code></td>
+<td>hơn 2.100</td>
+<td>Cho hàm sửa giá trị truyền vào</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>hơn 800</td>
+<td>Gặp lỗi thì trả lỗi ra ngoài</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><code>move</code></td>
+<td>hơn 570</td>
+<td>Chuyển ownership cho hàm khác</td>
+<td>Có, cho closure</td>
+</tr>
+<tr>
+<td><code>needs</code></td>
+<td>hơn 230</td>
+<td>Ghi rõ hàm cần gì bên ngoài</td>
+<td>Không có</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Chưa biết Rust thì học từ trên xuống. Biết rồi thì ba thứ đầu đã quen, học luôn <code>needs</code>, thứ Rust không có. Ví dụ trong README:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="rust"><code><span class="line"><span style="color:#F97583">fn</span><span style="color:#B392F0"> page_size</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">-></span><span style="color:#B392F0"> u64</span><span style="color:#E1E4E8"> needs { std</span><span style="color:#F97583">.</span><span style="color:#E1E4E8">sys</span><span style="color:#F97583">.</span><span style="color:#B392F0">Fs</span><span style="color:#E1E4E8"> } {</span></span>
+<span class="line"><span style="color:#F97583">    let</span><span style="color:#E1E4E8"> text </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> std</span><span style="color:#F97583">.</span><span style="color:#E1E4E8">sys</span><span style="color:#F97583">.</span><span style="color:#B392F0">Fs</span><span style="color:#F97583">.</span><span style="color:#B392F0">read_text</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"page_size.txt"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">??</span><span style="color:#9ECBFF"> ""</span></span>
+<span class="line"><span style="color:#E1E4E8">    std</span><span style="color:#F97583">.</span><span style="color:#E1E4E8">num</span><span style="color:#F97583">.</span><span style="color:#B392F0">parse_u64</span><span style="color:#E1E4E8">(text</span><span style="color:#F97583">.</span><span style="color:#B392F0">trim</span><span style="color:#E1E4E8">()) </span><span style="color:#F97583">??</span><span style="color:#79B8FF"> 25</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">test </span><span style="color:#9ECBFF">"read the page size from a file"</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    provide { std</span><span style="color:#F97583">.</span><span style="color:#E1E4E8">sys</span><span style="color:#F97583">.</span><span style="color:#B392F0">MemFs</span><span style="color:#E1E4E8"> } {</span></span>
+<span class="line"><span style="color:#E1E4E8">        std</span><span style="color:#F97583">.</span><span style="color:#E1E4E8">sys</span><span style="color:#F97583">.</span><span style="color:#B392F0">write_text</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"page_size.txt"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"50</span><span style="color:#79B8FF">\n</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">)</span><span style="color:#F97583">?</span></span>
+<span class="line"><span style="color:#E1E4E8">        assert </span><span style="color:#B392F0">page_size</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> 50</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>Hàm <code>page_size</code> phải đọc file nên ghi <code>needs { std.sys.Fs }</code>. Lúc test, <code>provide</code> đưa cho nó <code>MemFs</code>, tức là file giả nằm trong bộ nhớ. Còn <code>??</code> là giá trị dùng thay khi có lỗi.</p>
+<p><strong>Tự làm.</strong> Viết hàm đọc tên từ một file rồi trả về lời chào, không có file thì trả về “Chào bạn”. Sau đó test hàm này mà không dùng file thật.</p>
+<p><strong>Vì sao phải ghi <code>needs</code>?</strong> Để lúc test <a href="https://github.com/anomalyco/blood#readme">thay được file thật bằng file giả</a>. Test như vậy không phụ thuộc vào máy, lần nào chạy cũng ra cùng một kết quả. AI agent sửa code liên tục, nên test phải nhanh và tin được.</p>
+<p>Blood cũng có chỗ chưa bằng Rust. Trong <a href="https://github.com/anomalyco/blood-benchmarks/blob/HEAD/benches/compile-scale/BUILD.md">benchmark của chính nhóm</a> với project khoảng một triệu dòng, sửa một dòng rồi kiểm tra lỗi thì Blood mất 0,08 giây, Rust mất 0,54 giây. Nhưng cũng sửa một dòng mà biên dịch lại để chạy thì Blood mất 9,48 giây, Rust chỉ mất 0,74 giây.</p>
+<p>Blood còn là pre-alpha, học để biết thì được, chưa nên dùng cho sản phẩm thật.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+&copy; 2027 Locch. All rights reserved.
+<div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/chlog/_astro/BlogPost.astro_astro_type_script_index_0_lang.C6EMcn8U.js"></script> </body> </html>
