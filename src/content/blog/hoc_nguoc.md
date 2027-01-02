@@ -17,7 +17,9 @@ Bây giờ hai chuyện đó tách làm đôi. Chưa học một ngôn ngữ ng�
 
 Cho nên theo tôi, thứ đáng học nhất bây giờ là **fundamental**: hiểu vì sao code viết như vậy, vì sao người ta thiết kế ngôn ngữ như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài chưa phải là đích cuối cùng, quan trọng hơn là con người có hiểu toán hay không. AI càng giải được nhiều bài, khoảng cách giữa hai chuyện đó càng lộ rõ.
 
-Cách cũ ấy cũng dạy fundamental, chỉ có điều quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết. Làm sao để sớm làm được việc mà vẫn nắm được fundamental? Nếu đã biết ít nhất một ngôn ngữ, bạn thử đi ngược lại thứ tự ấy, cách này gọi là **học ngược**:
+Người học võ phải luyện gân cốt. Gân cốt chưa vững, động tác cơ bản còn sai mà đã học chiêu khó thì dễ chấn thương. Học code cũng vậy, mà thời nay ai cũng muốn làm cái khó cho thật nhanh, còn căn bản thì bỏ qua.
+
+Cách cũ ấy không bỏ qua fundamental, chỉ có điều quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết. Làm sao để sớm làm được việc mà vẫn nắm được fundamental? Nếu đã biết ít nhất một ngôn ngữ, tức là đã có sẵn chút gân cốt, bạn thử đi ngược lại thứ tự ấy: học một chiêu, luyện luôn gân cốt của chiêu ấy cho vững. Cách này gọi là **học ngược**:
 
 <div align="center">
 
@@ -97,7 +99,7 @@ Ngôn ngữ nào ra đời cũng vì có người chưa vừa lòng với nhữn
 
 </div>
 
-Đông người dùng nhất là JavaScript, còn được tin tuyển dụng nhắc đến nhiều nhất lại là Python.
+Đông người dùng nhất là JavaScript, còn tin tuyển dụng nhắc đến nhiều nhất lại là Python.
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.5rem">
 
@@ -249,7 +251,7 @@ Có kết quả rồi cũng khoan tin. Mở vài file ra xem những đoạn đ�
 
 Trước hết, đọc kỹ một đoạn code có pattern vừa tìm được, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì đóng file lại và **tự làm**: viết một chương trình nhỏ dùng pattern đó, không nhìn code mẫu, cũng không nhờ AI.
 
-Viết xong mới đưa cho AI review. Cách "viết trước, sửa sau" này tôi có bàn kỹ hơn trong bài [How to learn?](/chlog/blog/how_to_learn/). [Một nghiên cứu](https://arxiv.org/abs/2601.20245v3) cho 52 developer học một thư viện mới. Đến khi kiểm tra về thư viện đó, nhóm dùng AI lúc học có điểm thấp hơn nhóm tự làm, thua nhiều nhất ở phần debug.
+[Một nghiên cứu](https://arxiv.org/abs/2601.20245v3) cho 52 developer học một thư viện mới. Đến khi kiểm tra về thư viện đó, nhóm dùng AI lúc học có điểm thấp hơn nhóm tự làm, thua nhiều nhất ở phần debug. Cho nên viết xong mới đưa cho AI review. Cách "viết trước, sửa sau" này tôi có bàn kỹ hơn trong bài [How to learn?](/chlog/blog/how_to_learn/).
 
 ### Hỏi vì sao
 
@@ -262,7 +264,7 @@ Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Ch
 
 Trả lời được những câu đó tức là đã nắm được một phần fundamental của ngôn ngữ.
 
-Cách cũ dạy phần này trước, khi người học còn chưa kịp hỏi. Học ngược thì có câu hỏi rồi mới học. Xong pattern này thì sang pattern khác, lặp lại như vậy.
+Cách cũ dạy phần này trước, khi người học còn chưa kịp hỏi. Học ngược thì có câu hỏi rồi mới học, như học chiêu nào thì luyện gân cốt cho chiêu đó. Vững rồi mới sang chiêu khác.
 
 ## Các concern thực tế khi học ngôn ngữ
 
@@ -276,7 +278,7 @@ Công thức nghe thì gọn, nhưng bắt tay vào học vẫn hay vướng nh�
 
 **AI trả lời sai mà mình không biết thì sao?** Người mới học rất khó nhận ra, vì AI sai mà nghe vẫn có lý. Cho nên phải so lại với docs, như ở bước cuối. Còn thư viện thì kiểm tra kỹ rồi hãy cài. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, model nào cũng có lúc bịa ra thư viện không có thật. Kẻ xấu có thể đăng ký đúng cái tên đó rồi để sẵn mã độc bên trong.
 
-**Dùng AI nhiều có mất kỹ năng không?** Nhiều developer cũng sợ như vậy. Theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do nhiều người nêu nhất khi tránh dùng AI là sợ mất kỹ năng, hoặc sợ mình đang dạy AI để nó thay mình. Cái gì cũng để AI viết thì dễ mất thật. Bởi vậy công thức mới có bước tự làm.
+**Dùng AI nhiều có mất kỹ năng không?** Nhiều developer cũng sợ như vậy. Theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do nhiều người nêu nhất khi tránh dùng AI là sợ mất kỹ năng, hoặc sợ mình đang dạy AI để nó thay mình. Cái gì cũng để AI viết thì dễ mất thật. Bởi vậy công thức này mới có bước tự làm.
 
 **Đi làm rồi, không có thời gian học thì sao?** [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể deadline gấp quá nên phải dùng AI, rốt cuộc không tích lũy được kinh nghiệm gì. Nếu bạn cũng vậy thì học ngay trong lúc làm, mỗi task một pattern: chọn một đoạn code hay gặp mà mình chưa hiểu, tự viết lại, rồi hỏi vì sao.
 
