@@ -141,7 +141,7 @@ A fresh reader sees only the post, so they can’t tell when it describes a proj
 
 Write for a wide audience in plain English. Preserve the author's direct, honest, slightly informal first-person voice, bold key terms, rhetorical questions and short lesson lines.
 
-- Use short sentences with one idea each. Break up chains of dashes. Prefer familiar words such as “essential”, “paid once and reused” and “broken down”. Explain necessary technical terms in one plain clause when readers first need them.
+- Use short sentences with one idea each. Break up chains of dashes. Prefer familiar words such as “essential”, “paid once and reused” and “broken down”. Explain a technical term only when this post’s reader wouldn’t know it, in one plain clause.
 
 - For a post in Vietnamese, follow the author’s rule: “Nghĩ bằng tiếng Việt, đừng dịch từ tiếng Anh. Từ nào không thể thay thế được thì đừng dịch, dùng tiếng Anh.” Check every sentence, not only the one the author pointed at. Set `lang: vi` in the frontmatter.
 
@@ -168,6 +168,15 @@ The rule is “Keep only what the reader needs” in [AGENTS.md](../../../AGENTS
 3. Find every test plan in a roundup and cut it to one sentence.
 4. Ask the fresh reader: “Which details could you skip and still understand the point?”
 
+### Check for added explanations
+
+The rule is “Don’t add explanations” in [AGENTS.md](../../../AGENTS.md). Run this check after every edit, before the author sees the text.
+
+1. Run `git diff` on the post and read only the sentences you added.
+2. For each one, name the reader's question it answers. If it answers the author, a reviewer or a question nobody asked, cut it.
+3. Look for definitions, “X isn't Y”, “that means” and sentences about a table or diagram. Keep one only when the next sentence makes no sense without it.
+4. Read the whole post for the same problem, not only the part the author pointed at.
+
 ### Check why, how and what’s different
 
 The rule is “Show why the reader needs a tool” in [AGENTS.md](../../../AGENTS.md). Check every tool in a roundup or a list before the fresh read.
@@ -184,7 +193,7 @@ The rule is “Show why the reader needs a tool” in [AGENTS.md](../../../AGENT
 
 Keep each paragraph to one idea and about 80 words or fewer. Cut empty introductions, hedges and repeated summaries. Before review, count words and diagrams per section and check the longest paragraph. Shorten long stretches of prose before you think of adding a visual.
 
-- Introduce each list, table or diagram with what to look for. Follow it with what the reader can infer. Keep prose between adjacent visuals. Avoid repeating the same information in multiple formats.
+- Let each list, table or diagram speak for itself. Don't explain its columns, its colours or how to read it. Add a sentence only for a conclusion the reader can't see in it. Avoid repeating the same information in multiple formats.
 
 - Use lists or tables for parallel items, comparisons and mappings. Use Mermaid when a path splits, comes back or passes between several parts. There is no target number, and many sections need none. If removing the arrows loses no meaning, use a sentence, a list or a table instead.
 
@@ -210,13 +219,13 @@ Finish “Check what each thing is” before this read. The fresh reader tests h
 
 Use this prompt, substituting the path.
 
-> Read the entire current working copy of `<post>` in order as an interested newcomer. Do not edit it. Start with one result: coherent, mostly coherent or not coherent. In your own words, what question did the opening raise, how did the evidence change your answer, and what did the ending resolve? Identify the first place you lost the thread and any later jumps, repetitions or contradictions. Check every join between sentences, paragraphs and sections, and list each one where the next part does not follow from the one before it. Compare the text with each table, diagram and number, and the ending with the evidence, and list each place where they disagree. Flag unexplained terms, vague claims or references, numbers with unclear units, and examples that silently change assumptions. Which details could you skip and still understand the point? For each problem give a line or heading, what you thought it meant, and the smallest useful repair. Mark it as “blocks understanding” or “polish”. Use “blocks understanding” only when a reader would lose the thread or believe something contradictory. Personal reflections may stand alone. If the thread holds, say why.
+> Read the entire current working copy of `<post>` in order as an interested newcomer. Do not edit it. Start with one result: coherent, mostly coherent or not coherent. In your own words, what question did the opening raise, how did the evidence change your answer, and what did the ending resolve? Identify the first place you lost the thread and any later jumps, repetitions or contradictions. Check every join between sentences, paragraphs and sections, and list each one where the next part does not follow from the one before it. Compare the text with each table, diagram and number, and the ending with the evidence, and list each place where they disagree. Flag terms the post's own readers wouldn't know, vague claims or references, numbers with unclear units, and examples that silently change assumptions. List each sentence that explains something those readers already know or answers a question they wouldn't ask. Which details could you skip and still understand the point? For each problem give a line or heading, what you thought it meant, and the smallest useful repair. Mark it as “blocks understanding” or “polish”. Use “blocks understanding” only when a reader would lose the thread or believe something contradictory. Personal reflections may stand alone. If the thread holds, say why.
 
 For a roundup, use this prompt instead.
 
 > Read the entire current working copy of `<post>` as someone looking for a useful tool. Do not edit it. Start with one result: coherent, mostly coherent or not coherent. This post is a list of separate projects, so they don't need to connect. For each project, say in one line what it is, what problem it solves, how you would start and what makes it different from what you'd use without it. Name every tool where you couldn't answer one of these. Say whether the writing feels natural or like a filled-in form, and name any three neighbouring tools that are built the same way. For each diagram, say whether it agrees with the text and whether it helps you. Some projects, such as papers and stopped projects, have nothing to install. List any sentence that makes sense only if you read a different project first, and any bridge between tools that have nothing to do with each other. Inside each project, list the sentences that don't follow from the one before. Flag unexplained terms, vague claims, contradictions and numbers with unclear units. Which details could you skip and still understand the point? For each problem give a line or heading and the smallest useful repair. Mark it as “blocks understanding” or “polish”. Use “blocks understanding” only when a reader could not work out what a project is, or would believe something contradictory.
 
-Compare the reader's account with the intended argument, or with what each project really does in a roundup. Publish only when the result is “coherent” and nothing blocks understanding. Fix structural breaks first, then sentences. Address each finding or explain why it does not apply. After a substantive revision, repeat with a different fresh reader. Section reviews and fact checks cannot replace the full read.
+Compare the reader's account with the intended argument, or with what each project really does in a roundup. Publish only when the result is “coherent” and nothing blocks understanding. Fix structural breaks first, then sentences. Address each finding, or tell the author in the chat why it does not apply. A finding is not a request for another sentence, so rewrite or cut before you add. After a substantive revision, repeat with a different fresh reader. Section reviews and fact checks cannot replace the full read.
 
 ## Publishing and commits
 

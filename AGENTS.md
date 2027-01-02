@@ -19,7 +19,7 @@ This is the most important writing rule. It applies to every blog post, report a
 
 - **Each part follows from the last one.** “Link every part of the writing” below explains how.
 - **The piece agrees with itself.** The text, tables, diagrams and numbers all say the same thing. If a later part changes an earlier point, it says so and gives the reason.
-- **Nothing comes from nowhere.** Explain a name, setting or number before you use it or ask the reader to act on it.
+- **Nothing comes from nowhere.** If the reader wouldn’t know a name, setting or number, explain it before you use it or ask them to act on it.
 - **The ending matches the middle.** It answers the question from the opening and claims no more than the evidence shows.
 
 A roundup is coherent when each project makes sense on its own. The projects don’t need to connect.
@@ -80,6 +80,23 @@ For example, a post explained that a tool compares old code with new code. These
 - **Links:** “Here’s a real example. The team moved the scoring code of Fuse.js, a search library, to Go, and one answer came out different.”
 
 Before showing the text, read the last sentence of each paragraph with the first sentence of the next. Do the same for each section. If you can’t say in a few words how they connect, fix that place. The full guide is in [review-blog](.claude/skills/review-blog/SKILL.md).
+
+## Don’t add explanations
+
+This applies to every blog post and every edit. When another rule here says to explain something, this one sets the limit.
+
+- **Fix the sentence, don’t defend it.** When the author or a reviewer points at a problem, rewrite or cut that part. Your answer to them belongs in the chat, never in the post.
+- **Don’t define what this reader knows.** Someone reading a programming post knows what a repo or a standard library is. Explain a term only when the reader can’t follow the next sentence without it. A new tool still needs one sentence that says what it is.
+- **Don’t correct a mistake nobody made.** Cut “X isn’t Y” when the reader never thought it was.
+- **Let tables and diagrams speak.** Don’t explain a column, a colour or how to read them.
+- **Ask first.** If you think the post needs an explanation that the author didn’t ask for, suggest it in the chat.
+
+For example, the author said that a section about patterns only listed keywords. These are two ways to fix it.
+
+- **Answers the author:** “`await` and `if` aren’t patterns yet, they’re syntax.” The reader never thought they were.
+- **Written for the reader:** “Code that repeats like this is called a **pattern**. Here’s one from Uptime Kuma.”
+
+Before showing the text, read every sentence you added and ask who needs it. If the answer is the author, a reviewer or you, cut it. The full check is in [review-blog](.claude/skills/review-blog/SKILL.md).
 
 ## Write Vietnamese in Vietnamese
 
