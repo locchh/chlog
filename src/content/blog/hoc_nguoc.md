@@ -296,7 +296,7 @@ Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm
 
 Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ, học một pattern, rồi thử trả lời câu hỏi "vì sao".
 
-Phần appendix có [một ví dụ với Blood](#học-ngược-với-blood), ngôn ngữ mới ra cuối năm 2026, và liệt kê [cái chung](#cái-chung-của-các-ngôn-ngữ), [cái riêng](#cái-riêng-của-từng-ngôn-ngữ) của 12 ngôn ngữ trong bài.
+Phần appendix có [một ví dụ với Blood](#học-ngược-với-blood), ngôn ngữ mới ra cuối năm 2026, và liệt kê [cái chung](#cái-chung-của-các-ngôn-ngữ), [cái riêng](#cái-riêng-của-từng-ngôn-ngữ) của 12 ngôn ngữ trong bài. Cuối cùng là [sự phát triển của tính toán](#sự-phát-triển-của-tính-toán), từ tính nhẩm đến AI.
 
 ## Appendix
 
@@ -410,3 +410,69 @@ Cũng có cái là do hoàn cảnh. Nhờ có GIL mà [code của CPython đơn 
 Có những cái trùng tên mà khác nhau, ví dụ trait của Rust và trait của PHP. Cái riêng vì vậy rất dễ nhầm. [Một nghiên cứu](https://www.microsoft.com/en-us/research/publication/here-we-go-again/) đọc 450 câu hỏi trên Stack Overflow của những người đang học thêm ngôn ngữ mới. Có 276 câu hiểu sai vì mang cách nghĩ của ngôn ngữ cũ sang.
 
 Cái chung thì hiểu một lần, sang ngôn ngữ khác chỉ cần xem cách viết. Thời gian còn lại để dành cho cái riêng.
+
+### Sự phát triển của tính toán
+
+Ngày xưa, "computer" không phải là cái máy mà là [những người ngồi tính tay](https://www.computerhistory.org/revolution/calculators/1/65). Có những bài toán quá dài, không ai tính nhẩm nổi, nên phải chia ra cho cả một nhóm người cùng tính. Ngôn ngữ lập trình sau này được viết ra cũng là để phục vụ tính toán.
+
+Rồi máy làm thay người. Năm 1946, ENIAC ra mắt, [nhanh hơn mọi máy trước đó hơn 1.000 lần](https://www.computerhistory.org/timeline/1946/). Nhưng nó cũng giống một chiếc Casio một dòng: tính thì nhanh, mà không nhớ được các bước. Muốn tính bài khác thì phải nối lại dây, gạt lại công tắc.
+
+Nếu tính xong là bỏ thì một chiếc Casio cũng đủ. Nhưng người ta còn muốn viết cách tính ra và lưu lại để dùng tiếp. Năm 1948, một chiếc máy ở Manchester tên là Baby [lần đầu chạy được chương trình lưu trong bộ nhớ](https://www.computerhistory.org/revolution/story/87), dài đúng 17 lệnh. Chín năm sau thì có [Fortran](https://www.ibm.com/history/fortran), nhà khoa học tự viết được công thức của mình mà không cần biết mã máy.
+
+Cứ như vậy, tính toán lớn dần thành phần mềm. Người viết phần mềm phải nghĩ trước từng trường hợp: bấm nút này thì làm gì, nhập sai thì báo gì. Đến AI thì không ai viết từng quy tắc nữa. Hỏi gì nó cũng trả lời, có vẻ đáp ứng được cả những yêu cầu không ai lường trước.
+
+<div style="display: flex; overflow-x: auto; margin: 1.5em 0">
+<div style="flex: 1 0 130px; text-align: center; font-size: 0.9em; line-height: 1.5"><div style="color: rgb(var(--gray))">Xưa</div><div style="position: relative; height: 24px"><span style="position: absolute; top: 11px; left: 50%; right: 0; height: 2px; background: rgb(var(--gray))"></span><span style="position: absolute; top: 6px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: rgb(var(--black))"></span></div><div style="padding: 0 0.6em"><strong>Tính tay</strong><br>Người ngồi tính</div></div>
+<div style="flex: 1 0 130px; text-align: center; font-size: 0.9em; line-height: 1.5"><div style="color: rgb(var(--gray))">1946</div><div style="position: relative; height: 24px"><span style="position: absolute; top: 11px; left: 0; right: 0; height: 2px; background: rgb(var(--gray))"></span><span style="position: absolute; top: 6px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: rgb(var(--black))"></span></div><div style="padding: 0 0.6em"><strong>ENIAC</strong><br>Máy tính thay người</div></div>
+<div style="flex: 1 0 130px; text-align: center; font-size: 0.9em; line-height: 1.5"><div style="color: rgb(var(--gray))">1948</div><div style="position: relative; height: 24px"><span style="position: absolute; top: 11px; left: 0; right: 0; height: 2px; background: rgb(var(--gray))"></span><span style="position: absolute; top: 6px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: rgb(var(--black))"></span></div><div style="padding: 0 0.6em"><strong>Baby</strong><br>Lưu được chương trình</div></div>
+<div style="flex: 1 0 130px; text-align: center; font-size: 0.9em; line-height: 1.5"><div style="color: rgb(var(--gray))">1957</div><div style="position: relative; height: 24px"><span style="position: absolute; top: 11px; left: 0; right: 0; height: 2px; background: rgb(var(--gray))"></span><span style="position: absolute; top: 6px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: rgb(var(--black))"></span></div><div style="padding: 0 0.6em"><strong>Fortran</strong><br>Viết được công thức</div></div>
+<div style="flex: 1 0 130px; text-align: center; font-size: 0.9em; line-height: 1.5"><div style="color: rgb(var(--gray))">2020</div><div style="position: relative; height: 24px"><span style="position: absolute; top: 11px; left: 0; right: 0; height: 2px; background: rgb(var(--gray))"></span><span style="position: absolute; top: 6px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: rgb(var(--black))"></span></div><div style="padding: 0 0.6em"><strong>GPT-3</strong><br>Học từ <a href="https://arxiv.org/pdf/2005.14165">300 tỷ token</a></div></div>
+<div style="flex: 1 0 130px; text-align: center; font-size: 0.9em; line-height: 1.5"><div style="color: rgb(var(--gray))">2024</div><div style="position: relative; height: 24px"><span style="position: absolute; top: 11px; left: 0; right: 50%; height: 2px; background: rgb(var(--gray))"></span><span style="position: absolute; top: 6px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: rgb(var(--black))"></span></div><div style="padding: 0 0.6em"><strong>Llama 3.1</strong><br>Học từ <a href="https://arxiv.org/pdf/2407.21783">15.600 tỷ token</a></div></div>
+</div>
+
+Nhưng AI vẫn do người lập trình ra, và vẫn cần data để train. Chỉ là data nhiều đến mức mình có cảm giác nó biết tất cả mọi thứ. Thực ra, mình đang so trí tuệ của bản thân với một model khổng lồ:
+
+<div align="center">
+<svg viewBox="0 0 360 330" width="460" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Llama 3.1 học 15.600 tỷ token, GPT-3 học 300 tỷ token, một người đọc 60 năm được khoảng 0,44 tỷ token. Vẽ đúng tỷ lệ thì một người chỉ là một chấm nhỏ.">
+<rect x="30" y="10" width="300" height="300" fill="rgb(var(--black))" fill-opacity="0.1" stroke="rgb(var(--gray))"/>
+<text x="180" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="rgb(var(--black))">Llama 3.1</text>
+<text x="180" y="144" text-anchor="middle" font-size="15" fill="rgb(var(--gray))">15.600 tỷ token</text>
+<rect x="30" y="268.4" width="41.6" height="41.6" fill="rgb(var(--black))" fill-opacity="0.45"/>
+<text x="80" y="288" font-size="15" font-weight="700" fill="rgb(var(--black))">GPT-3</text>
+<text x="80" y="305" font-size="13" fill="rgb(var(--gray))">300 tỷ token</text>
+<rect x="289.2" y="300" width="1.6" height="1.6" fill="rgb(var(--black))"/>
+<path d="M290 274V294M286 289L290 294L294 289" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
+<text x="320" y="250" text-anchor="end" font-size="15" font-weight="700" fill="rgb(var(--black))">Bạn</text>
+<text x="320" y="267" text-anchor="end" font-size="13" fill="rgb(var(--gray))">đọc sách suốt 60 năm</text>
+</svg>
+</div>
+
+<p style="text-align: center"><em>Tính theo mỗi ngày đọc một tiếng, mỗi phút 250 từ</em></p>
+
+Thấy AI thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước, đó chỉ là **ảo giác**.
+
+Ảo giác này không mới. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng thay vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với một bản rút gọn, chỉ có năm quy tắc:
+
+<div id="eliza" style="max-width: 460px; margin: 1.5em auto; border: 1px solid rgb(var(--border-color)); border-radius: 6px; padding: 1em">
+<div id="eliza-log" aria-live="polite" style="height: 210px; overflow-y: auto"><p style="margin: 0 0 0.5em"><strong>ELIZA:</strong> Chào bạn. Hôm nay bạn thấy thế nào?</p></div>
+<form id="eliza-form" style="display: flex; gap: 0.5em; margin-top: 0.8em"><input id="eliza-in" aria-label="Nói với ELIZA" placeholder="Tôi không hiểu code" autocomplete="off" style="flex: 1; min-width: 0; font: inherit; padding: 0.4em 0.6em; color: rgb(var(--black)); background: transparent; border: 1px solid rgb(var(--gray)); border-radius: 4px"><button style="font: inherit; padding: 0.4em 1em; color: rgb(var(--surface)); background: rgb(var(--black)); border: 0; border-radius: 4px; cursor: pointer">Gửi</button></form>
+</div>
+<script>
+(() => {
+  const log = document.getElementById('eliza-log'), box = document.getElementById('eliza-in'), next = ['Bạn kể tiếp đi.', 'Tôi hiểu rồi. Rồi sao nữa?', 'Chuyện đó làm bạn thấy thế nào?'];
+  let n = 0;
+  const reply = (t) => {
+    const s = ' ' + t.replace(/[.!,]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    if (s.includes('?')) return 'Sao bạn lại hỏi vậy?';
+    if (/ (mẹ|bố|ba|cha|vợ|chồng|gia đình) /i.test(s)) return 'Kể thêm về gia đình bạn đi.';
+    if (/ (ai|máy|máy tính|chatgpt|claude) /i.test(s)) return 'Máy móc làm bạn lo à?';
+    const m = s.match(/ (?:tôi|tao|mình|em|anh|tớ) (.+) $/i);
+    if (m) return 'Vì sao bạn ' + m[1].replace(/(^| )(tôi|tao|mình|em|anh|tớ)(?= |$)/gi, '$1bạn') + '?';
+    return next[n++ % next.length];
+  };
+  const say = (who, t) => { const p = document.createElement('p'), b = document.createElement('strong'); p.style.margin = '0 0 0.5em'; b.textContent = who + ': '; p.append(b, t); log.append(p); log.scrollTop = log.scrollHeight; };
+  document.getElementById('eliza-form').addEventListener('submit', (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) return; say('Bạn', t); box.value = ''; say('ELIZA', reply(t)); });
+})();
+</script>
+
+Chỉ năm quy tắc mà đã giống như có ai đang nghe mình nói. Bây giờ phía sau là hàng nghìn tỷ token, nên ảo giác đó càng khó nhận ra.
