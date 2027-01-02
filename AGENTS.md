@@ -109,7 +109,7 @@ For example, these are two titles for the same section.
 - **Translated:** “Nguồn chính thức của 12 ngôn ngữ”
 - **Natural:** “Một số loại ngôn ngữ phổ biến trong lập trình”
 
-Words such as pattern, docs, source code and fundamental stay in English.
+Words such as pattern, docs and source code stay in English. Write “căn bản” for fundamentals.
 
 ## Use this voice only for Vietnamese blog posts
 
