@@ -12,7 +12,7 @@ Từ trước đến nay, mọi người thường học một ngôn ngữ lập
 
 Hồi chưa có AI, học như vậy là hợp lý. Muốn viết được chương trình thì phải hiểu ngôn ngữ trước, nên ai viết được code thì thường cũng hiểu code.
 
-Bây giờ thì khác. Một người chưa học Go ngày nào cũng có thể nhờ AI viết ra một chương trình Go chạy được. Nhưng khi chương trình bị lỗi, vẫn phải có người hiểu code để sửa.
+Bây giờ thì khác. Một người chưa biết gì về một ngôn ngữ cũng có thể nhờ AI viết ra chương trình chạy được bằng ngôn ngữ đó. Nhưng khi chương trình bị lỗi, vẫn phải có người hiểu code để sửa.
 
 Vì vậy, theo tôi, thứ quan trọng nhất cần học bây giờ là **fundamental**: hiểu vì sao ngôn ngữ được thiết kế như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài không phải là mục tiêu cuối cùng, quan trọng hơn là con người có hiểu toán hay không. Khi AI giải được ngày càng nhiều bài, sự khác nhau này càng rõ.
 
@@ -55,11 +55,11 @@ Trước khi học, phải biết mình học ngôn ngữ nào và tra thông ti
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Bảng dưới đây có 12 ngôn ngữ phổ biến, mỗi ngôn ngữ dùng để làm gì, có nhiều người dùng không và tra ở đâu. Hai cột quan trọng nhất là **Docs** và **Source code**. Đây là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại.
+Bảng dưới đây cho biết 12 ngôn ngữ dùng để làm gì, có nhiều người dùng không và tra ở đâu. Hai cột quan trọng nhất là **Docs** và **Source code**. Đây là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại.
 
 <div align="center">
 
-| Ngôn ngữ | Dùng để làm gì | Dev dùng / Tin tuyển | Docs | Source code | Forum | Video |
+| Ngôn ngữ | Dùng để làm gì | Dev dùng / Tin tuyển | Docs | Source code | Forum | Video giới thiệu |
 |---|---|---|---|---|---|---|
 | **JavaScript** | Trang web, backend (Node.js) | 62,0% / 3,1% | [Chuẩn ECMAScript](https://tc39.es/ecma262/) | [V8](https://github.com/v8/v8) | [TC39](https://es.discourse.group/) (bàn về chuẩn) | [Xem](https://youtu.be/TdJrj8Up9Hk) |
 | **SQL** | Truy vấn cơ sở dữ liệu | 58,4% / 7,7% | [PostgreSQL Docs](https://www.postgresql.org/docs/) | [PostgreSQL](https://github.com/postgres/postgres), [SQLite](https://github.com/sqlite/sqlite) | [PostgreSQL Lists](https://lists.postgresql.org/) | – |
@@ -80,7 +80,7 @@ Bảng dưới đây có 12 ngôn ngữ phổ biến, mỗi ngôn ngữ dùng đ
 
 Nếu chưa biết nên học ngôn ngữ nào, hãy xem cột **Dev dùng / Tin tuyển**. Số đầu là phần trăm developer đã dùng ngôn ngữ đó nhiều trong năm qua, lấy từ [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data). Số sau là phần trăm tin tuyển dụng có nhắc đến ngôn ngữ đó, lấy từ [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026). Số sau thấp hơn nhiều vì tính trên tất cả các ngành nghề, không riêng ngành IT.
 
-Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều bản do các nhóm khác nhau làm, nên tôi chọn những bản phổ biến. Video trong bảng đều của kênh Người Thành Công, kể về lịch sử của từng ngôn ngữ.
+Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Cột **Video giới thiệu** là video của kênh Người Thành Công, kể về lịch sử của từng ngôn ngữ.
 
 Chọn được ngôn ngữ rồi thì đừng vội đọc hết docs. Docs rất dài, đọc từ đầu đến cuối thì lại quay về cách học cũ. Công thức dưới đây giúp bạn biết nên học cái gì trước.
 
@@ -88,26 +88,28 @@ Chọn được ngôn ngữ rồi thì đừng vội đọc hết docs. Docs r�
 
 <p style="text-align: center"><strong>Code thật → Pattern → Tự làm → Vì sao</strong></p>
 
-Công thức có bốn bước, dành cho người đã biết ít nhất một ngôn ngữ. Tôi lấy Go làm ví dụ.
+Công thức có bốn bước, dành cho người đã biết ít nhất một ngôn ngữ. Học ngôn ngữ nào cũng làm như nhau. Trong bảng dưới đây, mỗi cột là một bước, áp dụng cho bốn ngôn ngữ khác nhau.
+
+<div align="center">
+
+| Ngôn ngữ | Code thật | Pattern | Tự làm | Vì sao |
+| --- | --- | --- | --- | --- |
+| **JavaScript** | [Uptime Kuma](https://github.com/louislam/uptime-kuma), để theo dõi website | `await`, hơn 1.100 dòng | Tải dữ liệu từ một API rồi in ra | Vì sao phải có `await`? |
+| **Python** | [Django](https://github.com/django/django), để làm web | `self`, hơn 26.000 dòng | Viết một class có hàm đổi tên | Vì sao phải ghi `self`? |
+| **Rust** | [ripgrep](https://github.com/BurntSushi/ripgrep), để tìm chữ trong file | `&`, hơn 4.200 dòng | Viết hàm đếm số từ trong một câu | Vì sao phải thêm `&`? |
+| **Go** | [GitHub CLI](https://github.com/cli/cli), để dùng GitHub bằng lệnh | `if err != nil`, hơn 3.400 dòng | Viết hàm đọc file, không đọc được thì trả về lỗi | Vì sao không có exception? |
+
+</div>
+
+<p style="text-align: center"><em>Số dòng là số dòng code có pattern đó trong repo, không tính file test.</em></p>
+
+Cách làm từng bước như sau.
 
 ### Chọn code thật để đọc
 
 **Code thật** là code của những sản phẩm đang có người dùng. Đọc code thật mới biết khi đi làm người ta dùng ngôn ngữ đó như thế nào. Trên GitHub có rất nhiều dự án open source, mỗi dự án là một **repo**. Bạn nên chọn vài repo giống với thứ mình muốn làm: muốn làm web thì đọc repo về web, muốn làm game thì đọc repo về game.
 
-Với Go, tôi chọn sáu repo về CLI và backend: [GitHub CLI](https://github.com/cli/cli), [Docker CLI](https://github.com/docker/cli), [Prometheus](https://github.com/prometheus/prometheus), [Gin](https://github.com/gin-gonic/gin), [etcd](https://github.com/etcd-io/etcd) và [Hugo](https://github.com/gohugoio/hugo). Đây là [một đoạn code trong GitHub CLI](https://github.com/cli/cli/blob/dfdeb21ac541c614fa420a4ebff074904793255e/internal/skills/installer/installer.go#L324-L327), tôi xuống dòng lại cho dễ đọc:
-
-```go
-content, err := os.ReadFile(p)
-if err != nil {
-	return fmt.Errorf(
-		"could not read %s: %w",
-		p, err)
-}
-```
-
-Đoạn này đọc file `p`. Hàm `os.ReadFile` trả về hai thứ: nội dung file (`content`) và lỗi (`err`). `nil` nghĩa là không có gì, nên `if err != nil` nghĩa là "nếu có lỗi". Khi có lỗi, `fmt.Errorf` tạo ra một lỗi mới, trong đó có tên file (`%s`) và lỗi ban đầu (`%w`).
-
-Chỉ riêng repo này đã có hơn 3.000 dòng `if err != nil`. Repo lớn như vậy thì không ai đọc hết được, mà cũng không cần đọc hết. Chỉ cần tìm những thứ lặp lại nhiều.
+Repo lớn thì không ai đọc hết được. Django và GitHub CLI mỗi repo đều có hơn 110.000 dòng code. Nhưng cũng không cần đọc hết, chỉ cần tìm những thứ lặp lại nhiều.
 
 ### Đếm để tìm pattern
 
@@ -117,31 +119,34 @@ Muốn biết thì phải đếm. Nếu hỏi AI, có khi nó chỉ đoán. Vì 
 
 ```text
 Viết script tải các repo này
-về rồi đếm: câu if nào và hàm
-nào trong standard library được
-dùng nhiều nhất. Bỏ qua file
-test và generated code.
+về rồi đếm: cú pháp nào và
+hàm có sẵn nào được dùng
+nhiều nhất. Bỏ qua file test
+và generated code.
 ```
 
 Có kết quả rồi thì tự đếm lại vài file, xem script đếm có đúng không.
 
-Standard library là những hàm có sẵn khi cài Go, có hơn 1.600 hàm. Nhưng trong sáu repo trên, chỉ **12 hàm đã chiếm một nửa số lần gọi**. Ba hàm được gọi nhiều nhất là `fmt.Errorf`, `fmt.Sprintf` và `errors.New`. Hai trong ba hàm này dùng để tạo lỗi.
-
-Còn trong các câu `if`, hơn một phần tư là `if err != nil`. Cả hai kết quả đều cho thấy code Go xử lý lỗi rất nhiều. Vậy nếu học Go, nên học cách xử lý lỗi trước.
+Ví dụ, thử đếm hàm có sẵn trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo). Với Python, **9 hàm** đã chiếm một nửa số lần gọi, nhiều nhất là `isinstance`, `super` và `len`. Với Go là **12 hàm**, nhiều nhất là `fmt.Errorf`, `fmt.Sprintf` và `errors.New`. Vậy nên học những hàm này trước.
 
 ### Tự viết lại
 
-Trước tiên, đọc kỹ một đoạn code có pattern đó, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì **tự làm**: viết lại mà không nhìn đoạn code đó, cũng không nhờ AI viết. Với ví dụ trên, bạn viết một hàm đọc file, nếu không đọc được thì trả về lỗi, sau đó gọi hàm này và in lỗi ra. Nếu chưa biết một chương trình Go trông như thế nào, xem [bài nhập môn của Go](https://go.dev/doc/tutorial/getting-started).
+Trước tiên, đọc kỹ một đoạn code có pattern đó, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì **tự làm**: viết một chương trình nhỏ có dùng pattern đó, không nhìn code mẫu, cũng không nhờ AI viết. Cột **Tự làm** trong bảng trên có một bài nhỏ cho mỗi pattern.
 
 Viết xong mới đưa cho AI review. [Một nghiên cứu](https://arxiv.org/abs/2601.20245v3) cho 52 developer học một thư viện mới. Khi làm bài kiểm tra, nhóm dùng AI có điểm thấp hơn nhóm tự làm, chênh nhau nhiều nhất ở phần debug. Cách "viết trước, sửa sau" tôi có nói kỹ hơn trong bài [How to learn?](/chlog/blog/how_to_learn/).
 
 ### Hỏi vì sao
 
-Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Không trả lời được thì mới chỉ là bắt chước. Ví dụ, Python và Java báo lỗi bằng exception và bắt lỗi bằng `try`. Go không có exception, nên gọi hàm xong phải kiểm tra lỗi bằng `if`. Vì sao Go lại làm vậy?
+Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Không trả lời được thì mới chỉ là bắt chước. Những câu hỏi như vậy thì nên tra docs. Dưới đây là câu trả lời trong docs của bốn ngôn ngữ trên:
 
-Những câu hỏi như vậy thì nên tra docs. Docs của Go có đúng câu này: [Why does Go not have exceptions?](https://go.dev/doc/faq#exceptions) Nhóm làm Go cho rằng exception làm code rối. Nó cũng khiến developer coi những lỗi bình thường, ví dụ không mở được file, là chuyện bất thường. Vì vậy trong Go, lỗi chỉ là một giá trị hàm trả về, bạn phải tự kiểm tra.
+- **JavaScript:** Chương trình JavaScript [chỉ làm một việc tại một thời điểm](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing), đứng chờ việc nào lâu thì cả chương trình bị treo. Vì vậy việc lâu như tải dữ liệu được chạy riêng, còn `await` dùng để lấy kết quả khi xong.
+- **Python:** `self.name` là dữ liệu của object, còn `name` chỉ là biến trong hàm. Python không bắt khai báo biến, nên [phải ghi `self`](https://docs.python.org/3/faq/design.html#why-must-self-be-used-explicitly-in-method-definitions-and-calls) để phân biệt.
+- **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị có một chủ. Hàm khác muốn dùng thì mượn bằng `&`, để chủ cũ vẫn dùng tiếp được.
+- **Go:** Nhóm làm Go cho rằng exception làm code rối, nên Go [không có exception](https://go.dev/doc/faq#exceptions). Lỗi là một giá trị hàm trả về, bạn phải tự kiểm tra bằng `if`.
 
-Hiểu được lý do này là bạn đã nắm được một phần fundamental của Go. Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.
+Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó.
+
+Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.
 
 ## Các concern thực tế khi học ngôn ngữ
 
@@ -149,7 +154,7 @@ Công thức chỉ có bốn bước, nhưng lúc học thật sẽ gặp nhữn
 
 **Không biết bắt đầu từ đâu.** Mở một repo lớn ra là thấy hàng trăm file, không biết nên đọc file nào. Đừng đọc lần lượt từng file. Cứ đếm pattern trước, rồi chỉ đọc những đoạn có pattern đó. Còn nếu bạn chưa từng viết code, hãy học một khóa nhập môn trước, ví dụ [CS50](https://cs50.harvard.edu/x/) của Harvard.
 
-**Thư viện quá nhiều, không biết học cái nào.** Không ai đọc hết docs của mọi thư viện được, nên phải chọn. Mỗi repo có một file ghi những thư viện nó dùng, ví dụ Go có `go.mod`, JavaScript có `package.json`. Thư viện nào được nhiều repo dùng nhất thì học trước. Ví dụ, bốn trong sáu repo Go ở trên dùng `cobra`, thư viện để làm CLI. Muốn biết cách dùng, tìm chỗ repo gọi nó rồi học như một pattern.
+**Thư viện quá nhiều, không biết học cái nào.** Không ai đọc hết docs của mọi thư viện được, nên phải chọn. Mỗi repo có một file ghi những thư viện nó dùng, ví dụ `package.json` của JavaScript hay `Cargo.toml` của Rust. Thư viện nào được nhiều repo dùng nhất thì học trước. Muốn biết cách dùng, tìm chỗ repo gọi nó rồi học như một pattern.
 
 **Học cú pháp xong lại quên.** Cú pháp vẫn phải hiểu thì mới đọc được code, nhưng không cần học thuộc. Cú pháp nào hay gặp thì viết vài lần sẽ nhớ, cú pháp nào hiếm thì tra.
 
@@ -170,8 +175,8 @@ Tóm lại, dùng AI nhiều hay ít không quan trọng bằng việc bạn có
 
 </div>
 
-<p style="text-align: center"><em>Bảng này tôi làm theo bảng bốn ô trong bài nói của Tao.</em></p>
+<p style="text-align: center"><em>Bảng này tôi làm theo bảng bốn ô trong bài nói của Tao. Ô "Học ngược" là mục tiêu, chưa được kiểm chứng.</em></p>
 
 Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sau này dùng AI nhiều mà vẫn hiểu.
 
-Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ trong bảng, học một pattern, rồi thử trả lời câu hỏi "vì sao".
+Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ, học một pattern, rồi thử trả lời câu hỏi "vì sao".
