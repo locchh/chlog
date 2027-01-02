@@ -609,7 +609,7 @@ Vậy là AI cũng do người lập trình ra, và nó còn cần data để tr
 
 So với mình thì nó quá lớn, nên mình thấy nó thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước. Nhưng đó chỉ là **ảo giác**.
 
-Chuyện máy làm người ta ảo giác như vậy đã có từ lâu. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng ghép vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với bản rút gọn này, chỉ có năm quy tắc:
+Mà cũng không cần lớn đến vậy, máy vẫn làm người ta tưởng nó giỏi hơn thật. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng ghép vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với bản rút gọn này, chỉ có năm quy tắc:
 
 <div id="eliza" style="max-width: 460px; margin: 1.5em auto; border: 1px solid rgb(var(--border-color)); border-radius: 6px; padding: 1em">
 <div id="eliza-log" aria-live="polite" style="height: 210px; overflow-y: auto"><p style="margin: 0 0 0.5em"><strong>ELIZA:</strong> Chào bạn. Hôm nay bạn thấy thế nào?</p></div>
@@ -633,4 +633,4 @@ Chuyện máy làm người ta ảo giác như vậy đã có từ lâu. Năm 19
 })();
 </script>
 
-Mới năm quy tắc mà đã như có ai ngồi nghe mình nói. Bây giờ phía sau là hàng nghìn tỷ token, ảo giác càng khó nhận ra.
+Mới năm quy tắc mà đã tưởng có ai ngồi nghe mình nói. Bây giờ phía sau là hàng nghìn tỷ token, AI như biết tất cả, ảo giác càng khó nhận ra.
