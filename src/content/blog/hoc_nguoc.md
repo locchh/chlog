@@ -9,15 +9,15 @@ dense: true
 lang: vi
 ---
 
-Xưa nay, người ta học một ngôn ngữ lập trình thường đi theo thứ tự: khái niệm cơ bản, cú pháp, thư viện, rồi mới đến code của dự án thật.
+Xưa nay, học một ngôn ngữ lập trình cứ theo thứ tự mà đi: khái niệm cơ bản, cú pháp, thư viện, sau cùng mới tới code của dự án thật.
 
-Hồi chưa có AI, học vậy là hợp lý. Phải hiểu ngôn ngữ thì mới viết được chương trình, nên ai viết được code thường cũng hiểu code.
+Hồi chưa có AI, thứ tự đó hợp lý. Không hiểu ngôn ngữ thì không viết nổi chương trình, cho nên ai viết được code, thường cũng hiểu code.
 
-Bây giờ khác rồi. Chưa biết gì về một ngôn ngữ cũng nhờ AI viết được chương trình chạy ngon lành. Nhưng đến lúc lỗi thì vẫn phải có người hiểu code mới sửa được.
+Bây giờ hai chuyện đó tách làm đôi. Chưa học một ngôn ngữ ngày nào, người ta vẫn nhờ AI viết ra được chương trình, chạy đàng hoàng. Đến khi nó lỗi, lại phải đi tìm một người hiểu code.
 
-Vậy nên theo tôi, bây giờ cần học nhất là **fundamental**: hiểu vì sao code viết như vậy, vì sao người ta thiết kế ngôn ngữ như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài chưa phải là đích cuối cùng, quan trọng hơn là con người có hiểu toán hay không. AI càng giải được nhiều bài thì hai chuyện này càng khác nhau rõ.
+Cho nên theo tôi, thứ đáng học nhất bây giờ là **fundamental**: hiểu vì sao code viết như vậy, vì sao người ta thiết kế ngôn ngữ như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài chưa phải là đích cuối cùng, quan trọng hơn là con người có hiểu toán hay không. AI càng giải được nhiều bài, khoảng cách giữa hai chuyện đó càng lộ rõ.
 
-Cách cũ cũng dạy fundamental, nhưng lâu quá. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều vô kể, không ai học cho hết. Làm sao để sớm làm được việc mà vẫn nắm được fundamental? Nếu đã biết ít nhất một ngôn ngữ, bạn thử học theo thứ tự ngược lại xem, gọi là **học ngược**:
+Cách cũ cũng dạy fundamental, chỉ có điều quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết. Làm sao để sớm làm được việc mà vẫn nắm được fundamental? Nếu đã biết ít nhất một ngôn ngữ, bạn thử đi theo thứ tự ngược lại, gọi là **học ngược**:
 
 <div align="center">
 
@@ -50,11 +50,11 @@ Cách cũ cũng dạy fundamental, nhưng lâu quá. Học gần xong mới đư
 
 </div>
 
-Học cách nào thì trước tiên cũng phải trả lời vài câu hỏi.
+Học xuôi hay học ngược, trước tiên cũng phải trả lời vài câu hỏi.
 
 ## Các câu hỏi chung trước khi học
 
-Học ngôn ngữ nào cũng chín câu hỏi này:
+Ngôn ngữ thì nhiều, mà câu hỏi thì vẫn chín câu này:
 
 <div align="center">
 
@@ -76,7 +76,7 @@ Riêng bốn câu cuối, biết câu trả lời chưa đủ, còn phải hiể
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Ngôn ngữ nào ra đời cũng vì mấy ngôn ngữ có trước còn thiếu cái gì đó.
+Ngôn ngữ nào ra đời cũng vì có người chưa vừa lòng với những ngôn ngữ đang có.
 
 <div align="center">
 
@@ -97,7 +97,7 @@ Ngôn ngữ nào ra đời cũng vì mấy ngôn ngữ có trước còn thiếu
 
 </div>
 
-JavaScript đông người dùng nhất, còn tin tuyển dụng thì nhắc đến Python nhiều nhất.
+Đông người dùng nhất là JavaScript, còn được tin tuyển dụng nhắc đến nhiều nhất lại là Python.
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.5rem">
 
@@ -194,13 +194,13 @@ Chọn xong ngôn ngữ thì chạy thử một chương trình nhỏ, rồi là
 
 </div>
 
-Chạy được rồi thì đến fundamental. Phần này có gặp trong code thật thì mới dễ hiểu.
+Chạy được rồi mới tới fundamental. Phần này có gặp trong code thật thì mới thấm.
 
 ## Công thức học ngược
 
 <p style="text-align: center"><strong>Code thật → Pattern → Tự làm → Vì sao</strong></p>
 
-Ngôn ngữ nào cũng học như vậy, ví dụ:
+Ngôn ngữ nào cũng theo bốn bước đó, ví dụ:
 
 <div align="center">
 
@@ -215,9 +215,9 @@ Ngôn ngữ nào cũng học như vậy, ví dụ:
 
 ### Chọn code thật để đọc
 
-**Code thật** là code của những sản phẩm đang có người dùng. Có đọc code thật mới biết đi làm người ta xài ngôn ngữ đó ra sao. Chọn vài repo giống thứ mình muốn làm: làm web thì đọc repo web, làm game thì đọc repo game.
+**Code thật** là code của những sản phẩm đang có người dùng. Đọc nó mới biết người trong nghề dùng ngôn ngữ ra sao. Chọn vài repo gần với thứ mình định làm: làm web thì đọc repo web, làm game thì đọc repo game.
 
-Repo lớn thì không ai đọc hết nổi. Django hay GitHub CLI, repo nào cũng hơn 110.000 dòng code. Mà cũng không cần đọc hết, chỉ cần tìm những cách viết cứ lặp đi lặp lại.
+Repo lớn thì không ai đọc hết. Django hay GitHub CLI đều hơn 110.000 dòng code. Mà đọc hết để làm gì, chỉ cần tìm những cách viết lặp đi lặp lại.
 
 ### Tìm pattern
 
@@ -235,50 +235,50 @@ socket.on("shrinkDatabase", async (callback) => {
 });
 ```
 
-Uptime Kuma có 64 chỗ viết theo khung này. Mỗi chỗ một việc, nhưng chỗ nào cũng kiểm tra đăng nhập, làm việc, trả kết quả, có lỗi thì báo. Hiểu một chỗ là đọc được mấy chỗ còn lại.
+Uptime Kuma có 64 chỗ viết theo khung này. Mỗi chỗ một việc, nhưng chỗ nào cũng kiểm tra đăng nhập, làm việc, trả kết quả, có lỗi thì báo. Hiểu một chỗ là đọc được 63 chỗ còn lại.
 
 Pattern nào gặp nhiều thì học trước, pattern nào hiếm thì gặp rồi hãy tra. [Bài của MDN về cách học](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning) cũng nói học web chủ yếu là học giải quyết vấn đề và học pattern, không phải học thật nhiều cú pháp.
 
-Muốn biết pattern nào gặp nhiều thì phải đếm. Hỏi chung chung, có khi AI chỉ đoán mò, nên bảo nó tìm thẳng trong code:
+Muốn biết pattern nào gặp nhiều thì phải đếm. Hỏi chung chung thì có khi AI chỉ đoán, cho nên phải bắt nó tìm thẳng trong code:
 
 > Tìm trong repo này những đoạn code viết theo cùng một khung, lặp lại ở nhiều file. Với mỗi khung, cho tôi ba ví dụ kèm tên file, rồi viết script đếm xem có bao nhiêu chỗ như vậy. Bỏ qua file test và generated code.
 
-Có kết quả rồi thì mở vài file ra xem mấy đoạn đó có giống nhau thật không, script có đếm sót chỗ nào không.
+Có kết quả rồi cũng khoan tin. Mở vài file ra xem những đoạn đó có giống nhau thật không, script có đếm sót chỗ nào không.
 
 ### Tự viết lại
 
-Đọc kỹ một đoạn code có pattern đó trước, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì **tự làm**: viết một chương trình nhỏ dùng pattern đó, không nhìn code mẫu, cũng không nhờ AI.
+Trước hết, đọc kỹ một đoạn code có pattern đó, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì đóng file lại và **tự làm**: viết một chương trình nhỏ dùng pattern đó, không nhìn code mẫu, cũng không nhờ AI.
 
-Viết xong mới đưa cho AI review. [Một nghiên cứu](https://arxiv.org/abs/2601.20245v3) cho 52 developer học một thư viện mới. Lúc kiểm tra lại, nhóm có dùng AI lúc học điểm thấp hơn nhóm tự làm, thua nhiều nhất ở phần debug. Cách "viết trước, sửa sau" tôi có kể kỹ hơn trong bài [How to learn?](/chlog/blog/how_to_learn/).
+Viết xong mới đưa cho AI review. [Một nghiên cứu](https://arxiv.org/abs/2601.20245v3) cho 52 developer học một thư viện mới. Đến khi kiểm tra, nhóm dùng AI lúc học có điểm thấp hơn nhóm tự làm, thua nhiều nhất ở phần debug. Cách "viết trước, sửa sau" tôi có bàn kỹ hơn trong bài [How to learn?](/chlog/blog/how_to_learn/).
 
 ### Hỏi vì sao
 
-Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Không trả lời được thì mới là bắt chước thôi. Mấy câu này nên tra docs:
+Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Chưa trả lời được thì mới chỉ là bắt chước. Những câu này nên tra docs:
 
 - **JavaScript:** Chương trình JavaScript [mỗi lúc chỉ làm được một việc](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing), nên việc nào lâu thì chạy riêng, còn `await` chờ kết quả. Việc đó hỏng thì `await` [ném lỗi ra](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await). Không có `catch` thì người dùng không biết là hỏng, mà Node.js mặc định [còn dừng luôn cả chương trình](https://nodejs.org/api/cli.html#--unhandled-rejectionsmode).
 - **Python:** Class con viết lại một hàm thì Python chỉ chạy hàm mới, bỏ qua hàm của class cha. Muốn [làm thêm chứ không thay hẳn](https://docs.python.org/3/tutorial/classes.html#inheritance) thì phải tự gọi hàm cũ bằng `super()`.
 - **Rust:** Tham số của hàm trong Rust [không có giá trị mặc định](https://rust-unofficial.github.io/patterns/patterns/creational/builder.html). Hàm có mười lựa chọn thì lần nào gọi cũng phải truyền đủ mười. Builder đặt sẵn giá trị cho từng lựa chọn, cần đổi cái nào thì chỉnh cái đó.
-- **Go:** Trong Go, [hàm cũng là một giá trị](https://go.dev/tour/moretypes/24), nên cất được vào struct. Hàm chạy lấy mọi thứ từ struct đó, kể cả hàm tạo kết nối đến GitHub. Tách riêng hàm chạy thì lúc test cứ đưa [một kết nối giả](https://github.com/cli/cli/blob/trunk/docs/testing.md) vào mà chạy, khỏi gọi GitHub thật.
+- **Go:** Trong Go, [hàm cũng là một giá trị](https://go.dev/tour/moretypes/24), nên cất được vào struct. Hàm chạy lấy mọi thứ từ struct đó, kể cả hàm tạo kết nối đến GitHub. Tách riêng hàm chạy thì lúc test chỉ cần đưa [một kết nối giả](https://github.com/cli/cli/blob/trunk/docs/testing.md) vào, không phải gọi GitHub thật.
 
-Trả lời được là bạn đã nắm được một phần fundamental của ngôn ngữ đó.
+Trả lời được tức là đã nắm được một phần fundamental của ngôn ngữ đó.
 
-Cách cũ dạy phần này ngay từ đầu, lúc người học chưa vướng gì. Học ngược thì vướng rồi mới học. Xong pattern này thì qua pattern khác, cứ vậy mà làm.
+Cách cũ dạy phần này trước, khi người học còn chưa kịp hỏi. Học ngược thì có câu hỏi rồi mới học. Xong pattern này thì sang pattern khác, lặp lại như vậy.
 
 ## Các concern thực tế khi học ngôn ngữ
 
-Học ngôn ngữ mới thường vướng mấy câu này.
+Học một ngôn ngữ mới thường vướng những câu này.
 
-**Nên bắt đầu từ đâu?** Mở một repo lớn ra, thấy hàng trăm file, không biết đọc file nào. Đừng đọc lần lượt. Cứ tìm pattern trước, rồi chỉ đọc mấy đoạn có pattern đó. Còn chưa từng viết code bao giờ thì học một khóa nhập môn trước, như [CS50](https://cs50.harvard.edu/x/) của Harvard.
+**Nên bắt đầu từ đâu?** Mở một repo lớn ra, thấy hàng trăm file, không biết đọc file nào. Đừng đọc lần lượt. Tìm pattern trước, rồi chỉ đọc những đoạn có pattern đó. Còn nếu chưa từng viết code, bạn nên học một khóa nhập môn trước, như [CS50](https://cs50.harvard.edu/x/) của Harvard.
 
 **Thư viện quá nhiều, nên học cái nào?** Không ai đọc hết docs của mọi thư viện, nên phải chọn. Repo nào cũng có một file ghi các thư viện nó dùng, như `package.json` của JavaScript hay `Cargo.toml` của Rust. Thư viện nào nhiều repo dùng nhất thì học trước. Muốn biết cách dùng thì tìm chỗ repo gọi nó, rồi học như một pattern.
 
-**Học cú pháp xong lại quên thì sao?** Phải hiểu cú pháp thì mới đọc được code, nhưng không cần học thuộc. Cái nào hay gặp, viết vài lần là nhớ. Cái nào hiếm thì tra.
+**Học cú pháp xong lại quên thì sao?** Phải hiểu cú pháp mới đọc được code, nhưng hiểu chứ không cần thuộc. Cái nào hay gặp, viết vài lần là nhớ. Cái nào hiếm thì tra.
 
-**AI trả lời sai mà mình không biết thì sao?** Người mới học rất khó nhận ra, vì câu nào nghe cũng có lý. Nên phải so lại với docs, như ở bước cuối. Còn thư viện thì kiểm tra kỹ rồi hãy cài. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, model nào cũng có lúc bịa ra thư viện không có thật. Kẻ xấu có thể đăng ký đúng cái tên đó rồi nhét mã độc vào.
+**AI trả lời sai mà mình không biết thì sao?** Người mới học rất khó nhận ra, vì AI sai mà nghe vẫn có lý. Cho nên phải so lại với docs, như ở bước cuối. Còn thư viện thì kiểm tra kỹ rồi hãy cài. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, model nào cũng có lúc bịa ra thư viện không có thật. Kẻ xấu có thể đăng ký đúng cái tên đó rồi để sẵn mã độc bên trong.
 
-**Dùng AI nhiều có mất kỹ năng không?** Nhiều developer cũng sợ vậy. Theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do nhiều người nêu nhất khi tránh dùng AI là sợ mất kỹ năng, hoặc sợ mình đang dạy AI để nó thay mình. Cái gì cũng để AI viết thì dễ mất thật. Nên công thức mới có bước tự làm.
+**Dùng AI nhiều có mất kỹ năng không?** Nhiều developer cũng có nỗi sợ này. Theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do nhiều người nêu nhất khi tránh dùng AI là sợ mất kỹ năng, hoặc sợ mình đang dạy AI để nó thay mình. Cái gì cũng để AI viết thì dễ mất thật. Bởi vậy công thức mới có bước tự làm.
 
-**Đi làm rồi, không có thời gian học thì sao?** [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể deadline gấp quá nên phải dùng AI, rốt cuộc không tích lũy được kinh nghiệm gì. Bạn cũng vậy thì học ngay trong lúc làm, mỗi task một pattern: chọn một đoạn code hay gặp mà mình chưa hiểu, tự viết lại, rồi hỏi vì sao.
+**Đi làm rồi, không có thời gian học thì sao?** [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể deadline gấp quá nên phải dùng AI, rốt cuộc không tích lũy được kinh nghiệm gì. Nếu bạn cũng vậy thì học ngay trong lúc làm, mỗi task một pattern: chọn một đoạn code hay gặp mà mình chưa hiểu, tự viết lại, rồi hỏi vì sao.
 
 Tóm lại, dùng AI nhiều hay ít không quan trọng bằng có hiểu hay không.
 
@@ -293,9 +293,9 @@ Tóm lại, dùng AI nhiều hay ít không quan trọng bằng có hiểu hay k
 
 <p style="text-align: center"><em>Phỏng theo bảng bốn ô trong bài nói của Tao</em></p>
 
-Mới học thì ai cũng hiểu ít, chuyện thường. Nguy nhất là hiểu ít mà dùng AI nhiều: code ra ào ào, sai chỗ nào thì không biết. Học ngược là để sớm làm được việc: lúc học thì tự làm, lúc đi làm dùng AI nhiều mà vẫn hiểu.
+Mới học thì ai cũng hiểu ít, không có gì đáng ngại. Đáng ngại là hiểu ít mà dùng AI nhiều: code ra rất nhanh, còn sai ở đâu thì chịu. Học ngược là để sớm làm được việc: lúc học thì tự làm, lúc đi làm dùng AI nhiều mà vẫn hiểu.
 
-Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa dám nói chắc cách này tốt hơn. Nhưng thử thì dễ. Tuần này bạn chọn một ngôn ngữ, học một pattern, rồi trả lời câu hỏi "vì sao" xem.
+Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên không dám nói chắc cách này tốt hơn. Được cái thử thì dễ. Tuần này bạn chọn một ngôn ngữ, học một pattern, rồi trả lời câu hỏi "vì sao" xem.
 
 ## Tương lai của ngôn ngữ lập trình
 
@@ -313,9 +313,9 @@ Phần appendix có [một ví dụ với Blood](#học-ngược-với-blood), n
 
 ### Học ngược với Blood
 
-[Blood](https://github.com/anomalyco/blood) do nhóm làm OpenCode tạo ra. Ngôn ngữ còn mới nên AI rất dễ đoán mò, muốn học thì phải đọc code thật và docs.
+[Blood](https://github.com/anomalyco/blood) do nhóm làm OpenCode tạo ra. Ngôn ngữ còn mới, AI rất dễ đoán mò, cho nên muốn học thì phải đọc code thật và docs.
 
-Compiler đầu tiên của Blood viết bằng Rust. AI agent viết code thì nhanh, nhưng sửa xong phải ngồi chờ mới biết đúng hay sai, càng về sau càng lâu. [Kit Langton](https://www.theneuron.ai/explainer-articles/opencodes-creators-just-launched-blood-a-programming-language-built-for-the-ai-era/), người tạo ra Blood, phải viết lại compiler bằng chính Blood. Với Blood, sửa chỗ nào thì chỉ kiểm tra lại phần dính tới chỗ đó. Mục tiêu là [sửa code xong, vài giây sau biết ngay đúng hay sai](https://github.com/anomalyco/blood/blob/HEAD/AGENTS.md).
+Compiler đầu tiên của Blood viết bằng Rust. AI agent viết code thì nhanh, nhưng sửa xong phải ngồi chờ mới biết đúng hay sai, càng về sau càng lâu. [Kit Langton](https://www.theneuron.ai/explainer-articles/opencodes-creators-just-launched-blood-a-programming-language-built-for-the-ai-era/), người tạo ra Blood, phải viết lại compiler bằng chính Blood. Với Blood, sửa chỗ nào thì chỉ kiểm tra lại phần liên quan đến chỗ đó. Mục tiêu là [sửa code xong, vài giây sau biết ngay đúng hay sai](https://github.com/anomalyco/blood/blob/HEAD/AGENTS.md).
 
 **Code thật.** [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) là công cụ tìm chữ trong file, giống ripgrep, do chính nhóm Blood viết, dài hơn 26.000 dòng.
 
@@ -370,9 +370,9 @@ Phần phụ lục về các thành phần của ngôn ngữ được tổng h�
 
 </div>
 
-Không phải ngôn ngữ nào cũng có đủ các loại. Ví dụ Python, Rust và Go không có `do while`, còn JavaScript gộp int và float thành một kiểu `number`.
+Không phải ngôn ngữ nào cũng có đủ. Python, Rust và Go không có `do while`, còn JavaScript gộp int và float thành một kiểu `number`.
 
-Riêng SQL thì khác, câu truy vấn không có biến hay loop.
+SQL thì đứng riêng một mình: câu truy vấn không có biến hay loop.
 
 Thư viện chuẩn cũng là cái chung:
 
@@ -391,11 +391,11 @@ Thư viện chuẩn cũng là cái chung:
 
 </div>
 
-Mỗi ngôn ngữ có sẵn nhiều ít khác nhau. Python cài xong là có gần đủ thứ để dùng, docs gọi là ["batteries included"](https://docs.python.org/3/tutorial/stdlib.html#batteries-included). C và Rust thì ít hơn, muốn đọc JSON cũng phải cài thêm thư viện.
+Có sẵn nhiều hay ít thì tùy ngôn ngữ. Python cài xong là có gần đủ thứ để dùng, docs gọi là ["batteries included"](https://docs.python.org/3/tutorial/stdlib.html#batteries-included). C và Rust thì kiệm hơn, muốn đọc JSON cũng phải cài thêm thư viện.
 
 ### Cái riêng của từng ngôn ngữ
 
-Phần lớn cái riêng là do tư duy thiết kế: người làm ra ngôn ngữ coi trọng điều gì thì đưa vào thứ để làm điều đó.
+Cái riêng phần lớn do tư duy thiết kế: người tạo ra ngôn ngữ coi trọng điều gì thì ngôn ngữ có sẵn thứ để làm điều đó.
 
 <div align="center">
 
@@ -416,31 +416,31 @@ Phần lớn cái riêng là do tư duy thiết kế: người làm ra ngôn ng�
 
 </div>
 
-Cũng có cái là do hoàn cảnh. Nhờ có GIL mà [code của CPython đơn giản hơn](https://docs.python.org/3/glossary.html#term-global-interpreter-lock), đổi lại thread không tận dụng được hết máy nhiều nhân. Java có type erasure là [để code cũ vẫn chạy được](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.7).
+Cũng có cái do hoàn cảnh mà ra. Nhờ có GIL mà [code của CPython đơn giản hơn](https://docs.python.org/3/glossary.html#term-global-interpreter-lock), đổi lại thread không tận dụng được hết máy nhiều nhân. Java có type erasure là [để code cũ vẫn chạy được](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.7).
 
-Có cái trùng tên mà khác nhau, như trait của Rust với trait của PHP, nên rất dễ nhầm. [Một nghiên cứu](https://www.microsoft.com/en-us/research/publication/here-we-go-again/) đọc 450 câu hỏi trên Stack Overflow của người đang học thêm ngôn ngữ mới, thấy 276 câu hiểu sai vì mang cách nghĩ của ngôn ngữ cũ sang.
+Lại có cái trùng tên mà khác ruột, như trait của Rust và trait của PHP, nên rất dễ nhầm. [Một nghiên cứu](https://www.microsoft.com/en-us/research/publication/here-we-go-again/) đọc 450 câu hỏi trên Stack Overflow của người đang học thêm ngôn ngữ mới, thấy 276 câu hiểu sai vì mang cách nghĩ của ngôn ngữ cũ sang.
 
-Cái chung hiểu một lần là đủ, qua ngôn ngữ khác chỉ cần coi cách viết rồi chạy thử xem có giống không. Thời gian còn lại dành cho cái riêng.
+Cái chung hiểu một lần là đủ, sang ngôn ngữ khác chỉ cần xem cách viết, rồi chạy thử để biết có giống không. Thời gian còn lại dành cho cái riêng.
 
 ### Sự phát triển của tính toán
 
-Người ta làm ra ngôn ngữ lập trình là để tính toán, vì tính nhẩm thì không xuể. Chuyện tính toán có từ lâu lắm, trước cả máy tính. Khoảng 4.000 năm trước, người Babylon đã khắc [bảng bình phương của các số đến 59](https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_mathematics/) lên đất sét để tra cho nhanh. Họ còn ghi lại cách giải từng bước một, sau này Donald Knuth gọi đó là [thuật toán](https://www.historyofinformation.com/detail.php?id=3920). Bên Trung Quốc, từ thế kỷ 4 trước Công nguyên, người ta [xếp que tre lên bàn chia ô](https://mathshistory.st-andrews.ac.uk/HistTopics/Chinese_numerals/) để tính.
+Nghĩ cho cùng, ngôn ngữ lập trình sinh ra là để tính toán, vì không ai tính nhẩm được mãi. Mà chuyện tính toán thì có trước máy tính rất lâu. Khoảng 4.000 năm trước, người Babylon đã khắc [bảng bình phương của các số đến 59](https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_mathematics/) lên đất sét để tra cho nhanh. Họ còn ghi lại cách giải từng bước một, sau này Donald Knuth gọi đó là [thuật toán](https://www.historyofinformation.com/detail.php?id=3920). Ở Trung Quốc, từ thế kỷ 4 trước Công nguyên, người ta [xếp que tre lên bàn chia ô](https://mathshistory.st-andrews.ac.uk/HistTopics/Chinese_numerals/) để tính.
 
 Từ những cách tính đó, lý thuyết toán cứ phát triển dần. Thế kỷ 9, al-Khwarizmi viết cuốn sách [được xem là đầu tiên về đại số](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/), chữ "algorithm" cũng từ tên ông mà ra. Năm 1679, Leibniz hoàn thiện [hệ nhị phân](https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/), số nào cũng viết được bằng 0 và 1. Năm 1847, George Boole biến cả chuyện suy luận đúng sai thành phép tính, [chỉ cần AND, OR và NOT](https://www.computerhistory.org/revolution/digital-logic/12/269).
 
 Đến năm 1936, Alan Turing chứng minh [chỉ cần một chiếc máy](https://mathshistory.st-andrews.ac.uk/Biographies/Turing/) là làm được việc của mọi chiếc máy tính toán khác, miễn là đưa đúng bản hướng dẫn. Bản hướng dẫn đó, bây giờ mình gọi là chương trình. Bảy năm sau, McCulloch và Pitts dùng logic để mô tả [mạng nơ-ron](https://www.computerhistory.org/timeline/1943/), nền móng của AI ngày nay.
 
-Lý thuyết có rồi, nhưng tính thì phần lớn vẫn nhờ người. Thời Turing, "computer" là [những người ngồi tính tay](https://www.computerhistory.org/revolution/calculators/1/65), bài nào dài quá thì chia ra cho cả nhóm cùng tính.
+Lý thuyết thì đã có, còn tính thì phần lớn vẫn nhờ người. Thời Turing, "computer" là [những người ngồi tính tay](https://www.computerhistory.org/revolution/calculators/1/65), bài nào dài quá thì chia ra cho cả nhóm cùng tính.
 
-Rồi máy làm thay người. Năm 1946, ENIAC ra mắt, [nhanh hơn mọi máy trước đó hơn 1.000 lần](https://www.computerhistory.org/timeline/1946/). Nhưng nó cũng giống chiếc Casio một dòng, tính thì nhanh mà không nhớ được các bước. Muốn tính bài khác phải nối lại dây, gạt lại công tắc.
+Rồi máy làm thay người. Năm 1946, ENIAC ra mắt, [nhanh hơn mọi máy trước đó hơn 1.000 lần](https://www.computerhistory.org/timeline/1946/). Nhanh, nhưng không nhớ được các bước, như chiếc Casio một dòng. Muốn tính bài khác thì phải nối lại dây, gạt lại công tắc.
 
 Tính xong rồi bỏ thì một chiếc Casio cũng đủ. Nhưng người ta còn muốn viết cách tính ra, lưu lại để dùng tiếp. Năm 1948, một chiếc máy ở Manchester tên Baby [lần đầu chạy được chương trình lưu trong bộ nhớ](https://www.computerhistory.org/revolution/story/87), dài đúng 17 lệnh. Chín năm sau có [Fortran](https://www.ibm.com/history/fortran), nhà khoa học tự viết được công thức của mình, không cần biết mã máy.
 
 Máy cũng nhỏ dần. Năm 1971, Intel gói [cả CPU vào một con chip](https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/), tên là 4004. Ban đầu chỉ làm cho [một hãng calculator của Nhật](https://www.computerhistory.org/timeline/1971/), vậy mà bây giờ gần như máy tính nào cũng có CPU nằm gọn trong một con chip.
 
-Máy tính càng làm được nhiều việc thì càng có thêm ngôn ngữ mới. Khoảng năm 1972 có C để viết hệ điều hành Unix. Cũng trong những năm 1970 có SQL để lấy dữ liệu. Năm 1989, Guido van Rossum bắt đầu làm Python, vì viết bằng C lâu quá. Đến năm 1995 có JavaScript để trang web phản ứng được với người dùng. [Mười hai ngôn ngữ trong bài](#một-số-loại-ngôn-ngữ-phổ-biến-trong-lập-trình) đều ra đời như vậy: có việc mà ngôn ngữ cũ làm chưa tốt thì người ta làm ra ngôn ngữ mới.
+Máy tính làm được càng nhiều việc, ngôn ngữ mới ra đời càng nhiều. Khoảng năm 1972 có C để viết hệ điều hành Unix. Cũng trong những năm 1970 có SQL để lấy dữ liệu. Năm 1989, Guido van Rossum bắt đầu làm Python, vì viết bằng C lâu quá. Đến năm 1995 có JavaScript để trang web phản ứng được với người dùng. [Mười hai ngôn ngữ trong bài](#một-số-loại-ngôn-ngữ-phổ-biến-trong-lập-trình) đều ra đời như vậy: có việc mà ngôn ngữ cũ làm chưa tốt thì người ta làm ra ngôn ngữ mới.
 
-Tới đây máy không chỉ tính công thức nữa, tính toán đã thành phần mềm. Người viết phần mềm phải nghĩ trước từng trường hợp: bấm nút này thì làm gì, nhập sai thì báo gì. Đến AI thì không ai viết từng quy tắc nữa. Hỏi gì nó cũng trả lời, có vẻ đáp ứng được cả những yêu cầu không ai lường trước.
+Đến đây, máy không chỉ tính công thức nữa, tính toán đã thành phần mềm. Người viết phần mềm phải nghĩ trước từng trường hợp: bấm nút này thì làm gì, nhập sai thì báo gì. Đến AI thì không ai viết từng quy tắc nữa. Hỏi gì nó cũng trả lời, có vẻ đáp ứng được cả những yêu cầu không ai lường trước.
 
 Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư viện phải có nhau mới đi lên được. Logic của Boole phải chờ 90 năm mới có [Claude Shannon đem vào mạch điện](https://www.computerhistory.org/revolution/digital-logic/12/269). Máy Baby có bộ nhớ mới lưu được chương trình. C ra đời là để viết Unix. AI cũng vậy: [Llama 3.1](https://arxiv.org/pdf/2407.21783) là mạng nơ-ron, train bằng thư viện PyTorch trên 16.000 GPU, loại chip [ban đầu làm ra để xử lý đồ họa](https://www.computerhistory.org/timeline/1999/).
 
@@ -609,7 +609,7 @@ Vậy là AI cũng do người lập trình ra, và nó còn cần data để tr
 
 So với mình thì nó quá lớn, nên mình thấy nó thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước. Nhưng đó chỉ là **ảo giác**.
 
-Máy làm người ta ảo giác từ lâu rồi. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có mấy câu viết sẵn, rồi lấy từ khóa của người dùng ghép vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với bản rút gọn này, chỉ có năm quy tắc:
+Chuyện máy làm người ta ảo giác không mới. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng ghép vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với bản rút gọn này, chỉ có năm quy tắc:
 
 <div id="eliza" style="max-width: 460px; margin: 1.5em auto; border: 1px solid rgb(var(--border-color)); border-radius: 6px; padding: 1em">
 <div id="eliza-log" aria-live="polite" style="height: 210px; overflow-y: auto"><p style="margin: 0 0 0.5em"><strong>ELIZA:</strong> Chào bạn. Hôm nay bạn thấy thế nào?</p></div>
@@ -633,4 +633,4 @@ Máy làm người ta ảo giác từ lâu rồi. Năm 1966, Joseph Weizenbaum l
 })();
 </script>
 
-Năm quy tắc thôi mà đã giống như có ai đang ngồi nghe mình nói. Bây giờ phía sau là hàng nghìn tỷ token, ảo giác càng khó nhận ra.
+Mới năm quy tắc mà đã như có ai ngồi nghe mình nói. Bây giờ phía sau là hàng nghìn tỷ token, ảo giác càng khó nhận ra.
