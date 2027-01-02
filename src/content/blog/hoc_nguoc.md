@@ -78,8 +78,6 @@ Bốn câu cuối thuộc phần **fundamental**. Với bốn câu này, biết 
 
 Ngôn ngữ nào ra đời cũng vì những ngôn ngữ có trước còn thiếu một thứ gì đó.
 
-Ngôn ngữ lập trình có hai loại lớn. **Imperative** là viết từng bước cho máy làm. **Declarative** là chỉ nói muốn kết quả gì, còn làm thế nào thì máy tự lo. Riêng imperative còn có nhiều kiểu viết: **procedural** chia code thành các hàm, **object-oriented (OOP)** gom data và hàm vào object, **functional** thì ghép các hàm lại với nhau.
-
 <div align="center">
 
 | No | Ngôn ngữ | Loại | Ai tạo ra, vì sao | Dùng để làm gì | Docs | Source code | Forum | Video giới thiệu |
@@ -216,13 +214,13 @@ Công thức này dành cho người đã biết ít nhất một ngôn ngữ, v
 
 ### Chọn code thật để đọc
 
-**Code thật** là code của những sản phẩm đang có người dùng. Đọc code thật mới biết khi đi làm người ta dùng ngôn ngữ đó như thế nào. Trên GitHub có rất nhiều dự án open source, mỗi dự án là một **repo**. Bạn nên chọn vài repo giống với thứ mình muốn làm: muốn làm web thì đọc repo về web, muốn làm game thì đọc repo về game.
+**Code thật** là code của những sản phẩm đang có người dùng. Đọc code thật mới biết khi đi làm người ta dùng ngôn ngữ đó như thế nào. Bạn nên chọn vài repo giống với thứ mình muốn làm: muốn làm web thì đọc repo về web, muốn làm game thì đọc repo về game.
 
 Repo lớn thì không ai đọc hết được. Django và GitHub CLI mỗi repo đều có hơn 110.000 dòng code. Nhưng cũng không cần đọc hết, chỉ cần tìm những cách viết lặp lại nhiều.
 
 ### Tìm pattern
 
-Cách viết lặp lại như vậy gọi là **pattern**. Mỗi pattern gồm nhiều dòng code đi cùng nhau để làm một loại việc. Ví dụ, đây là một đoạn trong Uptime Kuma, đã viết gọn lại:
+Cách viết lặp lại như vậy gọi là **pattern**. Ví dụ, đây là một đoạn trong Uptime Kuma, đã viết gọn lại:
 
 ```js
 socket.on("shrinkDatabase", async (callback) => {
@@ -365,7 +363,7 @@ Không phải ngôn ngữ nào cũng có đủ các loại. Ví dụ Python, Rus
 
 Riêng SQL thì khác, câu truy vấn không có biến hay loop.
 
-Thư viện chuẩn cũng là cái chung. Đó là code có sẵn đi kèm ngôn ngữ, không phải cài thêm:
+Thư viện chuẩn cũng là cái chung:
 
 <div align="center">
 
@@ -579,7 +577,7 @@ Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư
 <text x="146" y="671" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Llama 3.1</text>
 </svg>
 
-Vậy là AI cũng do người lập trình ra. Người ta không viết sẵn từng câu trả lời, mà viết code để nó học từ data. Data thì rất nhiều: GPT-3 học từ [300 tỷ token](https://arxiv.org/pdf/2005.14165), Llama 3.1 học từ [15.600 tỷ token](https://arxiv.org/pdf/2407.21783), mỗi token là một mẩu chữ. Nhiều đến mức mình có cảm giác nó biết tất cả mọi thứ. Thực ra, mình đang so trí tuệ của bản thân với một model khổng lồ:
+Vậy là AI cũng do người lập trình ra, và nó còn cần data để train. GPT-3 học từ [300 tỷ token](https://arxiv.org/pdf/2005.14165), Llama 3.1 học từ [15.600 tỷ token](https://arxiv.org/pdf/2407.21783). Data nhiều đến mức mình có cảm giác nó biết tất cả mọi thứ. Thực ra, mình đang so trí tuệ của bản thân với một model khổng lồ:
 
 <div align="center">
 <svg viewBox="0 0 360 330" width="460" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Llama 3.1 học 15.600 tỷ token, GPT-3 học 300 tỷ token, một người đọc 60 năm được khoảng 0,44 tỷ token. Vẽ đúng tỷ lệ thì một người chỉ là một chấm nhỏ.">
@@ -596,9 +594,9 @@ Vậy là AI cũng do người lập trình ra. Người ta không viết sẵn 
 </svg>
 </div>
 
-<p style="text-align: center"><em>Tính theo mỗi ngày đọc một tiếng, mỗi phút 250 từ, mỗi từ khoảng 1,33 token</em></p>
+<p style="text-align: center"><em>Tính theo mỗi ngày đọc một tiếng, mỗi phút 250 từ</em></p>
 
-Nó trả lời được nhiều là vì đã học quá nhiều, không phải vì nó biết tất cả. Thấy AI thông minh, biết hết mọi thứ và đáp ứng được mọi yêu cầu không lường trước, đó chỉ là **ảo giác** của mình.
+Thấy AI thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước, đó chỉ là **ảo giác**.
 
 Ảo giác này không mới. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng thay vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với một bản rút gọn, chỉ có năm quy tắc:
 
