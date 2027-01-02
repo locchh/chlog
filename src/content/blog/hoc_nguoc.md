@@ -49,8 +49,6 @@ Cách học cũ vẫn dạy fundamental, nhưng quá lâu. Học gần xong mớ
 
 </div>
 
-<p style="text-align: center"><em>Cách cũ đi từ dưới lên, code thật là bước 4. Học ngược đi từ trên xuống, code thật là bước 1.</em></p>
-
 Dù học theo cách nào, trước khi bắt đầu cũng phải trả lời vài câu hỏi.
 
 ## Các câu hỏi chung trước khi học
@@ -73,40 +71,36 @@ Học ngôn ngữ nào cũng có chín câu hỏi giống nhau:
 
 </div>
 
-<p style="text-align: center"><em>Câu 1 và 2 để chọn ngôn ngữ, câu 3 đến 5 để bắt đầu, câu 6 đến 9 để hiểu cách nó chạy.</em></p>
-
 Bốn câu cuối là phần **fundamental**. Với bốn câu này, biết câu trả lời chưa đủ, còn phải hiểu vì sao ngôn ngữ được thiết kế như vậy.
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Hai bảng và hai hình dưới đây trả lời năm câu đầu cho 12 ngôn ngữ.
+Ngôn ngữ nào ra đời cũng vì những ngôn ngữ có trước còn thiếu một thứ gì đó.
 
 <div align="center">
 
 | No | Ngôn ngữ | Ai tạo ra, vì sao | Dùng để làm gì | Docs | Source code | Forum | Video giới thiệu |
 |---|---|---|---|---|---|---|---|
-| 1 | **[JavaScript](https://tc39.es/)** | [Brendan Eich](https://tc39.es/ecma262/#sec-intro) (Netscape), 1995. Để trang web chạy được code ngay trong trình duyệt | Trang web, backend (Node.js) | [Chuẩn ECMAScript](https://tc39.es/ecma262/) | [V8](https://github.com/v8/v8) | [TC39](https://es.discourse.group/) (bàn về chuẩn) | [Xem](https://youtu.be/TdJrj8Up9Hk) |
-| 2 | **SQL** | [Don Chamberlin và Raymond Boyce](https://www.ibm.com/history/relational-database) (IBM), những năm 1970. Để lấy dữ liệu bằng câu lệnh gần với tiếng Anh | Truy vấn cơ sở dữ liệu | [PostgreSQL Docs](https://www.postgresql.org/docs/) | [PostgreSQL](https://github.com/postgres/postgres), [SQLite](https://github.com/sqlite/sqlite) | [PostgreSQL Lists](https://lists.postgresql.org/) | – |
-| 3 | **[Python](https://www.python.org/)** | [Guido van Rossum](https://docs.python.org/3/faq/general.html#why-was-python-created-in-the-first-place), 1989. Để quản trị hệ thống dễ hơn viết C hoặc shell script | AI, dữ liệu, tự động hóa | [Python Docs](https://docs.python.org) | [CPython](https://github.com/python/cpython) | [Python Discuss](https://discuss.python.org/) | [Xem](https://youtu.be/d81BcsZmAW4) |
-| 4 | **[TypeScript](https://www.typescriptlang.org/)** | [Anders Hejlsberg và đồng nghiệp](https://learn.microsoft.com/en-us/archive/blogs/somasegar/typescript-javascript-development-at-application-scale) (Microsoft), 2012. Để viết ứng dụng JavaScript lớn dễ hơn | Ứng dụng web lớn, JavaScript có type | [TypeScript Docs](https://www.typescriptlang.org/docs/) | [TypeScript](https://github.com/microsoft/TypeScript) | [Cộng đồng TypeScript](https://www.typescriptlang.org/community/) | – |
-| 5 | **[Java](https://www.java.com/)** | [James Gosling và đồng nghiệp](https://computerhistory.org/profile/james-gosling/) (Sun), 1991. Để viết code một lần, chạy được trên nhiều loại máy | Phần mềm doanh nghiệp, Android | [Dev.java](https://dev.java/) | [OpenJDK](https://github.com/openjdk/jdk) | [Stack Overflow](https://stackoverflow.com/questions/tagged/java) | [Xem](https://youtu.be/8kEfqi5okKQ) |
-| 6 | **[C#](https://dotnet.microsoft.com/en-us/languages/csharp)** | [Anders Hejlsberg và đồng nghiệp](https://github.com/dotnet/csharpstandard/blob/draft-v8/standard/introduction.md) (Microsoft), 2000. Để có một ngôn ngữ đơn giản, hiện đại cho .NET | Ứng dụng Windows, web, game (Unity) | [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/) | [Roslyn](https://github.com/dotnet/roslyn) | [Cộng đồng .NET](https://dotnet.microsoft.com/en-us/platform/community) | [Java vs .NET](https://youtu.be/2PUPH0wigsU) |
-| 7 | **[C++](https://isocpp.org/)** | [Bjarne Stroustrup](https://www.stroustrup.com/bs_faq.html#invention) (Bell Labs), 1979. Để C có thêm class mà vẫn chạy nhanh | Game, trình duyệt, phần mềm cần tốc độ | [ISO C++](https://isocpp.org/) | [LLVM/Clang](https://github.com/llvm/llvm-project), [GCC](https://github.com/gcc-mirror/gcc) | [ISO C++](https://isocpp.org/std/forums) | [Xem](https://youtu.be/i76xPeDr8QA) |
-| 8 | **[C](https://www.open-std.org/jtc1/sc22/wg14/)** | [Dennis Ritchie](https://csapp.cs.cmu.edu/2e/docs/chistory.html) (Bell Labs), khoảng 1972. Để viết hệ điều hành Unix | Hệ điều hành, thiết bị nhúng | [ISO C (WG14)](https://www.open-std.org/jtc1/sc22/wg14/) | [GCC](https://github.com/gcc-mirror/gcc), [LLVM/Clang](https://github.com/llvm/llvm-project) | [Stack Overflow](https://stackoverflow.com/questions/tagged/c) | – |
-| 9 | **[Rust](https://rust-lang.org/)** | [Graydon Hoare](https://prev.rust-lang.org/en-US/faq.html), 2006. Để viết phần mềm hệ thống vừa nhanh vừa an toàn | Phần mềm hệ thống, CLI | [The Rust Book](https://doc.rust-lang.org/book/) | [rust](https://github.com/rust-lang/rust) | [Rust Users](https://users.rust-lang.org) | [Xem](https://youtu.be/LAy7EfGF_1w) |
-| 10 | **[PHP](https://www.php.net/)** | [Rasmus Lerdorf](https://www.php.net/manual/en/history.php.php), 1994. Để theo dõi lượt xem CV online của mình | Website, WordPress | [PHP Docs](https://www.php.net/docs) | [php-src](https://github.com/php/php-src) | [Cộng đồng PHP](https://www.php.net/support.php) | [Xem](https://youtu.be/ozTMD4KxqPY) |
-| 11 | **[Go](https://go.dev/)** | [Robert Griesemer, Rob Pike và Ken Thompson](https://go.dev/doc/faq#history) (Google), 2007. Để vừa dễ viết, vừa biên dịch nhanh, chạy nhanh | Cloud, backend (Docker, Kubernetes) | [Go Docs](https://go.dev/doc/) | [go](https://github.com/golang/go) | [Go Forum](https://forum.golangbridge.org/) | [Xem](https://youtu.be/iN69QnqCp4M) |
-| 12 | **[Pascal](https://www.freepascal.org/)** | [Niklaus Wirth](https://cacm.acm.org/magazines/2021/3/250705-50-years-of-pascal/fulltext) (ETH Zurich), 1970. Để có một ngôn ngữ dễ dạy, viết code có cấu trúc | Dạy lập trình, ứng dụng desktop | [Free Pascal](https://www.freepascal.org/docs.html) | [Free Pascal](https://gitlab.com/freepascal.org/fpc/source) | [Lazarus](https://forum.lazarus.freepascal.org/) | [Xem](https://youtu.be/UI0PX0-M6wg) |
+| 1 | **[JavaScript](https://tc39.es/)** | [Brendan Eich](https://tc39.es/ecma262/#sec-intro) (Netscape), 1995. HTML chỉ hiển thị được nội dung. JavaScript giúp trang web phản ứng với người dùng, và đủ dễ để người không chuyên cũng viết được | Trang web, backend (Node.js) | [Chuẩn ECMAScript](https://tc39.es/ecma262/) | [V8](https://github.com/v8/v8) | [TC39](https://es.discourse.group/) (bàn về chuẩn) | [Xem](https://youtu.be/TdJrj8Up9Hk) |
+| 2 | **SQL** | [Don Chamberlin và Raymond Boyce](https://www.ibm.com/history/relational-database) (IBM), những năm 1970. Trước đó, muốn lấy dữ liệu phải viết cả một chương trình chỉ cách tìm. Với SQL, chỉ cần nói muốn lấy gì, database tự tìm | Truy vấn cơ sở dữ liệu | [PostgreSQL Docs](https://www.postgresql.org/docs/) | [PostgreSQL](https://github.com/postgres/postgres), [SQLite](https://github.com/sqlite/sqlite) | [PostgreSQL Lists](https://lists.postgresql.org/) | – |
+| 3 | **[Python](https://www.python.org/)** | [Guido van Rossum](https://docs.python.org/3/faq/general.html#why-was-python-created-in-the-first-place), 1989. Viết C thì lâu, shell script thì không gọi được hết chức năng của hệ điều hành. Python dễ viết hơn C và làm được nhiều hơn shell script | AI, dữ liệu, tự động hóa | [Python Docs](https://docs.python.org) | [CPython](https://github.com/python/cpython) | [Python Discuss](https://discuss.python.org/) | [Xem](https://youtu.be/d81BcsZmAW4) |
+| 4 | **[TypeScript](https://www.typescriptlang.org/)** | [Anders Hejlsberg và đồng nghiệp](https://learn.microsoft.com/en-us/archive/blogs/somasegar/typescript-javascript-development-at-application-scale) (Microsoft), 2012. JavaScript vốn để viết script nhỏ, code lớn lên thì rất khó sửa. TypeScript thêm type để bắt lỗi sớm, mà vẫn dùng được mọi thứ của JavaScript | Ứng dụng web lớn, JavaScript có type | [TypeScript Docs](https://www.typescriptlang.org/docs/) | [TypeScript](https://github.com/microsoft/TypeScript) | [Cộng đồng TypeScript](https://www.typescriptlang.org/community/) | – |
+| 5 | **[Java](https://www.java.com/)** | [James Gosling và đồng nghiệp](https://computerhistory.org/profile/james-gosling/) (Sun), 1991. C++ phải biên dịch lại cho từng loại máy. Java chạy trên virtual machine, nên viết một lần là chạy được trên nhiều loại máy | Phần mềm doanh nghiệp, Android | [Dev.java](https://dev.java/) | [OpenJDK](https://github.com/openjdk/jdk) | [Stack Overflow](https://stackoverflow.com/questions/tagged/java) | [Xem](https://youtu.be/8kEfqi5okKQ) |
+| 6 | **[C#](https://dotnet.microsoft.com/en-us/languages/csharp)** | [Anders Hejlsberg và đồng nghiệp](https://learn.microsoft.com/en-us/archive/msdn-magazine/2000/september/sharp-new-language-csharp-offers-the-power-of-c-and-simplicity-of-visual-basic) (Microsoft), 2000. C++ mạnh nhưng khó viết, Visual Basic dễ viết nhưng làm được ít hơn. C# muốn vừa mạnh như C++, vừa dễ như Visual Basic | Ứng dụng Windows, web, game (Unity) | [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/) | [Roslyn](https://github.com/dotnet/roslyn) | [Cộng đồng .NET](https://dotnet.microsoft.com/en-us/platform/community) | [Java vs .NET](https://youtu.be/2PUPH0wigsU) |
+| 7 | **[C++](https://isocpp.org/)** | [Bjarne Stroustrup](https://www.stroustrup.com/bs_faq.html#invention) (Bell Labs), 1979. Simula có class nên dễ tổ chức code, C thì chạy nhanh. C++ đưa class vào C để có cả hai | Game, trình duyệt, phần mềm cần tốc độ | [ISO C++](https://isocpp.org/) | [LLVM/Clang](https://github.com/llvm/llvm-project), [GCC](https://github.com/gcc-mirror/gcc) | [ISO C++](https://isocpp.org/std/forums) | [Xem](https://youtu.be/i76xPeDr8QA) |
+| 8 | **[C](https://www.open-std.org/jtc1/sc22/wg14/)** | [Dennis Ritchie](https://csapp.cs.cmu.edu/2e/docs/chistory.html) (Bell Labs), khoảng 1972. Viết hệ điều hành bằng assembly thì quá cực, ngôn ngữ B lại chậm và không có type. C thêm type vào B, đủ nhanh để viết Unix | Hệ điều hành, thiết bị nhúng | [ISO C (WG14)](https://www.open-std.org/jtc1/sc22/wg14/) | [GCC](https://github.com/gcc-mirror/gcc), [LLVM/Clang](https://github.com/llvm/llvm-project) | [Stack Overflow](https://stackoverflow.com/questions/tagged/c) | – |
+| 9 | **[Rust](https://rust-lang.org/)** | [Graydon Hoare](https://prev.rust-lang.org/en-US/faq.html), 2006. C và C++ chạy nhanh nhưng dễ mắc lỗi bộ nhớ. Rust cũng nhanh như vậy, nhưng bắt các lỗi đó ngay lúc biên dịch | Phần mềm hệ thống, CLI | [The Rust Book](https://doc.rust-lang.org/book/) | [rust](https://github.com/rust-lang/rust) | [Rust Users](https://users.rust-lang.org) | [Xem](https://youtu.be/LAy7EfGF_1w) |
+| 10 | **[PHP](https://www.php.net/)** | [Rasmus Lerdorf](https://www.pcworld.com/article/460012/php_creator_extolls_languages_modest_start.html), 1994. Viết web bằng C hay Perl thì phải viết rất nhiều code chỉ để in ra HTML. PHP cho viết thẳng HTML, chỗ nào cần xử lý thì chèn code vào | Website, WordPress | [PHP Docs](https://www.php.net/docs) | [php-src](https://github.com/php/php-src) | [Cộng đồng PHP](https://www.php.net/support.php) | [Xem](https://youtu.be/ozTMD4KxqPY) |
+| 11 | **[Go](https://go.dev/)** | [Robert Griesemer, Rob Pike và Ken Thompson](https://go.dev/doc/faq#history) (Google), 2007. Lúc đó phải chọn một trong ba: biên dịch nhanh, chạy nhanh hoặc dễ viết. Go muốn có cả ba | Cloud, backend (Docker, Kubernetes) | [Go Docs](https://go.dev/doc/) | [go](https://github.com/golang/go) | [Go Forum](https://forum.golangbridge.org/) | [Xem](https://youtu.be/iN69QnqCp4M) |
+| 12 | **[Pascal](https://www.freepascal.org/)** | [Niklaus Wirth](https://cacm.acm.org/magazines/2021/3/250705-50-years-of-pascal/fulltext) (ETH Zurich), 1970. Fortran và Algol chủ yếu để tính toán khoa học, Algol còn nhiều phần rắc rối. Pascal bỏ bớt phần rắc rối, nên dễ dạy và viết được nhiều loại chương trình | Dạy lập trình, ứng dụng desktop | [Free Pascal](https://www.freepascal.org/docs.html) | [Free Pascal](https://gitlab.com/freepascal.org/fpc/source) | [Lazarus](https://forum.lazarus.freepascal.org/) | [Xem](https://youtu.be/UI0PX0-M6wg) |
 
 </div>
 
-<p style="text-align: center"><em>12 ngôn ngữ này do tôi chọn, xếp theo số người dùng. Năm là lúc bắt đầu làm hoặc ra mắt. Dấu – nghĩa là tôi chưa có video.</em></p>
-
-Muốn biết ngôn ngữ nào nhiều người dùng, nhiều việc làm thì xem hai hình dưới đây.
+JavaScript có nhiều người dùng nhất, còn tin tuyển dụng nhắc đến Python nhiều nhất.
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
 
-<svg viewBox="0 0 360 320" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Developer đã dùng: JavaScript 62,0%, SQL 58,4%, Python 58,0%, TypeScript 43,8%, Java 27,6%, C# 27,1%, C++ 24,3%, C 21,8%, Rust 18,0%, PHP 17,7%, Go 16,5%, Pascal 1,9%">
+<svg viewBox="0 0 360 320" width="400" style="overflow: visible; max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Developer đã dùng: JavaScript 62,0%, SQL 58,4%, Python 58,0%, TypeScript 43,8%, Java 27,6%, C# 27,1%, C++ 24,3%, C 21,8%, Rust 18,0%, PHP 17,7%, Go 16,5%, Delphi 1,9%">
 <text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Developer đã dùng</text>
 <path d="M180 170L107.5 113.4A92 92 0 0 1 191.5 78.7Z" fill="rgb(var(--black))" fill-opacity="0.95" stroke="rgb(var(--surface))" stroke-width="2"><title>JavaScript 62,0%</title></path>
 <text x="154.8" y="113.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">1</text>
@@ -143,7 +137,7 @@ Muốn biết ngôn ngữ nào nhiều người dùng, nhiều việc làm thì 
 <text x="90.2" y="122.8" text-anchor="end" font-size="14" fill="rgb(var(--black))">Go <tspan fill="rgb(var(--gray))">16,5%</tspan></text>
 <path d="M180 170L105.7 115.7A92 92 0 0 1 107.5 113.4Z" fill="rgb(var(--black))" fill-opacity="0.12" stroke="rgb(var(--surface))" stroke-width="2"><title>Pascal 1,9%</title></path>
 <path d="M105.0 113.3L89.6 93.5" stroke="rgb(var(--gray))" stroke-width="1" fill="none"/>
-<text x="86.6" y="94.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">12 Pascal <tspan fill="rgb(var(--gray))">1,9%</tspan></text>
+<text x="86.6" y="94.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">12 Delphi <tspan fill="rgb(var(--gray))">1,9%</tspan></text>
 </svg>
 
 <svg viewBox="0 0 360 320" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Tin tuyển dụng: JavaScript 3,1%, SQL 7,7%, Python 10,7%, TypeScript 2,6%, Java 4,4%, C# 1,5%, C++ 2,7%, Rust 0,7%">
@@ -175,13 +169,9 @@ Muốn biết ngôn ngữ nào nhiều người dùng, nhiều việc làm thì 
 
 </div>
 
-<p style="text-align: center"><em>Một người có thể dùng nhiều ngôn ngữ, một tin tuyển dụng cũng có thể cần nhiều ngôn ngữ, nên các số không cộng lại thành 100%. Miếng to hay nhỏ chỉ để so sánh.</em></p>
+<p style="text-align: center"><em>Nguồn: <a href="https://survey.stackoverflow.co/2026/technology/data">Stack Overflow 2026</a>, <a href="https://www.seekerscore.com/blog/most-requested-programming-languages-2026">SeekerScore 7/2026</a> (mọi ngành nghề, chưa có số của C, PHP, Go và Pascal)</em></p>
 
-**Developer đã dùng** là phần trăm developer dùng ngôn ngữ đó nhiều trong năm qua, lấy từ [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data). **Tin tuyển dụng** là phần trăm tin tuyển dụng có nhắc đến ngôn ngữ đó, lấy từ [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026). Số tuyển dụng thấp hơn nhiều vì tính trên tất cả các ngành nghề, không riêng ngành IT. Tôi chưa có số tuyển dụng của C, PHP, Go và Pascal.
-
-Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Các video là của kênh Người Thành Công.
-
-Chọn được ngôn ngữ rồi thì bắt đầu bằng bảng thứ hai:
+Chọn được ngôn ngữ rồi thì chạy thử một chương trình nhỏ, sau đó làm quen với công cụ của nó.
 
 <div align="center">
 
@@ -193,24 +183,22 @@ Chọn được ngôn ngữ rồi thì bắt đầu bằng bảng thứ hai:
 | 4 | **TypeScript** | <span style="white-space: nowrap">`tsc hello.ts`</span> rồi <span style="white-space: nowrap">`node hello.js`</span> | npm | `tsconfig.json`, còn lại như JavaScript |
 | 5 | **Java** | <span style="white-space: nowrap">`java Hello.java`</span> | Maven, Gradle | `pom.xml`, JUnit, `jdb` |
 | 6 | **C#** | <span style="white-space: nowrap">`dotnet run`</span> | NuGet | `.csproj`, <span style="white-space: nowrap">`dotnet test`</span>, Visual Studio |
-| 7 | **C++** | <span style="white-space: nowrap">`g++ hello.cpp`</span> | vcpkg | `CMakeLists.txt`, GoogleTest, `gdb` |
-| 8 | **C** | <span style="white-space: nowrap">`gcc hello.c`</span> | vcpkg | `CMakeLists.txt`, CTest, `gdb` |
+| 7 | **C++** | <span style="white-space: nowrap">`g++ hello.cpp`</span> rồi <span style="white-space: nowrap">`./a.out`</span> | vcpkg | `CMakeLists.txt`, GoogleTest, `gdb` |
+| 8 | **C** | <span style="white-space: nowrap">`gcc hello.c`</span> rồi <span style="white-space: nowrap">`./a.out`</span> | vcpkg | `CMakeLists.txt`, CTest, `gdb` |
 | 9 | **Rust** | <span style="white-space: nowrap">`cargo run`</span> | Cargo | `Cargo.toml`, <span style="white-space: nowrap">`cargo test`</span>, <span style="white-space: nowrap">`rust-gdb`</span> |
 | 10 | **PHP** | <span style="white-space: nowrap">`php hello.php`</span> | Composer | `composer.json`, PHPUnit, Xdebug |
 | 11 | **Go** | <span style="white-space: nowrap">`go run hello.go`</span> | <span style="white-space: nowrap">`go get`</span> | `go.mod`, <span style="white-space: nowrap">`go test`</span>, Delve |
-| 12 | **Pascal** | <span style="white-space: nowrap">`fpc hello.pas`</span> | fppkg | `.lpi` (Lazarus), FPCUnit, `gdb` |
+| 12 | **Pascal** | <span style="white-space: nowrap">`fpc hello.pas`</span> rồi <span style="white-space: nowrap">`./hello`</span> | fppkg | `.lpi` (Lazarus), FPCUnit, `gdb` |
 
 </div>
 
-<p style="text-align: center"><em>Bảng chỉ ghi cách hay gặp. C, C++ và Pascal biên dịch xong thì phải chạy file vừa tạo ra.</em></p>
-
-Bốn câu cuối không có trong bảng. Đó là phần fundamental, phải tự tìm trong code thật thì mới hiểu. Công thức dưới đây giúp bạn làm việc đó.
+Chạy được rồi thì còn bốn câu cuối, tức là phần fundamental. Phần này phải tìm trong code thật thì mới hiểu.
 
 ## Công thức học ngược
 
 <p style="text-align: center"><strong>Code thật → Pattern → Tự làm → Vì sao</strong></p>
 
-Công thức có bốn bước, dành cho người đã biết ít nhất một ngôn ngữ. Học ngôn ngữ nào cũng làm như nhau. Trong bảng dưới đây, mỗi cột là một bước, áp dụng cho bốn ngôn ngữ khác nhau.
+Công thức này dành cho người đã biết ít nhất một ngôn ngữ. Học ngôn ngữ nào cũng làm như nhau, ví dụ:
 
 <div align="center">
 
@@ -222,10 +210,6 @@ Công thức có bốn bước, dành cho người đã biết ít nhất một 
 | **Go** | [GitHub CLI](https://github.com/cli/cli), để dùng GitHub bằng lệnh | `if err != nil`, hơn 3.400 dòng | Viết hàm đọc file, không đọc được thì trả về lỗi | Vì sao không có exception? |
 
 </div>
-
-<p style="text-align: center"><em>Số dòng là số dòng code có pattern đó trong repo, không tính file test.</em></p>
-
-Cách làm từng bước như sau.
 
 ### Chọn code thật để đọc
 
@@ -239,18 +223,11 @@ Những thứ lặp lại nhiều như vậy gọi là **pattern**. Pattern nào
 
 Muốn biết thì phải đếm. Nếu hỏi AI, có khi nó chỉ đoán. Vì vậy nên bảo AI viết một script để đếm trên code thật:
 
-<div style="max-width: 30rem; margin: 1.5rem auto; border: 1.5px solid var(--accent); border-radius: 8px; overflow: hidden">
-<div style="background: var(--accent); color: rgb(var(--paper)); padding: 0.5rem 1rem; text-align: center; font-weight: 700">Prompt: “Viết một script để…”</div>
-<div style="display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 1.2rem; padding: 1rem 1.2rem">
-<strong>1. Tải</strong><span>các repo này về máy</span>
-<strong>2. Bỏ qua</strong><span>file test và generated code</span>
-<strong>3. Đếm</strong><span>cú pháp nào và hàm có sẵn nào được dùng nhiều nhất</span>
-</div>
-</div>
+> Viết script tải các repo này về rồi đếm: cú pháp nào và hàm có sẵn nào được dùng nhiều nhất. Bỏ qua file test và generated code.
 
 Có kết quả rồi thì tự đếm lại vài file, xem script đếm có đúng không.
 
-Ví dụ, hai hình dưới đây là kết quả đếm những hàm có sẵn khi cài ngôn ngữ, trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo).
+Ví dụ, đây là những hàm có sẵn được gọi nhiều nhất trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo), tính theo phần trăm số lần gọi:
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
 
@@ -274,26 +251,24 @@ Ví dụ, hai hình dưới đây là kết quả đếm những hàm có sẵn 
 
 </div>
 
-<p style="text-align: center"><em>Năm hàm được gọi nhiều nhất, tính theo phần trăm số lần gọi hàm có sẵn.</em></p>
-
-Với Python, **9 hàm** đã chiếm một nửa số lần gọi. Với Go chỉ cần **5 hàm** trong hình. Vậy nên học những hàm này trước.
+Với Python, **9 hàm** đã chiếm một nửa số lần gọi. Với Go chỉ cần **5 hàm**. Vậy nên học những hàm này trước.
 
 ### Tự viết lại
 
-Trước tiên, đọc kỹ một đoạn code có pattern đó, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì **tự làm**: viết một chương trình nhỏ có dùng pattern đó, không nhìn code mẫu, cũng không nhờ AI viết. Cột **Tự làm** trong bảng trên có một bài nhỏ cho mỗi pattern.
+Trước tiên, đọc kỹ một đoạn code có pattern đó, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì **tự làm**: viết một chương trình nhỏ có dùng pattern đó, không nhìn code mẫu, cũng không nhờ AI viết.
 
 Viết xong mới đưa cho AI review. [Một nghiên cứu](https://arxiv.org/abs/2601.20245v3) cho 52 developer học một thư viện mới. Khi làm bài kiểm tra, nhóm dùng AI có điểm thấp hơn nhóm tự làm, chênh nhau nhiều nhất ở phần debug. Cách "viết trước, sửa sau" tôi có nói kỹ hơn trong bài [How to learn?](/chlog/blog/how_to_learn/).
 
 ### Hỏi vì sao
 
-Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Không trả lời được thì mới chỉ là bắt chước. Những câu hỏi như vậy thì nên tra docs. Dưới đây là câu trả lời trong docs của bốn ngôn ngữ trên:
+Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Không trả lời được thì mới chỉ là bắt chước. Những câu hỏi như vậy thì nên tra docs:
 
 - **JavaScript:** Chương trình JavaScript [chỉ làm một việc tại một thời điểm](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing), đứng chờ việc nào lâu thì cả chương trình bị treo. Vì vậy việc lâu như tải dữ liệu được chạy riêng, còn `await` dùng để lấy kết quả khi xong.
 - **Python:** `self.name` là dữ liệu của object, còn `name` chỉ là biến trong hàm. Python không bắt khai báo biến, nên [phải ghi `self`](https://docs.python.org/3/faq/design.html#why-must-self-be-used-explicitly-in-method-definitions-and-calls) để phân biệt.
 - **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị có một chủ, chủ hết scope thì bộ nhớ được dọn. Hàm khác muốn dùng thì mượn bằng `&`, chủ vẫn giữ giá trị đó.
 - **Go:** Nhóm làm Go cho rằng exception làm code rối, nên Go [không có exception](https://go.dev/doc/faq#exceptions). Lỗi là một giá trị hàm trả về, bạn phải tự kiểm tra bằng `if`.
 
-Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó. Ví dụ về Rust, Go và JavaScript cũng trả lời luôn ba trong bốn câu cuối: bộ nhớ, lỗi và làm nhiều việc cùng lúc. Còn `self` là chuyện riêng của Python.
+Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó.
 
 Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.
 
@@ -324,7 +299,7 @@ Tóm lại, dùng AI nhiều hay ít không quan trọng bằng việc bạn có
 
 </div>
 
-<p style="text-align: center"><em>Bảng này tôi làm theo bảng bốn ô trong bài nói của Tao. Ô "Học ngược" là mục tiêu, chưa được kiểm chứng.</em></p>
+<p style="text-align: center"><em>Phỏng theo bảng bốn ô trong bài nói của Tao</em></p>
 
 Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sớm làm được việc, dùng AI nhiều mà vẫn hiểu.
 
