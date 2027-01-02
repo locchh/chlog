@@ -1,6 +1,6 @@
 ---
 title: "Học ngược một ngôn ngữ lập trình"
-description: "Một cách học ngôn ngữ mới khi có AI: bắt đầu từ code thật và kết thúc ở nền tảng. Kèm nguồn chính thức của 12 ngôn ngữ và câu trả lời cho sáu lo lắng thường gặp."
+description: "Học từ trang đầu của sách thì lâu, giao hết cho AI thì không hiểu gì. Đây là cách thứ ba: mở code thật ra trước, rồi đi ngược về nền tảng."
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
@@ -8,15 +8,25 @@ draft: true
 dense: true
 ---
 
-AI viết được code của hầu hết ngôn ngữ. Nhưng người đọc, sửa và chịu trách nhiệm cho code đó vẫn là bạn. Vì vậy bạn vẫn cần **nền tảng**, tức là hiểu vì sao ngôn ngữ hoạt động như vậy.
+Giả sử tuần sau bạn phải làm một dự án viết bằng Go, mà bạn chưa viết dòng Go nào. Bạn sẽ mở gì ra trước?
 
-Học theo cách cũ thì lâu mới làm được việc. Ví dụ, [một bài hướng dẫn của GeeksforGeeks](https://www.geeksforgeeks.org/blogs/steps-to-learn-and-master-a-programming-language/) đi từ khái niệm cơ bản, đến phần nâng cao, đến luyện tập, rồi mới làm dự án. Học xong từng đó vẫn chưa hết, vì thư viện nhiều đến mức không ai đọc hết được. Vậy học thế nào để sớm làm được việc mà không mất nền tảng?
+Cách thứ nhất là mở sách, học từ trang đầu: biến, vòng lặp, hàm. Cách này chắc, nhưng lâu. Học cả tháng vẫn chưa đụng đến dự án thật.
 
-Câu trả lời của tôi là **học ngược**, dành cho người đã biết viết code. Bạn bắt đầu từ code thật, rồi đi ngược về nền tảng trong tài liệu chính thức. Muốn đi ngược thì phải biết đích ở đâu, nên tôi bắt đầu bằng bảng nguồn chính thức.
+Cách thứ hai là bảo AI viết hết. Cách này nhanh, cho đến khi code bị lỗi. Lúc đó bạn mở ra đọc và không hiểu gì cả.
 
-## Tra nguồn chính thức của 12 ngôn ngữ
+Cách đầu cho bạn nền tảng, nhưng lâu mới làm được dự án. Cách sau xong dự án, nhưng bạn không hiểu code. Có cách nào được cả hai không?
 
-Hai cột quan trọng nhất là **Tài liệu** và **Mã nguồn**, tức là code của chính ngôn ngữ đó. Đây là nơi bạn quay về để kiểm tra những gì AI nói. Các cột còn lại giúp bạn chọn ngôn ngữ, hỏi người thật và xem ngôn ngữ ra đời như thế nào.
+Hãy nhớ lại bạn học tiếng Việt như thế nào. Không ai dạy bạn ngữ pháp trước. Bạn nghe người lớn nói, câu nào nghe nhiều thì bắt chước, nói sai thì được sửa. Mấy năm sau đi học, bạn mới biết danh từ với động từ là gì.
+
+Ngôn ngữ lập trình cũng học được như vậy. Xem code thật trước, bắt chước thứ hay gặp, rồi mới hỏi vì sao. Tôi gọi đó là **học ngược**.
+
+Nhưng bắt chước thì phải bắt chước đúng người. AI có thể nói sai mà nghe vẫn rất đúng. Vì vậy, việc đầu tiên là biết chỗ nào đáng tin.
+
+## Biết chỗ nào đáng tin trước khi học
+
+Chỗ đáng tin nhất là nơi do chính những người làm ra ngôn ngữ viết. Mỗi ngôn ngữ có hai chỗ như vậy: **tài liệu** chính thức, và **mã nguồn**, tức là code của chính ngôn ngữ đó.
+
+Tôi gom sẵn chúng cho 12 ngôn ngữ. Nếu bạn đã biết mình cần học gì, chỉ cần xem đúng một dòng. Nếu chưa, xem cột **Dùng để làm gì** trước, rồi xem có bao nhiêu người dùng và bao nhiêu tin tuyển dụng nhắc đến nó.
 
 | Ngôn ngữ | Dùng để làm gì | Dev dùng / Tin tuyển | Tài liệu | Mã nguồn | Diễn đàn | Video |
 |---|---|---|---|---|---|---|
@@ -33,84 +43,95 @@ Hai cột quan trọng nhất là **Tài liệu** và **Mã nguồn**, tức là
 | **Go** | Cloud, backend (Docker, Kubernetes) | 16,5% / – | [Go Docs](https://go.dev/doc/) | [go](https://github.com/golang/go) | [Go Forum](https://forum.golangbridge.org/) | [Xem](https://youtu.be/iN69QnqCp4M) |
 | **Pascal** | Dạy lập trình, ứng dụng desktop | 1,9% / – | [Free Pascal](https://www.freepascal.org/docs.html) | [Free Pascal](https://gitlab.com/freepascal.org/fpc/source) | [Lazarus](https://forum.lazarus.freepascal.org/) | [Xem](https://youtu.be/UI0PX0-M6wg) |
 
-- **Dev dùng** là phần trăm developer đã làm nhiều với ngôn ngữ đó trong năm qua, theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data). Pascal được tính qua Delphi, một ngôn ngữ phát triển từ Pascal.
-- **Tin tuyển** là phần trăm tin tuyển dụng có nhắc đến ngôn ngữ đó, tính trên mọi ngành nghề, theo [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026).
-- **SQL** không có một mã nguồn chung, nên tôi chọn hai cơ sở dữ liệu phổ biến là PostgreSQL và SQLite.
-- Dấu **–** nghĩa là tôi chưa có số liệu hoặc video. Các video đều của kênh Người Thành Công.
+Số **Dev dùng** lấy từ [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data): bao nhiêu phần trăm developer đã làm nhiều với ngôn ngữ đó trong năm qua. Pascal được tính qua Delphi, một ngôn ngữ phát triển từ nó. Số **Tin tuyển** lấy từ [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026), tính trên tin tuyển dụng của mọi ngành nghề, nên nhìn thấp hơn.
 
-Đừng đọc những tài liệu này từ đầu đến cuối, vì như vậy là quay lại cách cũ. Chúng dành cho bước cuối của công thức dưới đây.
+Dấu **–** là chỗ tôi chưa có số liệu hoặc video. Các video đều của kênh Người Thành Công, kể ngôn ngữ đó ra đời như thế nào.
 
-## Học ngược từ code thật về nền tảng
+Chọn được dòng của mình rồi thì lưu link lại, khoan đọc. Đọc từ đầu đến cuối là quay về cách thứ nhất. Khi nào có câu hỏi, bạn mới mở nó ra.
+
+Vậy câu hỏi ở đâu ra? Từ code thật.
+
+## Đi từ code thật về nền tảng
 
 > **Code thật → Pattern → Tự làm → Vì sao**
 
-Tôi dùng Go làm ví dụ cho cả bốn bước.
+Nghĩa là mở code thật ra xem, tìm thứ lặp lại nhiều, tự viết lại nó, rồi hỏi vì sao nó như vậy. Giờ đi thử một vòng với Go, ngôn ngữ bạn phải học tuần sau.
 
-### Chọn repo giống việc bạn muốn làm
+### Mở code thật ra xem
 
-**Code thật** là code của những sản phẩm đang chạy. Chọn vài repo cùng lĩnh vực với việc bạn muốn làm, vì chúng dùng đúng những thứ bạn sẽ gặp.
+Code thật là code của những sản phẩm người ta đang dùng. Rất nhiều sản phẩm để code công khai trên GitHub, mỗi dự án nằm trong một **repo**. Bạn chọn repo nào giống thứ bạn sắp làm. Đây không phải cột **Mã nguồn** trong bảng. Cột đó là code của chính ngôn ngữ, để dành tra sau.
 
-Go hay được dùng cho công cụ dòng lệnh và backend, nên ví dụ này lấy sáu repo: [GitHub CLI](https://github.com/cli/cli), [Docker CLI](https://github.com/docker/cli), [Prometheus](https://github.com/prometheus/prometheus), [Gin](https://github.com/gin-gonic/gin), [etcd](https://github.com/etcd-io/etcd) và [Hugo](https://github.com/gohugoio/hugo).
-
-### Đếm để biết nên học gì trước
-
-Sáu repo đó có hàng nghìn file, nên cũng không thể đọc hết. Thay vào đó, tìm **pattern**, tức là những thứ lặp lại nhiều nhất. Cái gì lặp lại thì học, cái gì hiếm thì tra.
-
-Đừng hỏi AI "cái gì hay dùng nhất", vì nó có thể đoán. Bảo nó viết script để đếm trên code thật:
-
-```text
-Viết script đếm trong các repo
-này: hàm nào của thư viện chuẩn
-được gọi nhiều nhất, câu if nào
-lặp lại nhiều nhất, thư viện
-ngoài nào có ở nhiều repo nhất.
-Bỏ file test và code tự sinh.
-```
-
-Kết quả ngắn hơn nhiều so với cả ngôn ngữ:
-
-- **Hàm:** thư viện chuẩn của Go có hơn 1.600 hàm, nhưng 12 hàm đã chiếm một nửa số lần gọi. Đứng đầu là `fmt.Errorf`, hàm tạo ra một lỗi.
-- **Cú pháp:** hơn một phần tư số câu `if` là `if err != nil`, câu kiểm tra xem có lỗi không.
-- **Thư viện ngoài:** bốn trong sáu repo dùng `cobra`, một thư viện để làm công cụ dòng lệnh.
-
-Hai kết quả đầu cùng chỉ về một chỗ: với Go, học cách xử lý lỗi trước. Ngôn ngữ khác hoặc repo khác sẽ cho danh sách khác, nhưng cách làm vẫn vậy.
-
-### Tự viết lại trước khi hỏi AI
-
-Biết nên học gì trước rồi thì xem vài chỗ trong repo dùng pattern đó. Sau đó **tự làm**: viết một chương trình nhỏ có dùng nó. Ở đây là chương trình đọc một file và báo lỗi khi không mở được. Phần chính chỉ có vài dòng:
+Ví dụ, [GitHub CLI](https://github.com/cli/cli) là công cụ để dùng GitHub bằng dòng lệnh, viết bằng Go. Mở [một file](https://github.com/cli/cli/blob/dfdeb21ac541c614fa420a4ebff074904793255e/internal/skills/installer/installer.go#L324-L327) trong đó, bạn gặp đoạn này (tôi ngắt dòng cho dễ đọc):
 
 ```go
-data, err := os.ReadFile(path)
+content, err := os.ReadFile(p)
 if err != nil {
 	return fmt.Errorf(
-		"đọc file: %w", err)
+		"could not read %s: %w",
+		p, err)
 }
 ```
 
-Viết xong rồi mới nhờ AI góp ý, vì nhờ nó làm từ đầu thì bạn dễ học được ít hơn. Trong [một nghiên cứu với 52 developer](https://arxiv.org/abs/2601.20245v3) học một thư viện mới, nhóm dùng AI làm bài kiểm tra kém hơn nhóm tự làm, rõ nhất ở các câu về tìm lỗi. Bài [How to learn?](/chlog/blog/how_to_learn/) nói kỹ hơn về cách viết trước, sửa sau.
+Chưa hiểu cũng không sao. Cứ kéo lên một chút, bạn lại thấy `if err != nil`. Kéo thêm chút nữa, lại thấy nó. Ba lần trong chưa tới 30 dòng. Cả repo có hơn 3.000 dòng như vậy.
 
-### Hỏi vì sao cho đến khi chạm nền tảng
+Một thứ lặp lại nhiều đến thế thì chắc chắn phải học. Nhưng còn những thứ nào khác cũng lặp lại như vậy?
 
-Viết được đoạn code trên chưa có nghĩa là hiểu nó. Bước cuối là hỏi **vì sao** người ta viết như vậy, rồi tìm câu trả lời trong tài liệu chính thức ở bảng trên.
+### Tìm thứ lặp lại nhiều nhất
 
-Vì sao Go phải kiểm tra lỗi bằng `if` nhiều như thế? [Tài liệu của Go](https://go.dev/doc/faq#exceptions) trả lời: nhóm làm Go cho rằng `try-catch` làm code rối, nên Go không có nó. Một hàm trả lỗi về như một giá trị bình thường, và nơi gọi hàm tự kiểm tra.
+Thứ lặp đi lặp lại đó gọi là **pattern**. Nên học pattern trước, vì học một lần mà gặp lại cả nghìn lần. Còn thứ hiếm gặp thì khi nào gặp hãy tra.
 
-Đó là nền tảng: bạn không chỉ biết gõ `if err != nil`, mà còn hiểu vì sao Go cần nó. Xong một vòng, lấy pattern tiếp theo trong danh sách và làm lại.
+Muốn biết thứ nào lặp lại nhiều thì phải đếm. Dễ đếm nhất là các hàm trong **thư viện chuẩn**, tức là những hàm có sẵn khi cài Go. Nhưng đếm bằng mắt thì không nổi. Hỏi AI "cái gì hay dùng nhất" thì nó có thể đoán. Cách chắc hơn là bảo AI viết một script, rồi để script đếm:
 
-## Trả lời sáu lo lắng khi học cùng AI
+```text
+Viết script tải các repo này
+về rồi đếm: hàm nào trong thư
+viện chuẩn của Go được gọi
+nhiều nhất. Bỏ qua file test
+và code do máy sinh ra.
+```
 
-Bốn bước đó cũng trả lời những lo lắng thường gặp khi học. Năm lo lắng đầu đi theo thứ tự các bước, còn lo lắng cuối là về cả vòng.
+Để không phụ thuộc vào một repo, ví dụ này đếm trên sáu repo: GitHub CLI, [Docker CLI](https://github.com/docker/cli), [Prometheus](https://github.com/prometheus/prometheus), [Gin](https://github.com/gin-gonic/gin), [etcd](https://github.com/etcd-io/etcd) và [Hugo](https://github.com/gohugoio/hugo).
 
-**Bắt đầu từ đâu?** Từ vài repo giống việc bạn muốn làm. Nếu chưa từng viết code thì repo thật còn quá khó, nên học một khóa nhập môn trước, như [CS50](https://cs50.harvard.edu/x/) của Harvard.
+Thư viện chuẩn của Go có hơn 1.600 hàm, nhưng **chỉ 12 hàm đã chiếm một nửa số lần gọi**. Giống như tiếng Anh: từ điển rất dày, nhưng nói chuyện hằng ngày chỉ cần khoảng 3.000 từ.
 
-**Quá nhiều thư viện thì học sao hết?** Không cần học hết. Bước đếm cho biết thư viện nào có ở nhiều repo, như `cobra` ở trên. Học những thư viện đó trước, và chỉ đọc phần bạn cần.
+Ba hàm đứng đầu là `fmt.Errorf`, `fmt.Sprintf` và `errors.New`. Hàm thứ nhất và thứ ba đều dùng để tạo ra một lỗi. Vậy là bạn biết phải học gì đầu tiên: với Go, đó là **cách xử lý lỗi**.
 
-**Còn cần nhớ cú pháp không?** Không cần ngồi học thuộc. Cú pháp hay lặp lại như `if err != nil` thì gõ nhiều sẽ nhớ, còn cú pháp hiếm thì tra.
+Giờ nhìn lại đoạn code lúc nãy thì hiểu được. `os.ReadFile` đọc một file và trả về hai thứ: nội dung file và lỗi. `nil` là không có gì, nên `if err != nil` nghĩa là "nếu có lỗi". Khi đó `fmt.Errorf` tạo ra một lỗi mới, trong đó `%s` là tên file và `%w` là lỗi gốc.
 
-**Dùng AI có mất kỹ năng không?** Có thể, nếu bạn luôn để AI viết thay. Nhiều người cũng sợ điều này. Trong [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do phổ biến nhất để tránh dùng AI là sợ mất kỹ năng, hoặc sợ đang dạy AI để nó thay mình. Bước tự làm là để giữ kỹ năng đó.
+### Tự viết lại thứ đó
 
-**AI sai hoặc bịa ra thư viện thì sao?** AI giải thích gì thì so với tài liệu chính thức, như ở bước vì sao. Nó đề xuất thư viện nào thì kiểm tra trước khi cài. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thấy cả 16 model được thử đều có lúc đề xuất thư viện không tồn tại, và kẻ xấu có thể đăng ký đúng cái tên đó để phát tán mã độc.
+Đọc hiểu rồi vẫn chưa phải là biết. Đóng repo lại và tự viết một chương trình thật nhỏ: một hàm đọc file, không đọc được thì trả lỗi về, rồi `main` gọi hàm đó và in lỗi ra. Phần khung thì chép từ [bài bắt đầu của Go](https://go.dev/doc/tutorial/getting-started).
 
-**Không có thời gian thì học sao?** Học ngay trong việc đang làm. [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể rằng deadline quá gấp nên phải dùng AI, và không có được kinh nghiệm thật. Nếu bạn cũng vậy, mỗi task chỉ cần một vòng nhỏ: chọn một đoạn hay lặp lại mà bạn chưa hiểu, tự viết lại nó, rồi hỏi vì sao.
+Lần đầu chắc sẽ sai. Sai chỗ nào thì đó là chỗ bạn chưa biết. Lúc này mới đưa code cho AI và hỏi sai ở đâu.
 
-Quay lại câu hỏi ban đầu: học ngược giúp bạn sớm làm được việc vì bạn học thứ hay gặp trước, và không mất nền tảng vì vòng nào cũng kết thúc ở câu hỏi vì sao. Đây là ý tưởng của tôi, và tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước. Tuần này, bạn có thể tự thử một vòng với một ngôn ngữ trong bảng.
+Sao không nhờ AI viết luôn cho nhanh? Vì như vậy giống nhờ người khác tập tạ hộ: tạ vẫn lên, nhưng bạn không khỏe hơn. Có [một nghiên cứu với 52 developer](https://arxiv.org/abs/2601.20245v3) học một thư viện mới. Khi kiểm tra lại, nhóm dùng AI làm kém hơn nhóm tự làm, rõ nhất ở phần tìm lỗi. Bài [How to learn?](/chlog/blog/how_to_learn/) nói kỹ hơn về cách viết trước, sửa sau này.
+
+### Hỏi vì sao nó như vậy
+
+Giờ bạn viết được `if err != nil`. Nhưng nếu từng viết Python hay Java, bạn sẽ thấy nó lạ. Ở đó người ta gom lỗi lại xử lý một chỗ bằng `try`, gọi là exception. Vì sao Go bắt kiểm tra từng lần một?
+
+Đây là câu hỏi thật đầu tiên của bạn, và là lúc mở link tài liệu đã lưu. Tài liệu Go có đúng câu này: [Why does Go not have exceptions?](https://go.dev/doc/faq#exceptions) Họ trả lời rằng cách kia làm code rối. Nó còn khiến người ta coi những lỗi bình thường, như không mở được file, là chuyện bất thường. Nên trong Go, hàm trả lỗi về như một giá trị bình thường, và bạn phải tự xem có lỗi hay không.
+
+Đó là một mảnh **nền tảng**. Bạn bắt đầu từ vài dòng code không hiểu gì, và kết thúc bằng việc hiểu vì sao Go được làm như vậy. Mỗi vòng sau thêm một mảnh nữa.
+
+> **Bài học:** đừng học xong ngôn ngữ rồi mới đọc code. Đọc code để biết mình cần học gì.
+
+Xong một vòng. Vòng sau lấy hàm tiếp theo trong danh sách, ở đây là `fmt.Sprintf` (ghép giá trị vào chuỗi, giống f-string của Python), rồi làm lại.
+
+## Những điều bạn vẫn còn lo
+
+Trước khi có công thức này, tôi cũng lo mấy chuyện dưới đây.
+
+**Chưa biết gì thì bắt đầu từ đâu?** Nếu chưa từng viết code bằng ngôn ngữ nào, code thật còn quá khó. Học một khóa nhập môn trước, như [CS50](https://cs50.harvard.edu/x/) của Harvard, rồi quay lại đây. Nếu đã biết một ngôn ngữ khác, bắt đầu từ repo luôn.
+
+**Nhưng repo nào cũng dùng cả đống thư viện, học sao hết?** Không cần học hết. Đếm giống như đếm hàm. Mỗi repo có một file ghi nó dùng thư viện nào: Go là `go.mod`, JavaScript là `package.json`. Bảo AI viết script đếm thư viện nào có ở nhiều repo nhất. Trong sáu repo Go ở trên, bốn repo dùng `cobra`, thư viện để làm công cụ dòng lệnh. Học nó trước, và chỉ đọc phần bạn cần.
+
+**Còn cú pháp, có phải học thuộc không?** Không. Thứ lặp lại nhiều như `if err != nil` thì viết vài lần là nhớ. Thứ hiếm thì tra.
+
+**Cái gì cũng tra, cũng hỏi AI, lâu dần có mất kỹ năng không?** Có thể, nếu bạn luôn để AI viết thay. Nhiều người cũng sợ điều này. Trong [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do phổ biến nhất để tránh dùng AI là sợ mất kỹ năng, hoặc sợ đang dạy AI để nó thay mình. Vì vậy bước tự viết là bước không được bỏ.
+
+**Mà AI nói sai thì sao biết?** So với tài liệu chính thức, như vừa làm ở bước cuối. Riêng thư viện thì phải kiểm tra trước khi cài. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, và model nào cũng có lúc bịa ra thư viện không tồn tại. Kẻ xấu có thể đăng ký đúng cái tên bịa đó rồi bỏ mã độc vào.
+
+**Làm từng đó thì lấy đâu ra thời gian?** Làm ngay trong việc hằng ngày. [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể rằng deadline gấp quá nên phải dùng AI, và rốt cuộc không có được kinh nghiệm thật. Nếu bạn cũng vậy, mỗi task chỉ lấy một đoạn hay lặp lại mà bạn chưa hiểu. Tự viết lại nó, rồi hỏi vì sao.
+
+Vậy nếu tuần sau phải làm Go, đừng mở trang đầu của sách, cũng đừng giao hết cho AI. Mở một repo, tìm thứ lặp lại nhiều nhất, tự viết lại nó, rồi hỏi vì sao. Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên bạn cứ thử đúng một vòng. Cuối tuần, xem mình giải thích được điều gì mà đầu tuần còn chưa biết.
