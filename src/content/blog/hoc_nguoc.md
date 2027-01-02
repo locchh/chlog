@@ -4,7 +4,7 @@ description: "Bây giờ ai cũng nhờ AI viết code được, nhưng có hi�
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
-draft: true
+draft: false
 dense: true
 lang: vi
 ---
@@ -15,9 +15,9 @@ Hồi chưa có AI, học như vậy là hợp lý. Muốn viết được chư�
 
 Bây giờ thì khác. Một người chưa biết gì về một ngôn ngữ cũng có thể nhờ AI viết ra chương trình chạy được bằng ngôn ngữ đó. Nhưng khi chương trình bị lỗi, vẫn phải có người hiểu code để sửa.
 
-Vì vậy, theo tôi, thứ quan trọng nhất cần học bây giờ là **fundamental**: hiểu vì sao ngôn ngữ được thiết kế như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài không phải là mục tiêu cuối cùng, quan trọng hơn là con người có hiểu toán hay không. Khi AI giải được ngày càng nhiều bài, sự khác nhau này càng rõ.
+Vì vậy, theo tôi, thứ quan trọng nhất cần học bây giờ là **fundamental**: hiểu vì sao code viết như vậy và vì sao ngôn ngữ được thiết kế như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài không phải là mục tiêu cuối cùng, quan trọng hơn là con người có hiểu toán hay không. Khi AI giải được ngày càng nhiều bài, sự khác nhau này càng rõ.
 
-Cách học cũ vẫn dạy fundamental, nhưng quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết được. Vậy làm sao để sớm làm được việc mà vẫn nắm được fundamental? Có thể thử học theo thứ tự ngược lại, gọi là **học ngược**:
+Cách học cũ vẫn dạy fundamental, nhưng quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết được. Vậy làm sao để sớm làm được việc mà vẫn nắm được fundamental? Nếu đã biết ít nhất một ngôn ngữ, bạn có thể thử học theo thứ tự ngược lại, gọi là **học ngược**:
 
 <div align="center">
 
@@ -99,73 +99,74 @@ Ngôn ngữ nào ra đời cũng vì những ngôn ngữ có trước còn thi�
 
 JavaScript có nhiều người dùng nhất, còn tin tuyển dụng nhắc đến Python nhiều nhất.
 
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.5rem">
 
-<svg viewBox="0 0 360 320" width="400" style="overflow: visible; max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Developer đã dùng: JavaScript 62,0%, SQL 58,4%, Python 58,0%, TypeScript 43,8%, Java 27,6%, C# 27,1%, C++ 24,3%, C 21,8%, Rust 18,0%, PHP 17,7%, Go 16,5%, Pascal 1,9%">
-<text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Developer đã dùng</text>
-<path d="M180 170L107.5 113.4A92 92 0 0 1 191.5 78.7Z" fill="rgb(var(--black))" fill-opacity="0.95" stroke="rgb(var(--surface))" stroke-width="2"><title>JavaScript 62,0%</title></path>
-<text x="154.8" y="113.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">1</text>
-<text text-anchor="end" font-size="14" fill="rgb(var(--black))"><tspan x="141.1" y="66.3">JavaScript</tspan><tspan x="141.1" y="81.3" fill="rgb(var(--gray))">62,0%</tspan></text>
-<path d="M180 170L191.5 78.7A92 92 0 0 1 261.9 128.1Z" fill="rgb(var(--black))" fill-opacity="0.86" stroke="rgb(var(--surface))" stroke-width="2"><title>SQL 58,4%</title></path>
-<text x="218.1" y="120.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">2</text>
-<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="238.6" y="78.0">SQL</tspan><tspan x="238.6" y="93.0" fill="rgb(var(--gray))">58,4%</tspan></text>
-<path d="M180 170L261.9 128.1A92 92 0 0 1 261.0 213.6Z" fill="rgb(var(--black))" fill-opacity="0.78" stroke="rgb(var(--surface))" stroke-width="2"><title>Python 58,0%</title></path>
-<text x="246.2" y="175.2" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">3</text>
-<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="282.0" y="169.2">Python</tspan><tspan x="282.0" y="184.2" fill="rgb(var(--gray))">58,0%</tspan></text>
-<path d="M180 170L261.0 213.6A92 92 0 0 1 211.3 256.5Z" fill="rgb(var(--black))" fill-opacity="0.7" stroke="rgb(var(--surface))" stroke-width="2"><title>TypeScript 43,8%</title></path>
-<text x="223.3" y="224.7" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">4</text>
-<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="246.6" y="251.3">TypeScript</tspan><tspan x="246.6" y="266.3" fill="rgb(var(--gray))">43,8%</tspan></text>
-<path d="M180 170L211.3 256.5A92 92 0 0 1 169.6 261.4Z" fill="rgb(var(--black))" fill-opacity="0.62" stroke="rgb(var(--surface))" stroke-width="2"><title>Java 27,6%</title></path>
-<text x="187.7" y="240.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">5</text>
-<text x="191.9" y="284.2" text-anchor="middle" font-size="14" fill="rgb(var(--black))">Java <tspan fill="rgb(var(--gray))">27,6%</tspan></text>
-<path d="M180 170L169.6 261.4A92 92 0 0 1 130.8 247.7Z" fill="rgb(var(--black))" fill-opacity="0.56" stroke="rgb(var(--surface))" stroke-width="2"><title>C# 27,1%</title></path>
-<text x="158.0" y="237.0" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">6</text>
-<text x="146.1" y="278.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">C# <tspan fill="rgb(var(--gray))">27,1%</tspan></text>
-<path d="M180 170L130.8 247.7A92 92 0 0 1 104.1 222.1Z" fill="rgb(var(--black))" fill-opacity="0.42" stroke="rgb(var(--surface))" stroke-width="2"><title>C++ 24,3%</title></path>
-<text x="134.0" y="222.2" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">7</text>
-<text x="109.2" y="254.2" text-anchor="end" font-size="14" fill="rgb(var(--black))">C++ <tspan fill="rgb(var(--gray))">24,3%</tspan></text>
-<path d="M180 170L104.1 222.1A92 92 0 0 1 90.6 191.7Z" fill="rgb(var(--black))" fill-opacity="0.36" stroke="rgb(var(--surface))" stroke-width="2"><title>C 21,8%</title></path>
-<text x="119.5" y="201.5" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">8</text>
-<text x="86.9" y="219.8" text-anchor="end" font-size="14" fill="rgb(var(--black))">C <tspan fill="rgb(var(--gray))">21,8%</tspan></text>
-<path d="M180 170L90.6 191.7A92 92 0 0 1 88.2 164.3Z" fill="rgb(var(--black))" fill-opacity="0.3" stroke="rgb(var(--surface))" stroke-width="2"><title>Rust 18,0%</title></path>
-<text x="114.0" y="180.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">9</text>
-<text x="78.4" y="184.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">Rust <tspan fill="rgb(var(--gray))">18,0%</tspan></text>
-<path d="M180 170L88.2 164.3A92 92 0 0 1 93.8 137.9Z" fill="rgb(var(--black))" fill-opacity="0.24" stroke="rgb(var(--surface))" stroke-width="2"><title>PHP 17,7%</title></path>
-<text x="115.2" y="160.7" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">10</text>
-<text x="80.2" y="152.2" text-anchor="end" font-size="14" fill="rgb(var(--black))">PHP <tspan fill="rgb(var(--gray))">17,7%</tspan></text>
-<path d="M180 170L93.8 137.9A92 92 0 0 1 105.7 115.7Z" fill="rgb(var(--black))" fill-opacity="0.18" stroke="rgb(var(--surface))" stroke-width="2"><title>Go 16,5%</title></path>
-<text x="121.7" y="143.1" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">11</text>
-<text x="90.2" y="122.8" text-anchor="end" font-size="14" fill="rgb(var(--black))">Go <tspan fill="rgb(var(--gray))">16,5%</tspan></text>
-<path d="M180 170L105.7 115.7A92 92 0 0 1 107.5 113.4Z" fill="rgb(var(--black))" fill-opacity="0.12" stroke="rgb(var(--surface))" stroke-width="2"><title>Pascal 1,9%</title></path>
-<path d="M105.0 113.3L89.6 93.5" stroke="rgb(var(--gray))" stroke-width="1" fill="none"/>
-<text x="86.6" y="94.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">12 Pascal <tspan fill="rgb(var(--gray))">1,9%</tspan></text>
+<svg viewBox="0 0 360 332" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="% developer đã dùng: JavaScript 62,0%, SQL 58,4%, Python 58,0%, TypeScript 43,8%, Java 27,6%, C# 27,1%, C++ 24,3%, C 21,8%, Rust 18,0%, PHP 17,7%, Go 16,5%, Pascal 1,9%">
+<text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">% developer đã dùng</text>
+<text x="88" y="54" text-anchor="end" font-size="14" fill="rgb(var(--black))">JavaScript</text>
+<path d="M96 42H293.0a3 3 0 0 1 3 3V53a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>JavaScript 62,0%</title></path>
+<text x="303.0" y="54" font-size="14" fill="rgb(var(--gray))">62,0%</text>
+<text x="88" y="78" text-anchor="end" font-size="14" fill="rgb(var(--black))">SQL</text>
+<path d="M96 66H281.4a3 3 0 0 1 3 3V77a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>SQL 58,4%</title></path>
+<text x="291.4" y="78" font-size="14" fill="rgb(var(--gray))">58,4%</text>
+<text x="88" y="102" text-anchor="end" font-size="14" fill="rgb(var(--black))">Python</text>
+<path d="M96 90H280.1a3 3 0 0 1 3 3V101a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>Python 58,0%</title></path>
+<text x="290.1" y="102" font-size="14" fill="rgb(var(--gray))">58,0%</text>
+<text x="88" y="126" text-anchor="end" font-size="14" fill="rgb(var(--black))">TypeScript</text>
+<path d="M96 114H234.3a3 3 0 0 1 3 3V125a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>TypeScript 43,8%</title></path>
+<text x="244.3" y="126" font-size="14" fill="rgb(var(--gray))">43,8%</text>
+<text x="88" y="150" text-anchor="end" font-size="14" fill="rgb(var(--black))">Java</text>
+<path d="M96 138H182.0a3 3 0 0 1 3 3V149a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>Java 27,6%</title></path>
+<text x="192.0" y="150" font-size="14" fill="rgb(var(--gray))">27,6%</text>
+<text x="88" y="174" text-anchor="end" font-size="14" fill="rgb(var(--black))">C#</text>
+<path d="M96 162H180.4a3 3 0 0 1 3 3V173a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>C# 27,1%</title></path>
+<text x="190.4" y="174" font-size="14" fill="rgb(var(--gray))">27,1%</text>
+<text x="88" y="198" text-anchor="end" font-size="14" fill="rgb(var(--black))">C++</text>
+<path d="M96 186H171.4a3 3 0 0 1 3 3V197a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>C++ 24,3%</title></path>
+<text x="181.4" y="198" font-size="14" fill="rgb(var(--gray))">24,3%</text>
+<text x="88" y="222" text-anchor="end" font-size="14" fill="rgb(var(--black))">C</text>
+<path d="M96 210H163.3a3 3 0 0 1 3 3V221a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>C 21,8%</title></path>
+<text x="173.3" y="222" font-size="14" fill="rgb(var(--gray))">21,8%</text>
+<text x="88" y="246" text-anchor="end" font-size="14" fill="rgb(var(--black))">Rust</text>
+<path d="M96 234H151.1a3 3 0 0 1 3 3V245a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>Rust 18,0%</title></path>
+<text x="161.1" y="246" font-size="14" fill="rgb(var(--gray))">18,0%</text>
+<text x="88" y="270" text-anchor="end" font-size="14" fill="rgb(var(--black))">PHP</text>
+<path d="M96 258H150.1a3 3 0 0 1 3 3V269a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>PHP 17,7%</title></path>
+<text x="160.1" y="270" font-size="14" fill="rgb(var(--gray))">17,7%</text>
+<text x="88" y="294" text-anchor="end" font-size="14" fill="rgb(var(--black))">Go</text>
+<path d="M96 282H146.2a3 3 0 0 1 3 3V293a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>Go 16,5%</title></path>
+<text x="156.2" y="294" font-size="14" fill="rgb(var(--gray))">16,5%</text>
+<text x="88" y="318" text-anchor="end" font-size="14" fill="rgb(var(--black))">Pascal</text>
+<path d="M96 306H99.1a3 3 0 0 1 3 3V317a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>Pascal 1,9%</title></path>
+<text x="109.1" y="318" font-size="14" fill="rgb(var(--gray))">1,9%</text>
 </svg>
 
-<svg viewBox="0 0 360 320" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Tin tuyển dụng: JavaScript 3,1%, SQL 7,7%, Python 10,7%, TypeScript 2,6%, Java 4,4%, C# 1,5%, C++ 2,7%, Rust 0,7%">
-<text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Tin tuyển dụng</text>
-<path d="M180 170L100.3 124.0A92 92 0 0 1 138.8 87.7Z" fill="rgb(var(--black))" fill-opacity="0.95" stroke="rgb(var(--surface))" stroke-width="2"><title>JavaScript 3,1%</title></path>
-<text x="134.6" y="126.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">1</text>
-<text text-anchor="end" font-size="14" fill="rgb(var(--black))"><tspan x="110.1" y="87.9">JavaScript</tspan><tspan x="110.1" y="102.9" fill="rgb(var(--gray))">3,1%</tspan></text>
-<path d="M180 170L138.8 87.7A92 92 0 0 1 256.6 119.1Z" fill="rgb(var(--black))" fill-opacity="0.86" stroke="rgb(var(--surface))" stroke-width="2"><title>SQL 7,7%</title></path>
-<text x="197.0" y="110.5" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">2</text>
-<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="206.2" y="61.7">SQL</tspan><tspan x="206.2" y="76.7" fill="rgb(var(--gray))">7,7%</tspan></text>
-<path d="M180 170L256.6 119.1A92 92 0 0 1 193.2 261.0Z" fill="rgb(var(--black))" fill-opacity="0.78" stroke="rgb(var(--surface))" stroke-width="2"><title>Python 10,7%</title></path>
-<text x="240.5" y="201.5" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">3</text>
-<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="273.1" y="212.9">Python</tspan><tspan x="273.1" y="227.9" fill="rgb(var(--gray))">10,7%</tspan></text>
-<path d="M180 170L193.2 261.0A92 92 0 0 1 148.9 256.6Z" fill="rgb(var(--black))" fill-opacity="0.7" stroke="rgb(var(--surface))" stroke-width="2"><title>TypeScript 2,6%</title></path>
-<text x="173.4" y="240.4" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">4</text>
-<text x="169.8" y="284.4" text-anchor="middle" font-size="14" fill="rgb(var(--black))">TypeScript <tspan fill="rgb(var(--gray))">2,6%</tspan></text>
-<path d="M180 170L148.9 256.6A92 92 0 0 1 95.2 205.7Z" fill="rgb(var(--black))" fill-opacity="0.62" stroke="rgb(var(--surface))" stroke-width="2"><title>Java 4,4%</title></path>
-<text x="134.4" y="222.6" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">5</text>
-<text text-anchor="end" font-size="14" fill="rgb(var(--black))"><tspan x="109.8" y="247.8">Java</tspan><tspan x="109.8" y="262.8" fill="rgb(var(--gray))">4,4%</tspan></text>
-<path d="M180 170L95.2 205.7A92 92 0 0 1 88.6 180.6Z" fill="rgb(var(--black))" fill-opacity="0.56" stroke="rgb(var(--surface))" stroke-width="2"><title>C# 1,5%</title></path>
-<text x="115.9" y="191.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">6</text>
-<text x="81.4" y="203.0" text-anchor="end" font-size="14" fill="rgb(var(--black))">C# <tspan fill="rgb(var(--gray))">1,5%</tspan></text>
-<path d="M180 170L88.6 180.6A92 92 0 0 1 95.0 134.9Z" fill="rgb(var(--black))" fill-opacity="0.42" stroke="rgb(var(--surface))" stroke-width="2"><title>C++ 2,7%</title></path>
-<text x="114.4" y="165.4" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">7</text>
-<text x="79.0" y="159.9" text-anchor="end" font-size="14" fill="rgb(var(--black))">C++ <tspan fill="rgb(var(--gray))">2,7%</tspan></text>
-<path d="M180 170L95.0 134.9A92 92 0 0 1 100.3 124.0Z" fill="rgb(var(--black))" fill-opacity="0.3" stroke="rgb(var(--surface))" stroke-width="2"><title>Rust 0,7%</title></path>
-<text x="88.5" y="126.4" text-anchor="end" font-size="14" fill="rgb(var(--black))">9 Rust <tspan fill="rgb(var(--gray))">0,7%</tspan></text>
+<svg viewBox="0 0 360 236" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="% tin tuyển dụng nhắc đến: Python 10,7%, SQL 7,7%, Java 4,4%, JavaScript 3,1%, C++ 2,7%, TypeScript 2,6%, C# 1,5%, Rust 0,7%">
+<text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">% tin tuyển dụng nhắc đến</text>
+<text x="88" y="54" text-anchor="end" font-size="14" fill="rgb(var(--black))">Python</text>
+<path d="M96 42H293.0a3 3 0 0 1 3 3V53a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>Python 10,7%</title></path>
+<text x="303.0" y="54" font-size="14" fill="rgb(var(--gray))">10,7%</text>
+<text x="88" y="78" text-anchor="end" font-size="14" fill="rgb(var(--black))">SQL</text>
+<path d="M96 66H236.9a3 3 0 0 1 3 3V77a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>SQL 7,7%</title></path>
+<text x="246.9" y="78" font-size="14" fill="rgb(var(--gray))">7,7%</text>
+<text x="88" y="102" text-anchor="end" font-size="14" fill="rgb(var(--black))">Java</text>
+<path d="M96 90H175.2a3 3 0 0 1 3 3V101a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>Java 4,4%</title></path>
+<text x="185.2" y="102" font-size="14" fill="rgb(var(--gray))">4,4%</text>
+<text x="88" y="126" text-anchor="end" font-size="14" fill="rgb(var(--black))">JavaScript</text>
+<path d="M96 114H150.9a3 3 0 0 1 3 3V125a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>JavaScript 3,1%</title></path>
+<text x="160.9" y="126" font-size="14" fill="rgb(var(--gray))">3,1%</text>
+<text x="88" y="150" text-anchor="end" font-size="14" fill="rgb(var(--black))">C++</text>
+<path d="M96 138H143.5a3 3 0 0 1 3 3V149a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>C++ 2,7%</title></path>
+<text x="153.5" y="150" font-size="14" fill="rgb(var(--gray))">2,7%</text>
+<text x="88" y="174" text-anchor="end" font-size="14" fill="rgb(var(--black))">TypeScript</text>
+<path d="M96 162H141.6a3 3 0 0 1 3 3V173a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>TypeScript 2,6%</title></path>
+<text x="151.6" y="174" font-size="14" fill="rgb(var(--gray))">2,6%</text>
+<text x="88" y="198" text-anchor="end" font-size="14" fill="rgb(var(--black))">C#</text>
+<path d="M96 186H121.0a3 3 0 0 1 3 3V197a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>C# 1,5%</title></path>
+<text x="131.0" y="198" font-size="14" fill="rgb(var(--gray))">1,5%</text>
+<text x="88" y="222" text-anchor="end" font-size="14" fill="rgb(var(--black))">Rust</text>
+<path d="M96 210H106.1a3 3 0 0 1 3 3V221a3 3 0 0 1 -3 3H96Z" fill="rgb(var(--black))" fill-opacity="0.75"><title>Rust 0,7%</title></path>
+<text x="116.1" y="222" font-size="14" fill="rgb(var(--gray))">0,7%</text>
 </svg>
 
 </div>
@@ -199,14 +200,14 @@ Chạy được rồi thì đến fundamental. Phần này phải gặp trong co
 
 <p style="text-align: center"><strong>Code thật → Pattern → Tự làm → Vì sao</strong></p>
 
-Công thức này dành cho người đã biết ít nhất một ngôn ngữ, vì [phần chung](#cái-chung-của-các-ngôn-ngữ) của các ngôn ngữ thì đã biết rồi. Học ngôn ngữ nào cũng làm như nhau, ví dụ:
+Học ngôn ngữ nào cũng làm như nhau, ví dụ:
 
 <div align="center">
 
 | Ngôn ngữ | Code thật | Pattern | Tự làm | Vì sao |
 | --- | --- | --- | --- | --- |
 | **JavaScript** | [Uptime Kuma](https://github.com/louislam/uptime-kuma), để theo dõi website | Kiểm tra đăng nhập, làm việc, trả kết quả, có lỗi thì `catch` (64 chỗ) | Viết hàm tải dữ liệu từ một API, tải được hay không cũng trả kết quả | Vì sao phải có `catch`? |
-| **Python** | [Django](https://github.com/django/django), để làm web | Kế thừa một class, viết lại một hàm, trong đó gọi `super()` (hơn 1.100 hàm) | Viết một `list` riêng, mỗi lần thêm phần tử thì in ra | Vì sao phải gọi `super()`? |
+| **Python** | [Django](https://github.com/django/django), để làm web | Kế thừa một class, viết lại một hàm, trong đó gọi `super()` (hơn 1.100 hàm) | Viết một class kế thừa `list`, mỗi lần thêm phần tử thì in ra | Vì sao phải gọi `super()`? |
 | **Rust** | [ripgrep](https://github.com/BurntSushi/ripgrep), để tìm chữ trong file | Builder: tạo ra, chỉnh từng lựa chọn, rồi `build()` (15 builder) | Viết builder tạo một lời chào, chỉnh được tên và ngôn ngữ | Vì sao phải dùng builder? |
 | **Go** | [GitHub CLI](https://github.com/cli/cli), để dùng GitHub bằng lệnh | Mỗi lệnh chia ba phần: struct giữ lựa chọn, hàm đọc flag, hàm chạy (hơn 150 lệnh) | Viết một lệnh in lời chào, tách đủ ba phần | Vì sao phải tách hàm chạy riêng? |
 
@@ -257,7 +258,7 @@ Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Kh
 - **JavaScript:** Chương trình JavaScript [chỉ làm một việc tại một thời điểm](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing), nên việc lâu được chạy riêng, còn `await` chờ kết quả. Việc đó hỏng thì `await` [ném lỗi ra](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await). Không có `catch` thì người dùng không biết là hỏng, mà mặc định [Node.js còn dừng cả chương trình](https://nodejs.org/api/cli.html#--unhandled-rejectionsmode).
 - **Python:** Khi class con viết lại một hàm, Python chỉ chạy hàm mới, không chạy hàm của class cha nữa. Muốn [làm thêm chứ không thay hẳn](https://docs.python.org/3/tutorial/classes.html#inheritance) thì phải tự gọi hàm cũ bằng `super()`.
 - **Rust:** Tham số của hàm trong Rust [không có giá trị mặc định](https://rust-unofficial.github.io/patterns/patterns/creational/builder.html). Hàm có mười lựa chọn thì lần nào gọi cũng phải truyền đủ mười. Builder đặt sẵn giá trị cho từng lựa chọn, cần đổi cái nào thì chỉnh cái đó.
-- **Go:** Trong Go, [hàm cũng là một giá trị](https://go.dev/tour/moretypes/24), nên cất được vào struct. Hàm chạy lấy mọi thứ từ struct đó, kể cả hàm tạo kết nối đến GitHub. Lúc test chỉ cần [đưa vào một kết nối giả](https://github.com/cli/cli/blob/trunk/docs/testing.md), không phải gọi GitHub thật.
+- **Go:** Trong Go, [hàm cũng là một giá trị](https://go.dev/tour/moretypes/24), nên cất được vào struct. Hàm chạy lấy mọi thứ từ struct đó, kể cả hàm tạo kết nối đến GitHub. Tách riêng hàm chạy thì lúc test gọi thẳng nó với [một kết nối giả](https://github.com/cli/cli/blob/trunk/docs/testing.md), không phải gọi GitHub thật.
 
 Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó.
 
@@ -304,7 +305,7 @@ Phần appendix có [một ví dụ với Blood](#học-ngược-với-blood), n
 
 [Blood](https://github.com/anomalyco/blood) là ngôn ngữ do nhóm làm OpenCode tạo ra. Nó còn mới nên AI rất dễ đoán mò. Muốn học thì phải đọc code thật và docs.
 
-Bản compiler đầu tiên của Blood viết bằng Rust. AI agent viết code rất nhanh, nhưng sửa xong lại phải chờ biên dịch và test, càng về sau càng lâu. [Kit Langton](https://www.theneuron.ai/explainer-articles/opencodes-creators-just-launched-blood-a-programming-language-built-for-the-ai-era/), người tạo ra Blood, phải viết lại compiler bằng chính Blood. Với Blood, sửa chỗ nào thì chỉ kiểm tra lại phần liên quan đến chỗ đó. Mục tiêu là [sửa code xong, vài giây sau biết ngay đúng hay sai](https://github.com/anomalyco/blood/blob/HEAD/AGENTS.md).
+Bản compiler đầu tiên của Blood viết bằng Rust. AI agent viết code rất nhanh, nhưng sửa xong lại phải chờ mới biết đúng hay sai, càng về sau càng lâu. [Kit Langton](https://www.theneuron.ai/explainer-articles/opencodes-creators-just-launched-blood-a-programming-language-built-for-the-ai-era/), người tạo ra Blood, phải viết lại compiler bằng chính Blood. Với Blood, sửa chỗ nào thì chỉ kiểm tra lại phần liên quan đến chỗ đó. Mục tiêu là [sửa code xong, vài giây sau biết ngay đúng hay sai](https://github.com/anomalyco/blood/blob/HEAD/AGENTS.md).
 
 **Code thật.** [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) là công cụ tìm chữ trong file, giống ripgrep, do chính nhóm Blood viết, dài hơn 26.000 dòng.
 
@@ -330,7 +331,7 @@ Hàm `page_size` phải đọc file nên ghi `needs { std.sys.Fs }`. Lúc test, 
 
 **Vì sao phải ghi `needs`?** Để lúc test [thay được file thật bằng file giả](https://github.com/anomalyco/blood#readme). Test như vậy không phụ thuộc vào máy, lần nào chạy cũng ra cùng một kết quả. AI agent sửa code liên tục, nên test phải nhanh và tin được.
 
-Blood cũng có chỗ chưa bằng Rust. Trong [benchmark của chính nhóm](https://github.com/anomalyco/blood-benchmarks/blob/HEAD/benches/compile-scale/BUILD.md) với project khoảng một triệu dòng, sửa một dòng ở package cuối cùng rồi kiểm tra lỗi thì Blood mất 0,08 giây, Rust mất 0,54 giây. Nhưng cũng sửa một dòng mà biên dịch lại để chạy thì Blood mất 9,48 giây, Rust chỉ mất 0,74 giây.
+Hiện Blood mới nhanh ở phần kiểm tra lỗi, còn biên dịch lại sau khi sửa code thì vẫn chưa bằng Rust. [Benchmark của chính nhóm](https://github.com/anomalyco/blood-benchmarks/blob/HEAD/benches/compile-scale/BUILD.md) dùng một project khoảng một triệu dòng, chia thành 50 package nối tiếp nhau. Sửa một dòng ở package nằm giữa rồi kiểm tra lỗi thì Blood mất 0,08 giây, Rust mất 7,57 giây. Còn biên dịch lại thì Blood mất 11,26 giây, Rust mất 7,37 giây.
 
 Blood còn là pre-alpha, học để biết thì được, chưa nên dùng cho sản phẩm thật.
 
@@ -427,7 +428,7 @@ Nếu tính xong là bỏ thì một chiếc Casio cũng đủ. Nhưng người 
 
 Máy cũng nhỏ dần. Năm 1971, Intel gói [cả CPU vào một con chip](https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/), tên là 4004. Ban đầu nó được làm ra cho [một hãng calculator của Nhật](https://www.computerhistory.org/timeline/1971/), vậy mà bây giờ gần như máy tính nào cũng có CPU nằm trong một con chip.
 
-Máy tính càng nhỏ, càng làm được nhiều việc thì càng có thêm ngôn ngữ mới. Khoảng năm 1972 có C để viết hệ điều hành Unix. Cũng trong những năm 1970 có SQL để lấy dữ liệu. Năm 1989, Guido van Rossum bắt đầu làm Python, vì viết bằng C thì lâu quá. Đến năm 1995 thì có JavaScript để trang web phản ứng được với người dùng. [Mười hai ngôn ngữ trong bài](#một-số-loại-ngôn-ngữ-phổ-biến-trong-lập-trình) đều ra đời như vậy: có việc mà ngôn ngữ cũ chưa làm tốt thì người ta viết ra ngôn ngữ mới.
+Máy tính càng làm được nhiều việc thì càng có thêm ngôn ngữ mới. Khoảng năm 1972 có C để viết hệ điều hành Unix. Cũng trong những năm 1970 có SQL để lấy dữ liệu. Năm 1989, Guido van Rossum bắt đầu làm Python, vì viết bằng C thì lâu quá. Đến năm 1995 thì có JavaScript để trang web phản ứng được với người dùng. [Mười hai ngôn ngữ trong bài](#một-số-loại-ngôn-ngữ-phổ-biến-trong-lập-trình) đều ra đời như vậy: có việc mà ngôn ngữ cũ chưa làm tốt thì người ta viết ra ngôn ngữ mới.
 
 Lúc này không chỉ còn là tính công thức nữa, tính toán đã thành phần mềm. Người viết phần mềm phải nghĩ trước từng trường hợp: bấm nút này thì làm gì, nhập sai thì báo gì. Đến AI thì không ai viết từng quy tắc nữa. Hỏi gì nó cũng trả lời, có vẻ đáp ứng được cả những yêu cầu không ai lường trước.
 
@@ -590,15 +591,15 @@ Vậy là AI cũng do người lập trình ra, và nó còn cần data để tr
 <rect x="289.2" y="300" width="1.6" height="1.6" fill="rgb(var(--black))"/>
 <path d="M290 274V294M286 289L290 294L294 289" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
 <text x="320" y="250" text-anchor="end" font-size="15" font-weight="700" fill="rgb(var(--black))">Bạn</text>
-<text x="320" y="267" text-anchor="end" font-size="13" fill="rgb(var(--gray))">đọc 60 năm: 0,44 tỷ token</text>
+<text x="320" y="267" text-anchor="end" font-size="13" fill="rgb(var(--gray))">đọc sách suốt 60 năm</text>
 </svg>
 </div>
 
 <p style="text-align: center"><em>Tính theo mỗi ngày đọc một tiếng, mỗi phút 250 từ</em></p>
 
-Nên thấy AI thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước chỉ là **ảo giác**.
+So với mình thì nó quá lớn, nên mình thấy nó thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước. Nhưng đó chỉ là **ảo giác**.
 
-Ảo giác này không mới. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng thay vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với một bản rút gọn, chỉ có năm quy tắc:
+Máy làm người ta ảo giác từ lâu rồi. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng thay vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với một bản rút gọn, chỉ có năm quy tắc:
 
 <div id="eliza" style="max-width: 460px; margin: 1.5em auto; border: 1px solid rgb(var(--border-color)); border-radius: 6px; padding: 1em">
 <div id="eliza-log" aria-live="polite" style="height: 210px; overflow-y: auto"><p style="margin: 0 0 0.5em"><strong>ELIZA:</strong> Chào bạn. Hôm nay bạn thấy thế nào?</p></div>
@@ -622,4 +623,4 @@ Nên thấy AI thông minh, biết tất cả và đáp ứng được mọi yê
 })();
 </script>
 
-Chỉ năm quy tắc mà đã giống như có ai đang nghe mình nói. Bây giờ phía sau là hàng nghìn tỷ token, nên ảo giác đó càng khó nhận ra.
+Chỉ năm quy tắc mà đã giống như có ai đang nghe mình nói. Bây giờ phía sau là hàng nghìn tỷ token, nên ảo giác càng khó nhận ra.
