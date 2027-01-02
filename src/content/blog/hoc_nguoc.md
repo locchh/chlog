@@ -4,7 +4,7 @@ description: "Bây giờ ai cũng nhờ AI viết code được, nhưng có hi�
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
-draft: false
+draft: true
 dense: true
 lang: vi
 ---
@@ -205,10 +205,10 @@ Công thức này dành cho người đã biết ít nhất một ngôn ngữ. H
 
 | Ngôn ngữ | Code thật | Pattern | Tự làm | Vì sao |
 | --- | --- | --- | --- | --- |
-| **JavaScript** | [Uptime Kuma](https://github.com/louislam/uptime-kuma), để theo dõi website | `await`, hơn 1.100 dòng | Tải dữ liệu từ một API rồi in ra | Vì sao phải có `await`? |
-| **Python** | [Django](https://github.com/django/django), để làm web | `self`, hơn 26.000 dòng | Viết một class có hàm đổi tên | Vì sao phải ghi `self`? |
-| **Rust** | [ripgrep](https://github.com/BurntSushi/ripgrep), để tìm chữ trong file | `&`, hơn 4.200 dòng | Viết hàm đếm số từ trong một câu | Vì sao phải thêm `&`? |
-| **Go** | [GitHub CLI](https://github.com/cli/cli), để dùng GitHub bằng lệnh | `if err != nil`, hơn 3.400 dòng | Viết hàm đọc file, không đọc được thì trả về lỗi | Vì sao không có exception? |
+| **JavaScript** | [Uptime Kuma](https://github.com/louislam/uptime-kuma), để theo dõi website | Kiểm tra đăng nhập, làm việc, trả kết quả, có lỗi thì `catch` (64 chỗ) | Viết hàm tải dữ liệu từ một API, tải được hay không cũng trả kết quả | Vì sao phải có `catch`? |
+| **Python** | [Django](https://github.com/django/django), để làm web | Kế thừa một class, viết lại một hàm, trong đó gọi `super()` (hơn 1.100 hàm) | Viết một `list` riêng, mỗi lần thêm phần tử thì in ra | Vì sao phải gọi `super()`? |
+| **Rust** | [ripgrep](https://github.com/BurntSushi/ripgrep), để tìm chữ trong file | Builder: tạo ra, chỉnh từng lựa chọn, rồi `build()` (15 builder) | Viết builder tạo một lời chào, chỉnh được tên và ngôn ngữ | Vì sao phải dùng builder? |
+| **Go** | [GitHub CLI](https://github.com/cli/cli), để dùng GitHub bằng lệnh | Mỗi lệnh chia ba phần: struct giữ lựa chọn, hàm đọc flag, hàm chạy (hơn 150 lệnh) | Viết một lệnh in lời chào, tách đủ ba phần | Vì sao phải tách hàm chạy riêng? |
 
 </div>
 
@@ -216,43 +216,33 @@ Công thức này dành cho người đã biết ít nhất một ngôn ngữ. H
 
 **Code thật** là code của những sản phẩm đang có người dùng. Đọc code thật mới biết khi đi làm người ta dùng ngôn ngữ đó như thế nào. Trên GitHub có rất nhiều dự án open source, mỗi dự án là một **repo**. Bạn nên chọn vài repo giống với thứ mình muốn làm: muốn làm web thì đọc repo về web, muốn làm game thì đọc repo về game.
 
-Repo lớn thì không ai đọc hết được. Django và GitHub CLI mỗi repo đều có hơn 110.000 dòng code. Nhưng cũng không cần đọc hết, chỉ cần tìm những thứ lặp lại nhiều.
+Repo lớn thì không ai đọc hết được. Django và GitHub CLI mỗi repo đều có hơn 110.000 dòng code. Nhưng cũng không cần đọc hết, chỉ cần tìm những cách viết lặp lại nhiều.
 
-### Đếm để tìm pattern
+### Tìm pattern
 
-Những thứ lặp lại nhiều như vậy gọi là **pattern**. Pattern nào gặp nhiều thì học trước, pattern nào hiếm thì khi gặp mới tra. [Bài của MDN về cách học](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning) cũng nói học web chủ yếu là học giải quyết vấn đề và học pattern, không phải học thật nhiều cú pháp. Nhưng bài đó không nói nên học pattern nào trước.
+Cách viết lặp lại như vậy gọi là **pattern**. `await` hay `if` chưa phải là pattern, đó mới là cú pháp. Pattern là cách ghép chúng lại với nhau để làm một loại việc. Ví dụ, đây là một đoạn trong Uptime Kuma, đã viết gọn lại:
 
-Muốn biết thì phải đếm. Nếu hỏi AI, có khi nó chỉ đoán. Vì vậy nên bảo AI viết một script để đếm trên code thật:
+```js
+socket.on("shrinkDatabase", async (callback) => {
+    try {
+        checkLogin(socket);
+        await Database.shrink();
+        callback({ ok: true });
+    } catch (error) {
+        callback({ ok: false, msg: error.message });
+    }
+});
+```
 
-> Viết script tải các repo này về rồi đếm: cú pháp nào và hàm có sẵn nào được dùng nhiều nhất. Bỏ qua file test và generated code.
+Uptime Kuma có 64 chỗ viết theo khung này. Mỗi chỗ làm một việc khác nhau, nhưng chỗ nào cũng kiểm tra đăng nhập, làm việc, rồi trả kết quả, có lỗi thì báo lỗi. Hiểu một chỗ là đọc được những chỗ còn lại.
 
-Có kết quả rồi thì tự đếm lại vài file, xem script đếm có đúng không.
+Pattern nào gặp nhiều thì học trước, pattern nào hiếm thì khi gặp mới tra. [Bài của MDN về cách học](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning) cũng nói học web chủ yếu là học giải quyết vấn đề và học pattern, không phải học thật nhiều cú pháp. Nhưng bài đó không nói nên học pattern nào trước.
 
-Ví dụ, đây là những hàm có sẵn khi cài ngôn ngữ, được gọi nhiều nhất trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo), tính theo phần trăm số lần gọi:
+Muốn biết thì phải đếm. Nếu hỏi chung chung, có khi AI chỉ đoán. Vì vậy nên bảo nó tìm trong code thật:
 
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
+> Tìm trong repo này những đoạn code viết theo cùng một khung, lặp lại ở nhiều file. Với mỗi khung, cho tôi ba ví dụ kèm tên file, rồi viết script đếm xem có bao nhiêu chỗ như vậy. Bỏ qua file test và generated code.
 
-<svg viewBox="0 0 360 236" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Python: isinstance 14,8%, super 9,3%, len 7,7%, getattr 4,9%, hasattr 3,9%">
-<text x="180" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Python</text>
-<text x="112" y="64" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">isinstance</text><path d="M120 48h136.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-136.6z" fill="var(--accent)"/><text x="267.6" y="64" font-size="14" fill="rgb(var(--gray))">14,8%</text>
-<text x="112" y="101" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">super</text><path d="M120 85h84.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-84.4z" fill="var(--accent)"/><text x="215.4" y="101" font-size="14" fill="rgb(var(--gray))">9,3%</text>
-<text x="112" y="138" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">len</text><path d="M120 122h69.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-69.2z" fill="var(--accent)"/><text x="200.2" y="138" font-size="14" fill="rgb(var(--gray))">7,7%</text>
-<text x="112" y="175" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">getattr</text><path d="M120 159h42.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-42.6z" fill="var(--accent)"/><text x="173.6" y="175" font-size="14" fill="rgb(var(--gray))">4,9%</text>
-<text x="112" y="212" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">hasattr</text><path d="M120 196h33.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-33.1z" fill="var(--accent)"/><text x="164.1" y="212" font-size="14" fill="rgb(var(--gray))">3,9%</text>
-</svg>
-
-<svg viewBox="0 0 360 236" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Go: len 18,5%, fmt.Errorf 11,0%, append 10,8%, make 6,7%, fmt.Sprintf 4,3%">
-<text x="180" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Go</text>
-<text x="112" y="64" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">len</text><path d="M120 48h171.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-171.8z" fill="var(--accent)"/><text x="302.8" y="64" font-size="14" fill="rgb(var(--gray))">18,5%</text>
-<text x="112" y="101" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">fmt.Errorf</text><path d="M120 85h100.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-100.5z" fill="var(--accent)"/><text x="231.5" y="101" font-size="14" fill="rgb(var(--gray))">11,0%</text>
-<text x="112" y="138" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">append</text><path d="M120 122h98.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-98.6z" fill="var(--accent)"/><text x="229.6" y="138" font-size="14" fill="rgb(var(--gray))">10,8%</text>
-<text x="112" y="175" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">make</text><path d="M120 159h59.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-59.7z" fill="var(--accent)"/><text x="190.7" y="175" font-size="14" fill="rgb(var(--gray))">6,7%</text>
-<text x="112" y="212" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">fmt.Sprintf</text><path d="M120 196h36.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-36.9z" fill="var(--accent)"/><text x="167.8" y="212" font-size="14" fill="rgb(var(--gray))">4,3%</text>
-</svg>
-
-</div>
-
-Với Go, **5 hàm** này đã chiếm một nửa số lần gọi. Với Python thì cần **9 hàm**. Vậy nên học những hàm như vậy trước.
+Có kết quả rồi thì mở vài file ra xem các đoạn đó có giống nhau thật không, và script có đếm sót chỗ nào không.
 
 ### Tự viết lại
 
@@ -264,10 +254,10 @@ Viết xong mới đưa cho AI review. [Một nghiên cứu](https://arxiv.org/a
 
 Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Không trả lời được thì mới chỉ là bắt chước. Những câu hỏi như vậy thì nên tra docs:
 
-- **JavaScript:** Chương trình JavaScript [chỉ làm một việc tại một thời điểm](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing), đứng chờ việc nào lâu thì cả chương trình bị treo. Vì vậy việc lâu như tải dữ liệu được chạy riêng, còn `await` dùng để lấy kết quả khi xong.
-- **Python:** `self.name` là dữ liệu của object, còn `name` chỉ là biến trong hàm. Python không bắt khai báo biến, nên [phải ghi `self`](https://docs.python.org/3/faq/design.html#why-must-self-be-used-explicitly-in-method-definitions-and-calls) để phân biệt.
-- **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị thuộc về một biến, biến đó hết scope thì bộ nhớ được dọn. Hàm khác muốn dùng thì mượn bằng `&`, biến ban đầu vẫn giữ giá trị đó.
-- **Go:** Nhóm làm Go cho rằng exception làm code rối, nên Go [không có exception](https://go.dev/doc/faq#exceptions). Lỗi là một giá trị hàm trả về, bạn phải tự kiểm tra bằng `if`.
+- **JavaScript:** Chương trình JavaScript [chỉ làm một việc tại một thời điểm](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing), nên việc lâu được chạy riêng, còn `await` chờ kết quả. Việc đó hỏng thì `await` [ném lỗi ra](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await). Không có `catch` thì người dùng không biết là hỏng, mà mặc định [Node.js còn dừng cả chương trình](https://nodejs.org/api/cli.html#--unhandled-rejectionsmode).
+- **Python:** Khi class con viết lại một hàm, Python chỉ chạy hàm mới, không chạy hàm của class cha nữa. Muốn [làm thêm chứ không thay hẳn](https://docs.python.org/3/tutorial/classes.html#inheritance) thì phải tự gọi hàm cũ bằng `super()`.
+- **Rust:** Tham số của hàm trong Rust [không có giá trị mặc định](https://rust-unofficial.github.io/patterns/patterns/creational/builder.html). Hàm có mười lựa chọn thì lần nào gọi cũng phải truyền đủ mười. Builder đặt sẵn giá trị cho từng lựa chọn, cần đổi cái nào thì chỉnh cái đó.
+- **Go:** Trong Go, [hàm cũng là một giá trị](https://go.dev/tour/moretypes/24), nên cất được vào struct. Hàm chạy lấy mọi thứ từ struct đó, kể cả hàm tạo kết nối đến GitHub. Lúc test chỉ cần [đưa vào một kết nối giả](https://github.com/cli/cli/blob/trunk/docs/testing.md), không phải gọi GitHub thật.
 
 Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó.
 
@@ -277,7 +267,7 @@ Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề
 
 Dưới đây là một số câu hỏi thực tế hay gặp khi học một ngôn ngữ mới.
 
-**Nên bắt đầu từ đâu?** Mở một repo lớn ra là thấy hàng trăm file, không biết nên đọc file nào. Đừng đọc lần lượt từng file. Cứ đếm pattern trước, rồi chỉ đọc những đoạn có pattern đó. Còn nếu bạn chưa từng viết code, hãy học một khóa nhập môn trước, ví dụ [CS50](https://cs50.harvard.edu/x/) của Harvard.
+**Nên bắt đầu từ đâu?** Mở một repo lớn ra là thấy hàng trăm file, không biết nên đọc file nào. Đừng đọc lần lượt từng file. Cứ tìm pattern trước, rồi chỉ đọc những đoạn có pattern đó. Còn nếu bạn chưa từng viết code, hãy học một khóa nhập môn trước, ví dụ [CS50](https://cs50.harvard.edu/x/) của Harvard.
 
 **Thư viện quá nhiều, nên học cái nào?** Không ai đọc hết docs của mọi thư viện được, nên phải chọn. Mỗi repo có một file ghi những thư viện nó dùng, ví dụ `package.json` của JavaScript hay `Cargo.toml` của Rust. Thư viện nào được nhiều repo dùng nhất thì học trước. Muốn biết cách dùng, tìm chỗ repo gọi nó rồi học như một pattern.
 
@@ -318,20 +308,7 @@ Bản compiler đầu tiên của Blood viết bằng Rust. AI agent viết code
 
 **Code thật.** [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) là công cụ tìm chữ trong file, giống ripgrep, do chính nhóm Blood viết, dài hơn 26.000 dòng.
 
-**Pattern.** Không tính những thứ quen thuộc như `let`, `if`, `for`, bốn thứ lặp lại nhiều nhất trong bgrep là:
-
-<div align="center">
-
-| Pattern | Số dòng | Để làm gì | Trong Rust |
-| --- | --- | --- | --- |
-| `mut` | hơn 2.100 | Cho hàm sửa giá trị truyền vào | Có |
-| `?` | hơn 800 | Gặp lỗi thì trả lỗi ra ngoài | Có |
-| `move` | hơn 570 | Chuyển ownership cho hàm khác | Có, cho closure |
-| `needs` | hơn 230 | Ghi rõ hàm cần gì bên ngoài | Không có |
-
-</div>
-
-Chưa biết Rust thì học từ trên xuống. Biết rồi thì ba thứ đầu đã quen, học luôn `needs`, thứ Rust không có. Ví dụ trong README:
+**Pattern.** Hàm nào cần đến thứ bên ngoài, như file hay hệ điều hành, thì ghi ra bằng `needs`. Test dùng `provide` để đưa thứ đó vào, thật hay giả đều được. Trong bgrep có hơn 230 hàm và hơn 240 test viết như vậy. Ví dụ trong README:
 
 ```rust
 fn page_size() -> u64 needs { std.sys.Fs } {
