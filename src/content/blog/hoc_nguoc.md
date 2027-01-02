@@ -431,174 +431,153 @@ Máy tính càng nhỏ, càng làm được nhiều việc thì càng có thêm 
 
 Lúc này không chỉ còn là tính công thức nữa, tính toán đã thành phần mềm. Người viết phần mềm phải nghĩ trước từng trường hợp: bấm nút này thì làm gì, nhập sai thì báo gì. Đến AI thì không ai viết từng quy tắc nữa. Hỏi gì nó cũng trả lời, có vẻ đáp ứng được cả những yêu cầu không ai lường trước.
 
-AI làm được như vậy là nhờ bốn thứ gặp nhau: lý thuyết, phần cứng, phần mềm, rồi ngôn ngữ và thư viện. Thiếu một thứ thì mấy thứ kia phải chờ. Logic của Boole phải chờ 90 năm, đến khi [Claude Shannon đem nó vào mạch điện](https://www.computerhistory.org/revolution/digital-logic/12/269). Mạng nơ-ron thì có từ năm 1943, còn bây giờ [Llama 3.1](https://arxiv.org/pdf/2407.21783) train mạng nơ-ron trên 16.000 GPU, dùng thư viện PyTorch.
+Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư viện luôn kéo nhau đi lên. Logic của Boole phải chờ 90 năm mới được [Claude Shannon đem vào mạch điện](https://www.computerhistory.org/revolution/digital-logic/12/269). Máy Baby có bộ nhớ thì mới lưu được chương trình. C ra đời là để viết Unix. AI cũng vậy: [Llama 3.1](https://arxiv.org/pdf/2407.21783) là mạng nơ-ron, train bằng thư viện PyTorch trên 16.000 GPU, loại chip [ban đầu làm ra để xử lý đồ họa](https://www.computerhistory.org/timeline/1999/).
 
 <style>
-.tt-ngang, .tt-doc { width: 100%; height: auto; margin: 1.5em auto; font-family: inherit; }
+.tt-ngang, .tt-doc { --tt-1: #257de0; --tt-2: #f2a600; --tt-3: #00b894; --tt-4: #ec4647; width: 100%; height: auto; margin: 1.5em auto; font-family: inherit; }
+[data-theme='dark'] .tt-ngang, [data-theme='dark'] .tt-doc { --tt-1: #338ced; --tt-2: #d28e05; --tt-3: #00a888; --tt-4: #e03e52; }
 .tt-ngang { display: block; }
-.tt-doc { display: none; max-width: 360px; }
+.tt-doc { display: none; max-width: 340px; }
 @media (max-width: 800px) { .tt-ngang { display: none; } .tt-doc { display: block; } }
 </style>
-<svg class="tt-ngang" viewBox="0 0 1012 385" role="img" aria-label="Bốn hàng lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư viện đi theo thời gian và cùng chạy vào AI. Logic của Boole đi vào mạch logic năm 1937, máy Baby chạy chương trình 17 lệnh năm 1948, C ra đời khoảng năm 1972 để viết Unix.">
-<path d="M114 62H952" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
-<path d="M177 152H952" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
-<path d="M632 242H952" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
-<path d="M672 332H952" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
-<path d="M372 69L447 143M444.5 133.5L448 144L437.5 141" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
-<path d="M632 160V231M627 223L632 232L637 223" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
-<path d="M752 324V253M747 261L752 252L757 261" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
-<circle cx="114" cy="62" r="6" fill="rgb(var(--black))"/>
-<text x="114" y="48" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">2000 TCN</text>
-<text x="114" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Babylon</text>
-<circle cx="200" cy="62" r="6" fill="rgb(var(--black))"/>
-<text x="200" y="48" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">Thế kỷ 9</text>
-<text x="200" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Đại số</text>
-<circle cx="284" cy="62" r="6" fill="rgb(var(--black))"/>
-<text x="284" y="48" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1679</text>
-<text x="284" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Nhị phân</text>
-<circle cx="366" cy="62" r="6" fill="rgb(var(--black))"/>
-<text x="366" y="31" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1847</text>
-<text x="366" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Boole</text>
-<circle cx="448" cy="62" r="6" fill="rgb(var(--black))"/>
-<text x="448" y="48" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1936</text>
-<text x="448" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Turing</text>
-<circle cx="536" cy="62" r="6" fill="rgb(var(--black))"/>
-<text x="536" y="48" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1943</text>
-<text x="536" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Mạng nơ-ron</text>
-<circle cx="177" cy="152" r="6" fill="rgb(var(--black))"/>
-<text x="177" y="138" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">Thế kỷ 4 TCN</text>
-<text x="177" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Que tính</text>
-<circle cx="457" cy="152" r="6" fill="rgb(var(--black))"/>
-<text x="457" y="193" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1937</text>
-<text x="457" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Mạch logic</text>
-<circle cx="547" cy="152" r="6" fill="rgb(var(--black))"/>
-<text x="547" y="138" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1946</text>
-<text x="547" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">ENIAC</text>
-<circle cx="632" cy="152" r="6" fill="rgb(var(--black))"/>
-<text x="632" y="121" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1948</text>
-<text x="632" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Baby</text>
-<circle cx="744" cy="152" r="6" fill="rgb(var(--black))"/>
-<text x="744" y="138" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1971</text>
-<text x="744" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">CPU</text>
-<circle cx="907" cy="152" r="6" fill="rgb(var(--black))"/>
-<text x="907" y="138" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">Nay</text>
-<text x="907" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">GPU</text>
-<circle cx="632" cy="242" r="6" fill="rgb(var(--black))"/>
-<text x="632" y="283" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1948</text>
-<text x="632" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">17 lệnh</text>
-<circle cx="752" cy="242" r="6" fill="rgb(var(--black))"/>
-<text x="752" y="211" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">Viết bằng C</text>
-<text x="752" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Unix</text>
-<circle cx="672" cy="332" r="6" fill="rgb(var(--black))"/>
-<text x="672" y="318" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1957</text>
-<text x="672" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Fortran</text>
-<circle cx="752" cy="332" r="6" fill="rgb(var(--black))"/>
-<text x="752" y="373" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1972</text>
-<text x="752" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">C</text>
-<circle cx="832" cy="332" r="6" fill="rgb(var(--black))"/>
-<text x="832" y="318" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1989</text>
-<text x="832" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Python</text>
-<circle cx="907" cy="332" r="6" fill="rgb(var(--black))"/>
-<text x="907" y="318" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">Nay</text>
-<text x="907" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">PyTorch</text>
-<text x="0" y="67" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">Lý thuyết</text>
-<text x="0" y="157" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">Phần cứng</text>
-<text x="0" y="247" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">Phần mềm</text>
-<text x="0" y="329" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">Ngôn ngữ,</text>
-<text x="0" y="346" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">thư viện</text>
-<rect x="952" y="28" width="60" height="338" rx="6" fill="rgb(var(--black))"/>
-<text x="982" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="rgb(var(--surface))">AI</text>
+<svg class="tt-ngang" viewBox="0 0 1040 150" role="img" aria-label="Các mốc của tính toán theo thời gian. Babylon, 2000 TCN: lý thuyết. Que tính, Thế kỷ 4 TCN: phần cứng. Đại số, Thế kỷ 9: lý thuyết. Nhị phân, 1679: lý thuyết. Boole, 1847: lý thuyết. Turing, 1936: lý thuyết. Mạch logic, 1937: lý thuyết và phần cứng. Mạng nơ-ron, 1943: lý thuyết. ENIAC, 1946: phần cứng. Baby, 1948: phần cứng và phần mềm. Fortran, 1957: ngôn ngữ, thư viện. CPU, 1971: phần cứng. C, 1972: ngôn ngữ, thư viện. Unix, Viết bằng C: phần mềm và ngôn ngữ, thư viện. Python, 1989: ngôn ngữ, thư viện. JavaScript, 1995: ngôn ngữ, thư viện. GPU, 1999: phần cứng. PyTorch, 2017: ngôn ngữ, thư viện. Llama 3.1, 2024: lý thuyết và phần cứng và phần mềm và ngôn ngữ, thư viện.">
+<path d="M30 100H1036M1029 95L1037 100L1029 105" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
+<circle cx="262" cy="14" r="6" fill="var(--tt-1)"/>
+<text x="274" y="19" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">Lý thuyết</text>
+<circle cx="380.8" cy="14" r="6" fill="var(--tt-2)"/>
+<text x="392.8" y="19" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">Phần cứng</text>
+<circle cx="499.6" cy="14" r="6" fill="var(--tt-3)"/>
+<text x="511.6" y="19" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">Phần mềm</text>
+<circle cx="611.2" cy="14" r="6" fill="var(--tt-4)"/>
+<text x="623.2" y="19" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">Ngôn ngữ, thư viện</text>
+<circle cx="32" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="32" cy="100" r="7" fill="var(--tt-1)"/>
+<text x="32" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">2000 TCN</text>
+<text x="32" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Babylon</text>
+<circle cx="86" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="86" cy="100" r="7" fill="var(--tt-2)"/>
+<text x="86" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">Thế kỷ 4 TCN</text>
+<text x="86" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Que tính</text>
+<circle cx="140" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="140" cy="100" r="7" fill="var(--tt-1)"/>
+<text x="140" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">Thế kỷ 9</text>
+<text x="140" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Đại số</text>
+<circle cx="194" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="194" cy="100" r="7" fill="var(--tt-1)"/>
+<text x="194" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1679</text>
+<text x="194" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Nhị phân</text>
+<circle cx="248" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="248" cy="100" r="7" fill="var(--tt-1)"/>
+<text x="248" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1847</text>
+<text x="248" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Boole</text>
+<circle cx="302" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="302" cy="100" r="7" fill="var(--tt-1)"/>
+<text x="302" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1936</text>
+<text x="302" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Turing</text>
+<circle cx="356" cy="100" r="11" fill="rgb(var(--surface))"/><path d="M356 100L356.0 109.0A9 9 0 0 1 356.0 91.0Z" fill="var(--tt-1)"/><path d="M356 100L356.0 91.0A9 9 0 0 1 356.0 109.0Z" fill="var(--tt-2)"/>
+<text x="356" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1937</text>
+<text x="356" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Mạch logic</text>
+<circle cx="410" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="410" cy="100" r="7" fill="var(--tt-1)"/>
+<text x="410" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1943</text>
+<text x="410" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Mạng nơ-ron</text>
+<circle cx="464" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="464" cy="100" r="7" fill="var(--tt-2)"/>
+<text x="464" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1946</text>
+<text x="464" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">ENIAC</text>
+<circle cx="518" cy="100" r="11" fill="rgb(var(--surface))"/><path d="M518 100L518.0 109.0A9 9 0 0 1 518.0 91.0Z" fill="var(--tt-2)"/><path d="M518 100L518.0 91.0A9 9 0 0 1 518.0 109.0Z" fill="var(--tt-3)"/>
+<text x="518" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1948</text>
+<text x="518" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Baby</text>
+<circle cx="572" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="572" cy="100" r="7" fill="var(--tt-4)"/>
+<text x="572" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1957</text>
+<text x="572" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Fortran</text>
+<circle cx="626" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="626" cy="100" r="7" fill="var(--tt-2)"/>
+<text x="626" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1971</text>
+<text x="626" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">CPU</text>
+<circle cx="680" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="680" cy="100" r="7" fill="var(--tt-4)"/>
+<text x="680" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1972</text>
+<text x="680" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">C</text>
+<circle cx="734" cy="100" r="11" fill="rgb(var(--surface))"/><path d="M734 100L734.0 109.0A9 9 0 0 1 734.0 91.0Z" fill="var(--tt-3)"/><path d="M734 100L734.0 91.0A9 9 0 0 1 734.0 109.0Z" fill="var(--tt-4)"/>
+<text x="734" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">Viết bằng C</text>
+<text x="734" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Unix</text>
+<circle cx="788" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="788" cy="100" r="7" fill="var(--tt-4)"/>
+<text x="788" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1989</text>
+<text x="788" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Python</text>
+<circle cx="842" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="842" cy="100" r="7" fill="var(--tt-4)"/>
+<text x="842" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1995</text>
+<text x="842" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">JavaScript</text>
+<circle cx="896" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="896" cy="100" r="7" fill="var(--tt-2)"/>
+<text x="896" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1999</text>
+<text x="896" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">GPU</text>
+<circle cx="950" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="950" cy="100" r="7" fill="var(--tt-4)"/>
+<text x="950" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">2017</text>
+<text x="950" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">PyTorch</text>
+<circle cx="1004" cy="100" r="11" fill="rgb(var(--surface))"/><path d="M1004 100L1004.0 91.0A9 9 0 0 1 1013.0 100.0Z" fill="var(--tt-1)"/><path d="M1004 100L1013.0 100.0A9 9 0 0 1 1004.0 109.0Z" fill="var(--tt-2)"/><path d="M1004 100L1004.0 109.0A9 9 0 0 1 995.0 100.0Z" fill="var(--tt-3)"/><path d="M1004 100L995.0 100.0A9 9 0 0 1 1004.0 91.0Z" fill="var(--tt-4)"/>
+<text x="1004" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">2024</text>
+<text x="1004" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Llama 3.1</text>
 </svg>
-<svg class="tt-doc" viewBox="0 0 328 684" role="img" aria-label="Bốn hàng lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư viện đi theo thời gian và cùng chạy vào AI. Logic của Boole đi vào mạch logic năm 1937, máy Baby chạy chương trình 17 lệnh năm 1948, C ra đời khoảng năm 1972 để viết Unix.">
-<path d="M42 51V638" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
-<path d="M126 93V638" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
-<path d="M205 403V638" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
-<path d="M286 430V638" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
-<path d="M50 222H84V284H116M109 279L117 284L109 289" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
-<path d="M134 403H195M188 398L196 403L188 408" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
-<path d="M278 484H215M222 479L214 484L222 489" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
-<rect x="15" y="60" width="54" height="29" fill="rgb(var(--surface))"/>
-<circle cx="42" cy="51" r="6" fill="rgb(var(--black))"/>
-<text x="42" y="71" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Babylon</text>
-<text x="42" y="85" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">2000 TCN</text>
-<rect x="16" y="118" width="52" height="29" fill="rgb(var(--surface))"/>
-<circle cx="42" cy="109" r="6" fill="rgb(var(--black))"/>
-<text x="42" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Đại số</text>
-<text x="42" y="143" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">Thế kỷ 9</text>
-<rect x="12" y="175" width="60" height="29" fill="rgb(var(--surface))"/>
-<circle cx="42" cy="166" r="6" fill="rgb(var(--black))"/>
-<text x="42" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Nhị phân</text>
-<text x="42" y="200" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1679</text>
-<rect x="21" y="231" width="42" height="29" fill="rgb(var(--surface))"/>
-<circle cx="42" cy="222" r="6" fill="rgb(var(--black))"/>
-<text x="42" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Boole</text>
-<text x="42" y="256" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1847</text>
-<rect x="18" y="287" width="48" height="29" fill="rgb(var(--surface))"/>
-<circle cx="42" cy="278" r="6" fill="rgb(var(--black))"/>
-<text x="42" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Turing</text>
-<text x="42" y="312" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1936</text>
-<rect x="3" y="347" width="78" height="29" fill="rgb(var(--surface))"/>
-<circle cx="42" cy="338" r="6" fill="rgb(var(--black))"/>
-<text x="42" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Mạng nơ-ron</text>
-<text x="42" y="372" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1943</text>
-<rect x="90" y="102" width="72" height="29" fill="rgb(var(--surface))"/>
-<circle cx="126" cy="93" r="6" fill="rgb(var(--black))"/>
-<text x="126" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Que tính</text>
-<text x="126" y="127" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">Thế kỷ 4 TCN</text>
-<rect x="90" y="293" width="72" height="29" fill="rgb(var(--surface))"/>
-<circle cx="126" cy="284" r="6" fill="rgb(var(--black))"/>
-<text x="126" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Mạch logic</text>
-<text x="126" y="318" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1937</text>
-<rect x="105" y="354" width="42" height="29" fill="rgb(var(--surface))"/>
-<circle cx="126" cy="345" r="6" fill="rgb(var(--black))"/>
-<text x="126" y="365" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">ENIAC</text>
-<text x="126" y="379" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1946</text>
-<rect x="108" y="412" width="36" height="29" fill="rgb(var(--surface))"/>
-<circle cx="126" cy="403" r="6" fill="rgb(var(--black))"/>
-<text x="126" y="423" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Baby</text>
-<text x="126" y="437" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1948</text>
-<rect x="110" y="488" width="32" height="29" fill="rgb(var(--surface))"/>
-<circle cx="126" cy="479" r="6" fill="rgb(var(--black))"/>
-<text x="126" y="499" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">CPU</text>
-<text x="126" y="513" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1971</text>
-<rect x="111" y="599" width="30" height="29" fill="rgb(var(--surface))"/>
-<circle cx="126" cy="590" r="6" fill="rgb(var(--black))"/>
-<text x="126" y="610" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">GPU</text>
-<text x="126" y="624" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">Nay</text>
-<rect x="178" y="412" width="54" height="29" fill="rgb(var(--surface))"/>
-<circle cx="205" cy="403" r="6" fill="rgb(var(--black))"/>
-<text x="205" y="423" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">17 lệnh</text>
-<text x="205" y="437" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1948</text>
-<rect x="171.5" y="493" width="67" height="29" fill="rgb(var(--surface))"/>
-<circle cx="205" cy="484" r="6" fill="rgb(var(--black))"/>
-<text x="205" y="504" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Unix</text>
-<text x="205" y="518" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">Viết bằng C</text>
-<rect x="259" y="439" width="54" height="29" fill="rgb(var(--surface))"/>
-<circle cx="286" cy="430" r="6" fill="rgb(var(--black))"/>
-<text x="286" y="450" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Fortran</text>
-<text x="286" y="464" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1957</text>
-<rect x="270" y="493" width="32" height="29" fill="rgb(var(--surface))"/>
-<circle cx="286" cy="484" r="6" fill="rgb(var(--black))"/>
-<text x="286" y="504" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">C</text>
-<text x="286" y="518" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1972</text>
-<rect x="262" y="548" width="48" height="29" fill="rgb(var(--surface))"/>
-<circle cx="286" cy="539" r="6" fill="rgb(var(--black))"/>
-<text x="286" y="559" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Python</text>
-<text x="286" y="573" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1989</text>
-<rect x="259" y="599" width="54" height="29" fill="rgb(var(--surface))"/>
-<circle cx="286" cy="590" r="6" fill="rgb(var(--black))"/>
-<text x="286" y="610" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">PyTorch</text>
-<text x="286" y="624" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">Nay</text>
-<text x="42" y="16" text-anchor="middle" font-size="13" fill="rgb(var(--gray))">Lý thuyết</text>
-<text x="126" y="16" text-anchor="middle" font-size="13" fill="rgb(var(--gray))">Phần cứng</text>
-<text x="205" y="16" text-anchor="middle" font-size="13" fill="rgb(var(--gray))">Phần mềm</text>
-<text x="286" y="16" text-anchor="middle" font-size="13" fill="rgb(var(--gray))">Ngôn ngữ,</text>
-<text x="286" y="31" text-anchor="middle" font-size="13" fill="rgb(var(--gray))">thư viện</text>
-<rect x="4" y="638" width="320" height="44" rx="6" fill="rgb(var(--black))"/>
-<text x="164" y="668" text-anchor="middle" font-size="20" font-weight="700" fill="rgb(var(--surface))">AI</text>
+<svg class="tt-doc" viewBox="0 0 313 696" role="img" aria-label="Các mốc của tính toán theo thời gian. Babylon, 2000 TCN: lý thuyết. Que tính, Thế kỷ 4 TCN: phần cứng. Đại số, Thế kỷ 9: lý thuyết. Nhị phân, 1679: lý thuyết. Boole, 1847: lý thuyết. Turing, 1936: lý thuyết. Mạch logic, 1937: lý thuyết và phần cứng. Mạng nơ-ron, 1943: lý thuyết. ENIAC, 1946: phần cứng. Baby, 1948: phần cứng và phần mềm. Fortran, 1957: ngôn ngữ, thư viện. CPU, 1971: phần cứng. C, 1972: ngôn ngữ, thư viện. Unix, Viết bằng C: phần mềm và ngôn ngữ, thư viện. Python, 1989: ngôn ngữ, thư viện. JavaScript, 1995: ngôn ngữ, thư viện. GPU, 1999: phần cứng. PyTorch, 2017: ngôn ngữ, thư viện. Llama 3.1, 2024: lý thuyết và phần cứng và phần mềm và ngôn ngữ, thư viện.">
+<path d="M126 72V692M121 685L126 693L131 685" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
+<circle cx="38" cy="12" r="6" fill="var(--tt-1)"/>
+<text x="50" y="17" text-anchor="start" font-size="14" fill="rgb(var(--gray))">Lý thuyết</text>
+<circle cx="172" cy="12" r="6" fill="var(--tt-2)"/>
+<text x="184" y="17" text-anchor="start" font-size="14" fill="rgb(var(--gray))">Phần cứng</text>
+<circle cx="38" cy="34" r="6" fill="var(--tt-3)"/>
+<text x="50" y="39" text-anchor="start" font-size="14" fill="rgb(var(--gray))">Phần mềm</text>
+<circle cx="172" cy="34" r="6" fill="var(--tt-4)"/>
+<text x="184" y="39" text-anchor="start" font-size="14" fill="rgb(var(--gray))">Ngôn ngữ, thư viện</text>
+<circle cx="126" cy="72" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="72" r="7" fill="var(--tt-1)"/>
+<text x="106" y="77" text-anchor="end" font-size="14" fill="rgb(var(--gray))">2000 TCN</text>
+<text x="146" y="77" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Babylon</text>
+<circle cx="126" cy="105" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="105" r="7" fill="var(--tt-2)"/>
+<text x="106" y="110" text-anchor="end" font-size="14" fill="rgb(var(--gray))">Thế kỷ 4 TCN</text>
+<text x="146" y="110" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Que tính</text>
+<circle cx="126" cy="138" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="138" r="7" fill="var(--tt-1)"/>
+<text x="106" y="143" text-anchor="end" font-size="14" fill="rgb(var(--gray))">Thế kỷ 9</text>
+<text x="146" y="143" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Đại số</text>
+<circle cx="126" cy="171" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="171" r="7" fill="var(--tt-1)"/>
+<text x="106" y="176" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1679</text>
+<text x="146" y="176" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Nhị phân</text>
+<circle cx="126" cy="204" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="204" r="7" fill="var(--tt-1)"/>
+<text x="106" y="209" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1847</text>
+<text x="146" y="209" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Boole</text>
+<circle cx="126" cy="237" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="237" r="7" fill="var(--tt-1)"/>
+<text x="106" y="242" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1936</text>
+<text x="146" y="242" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Turing</text>
+<circle cx="126" cy="270" r="11" fill="rgb(var(--surface))"/><path d="M126 270L126.0 279.0A9 9 0 0 1 126.0 261.0Z" fill="var(--tt-1)"/><path d="M126 270L126.0 261.0A9 9 0 0 1 126.0 279.0Z" fill="var(--tt-2)"/>
+<text x="106" y="275" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1937</text>
+<text x="146" y="275" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Mạch logic</text>
+<circle cx="126" cy="303" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="303" r="7" fill="var(--tt-1)"/>
+<text x="106" y="308" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1943</text>
+<text x="146" y="308" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Mạng nơ-ron</text>
+<circle cx="126" cy="336" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="336" r="7" fill="var(--tt-2)"/>
+<text x="106" y="341" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1946</text>
+<text x="146" y="341" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">ENIAC</text>
+<circle cx="126" cy="369" r="11" fill="rgb(var(--surface))"/><path d="M126 369L126.0 378.0A9 9 0 0 1 126.0 360.0Z" fill="var(--tt-2)"/><path d="M126 369L126.0 360.0A9 9 0 0 1 126.0 378.0Z" fill="var(--tt-3)"/>
+<text x="106" y="374" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1948</text>
+<text x="146" y="374" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Baby</text>
+<circle cx="126" cy="402" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="402" r="7" fill="var(--tt-4)"/>
+<text x="106" y="407" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1957</text>
+<text x="146" y="407" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Fortran</text>
+<circle cx="126" cy="435" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="435" r="7" fill="var(--tt-2)"/>
+<text x="106" y="440" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1971</text>
+<text x="146" y="440" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">CPU</text>
+<circle cx="126" cy="468" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="468" r="7" fill="var(--tt-4)"/>
+<text x="106" y="473" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1972</text>
+<text x="146" y="473" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">C</text>
+<circle cx="126" cy="501" r="11" fill="rgb(var(--surface))"/><path d="M126 501L126.0 510.0A9 9 0 0 1 126.0 492.0Z" fill="var(--tt-3)"/><path d="M126 501L126.0 492.0A9 9 0 0 1 126.0 510.0Z" fill="var(--tt-4)"/>
+<text x="106" y="506" text-anchor="end" font-size="14" fill="rgb(var(--gray))">Viết bằng C</text>
+<text x="146" y="506" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Unix</text>
+<circle cx="126" cy="534" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="534" r="7" fill="var(--tt-4)"/>
+<text x="106" y="539" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1989</text>
+<text x="146" y="539" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Python</text>
+<circle cx="126" cy="567" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="567" r="7" fill="var(--tt-4)"/>
+<text x="106" y="572" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1995</text>
+<text x="146" y="572" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">JavaScript</text>
+<circle cx="126" cy="600" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="600" r="7" fill="var(--tt-2)"/>
+<text x="106" y="605" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1999</text>
+<text x="146" y="605" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">GPU</text>
+<circle cx="126" cy="633" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="633" r="7" fill="var(--tt-4)"/>
+<text x="106" y="638" text-anchor="end" font-size="14" fill="rgb(var(--gray))">2017</text>
+<text x="146" y="638" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">PyTorch</text>
+<circle cx="126" cy="666" r="11" fill="rgb(var(--surface))"/><path d="M126 666L126.0 657.0A9 9 0 0 1 135.0 666.0Z" fill="var(--tt-1)"/><path d="M126 666L135.0 666.0A9 9 0 0 1 126.0 675.0Z" fill="var(--tt-2)"/><path d="M126 666L126.0 675.0A9 9 0 0 1 117.0 666.0Z" fill="var(--tt-3)"/><path d="M126 666L117.0 666.0A9 9 0 0 1 126.0 657.0Z" fill="var(--tt-4)"/>
+<text x="106" y="671" text-anchor="end" font-size="14" fill="rgb(var(--gray))">2024</text>
+<text x="146" y="671" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Llama 3.1</text>
 </svg>
 
-Nhưng AI vẫn do người lập trình ra, và vẫn cần data để train. GPT-3 học từ [300 tỷ token](https://arxiv.org/pdf/2005.14165), Llama 3.1 học từ [15.600 tỷ token](https://arxiv.org/pdf/2407.21783). Data nhiều đến mức mình có cảm giác nó biết tất cả mọi thứ. Thực ra, mình đang so trí tuệ của bản thân với một model khổng lồ:
+Vậy là AI cũng do người lập trình ra, và nó còn cần data để train. GPT-3 học từ [300 tỷ token](https://arxiv.org/pdf/2005.14165), Llama 3.1 học từ [15.600 tỷ token](https://arxiv.org/pdf/2407.21783). Data nhiều đến mức mình có cảm giác nó biết tất cả mọi thứ. Thực ra, mình đang so trí tuệ của bản thân với một model khổng lồ:
 
 <div align="center">
 <svg viewBox="0 0 360 330" width="460" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Llama 3.1 học 15.600 tỷ token, GPT-3 học 300 tỷ token, một người đọc 60 năm được khoảng 0,44 tỷ token. Vẽ đúng tỷ lệ thì một người chỉ là một chấm nhỏ.">
