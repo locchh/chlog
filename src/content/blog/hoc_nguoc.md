@@ -1,6 +1,6 @@
 ---
 title: "Học ngôn ngữ lập trình thời AI"
-description: "Bây giờ ai cũng nhờ AI viết code được, còn có hiểu hay không lại là chuyện khác. Bài này kể về cách học ngược: đọc code thật trước, fundamental học sau."
+description: "Bây giờ ai cũng nhờ AI viết code được, còn có hiểu hay không lại là chuyện khác. Bài này kể về cách học ngược: đọc code thật trước, CĂN BẢN học sau."
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
@@ -15,11 +15,11 @@ Hồi chưa có AI, thứ tự đó hợp lý. Không hiểu ngôn ngữ thì kh
 
 Bây giờ hai chuyện đó tách làm đôi. Chưa học một ngôn ngữ ngày nào, người ta vẫn nhờ AI viết ra được chương trình, chạy đàng hoàng. Đến khi nó lỗi, lại phải đi tìm một người hiểu code.
 
-Cho nên theo tôi, thứ đáng học nhất bây giờ là **fundamental**: hiểu vì sao code viết như vậy, vì sao người ta thiết kế ngôn ngữ như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài chưa phải là đích cuối cùng, quan trọng hơn là con người có hiểu toán hay không. AI càng giải được nhiều bài, khoảng cách giữa hai chuyện đó càng lộ rõ.
+Cho nên theo tôi, thứ đáng học nhất bây giờ là **CĂN BẢN**: hiểu vì sao code viết như vậy, vì sao người ta thiết kế ngôn ngữ như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài chưa phải là đích cuối cùng, quan trọng hơn là con người có hiểu toán hay không. AI càng giải được nhiều bài, khoảng cách giữa hai chuyện đó càng lộ rõ.
 
-Người học võ phải luyện gân cốt. Gân cốt chưa vững, động tác cơ bản còn sai mà đã học chiêu khó thì dễ chấn thương. Học code cũng vậy, mà thời nay ai cũng muốn làm cái khó cho thật nhanh, còn căn bản thì bỏ qua.
+Người học võ phải luyện gân cốt. Gân cốt chưa vững, động tác cơ bản còn sai mà đã học chiêu khó thì dễ chấn thương. Học code cũng vậy, mà thời nay ai cũng muốn làm cái khó cho thật nhanh, còn **CĂN BẢN** thì bỏ qua.
 
-Cách cũ ấy không bỏ qua fundamental, chỉ có điều quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết. Làm sao để sớm làm được việc mà vẫn nắm được fundamental? Nếu đã biết ít nhất một ngôn ngữ, tức là đã có sẵn chút gân cốt, bạn thử đi ngược lại thứ tự ấy: học một chiêu, luyện luôn gân cốt của chiêu ấy cho vững. Cách này gọi là **học ngược**:
+Cách cũ ấy không bỏ qua **CĂN BẢN**, chỉ có điều quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết. Làm sao để sớm làm được việc mà vẫn nắm được **CĂN BẢN**? Nếu đã biết ít nhất một ngôn ngữ, tức là đã có sẵn chút gân cốt, bạn thử đi ngược lại thứ tự ấy: học một chiêu, luyện luôn gân cốt của chiêu ấy cho vững. Cách này gọi là **học ngược**:
 
 <div align="center">
 
@@ -196,7 +196,7 @@ Chọn xong ngôn ngữ thì chạy thử một chương trình nhỏ, rồi là
 
 </div>
 
-Chạy được rồi mới tới fundamental. Phần này có gặp trong code thật thì mới thấm.
+Chạy được rồi mới tới **CĂN BẢN**. Phần này có gặp trong code thật thì mới thấm.
 
 ## Công thức học ngược
 
@@ -262,7 +262,7 @@ Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Ch
 - **Rust:** Tham số của hàm trong Rust [không có giá trị mặc định](https://rust-unofficial.github.io/patterns/patterns/creational/builder.html). Hàm có mười lựa chọn thì lần nào gọi cũng phải truyền đủ mười. Builder đặt sẵn giá trị cho từng lựa chọn, cần đổi cái nào thì chỉnh cái đó.
 - **Go:** Trong Go, [hàm cũng là một giá trị](https://go.dev/tour/moretypes/24), nên cất được vào struct. Hàm chạy lấy mọi thứ từ struct đó, kể cả hàm tạo kết nối đến GitHub. Tách riêng hàm chạy thì lúc test chỉ cần đưa [một kết nối giả](https://github.com/cli/cli/blob/trunk/docs/testing.md) vào, không phải gọi GitHub thật.
 
-Trả lời được những câu đó tức là đã nắm được một phần fundamental của ngôn ngữ.
+Trả lời được những câu đó tức là đã nắm được một phần **CĂN BẢN** của ngôn ngữ.
 
 Cách cũ dạy phần này trước, khi người học còn chưa kịp hỏi. Học ngược thì có câu hỏi rồi mới học, như học chiêu nào thì luyện gân cốt cho chiêu đó. Vững rồi mới sang chiêu khác.
 
