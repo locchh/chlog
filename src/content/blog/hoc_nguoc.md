@@ -16,11 +16,40 @@ Bây giờ thì khác. Một người chưa học Go ngày nào cũng có thể 
 
 Vì vậy, theo tôi, thứ quan trọng nhất cần học bây giờ là **fundamental**: hiểu vì sao ngôn ngữ được thiết kế như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài không phải là mục tiêu cuối cùng, quan trọng hơn là con người có hiểu toán hay không. Khi AI giải được ngày càng nhiều bài, sự khác nhau này càng rõ.
 
-Cách học cũ vẫn dạy fundamental, nhưng quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết được. Vậy làm sao để sớm làm được việc mà vẫn nắm được fundamental? Cách của tôi là học theo thứ tự ngược lại, tôi gọi là **học ngược**:
+Cách học cũ vẫn dạy fundamental, nhưng quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết được. Vậy làm sao để sớm làm được việc mà vẫn nắm được fundamental? Có thể thử học theo thứ tự ngược lại, gọi là **học ngược**:
 
-<p style="text-align: center">Cách cũ: Khái niệm → Cú pháp → Thư viện → Code thật<br/><strong>Học ngược: Code thật → Pattern → Tự làm → Vì sao</strong></p>
+<div align="center">
 
-<p style="text-align: center"><em>Cách cũ học code thật sau cùng. Học ngược bắt đầu từ code thật.</em></p>
+<svg viewBox="0 0 360 330" width="460" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Cách cũ đi từ dưới lên: khái niệm, cú pháp, thư viện, rồi code thật ở bước 4. Học ngược đi từ trên xuống: code thật ở bước 1, rồi pattern, tự làm, vì sao.">
+<text x="85" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="rgb(var(--gray))">Cách cũ</text>
+<rect x="18" y="58" width="134" height="44" rx="6" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="32" y="86" font-size="16" font-weight="700" fill="rgb(var(--paper))">4</text><text x="52" y="86" font-size="16" fill="rgb(var(--paper))">Code thật</text>
+<path d="M85 124V106M80 112L85 106L90 112" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
+<rect x="18" y="128" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--gray))" stroke-width="1.5"/>
+<text x="32" y="156" font-size="16" font-weight="700" fill="rgb(var(--gray))">3</text><text x="52" y="156" font-size="16" fill="rgb(var(--gray))">Thư viện</text>
+<path d="M85 194V176M80 182L85 176L90 182" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
+<rect x="18" y="198" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--gray))" stroke-width="1.5"/>
+<text x="32" y="226" font-size="16" font-weight="700" fill="rgb(var(--gray))">2</text><text x="52" y="226" font-size="16" fill="rgb(var(--gray))">Cú pháp</text>
+<path d="M85 264V246M80 252L85 246L90 252" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
+<rect x="18" y="268" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--gray))" stroke-width="1.5"/>
+<text x="32" y="296" font-size="16" font-weight="700" fill="rgb(var(--gray))">1</text><text x="52" y="296" font-size="16" fill="rgb(var(--gray))">Khái niệm</text>
+<text x="275" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="rgb(var(--black))">Học ngược</text>
+<rect x="208" y="58" width="134" height="44" rx="6" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="222" y="86" font-size="16" font-weight="700" fill="rgb(var(--paper))">1</text><text x="242" y="86" font-size="16" fill="rgb(var(--paper))">Code thật</text>
+<path d="M275 106V124M270 118L275 124L280 118" fill="none" stroke="rgb(var(--black))" stroke-width="2"/>
+<rect x="208" y="128" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
+<text x="222" y="156" font-size="16" font-weight="700" fill="rgb(var(--black))">2</text><text x="242" y="156" font-size="16" fill="rgb(var(--black))">Pattern</text>
+<path d="M275 176V194M270 188L275 194L280 188" fill="none" stroke="rgb(var(--black))" stroke-width="2"/>
+<rect x="208" y="198" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
+<text x="222" y="226" font-size="16" font-weight="700" fill="rgb(var(--black))">3</text><text x="242" y="226" font-size="16" fill="rgb(var(--black))">Tự làm</text>
+<path d="M275 246V264M270 258L275 264L280 258" fill="none" stroke="rgb(var(--black))" stroke-width="2"/>
+<rect x="208" y="268" width="134" height="44" rx="6" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
+<text x="222" y="296" font-size="16" font-weight="700" fill="rgb(var(--black))">4</text><text x="242" y="296" font-size="16" fill="rgb(var(--black))">Vì sao</text>
+</svg>
+
+</div>
+
+<p style="text-align: center"><em>Cách cũ đi từ dưới lên, code thật là bước 4. Học ngược đi từ trên xuống, code thật là bước 1.</em></p>
 
 Trước khi học, phải biết mình học ngôn ngữ nào và tra thông tin đúng ở đâu.
 
@@ -116,8 +145,6 @@ Hiểu được lý do này là bạn đã nắm được một phần fundament
 
 ## Một số câu hỏi thường gặp
 
-Tôi nghĩ ra công thức này vì chính tôi cũng từng lo những chuyện dưới đây.
-
 **Nên bắt đầu từ đâu?** Bắt đầu từ code thật. Nhưng nếu bạn chưa từng viết code thì đọc code thật sẽ rất khó. Khi đó nên học một khóa nhập môn trước, ví dụ [CS50](https://cs50.harvard.edu/x/) của Harvard.
 
 **Thư viện nhiều quá, học sao hết?** Không cần học hết. Mỗi repo có một file ghi những thư viện nó dùng, ví dụ Go có `go.mod`, JavaScript có `package.json`. Đếm thử, thư viện nào được nhiều repo dùng nhất thì học trước. Trong sáu repo Go ở trên, có bốn repo dùng `cobra`, một thư viện để làm CLI.
@@ -145,4 +172,4 @@ Tóm lại, dùng AI nhiều hay ít không quan trọng bằng việc bạn có
 
 Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sau này dùng AI nhiều mà vẫn hiểu.
 
-Cách này do tôi tự nghĩ ra, và tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ trong bảng, học một pattern, rồi thử trả lời câu hỏi "vì sao".
+Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ trong bảng, học một pattern, rồi thử trả lời câu hỏi "vì sao".
