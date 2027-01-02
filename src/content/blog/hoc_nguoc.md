@@ -304,3 +304,54 @@ Tóm lại, dùng AI nhiều hay ít không quan trọng bằng việc bạn có
 Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sớm làm được việc, dùng AI nhiều mà vẫn hiểu.
 
 Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ, học một pattern, rồi thử trả lời câu hỏi "vì sao".
+
+Phần [appendix](#học-ngược-với-blood) có một ví dụ với Blood, ngôn ngữ mới ra cuối năm 2026.
+
+## Appendix
+
+### Học ngược với Blood
+
+[Blood](https://github.com/anomalyco/blood) là ngôn ngữ do nhóm làm OpenCode tạo ra. Nó còn mới nên hỏi AI thì rất dễ bị trả lời đoán mò. Muốn học thì phải đọc code thật và docs.
+
+Bản compiler đầu tiên của Blood viết bằng Rust. AI agent viết code rất nhanh, nhưng sửa xong lại phải chờ biên dịch và test, càng về sau càng lâu. [Kit Langton](https://www.theneuron.ai/explainer-articles/opencodes-creators-just-launched-blood-a-programming-language-built-for-the-ai-era/), người tạo ra Blood, phải viết lại compiler bằng chính Blood. Mục tiêu là [sửa code xong, vài giây sau biết ngay đúng hay sai](https://github.com/anomalyco/blood/blob/HEAD/AGENTS.md).
+
+**Code thật.** [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) là công cụ tìm chữ trong file, giống ripgrep, dài hơn 26.000 dòng.
+
+**Pattern.** Không tính những thứ ngôn ngữ nào cũng có như `let`, `if`, `for`, bgrep lặp lại nhiều nhất bốn thứ:
+
+<div align="center">
+
+| Pattern | Số dòng | Để làm gì | Trong Rust |
+| --- | --- | --- | --- |
+| `mut` | hơn 2.100 | Cho hàm sửa giá trị truyền vào | Có |
+| `?` | hơn 800 | Gặp lỗi thì trả lỗi ra ngoài | Có |
+| `move` | hơn 570 | Chuyển ownership cho hàm khác | Có, cho closure |
+| `needs` | hơn 230 | Ghi rõ hàm cần gì bên ngoài | Không có |
+
+</div>
+
+Chưa biết Rust thì học từ trên xuống. Biết rồi thì ba thứ đầu đã quen, học luôn `needs`, thứ Rust không có. Ví dụ trong README:
+
+```rust
+fn page_size() -> u64 needs { std.sys.Fs } {
+    let text = std.sys.Fs.read_text("page_size.txt") ?? ""
+    std.num.parse_u64(text.trim()) ?? 25
+}
+
+test "read the page size from a file" {
+    provide { std.sys.MemFs } {
+        std.sys.write_text("page_size.txt", "50\n")?
+        assert page_size() == 50
+    }
+}
+```
+
+Hàm `page_size` phải đọc file nên ghi `needs { std.sys.Fs }`. Lúc test, `provide` đưa cho nó `MemFs`, tức là file giả nằm trong bộ nhớ.
+
+**Tự làm.** Viết hàm đọc tên từ một file rồi trả về lời chào, không có file thì trả về "Chào bạn". Sau đó test hàm này mà không dùng file thật.
+
+**Vì sao phải ghi `needs`?** Để lúc test [thay được file hay đồng hồ thật bằng đồ giả](https://github.com/anomalyco/blood#readme). Test như vậy không phụ thuộc vào máy, lần nào chạy cũng ra một kết quả. AI agent sửa code liên tục, nên test phải nhanh và tin được.
+
+Blood cũng có chỗ chưa bằng Rust. Trong [benchmark của chính nhóm](https://github.com/anomalyco/blood-benchmarks/blob/HEAD/benches/compile-scale/BUILD.md) với project khoảng một triệu dòng, sửa một dòng rồi kiểm tra lại thì Blood mất 0,08 giây, Rust mất 0,54 giây. Nhưng để tạo ra chương trình chạy được thì Blood mất 9,48 giây, Rust chỉ mất 0,74 giây.
+
+Blood còn là pre-alpha, học để biết thì được, chưa nên dùng cho sản phẩm thật.
