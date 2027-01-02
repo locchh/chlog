@@ -340,20 +340,22 @@ Phần phụ lục về các thành phần của ngôn ngữ được tổng h�
 
 <div align="center">
 
-| Cái chung | Các loại | Ví dụ cách viết |
-| --- | --- | --- |
-| **Biến** | đổi được, hoặc cố định (hằng số) | <span style="white-space: nowrap">`x = 1`</span>, <span style="white-space: nowrap">`let x = 1`</span>, <span style="white-space: nowrap">`int x = 1`</span>, <span style="white-space: nowrap">`x := 1`</span> |
-| **Kiểu dữ liệu** | int, float, boolean, char, string | int: `int`, `i32`, `integer`, `number`<br>boolean: `bool`, `boolean` |
-| **Toán tử** | cộng trừ nhân chia, chia lấy dư, so sánh, and, or, not | `&&` và `and`, `!` và `not` |
-| **Điều kiện** | if, else if, else, switch case | `else if`, `elif`, `elseif`<br>`switch`, `match`, `case` |
-| **Loop** | for, for each, while, do while, repeat until, break, continue | `for x in items`, `for (const x of items)`, `foreach ($items as $x)` |
-| **Hàm** | tham số, return, đệ quy | `def`, `function`, `fn`, `func` |
-| **Scope** | global, local, trong một block | `{ }`, thụt đầu dòng, `begin` và `end` |
-| **Nhóm dữ liệu** | array, map, struct, class | map: `dict`, `Map`, `HashMap`, `map` |
-| **Chia file, thư viện** | module, package | `import`, `use`, `using`, `#include`, `require`, `uses` |
-| **Xử lý lỗi** | exception, hoặc trả lỗi về như một kết quả | `try` và `catch`, `try` và `except`, `Result`, <span style="white-space: nowrap">`err != nil`</span> |
-| **Bộ nhớ** | stack, heap, tự dọn hoặc tự trả lại | garbage collector, `free`, ownership |
-| **Làm nhiều việc cùng lúc** | thread, async | `async` và `await`, `thread::spawn`, `go` |
+| No | Cái chung | Các loại | Ví dụ cách viết |
+| --- | --- | --- | --- |
+| 1 | **Comment** | một dòng, nhiều dòng | `//`, `#`, `--`, `/* */` |
+| 2 | **Biến** | đổi được, hoặc cố định (hằng số) | <span style="white-space: nowrap">`x = 1`</span>, <span style="white-space: nowrap">`let x = 1`</span>, <span style="white-space: nowrap">`int x = 1`</span>, <span style="white-space: nowrap">`x := 1`</span> |
+| 3 | **Kiểu dữ liệu** | int, float, boolean, char, string | int: `int`, `i32`, `integer`, `number`<br>boolean: `bool`, `boolean` |
+| 4 | **Không có giá trị** | null | `null`, `None`, `nil`, `nullptr` |
+| 5 | **Toán tử** | cộng trừ nhân chia, chia lấy dư, so sánh, and, or, not | `&&` và `and`, `!` và `not` |
+| 6 | **Điều kiện** | if, else if, else, switch case | `else if`, `elif`, `elseif`<br>`switch`, `match`, `case` |
+| 7 | **Loop** | for, for each, while, do while, repeat until, break, continue | `for x in items`, `for (const x of items)`, `foreach ($items as $x)` |
+| 8 | **Hàm** | tham số, return, đệ quy, hàm ẩn danh | `def`, `function`, `fn`, `func`<br>ẩn danh: `lambda`, `=>` |
+| 9 | **Scope** | global, local, trong một block | `{ }`, thụt đầu dòng, `begin` và `end` |
+| 10 | **Nhóm dữ liệu** | array, map, struct, class | map: `dict`, `Map`, `HashMap`, `map` |
+| 11 | **Chia file, thư viện** | module, package | `import`, `use`, `using`, `#include`, `require`, `uses` |
+| 12 | **Xử lý lỗi** | exception, hoặc trả lỗi về như một kết quả | `try` và `catch`, `try` và `except`, `Result`, <span style="white-space: nowrap">`err != nil`</span> |
+| 13 | **Bộ nhớ** | stack, heap, tự dọn hoặc tự trả lại | garbage collector, `free`, ownership |
+| 14 | **Làm nhiều việc cùng lúc** | thread, async | `async` và `await`, `new Thread`, `go` |
 
 </div>
 
@@ -361,26 +363,49 @@ Không phải ngôn ngữ nào cũng có đủ các loại. Ví dụ Python, Rus
 
 Riêng SQL thì khác, câu truy vấn không có biến hay loop.
 
-### Cái riêng của từng ngôn ngữ
+Thư viện chuẩn cũng là cái chung. Đó là code có sẵn đi kèm ngôn ngữ, không phải cài thêm:
 
 <div align="center">
 
-| No | Ngôn ngữ | Khái niệm riêng |
+| No | Thư viện chuẩn | Ví dụ |
 | --- | --- | --- |
-| 1 | **JavaScript** | [event loop](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model), [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises), [prototype](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain), [hoisting](https://developer.mozilla.org/en-US/docs/Glossary/Hoisting), [`this`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this) |
-| 2 | **SQL** | [join](https://www.postgresql.org/docs/current/tutorial-join.html), [group by](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP), [transaction](https://www.postgresql.org/docs/current/tutorial-transactions.html), [index](https://www.postgresql.org/docs/current/indexes.html), [view](https://www.postgresql.org/docs/current/tutorial-views.html), [window function](https://www.postgresql.org/docs/current/tutorial-window.html) |
-| 3 | **Python** | [list comprehension](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions), [decorator](https://docs.python.org/3/glossary.html#term-decorator), [generator](https://docs.python.org/3/glossary.html#term-generator), [context manager](https://docs.python.org/3/glossary.html#term-context-manager), [GIL](https://docs.python.org/3/glossary.html#term-global-interpreter-lock) |
-| 4 | **TypeScript** | [union type](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types), [narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html), [structural typing](https://www.typescriptlang.org/docs/handbook/type-compatibility.html), [utility type](https://www.typescriptlang.org/docs/handbook/utility-types.html), [erased type](https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types) |
-| 5 | **Java** | [checked exception](https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html), [annotation](https://docs.oracle.com/javase/tutorial/java/annotations/index.html), [type erasure](https://docs.oracle.com/javase/tutorial/java/generics/erasure.html), [record](https://docs.oracle.com/en/java/javase/25/language/records.html), [virtual thread](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html) |
-| 6 | **C#** | [LINQ](https://learn.microsoft.com/en-us/dotnet/csharp/linq/), [property](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties), [delegate](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/), [event](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/events/), [extension method](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods), [nullable reference type](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references) |
-| 7 | **C++** | [RAII](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-raii), [smart pointer](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-smart), [template](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#s-templates), [reference](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-ptr-ref), [move](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rc-move-semantic), [operator overloading](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-overload) |
-| 8 | **C** | pointer, `malloc` và `free`, macro, header file, undefined behavior ([chuẩn C](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf)) |
-| 9 | **Rust** | [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html), [borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html), [lifetime](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html), [shadowing](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#shadowing), [trait](https://doc.rust-lang.org/book/ch10-02-traits.html), [macro](https://doc.rust-lang.org/book/ch20-05-macros.html) |
-| 10 | **PHP** | [superglobal](https://www.php.net/manual/en/language.variables.superglobals.php), [session](https://www.php.net/manual/en/intro.session.php), [associative array](https://www.php.net/manual/en/language.types.array.php), [trait](https://www.php.net/manual/en/language.oop5.traits.php), [magic method](https://www.php.net/manual/en/language.oop5.magic.php) |
-| 11 | **Go** | [goroutine](https://go.dev/tour/concurrency/1), [channel](https://go.dev/tour/concurrency/2), [`select`](https://go.dev/tour/concurrency/5), [`defer`](https://go.dev/tour/flowcontrol/12), [slice](https://go.dev/tour/moretypes/7), [implicit interface](https://go.dev/tour/methods/10) |
-| 12 | **Pascal** | [unit](https://www.freepascal.org/docs-html/current/ref/refse116.html), [block](https://www.freepascal.org/docs-html/current/ref/refse119.html), [set](https://www.freepascal.org/docs-html/current/ref/refsu16.html), [record](https://www.freepascal.org/docs-html/current/ref/refsu15.html), [`with`](https://www.freepascal.org/docs-html/current/ref/refsu65.html) |
+| 1 | **Nhập, xuất** | `print`, `console.log`, `printf`, `System.out.println` |
+| 2 | **Chuỗi** | `split`, `explode`, `strings.Split`, `strtok` |
+| 3 | **Toán** | `Math.sqrt`, `math.sqrt`, `sqrt` |
+| 4 | **Ngày giờ** | `Date`, `datetime`, `java.time`, `std::chrono` |
+| 5 | **Đọc, ghi file** | `open`, `fopen`, `Files.readString`, `std::fs` |
+| 6 | **Cấu trúc dữ liệu** | `list`, `ArrayList`, `Vec`, `std::vector` |
+| 7 | **JSON** | `JSON.parse`, `json.loads`, `json_decode`, `System.Text.Json` |
+| 8 | **Network** | `urllib.request`, `net/http`, `HttpClient` |
 
 </div>
+
+Nhiều hay ít thì tùy ngôn ngữ. Python [cố ý có sẵn thật nhiều](https://docs.python.org/3/tutorial/stdlib.html#batteries-included), còn C và Rust thì ít, muốn đọc JSON cũng phải cài thêm.
+
+### Cái riêng của từng ngôn ngữ
+
+Cái riêng phần lớn đến từ tư duy thiết kế. Người tạo ra ngôn ngữ ưu tiên điều gì thì ngôn ngữ có những thứ phục vụ điều đó.
+
+<div align="center">
+
+| No | Ngôn ngữ | Khái niệm riêng | Vì sao có |
+| --- | --- | --- | --- |
+| 1 | **JavaScript** | [event loop](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model), [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises), [prototype](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain), [hoisting](https://developer.mozilla.org/en-US/docs/Glossary/Hoisting), [`this`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this) | Chạy trong trang web nên [không được để người dùng đứng chờ](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#never_blocking). Event loop và Promise cho việc lâu chạy riêng. Object rất tự do: dùng lại tính năng của object khác qua prototype, còn `this` tùy vào cách gọi hàm |
+| 2 | **SQL** | [join](https://www.postgresql.org/docs/current/tutorial-join.html), [group by](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP), [transaction](https://www.postgresql.org/docs/current/tutorial-transactions.html), [index](https://www.postgresql.org/docs/current/indexes.html), [view](https://www.postgresql.org/docs/current/tutorial-views.html), [window function](https://www.postgresql.org/docs/current/tutorial-window.html) | Chỉ nói muốn lấy gì, [database tự chọn cách tìm](https://www.postgresql.org/docs/current/planner-optimizer.html). Dữ liệu nằm ở nhiều bảng nên cần join. Nhiều người cùng sửa nên cần transaction. Index giúp tìm nhanh hơn |
+| 3 | **Python** | [list comprehension](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions), [decorator](https://docs.python.org/3/glossary.html#term-decorator), [generator](https://docs.python.org/3/glossary.html#term-generator), [context manager](https://docs.python.org/3/glossary.html#term-context-manager), [GIL](https://docs.python.org/3/glossary.html#term-global-interpreter-lock) | Ưu tiên [code dễ đọc](https://peps.python.org/pep-0020/). List comprehension viết gọn một loop, decorator nằm ngay trên đầu hàm, context manager đỡ phải lặp lại `try` và `finally` |
+| 4 | **TypeScript** | [union type](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types), [narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html), [structural typing](https://www.typescriptlang.org/docs/handbook/type-compatibility.html), [utility type](https://www.typescriptlang.org/docs/handbook/utility-types.html), [erased type](https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types) | [Thêm type nhưng không đổi cách JavaScript chạy](https://github.com/microsoft/TypeScript/wiki/TypeScript-Design-Goals), nên kiểm tra xong thì type bị xóa. Object của JavaScript rất tự do, nên type so theo cấu trúc. Một biến có thể mang nhiều kiểu, nên có union type và narrowing |
+| 5 | **Java** | [checked exception](https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html), [annotation](https://docs.oracle.com/javase/tutorial/java/annotations/index.html), [type erasure](https://docs.oracle.com/javase/tutorial/java/generics/erasure.html), [record](https://docs.oracle.com/en/java/javase/25/language/records.html), [virtual thread](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html) | Muốn chương trình chắc chắn. [Lỗi cũng là một phần của hàm](https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html), ai gọi hàm thì phải xử lý (checked exception). Record bớt code lặp lại, virtual thread nhẹ nên chạy được rất nhiều cái cùng lúc |
+| 6 | **C#** | [LINQ](https://learn.microsoft.com/en-us/dotnet/csharp/linq/), [property](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties), [delegate](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/), [event](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/events/), [extension method](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods), [nullable reference type](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references) | Phần mềm được [ghép từ nhiều component](https://www.artima.com/articles/delegates-components-and-simplexity), nên property, event và delegate có sẵn trong ngôn ngữ. LINQ đưa luôn truy vấn dữ liệu vào C#, để compiler kiểm tra được |
+| 7 | **C++** | [RAII](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-raii), [smart pointer](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-smart), [template](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#s-templates), [reference](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-ptr-ref), [move](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rc-move-semantic), [operator overloading](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-overload) | [Nhiều tính năng mà không chậm đi](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-aims). Không có garbage collector, nên RAII và smart pointer tự trả bộ nhớ khi hết scope. Move để khỏi phải copy |
+| 8 | **C** | pointer, `malloc` và `free`, macro, header file, undefined behavior ([chuẩn C](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf)) | [Tin người viết code, giữ ngôn ngữ nhỏ và nhanh](https://www.open-std.org/jtc1/sc22/wg14/www/C99RationaleV5.10.pdf). Pointer và `malloc` cho chạm thẳng vào bộ nhớ. Viết sai thì compiler không bắt buộc phải báo (undefined behavior) |
+| 9 | **Rust** | [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html), [borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html), [lifetime](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html), [shadowing](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#shadowing), [trait](https://doc.rust-lang.org/book/ch10-02-traits.html), [macro](https://doc.rust-lang.org/book/ch20-05-macros.html) | [An toàn bộ nhớ mà không cần garbage collector](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html). Compiler phải biết ai giữ giá trị (ownership), ai chỉ mượn (borrowing), mượn được bao lâu (lifetime). Biến mặc định không đổi được, nên có shadowing để dùng lại tên cũ |
+| 10 | **PHP** | [superglobal](https://www.php.net/manual/en/language.variables.superglobals.php), [session](https://www.php.net/manual/en/intro.session.php), [associative array](https://www.php.net/manual/en/language.types.array.php), [trait](https://www.php.net/manual/en/language.oop5.traits.php), [magic method](https://www.php.net/manual/en/language.oop5.magic.php) | [Sinh ra để làm web](https://www.php.net/manual/en/intro-whatis.php). Dữ liệu người dùng gửi lên có sẵn trong superglobal. Mỗi request chạy riêng, nên cần session để nhớ người dùng. Class chỉ kế thừa được một class, nên có trait để dùng lại code |
+| 11 | **Go** | [goroutine](https://go.dev/tour/concurrency/1), [channel](https://go.dev/tour/concurrency/2), [`select`](https://go.dev/tour/concurrency/5), [`defer`](https://go.dev/tour/flowcontrol/12), [slice](https://go.dev/tour/moretypes/7), [implicit interface](https://go.dev/tour/methods/10) | [Bớt rườm rà](https://go.dev/doc/faq#principles). Type có đủ hàm là tự khớp interface, không cần khai báo. Máy nhiều nhân đã phổ biến, nên có goroutine và channel để [làm nhiều việc cùng lúc cho dễ](https://go.dev/doc/faq#goroutines) |
+| 12 | **Pascal** | [unit](https://www.freepascal.org/docs-html/current/ref/refse116.html), [block](https://www.freepascal.org/docs-html/current/ref/refse119.html), [set](https://www.freepascal.org/docs-html/current/ref/refsu16.html), [record](https://www.freepascal.org/docs-html/current/ref/refsu15.html), [`with`](https://www.freepascal.org/docs-html/current/ref/refsu65.html) | Ít khái niệm, để [vừa dạy lập trình vừa viết được chương trình lớn](https://link.springer.com/article/10.1007/BF00264291). Dữ liệu tổ chức bằng record và set, code chia theo block và unit |
+
+</div>
+
+Cũng có cái chỉ do hoàn cảnh. GIL giúp [CPython dễ viết hơn](https://docs.python.org/3/glossary.html#term-global-interpreter-lock), đổi lại thread không tận dụng được hết máy nhiều nhân. Type erasure là [để code Java cũ vẫn dùng được](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.7).
 
 Có những cái trùng tên mà khác nhau, ví dụ trait của Rust và trait của PHP. Cái riêng vì vậy rất dễ nhầm. [Một nghiên cứu](https://www.microsoft.com/en-us/research/publication/here-we-go-again/) đọc 450 câu hỏi trên Stack Overflow của những người đang học thêm ngôn ngữ mới. Có 276 câu hiểu sai vì mang cách nghĩ của ngôn ngữ cũ sang.
 
