@@ -81,6 +81,19 @@ For example, a post explained that a tool compares old code with new code. These
 
 Before showing the text, read the last sentence of each paragraph with the first sentence of the next. Do the same for each section. If you can’t say in a few words how they connect, fix that place. The full guide is in [review-blog](.claude/skills/review-blog/SKILL.md).
 
+## Write Vietnamese in Vietnamese
+
+This applies to every post and chat answer in Vietnamese.
+
+> Nghĩ bằng tiếng Việt, đừng dịch từ tiếng Anh. Từ nào không thể thay thế được thì đừng dịch, dùng tiếng Anh.
+
+For example, these are two titles for the same section.
+
+- **Translated:** “Nguồn chính thức của 12 ngôn ngữ”
+- **Natural:** “Một số loại ngôn ngữ phổ biến trong lập trình”
+
+Words such as pattern, docs, source code and fundamental stay in English.
+
 ## Keep roundup projects separate
 
 A roundup is a list of separate tools, like the monthly “Interesting Things” posts. Readers skip to the tool they need. So don’t connect tools that have nothing to do with each other.
