@@ -18,6 +18,8 @@ const blog = defineCollection({
 			draft: z.boolean().default(false),
 			// A post heavy with wide tables and long cells: smaller type on a wider page (see `.dense` in global.css).
 			dense: z.boolean().default(false),
+			// Language of the post, for browsers and screen readers. Set `lang: vi` for a Vietnamese post.
+			lang: z.string().default('en'),
 		}),
 });
 
