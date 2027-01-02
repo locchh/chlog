@@ -1,6 +1,6 @@
 ---
-title: "Học ngược một ngôn ngữ lập trình"
-description: "Bây giờ ai cũng có thể nhờ AI viết code, nên có code chạy được chưa chắc đã hiểu ngôn ngữ. Học ngược là đọc code thật trước, rồi từ đó học về fundamental."
+title: "Học ngôn ngữ lập trình thời AI"
+description: "Bây giờ ai cũng nhờ AI viết code được, nhưng có hiểu code hay không lại là chuyện khác. Bài này nói về cách học ngược: đọc code thật trước, rồi mới học đến fundamental."
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
@@ -8,25 +8,25 @@ draft: true
 dense: true
 ---
 
-Nhiều năm nay, học một ngôn ngữ lập trình thường đi theo một thứ tự: khái niệm cơ bản, cú pháp, thư viện, rồi mới đến dự án thật.
+Từ trước đến nay, mọi người thường học một ngôn ngữ lập trình theo thứ tự: khái niệm cơ bản, cú pháp, thư viện, rồi mới đến code của dự án thật.
 
-Thứ tự này hợp lý khi **viết code còn khó**. Muốn có một chương trình chạy được thì phải hiểu ngôn ngữ. Vì vậy, ai viết được code thì thường là người hiểu nó.
+Hồi chưa có AI, học như vậy là hợp lý. Muốn viết được chương trình thì phải hiểu ngôn ngữ trước, nên ai viết được code thì thường cũng hiểu code.
 
-Có AI thì không còn như vậy. Người chưa học Go ngày nào vẫn có thể có một chương trình Go chạy được. Code bây giờ dễ có, nhưng hiểu code thì vẫn khó. Khi chương trình bị lỗi, vẫn cần một người hiểu nó.
+Bây giờ thì khác. Một người chưa học Go ngày nào cũng có thể nhờ AI viết ra một chương trình Go chạy được. Nhưng khi chương trình bị lỗi, vẫn phải có người hiểu code để sửa.
 
-Như vậy, có code chạy được không còn chứng tỏ là mình hiểu ngôn ngữ. Cái cần học là **fundamental**, tức là hiểu vì sao ngôn ngữ hoạt động như vậy. Tôi mượn cách nghĩ này từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói điều tương tự về toán: giải được bài từng là cách đo khá đúng, nhưng khi AI giải được nhiều bài thì cách đo đó bị lệch.
+Vì vậy, theo tôi, thứ quan trọng nhất cần học bây giờ là **fundamental**: hiểu vì sao ngôn ngữ được thiết kế như vậy. Ý này tôi học từ bài nói [Math 2.0](https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf) của Terence Tao. Ông nói về toán: giải được bài không phải là mục tiêu cuối cùng, quan trọng hơn là con người có hiểu toán hay không. Khi AI giải được ngày càng nhiều bài, sự khác nhau này càng rõ.
 
-Cách học cũ vẫn cho mình fundamental, nhưng lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết. Vậy làm sao để sớm làm được việc thật mà vẫn có fundamental? Cách của tôi là đảo thứ tự lại, gọi là **học ngược**:
+Cách học cũ vẫn dạy fundamental, nhưng quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết được. Vậy làm sao để sớm làm được việc mà vẫn nắm được fundamental? Cách của tôi là học theo thứ tự ngược lại, tôi gọi là **học ngược**:
 
 <p style="text-align: center">Cách cũ: Khái niệm → Cú pháp → Thư viện → Code thật<br/><strong>Học ngược: Code thật → Pattern → Tự làm → Vì sao</strong></p>
 
-<p style="text-align: center"><em>Cách cũ để code thật ở cuối. Học ngược đưa nó lên đầu.</em></p>
+<p style="text-align: center"><em>Cách cũ học code thật sau cùng. Học ngược bắt đầu từ code thật.</em></p>
 
-Muốn học như vậy phải có hai thứ: official source để kiểm tra lại lời AI, và một cách để biết nên học gì trước. Trước hết là các ngôn ngữ và official source của chúng.
+Trước khi học, phải biết mình học ngôn ngữ nào và tra thông tin đúng ở đâu.
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Bảng dưới đây gồm 12 ngôn ngữ phổ biến: dùng để làm gì, có nhiều người dùng không, và **official source** ở đâu. Official source là docs do chính nhóm làm ra ngôn ngữ viết, và source code của ngôn ngữ đó. Cần nó vì code AI viết ra chạy được chưa chắc đã đúng, và lời AI giải thích nghe hợp lý cũng chưa chắc đã đúng. Bảng còn có forum để hỏi và video về lịch sử của từng ngôn ngữ.
+Bảng dưới đây có 12 ngôn ngữ phổ biến, mỗi ngôn ngữ dùng để làm gì, có nhiều người dùng không và tra ở đâu. Hai cột quan trọng nhất là **Docs** và **Source code**. Đây là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại.
 
 <div align="center">
 
@@ -47,25 +47,25 @@ Bảng dưới đây gồm 12 ngôn ngữ phổ biến: dùng để làm gì, c�
 
 </div>
 
-<p style="text-align: center"><em>12 ngôn ngữ, xếp từ nhiều người dùng đến ít người dùng. Dấu – là chưa có số liệu hoặc video.</em></p>
+<p style="text-align: center"><em>Xếp theo số người dùng, từ nhiều đến ít. Dấu – nghĩa là tôi chưa có số liệu hoặc video.</em></p>
 
-Hai con số trong bảng giúp chọn ngôn ngữ để học. **Dev dùng** là phần trăm developer đã làm nhiều với ngôn ngữ đó trong năm qua, theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data). Riêng Pascal lấy số của Delphi, một ngôn ngữ phát triển từ nó. **Tin tuyển** là phần trăm tin tuyển dụng có nhắc đến ngôn ngữ đó, theo [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026). Số này nhỏ vì nó tính trên mọi ngành nghề.
+Nếu chưa biết nên học ngôn ngữ nào, hãy xem cột **Dev dùng / Tin tuyển**. Số đầu là phần trăm developer đã dùng ngôn ngữ đó nhiều trong năm qua, lấy từ [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data). Số sau là phần trăm tin tuyển dụng có nhắc đến ngôn ngữ đó, lấy từ [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026). Số sau thấp hơn nhiều vì tính trên tất cả các ngành nghề, không riêng ngành IT.
 
-JavaScript, SQL, C và C++ có nhiều bản do nhiều nhóm làm, nên bảng chọn những bản phổ biến. Các video đều của kênh Người Thành Công.
+Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều bản do các nhóm khác nhau làm, nên tôi chọn những bản phổ biến. Video trong bảng đều của kênh Người Thành Công, kể về lịch sử của từng ngôn ngữ.
 
-Có bảng này thì biết tra ở đâu, nhưng chưa biết nên học gì trước. Công thức dưới đây trả lời câu đó.
+Chọn được ngôn ngữ rồi thì đừng vội đọc hết docs. Docs rất dài, đọc từ đầu đến cuối thì lại quay về cách học cũ. Công thức dưới đây giúp bạn biết nên học cái gì trước.
 
 ## Công thức học ngược
 
 <p style="text-align: center"><strong>Code thật → Pattern → Tự làm → Vì sao</strong></p>
 
-Công thức này dành cho người đã biết một ngôn ngữ và muốn học thêm ngôn ngữ khác. Tôi lấy Go làm ví dụ cho cả bốn bước.
+Công thức có bốn bước, dành cho người đã biết ít nhất một ngôn ngữ. Tôi lấy Go làm ví dụ.
 
 ### Chọn code thật để đọc
 
-**Code thật** là code của những sản phẩm đang có người dùng. Không ai viết nó để dạy học, nên đọc nó mới thấy ngoài thực tế người ta dùng ngôn ngữ như thế nào. Nhiều sản phẩm để code công khai trên GitHub, mỗi dự án là một **repo**. Nên chọn vài repo gần với việc mình muốn làm, vì làm web và làm game dùng những thứ rất khác nhau.
+**Code thật** là code của những sản phẩm đang có người dùng. Đọc code thật mới biết khi đi làm người ta dùng ngôn ngữ đó như thế nào. Trên GitHub có rất nhiều dự án open source, mỗi dự án là một **repo**. Bạn nên chọn vài repo giống với thứ mình muốn làm: muốn làm web thì đọc repo về web, muốn làm game thì đọc repo về game.
 
-Ví dụ này dùng sáu repo Go về CLI và backend: [GitHub CLI](https://github.com/cli/cli), [Docker CLI](https://github.com/docker/cli), [Prometheus](https://github.com/prometheus/prometheus), [Gin](https://github.com/gin-gonic/gin), [etcd](https://github.com/etcd-io/etcd) và [Hugo](https://github.com/gohugoio/hugo). Đây là [một đoạn trong GitHub CLI](https://github.com/cli/cli/blob/dfdeb21ac541c614fa420a4ebff074904793255e/internal/skills/installer/installer.go#L324-L327), tôi ngắt dòng cho dễ đọc:
+Với Go, tôi chọn sáu repo về CLI và backend: [GitHub CLI](https://github.com/cli/cli), [Docker CLI](https://github.com/docker/cli), [Prometheus](https://github.com/prometheus/prometheus), [Gin](https://github.com/gin-gonic/gin), [etcd](https://github.com/etcd-io/etcd) và [Hugo](https://github.com/gohugoio/hugo). Đây là [một đoạn code trong GitHub CLI](https://github.com/cli/cli/blob/dfdeb21ac541c614fa420a4ebff074904793255e/internal/skills/installer/installer.go#L324-L327), tôi xuống dòng lại cho dễ đọc:
 
 ```go
 content, err := os.ReadFile(p)
@@ -76,71 +76,73 @@ if err != nil {
 }
 ```
 
-Đoạn này đọc một file. Hàm `os.ReadFile` trả về hai thứ: nội dung file và lỗi. Trong Go, `err` là lỗi, `nil` là không có gì, nên `if err != nil` nghĩa là "nếu có lỗi". Khi đó, `fmt.Errorf` tạo ra một lỗi mới, với `%s` là tên file và `%w` là lỗi gốc.
+Đoạn này đọc file `p`. Hàm `os.ReadFile` trả về hai thứ: nội dung file (`content`) và lỗi (`err`). `nil` nghĩa là không có gì, nên `if err != nil` nghĩa là "nếu có lỗi". Khi có lỗi, `fmt.Errorf` tạo ra một lỗi mới, trong đó có tên file (`%s`) và lỗi ban đầu (`%w`).
 
-Riêng repo này có hơn 3.000 dòng `if err != nil`. Repo lớn như vậy thì không ai đọc hết, mà cũng không cần đọc hết. Chỉ cần tìm xem cái gì lặp lại nhiều.
+Chỉ riêng repo này đã có hơn 3.000 dòng `if err != nil`. Repo lớn như vậy thì không ai đọc hết được, mà cũng không cần đọc hết. Chỉ cần tìm những thứ lặp lại nhiều.
 
 ### Đếm để tìm pattern
 
-**Pattern** là những thứ lặp đi lặp lại trong code thật. Cái gì lặp lại nhiều thì học trước, cái gì hiếm thì lúc gặp hãy tra. [Bài của MDN về cách học](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning) cũng nói học pattern quan trọng hơn học nhiều cú pháp, nhưng không nói nên học pattern nào trước.
+Những thứ lặp lại nhiều như vậy gọi là **pattern**. Pattern nào gặp nhiều thì học trước, pattern nào hiếm thì khi gặp mới tra. [Bài của MDN về cách học](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning) cũng nói học web chủ yếu là học giải quyết vấn đề và học pattern, không phải học thật nhiều cú pháp. Nhưng bài đó không nói nên học pattern nào trước.
 
-Muốn biết thì phải đếm. Hỏi thẳng AI thì nó có thể đoán bừa, nên bảo nó viết script để đếm trên code thật, rồi tự đếm vài file để kiểm tra lại script:
+Muốn biết thì phải đếm. Nếu hỏi AI, có khi nó chỉ đoán. Vì vậy nên bảo AI viết một script để đếm trên code thật:
 
 ```text
 Viết script tải các repo này
-về rồi đếm: hàm nào trong
-standard library của Go được
-gọi nhiều nhất. Bỏ qua file
+về rồi đếm: câu if nào và hàm
+nào trong standard library được
+dùng nhiều nhất. Bỏ qua file
 test và generated code.
 ```
 
-Standard library là những hàm có sẵn khi cài Go, tất cả hơn 1.600 hàm. Nhưng trong sáu repo trên, chỉ **12 hàm đã chiếm một nửa số lần gọi**. Ba hàm được gọi nhiều nhất là `fmt.Errorf`, `fmt.Sprintf` và `errors.New`, trong đó hai hàm dùng để tạo lỗi.
+Có kết quả rồi thì tự đếm lại vài file, xem script đếm có đúng không.
 
-Kết quả này khớp với hơn 3.000 dòng `if err != nil` ở trên. Vậy với Go, nên học cách xử lý lỗi trước.
+Standard library là những hàm có sẵn khi cài Go, có hơn 1.600 hàm. Nhưng trong sáu repo trên, chỉ **12 hàm đã chiếm một nửa số lần gọi**. Ba hàm được gọi nhiều nhất là `fmt.Errorf`, `fmt.Sprintf` và `errors.New`. Hai trong ba hàm này dùng để tạo lỗi.
+
+Còn trong các câu `if`, hơn một phần tư là `if err != nil`. Cả hai kết quả đều cho thấy code Go xử lý lỗi rất nhiều. Vậy nếu học Go, nên học cách xử lý lỗi trước.
 
 ### Tự viết lại
 
-Đọc đoạn code mẫu cho đến khi giải thích được từng dòng, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Sau đó **tự làm**: viết lại mà không nhìn mẫu, không nhờ AI viết hộ. Với Go, bài tập là viết một hàm đọc file, nếu không đọc được thì trả lỗi về, rồi gọi hàm đó và in lỗi ra. Phần khung chương trình có trong [bài nhập môn của Go](https://go.dev/doc/tutorial/getting-started).
+Trước tiên, đọc kỹ một đoạn code có pattern đó, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì **tự làm**: viết lại mà không nhìn đoạn code đó, cũng không nhờ AI viết. Với ví dụ trên, bạn viết một hàm đọc file, nếu không đọc được thì trả về lỗi, sau đó gọi hàm này và in lỗi ra. Nếu chưa biết một chương trình Go trông như thế nào, xem [bài nhập môn của Go](https://go.dev/doc/tutorial/getting-started).
 
-Viết xong mới đưa cho AI review, đừng để nó viết trước. Trong [một nghiên cứu với 52 developer](https://arxiv.org/abs/2601.20245v3) học một thư viện mới, nhóm dùng AI làm bài kiểm tra kém hơn nhóm tự làm, rõ nhất ở các câu về tìm lỗi. Tôi viết kỹ hơn về cách viết trước, sửa sau trong bài [How to learn?](/chlog/blog/how_to_learn/)
+Viết xong mới đưa cho AI review. [Một nghiên cứu](https://arxiv.org/abs/2601.20245v3) cho 52 developer học một thư viện mới. Khi làm bài kiểm tra, nhóm dùng AI có điểm thấp hơn nhóm tự làm, chênh nhau nhiều nhất ở phần debug. Cách "viết trước, sửa sau" tôi có nói kỹ hơn trong bài [How to learn?](/chlog/blog/how_to_learn/).
 
 ### Hỏi vì sao
 
-Viết được rồi thì hỏi **vì sao** người ta làm ra nó như vậy. Chưa trả lời được thì mới chỉ là bắt chước. Với Go, có một câu hỏi rất tự nhiên: Python và Java gom lỗi lại xử lý bằng `try`, gọi là exception, còn Go thì bắt kiểm tra từng lần. Vì sao?
+Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Không trả lời được thì mới chỉ là bắt chước. Ví dụ, Python và Java báo lỗi bằng exception và bắt lỗi bằng `try`. Go không có exception, nên gọi hàm xong phải kiểm tra lỗi bằng `if`. Vì sao Go lại làm vậy?
 
-Lúc này mới mở official docs. Docs của Go có đúng câu này: [Why does Go not have exceptions?](https://go.dev/doc/faq#exceptions) Nhóm làm Go cho rằng exception làm code rối, và làm người viết coi những lỗi bình thường, như không mở được file, là chuyện bất thường. Vì vậy trong Go, lỗi chỉ là một giá trị bình thường. Hàm trả nó về, còn nơi gọi hàm phải tự kiểm tra.
+Những câu hỏi như vậy thì nên tra docs. Docs của Go có đúng câu này: [Why does Go not have exceptions?](https://go.dev/doc/faq#exceptions) Nhóm làm Go cho rằng exception làm code rối. Nó cũng khiến developer coi những lỗi bình thường, ví dụ không mở được file, là chuyện bất thường. Vì vậy trong Go, lỗi chỉ là một giá trị hàm trả về, bạn phải tự kiểm tra.
 
-Đây chính là phần fundamental mà cách cũ dạy ngay từ đầu. Chỉ khác là bây giờ mình học nó khi đã có câu hỏi. Xong một pattern thì lấy pattern tiếp theo trong danh sách và làm lại. Mỗi vòng có thêm một phần fundamental.
+Hiểu được lý do này là bạn đã nắm được một phần fundamental của Go. Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.
 
-## Những lo lắng thường gặp
+## Một số câu hỏi thường gặp
 
-Tôi nghĩ ra công thức này từ những điều mình lo khi học một ngôn ngữ mới. Dưới đây là sáu lo lắng đó.
+Tôi nghĩ ra công thức này vì chính tôi cũng từng lo những chuyện dưới đây.
 
-**Bắt đầu từ đâu?** Từ code thật. Riêng người chưa từng viết code thì nên học một khóa nhập môn trước, như [CS50](https://cs50.harvard.edu/x/) của Harvard, vì code thật lúc này còn quá khó.
+**Nên bắt đầu từ đâu?** Bắt đầu từ code thật. Nhưng nếu bạn chưa từng viết code thì đọc code thật sẽ rất khó. Khi đó nên học một khóa nhập môn trước, ví dụ [CS50](https://cs50.harvard.edu/x/) của Harvard.
 
-**Nhiều thư viện quá, học sao hết?** Không cần học hết. Mỗi repo có một file ghi nó dùng những thư viện nào, như `go.mod` của Go hay `package.json` của JavaScript, nên cũng đếm được. Thư viện nào nhiều repo cùng dùng thì học trước. Trong sáu repo Go ở trên, bốn repo dùng `cobra`, một thư viện để làm CLI.
+**Thư viện nhiều quá, học sao hết?** Không cần học hết. Mỗi repo có một file ghi những thư viện nó dùng, ví dụ Go có `go.mod`, JavaScript có `package.json`. Đếm thử, thư viện nào được nhiều repo dùng nhất thì học trước. Trong sáu repo Go ở trên, có bốn repo dùng `cobra`, một thư viện để làm CLI.
 
-**Có còn phải nhớ cú pháp không?** Không cần học thuộc. Cú pháp hay gặp thì viết vài lần là nhớ, cú pháp hiếm thì tra.
+**Có cần nhớ cú pháp nữa không?** Không cần học thuộc. Cú pháp nào hay gặp thì viết vài lần sẽ nhớ, cú pháp nào hiếm thì tra.
 
-**Dùng AI có mất kỹ năng không?** Có thể, nếu để nó viết hộ hết. Trong [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do phổ biến nhất khiến người ta tránh dùng AI là sợ mất kỹ năng, hoặc sợ đang dạy AI để nó thay mình. Vì vậy công thức mới có bước tự làm.
+**Dùng AI nhiều có mất kỹ năng không?** Có thể, nếu cái gì cũng để AI viết. Nhiều developer cũng sợ điều này. Theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do phổ biến nhất khiến họ tránh dùng AI là sợ mất kỹ năng, hoặc sợ đang dạy AI để nó thay thế mình. Vì vậy công thức có bước tự làm.
 
-**AI nói sai thì sao?** So lại với official docs, như ở bước cuối. Với thư viện thì phải cẩn thận hơn. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, và model nào cũng có lúc bịa ra thư viện không tồn tại. Kẻ xấu có thể lấy đúng tên đó đăng ký rồi đưa mã độc vào, nên phải kiểm tra trước khi cài.
+**AI trả lời sai thì sao?** So lại với docs, như ở bước cuối. Riêng thư viện thì phải kiểm tra trước khi cài. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, model nào cũng có lúc bịa ra thư viện không có thật. Kẻ xấu có thể đăng ký đúng tên đó rồi đưa mã độc vào.
 
-**Không có thời gian thì sao?** Học ngay trong lúc làm. [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể rằng deadline quá gấp nên phải dùng AI, và không có được kinh nghiệm thật. Nếu vậy thì mỗi task học một pattern: chọn một đoạn hay gặp mà mình chưa hiểu, tự viết lại, rồi hỏi vì sao.
+**Không có thời gian học thì sao?** Vừa làm vừa học. [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể rằng deadline gấp quá nên phải dùng AI, cuối cùng không tích lũy được kinh nghiệm gì. Nếu bạn cũng vậy, mỗi task chỉ cần học một pattern: chọn một đoạn code hay gặp mà bạn chưa hiểu, tự viết lại, rồi hỏi vì sao.
 
-Tóm lại, dùng AI nhiều hay ít không quan trọng bằng mình có hiểu hay không.
+Tóm lại, dùng AI nhiều hay ít không quan trọng bằng việc bạn có hiểu hay không.
 
 <div align="center">
 
 | | Dùng AI ít | Dùng AI nhiều |
 | --- | --- | --- |
-| **Hiểu ít** | Người mới | Lệ thuộc AI |
+| **Hiểu ít** | Người mới | Phụ thuộc AI |
 | **Hiểu nhiều** | Cách học cũ | **Học ngược** |
 
 </div>
 
-<p style="text-align: center"><em>Tôi làm bảng này theo bảng bốn ô trong bài nói của Tao.</em></p>
+<p style="text-align: center"><em>Bảng này tôi làm theo bảng bốn ô trong bài nói của Tao.</em></p>
 
-Hiểu ít không có gì xấu, ai cũng bắt đầu từ đó. Chỉ nguy hiểm khi hiểu ít mà dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không ai biết. Học ngược là để dùng AI nhiều mà vẫn hiểu.
+Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sau này dùng AI nhiều mà vẫn hiểu.
 
-Đây là cách của tôi, và tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước. Nhưng thử thì dễ. Tuần này, chọn một ngôn ngữ trong bảng, học một pattern, rồi xem mình có trả lời được câu hỏi vì sao không.
+Cách này do tôi tự nghĩ ra, và tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ trong bảng, học một pattern, rồi thử trả lời câu hỏi "vì sao".
