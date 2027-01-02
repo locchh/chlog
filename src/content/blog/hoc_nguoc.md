@@ -4,7 +4,7 @@ description: "Bây giờ ai cũng nhờ AI viết code được, nhưng có hi�
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
-draft: false
+draft: true
 dense: true
 lang: vi
 ---
@@ -72,7 +72,7 @@ Học ngôn ngữ nào cũng có chín câu hỏi giống nhau:
 
 </div>
 
-Bốn câu cuối thuộc phần **fundamental**. Với bốn câu này, biết câu trả lời chưa đủ, còn phải hiểu vì sao ngôn ngữ được thiết kế như vậy.
+Với bốn câu cuối, biết câu trả lời chưa đủ, còn phải hiểu vì sao ngôn ngữ được thiết kế như vậy.
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
@@ -193,7 +193,7 @@ Chọn được ngôn ngữ rồi thì chạy thử một chương trình nhỏ,
 
 </div>
 
-Chạy được rồi thì còn bốn câu cuối, thuộc phần fundamental. Phần này phải gặp trong code thật rồi mới dễ hiểu.
+Chạy được rồi thì đến fundamental. Phần này phải gặp trong code thật rồi mới dễ hiểu.
 
 ## Công thức học ngược
 
@@ -596,7 +596,7 @@ Vậy là AI cũng do người lập trình ra, và nó còn cần data để tr
 
 <p style="text-align: center"><em>Tính theo mỗi ngày đọc một tiếng, mỗi phút 250 từ</em></p>
 
-Thấy AI thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước, đó chỉ là **ảo giác**.
+Nên thấy AI thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước chỉ là **ảo giác**.
 
 Ảo giác này không mới. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng thay vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với một bản rút gọn, chỉ có năm quy tắc:
 
