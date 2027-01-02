@@ -22,15 +22,15 @@ Cách học cũ vẫn cho mình fundamental, nhưng lâu. Học gần xong mới
 
 <p style="text-align: center"><em>Cách cũ để code thật ở cuối. Học ngược đưa nó lên đầu.</em></p>
 
-Muốn học như vậy phải có hai thứ: tài liệu đáng tin để kiểm tra lại lời AI, và một cách để biết nên học gì trước. Tôi nói về tài liệu trước.
+Muốn học như vậy phải có hai thứ: official source để kiểm tra lại lời AI, và một cách để biết nên học gì trước. Tôi nói về official source trước.
 
-## Tài liệu chính thức nằm ở đâu
+## Official source của 12 ngôn ngữ lập trình
 
-Code AI viết ra chạy được chưa chắc đã đúng. Lời AI giải thích nghe hợp lý cũng chưa chắc đã đúng. Vì vậy cần một chỗ để kiểm tra lại. Chỗ đáng tin nhất là **tài liệu** do chính nhóm làm ra ngôn ngữ viết, và **source code** của ngôn ngữ đó. Bảng dưới đây gom hai thứ này cho 12 ngôn ngữ, kèm diễn đàn để hỏi và video về lịch sử của chúng.
+Code AI viết ra chạy được chưa chắc đã đúng. Lời AI giải thích nghe hợp lý cũng chưa chắc đã đúng. Vì vậy cần một chỗ để kiểm tra lại. Chỗ đáng tin nhất là **official source**: docs do chính nhóm làm ra ngôn ngữ viết, và source code của ngôn ngữ đó. Bảng dưới đây gom chúng cho 12 ngôn ngữ, kèm forum để hỏi và video về lịch sử.
 
 <div align="center">
 
-| Ngôn ngữ | Dùng để làm gì | Dev dùng / Tin tuyển | Tài liệu | Source code | Diễn đàn | Video |
+| Ngôn ngữ | Dùng để làm gì | Dev dùng / Tin tuyển | Docs | Source code | Forum | Video |
 |---|---|---|---|---|---|---|
 | **JavaScript** | Trang web, backend (Node.js) | 62,0% / 3,1% | [Chuẩn ECMAScript](https://tc39.es/ecma262/) | [V8](https://github.com/v8/v8) | [TC39](https://es.discourse.group/) (bàn về chuẩn) | [Xem](https://youtu.be/TdJrj8Up9Hk) |
 | **SQL** | Truy vấn cơ sở dữ liệu | 58,4% / 7,7% | [PostgreSQL Docs](https://www.postgresql.org/docs/) | [PostgreSQL](https://github.com/postgres/postgres), [SQLite](https://github.com/sqlite/sqlite) | [PostgreSQL Lists](https://lists.postgresql.org/) | – |
@@ -100,7 +100,7 @@ Kết quả này khớp với hơn 3.000 dòng `if err != nil` ở trên. Vậy 
 
 ### Tự viết lại
 
-Đọc đoạn code mẫu cho đến khi giải thích được từng dòng, chỗ nào không hiểu thì hỏi AI hoặc tra tài liệu. Sau đó **tự làm**: viết lại mà không nhìn mẫu, không nhờ AI viết hộ. Với Go, bài tập là viết một hàm đọc file, nếu không đọc được thì trả lỗi về, rồi gọi hàm đó và in lỗi ra. Phần khung chương trình có trong [bài nhập môn của Go](https://go.dev/doc/tutorial/getting-started).
+Đọc đoạn code mẫu cho đến khi giải thích được từng dòng, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Sau đó **tự làm**: viết lại mà không nhìn mẫu, không nhờ AI viết hộ. Với Go, bài tập là viết một hàm đọc file, nếu không đọc được thì trả lỗi về, rồi gọi hàm đó và in lỗi ra. Phần khung chương trình có trong [bài nhập môn của Go](https://go.dev/doc/tutorial/getting-started).
 
 Viết xong mới đưa cho AI review, đừng để nó viết trước. Trong [một nghiên cứu với 52 developer](https://arxiv.org/abs/2601.20245v3) học một thư viện mới, nhóm dùng AI làm bài kiểm tra kém hơn nhóm tự làm, rõ nhất ở các câu về tìm lỗi. Tôi viết kỹ hơn về cách viết trước, sửa sau trong bài [How to learn?](/chlog/blog/how_to_learn/)
 
@@ -108,13 +108,13 @@ Viết xong mới đưa cho AI review, đừng để nó viết trước. Trong 
 
 Viết được rồi thì hỏi **vì sao** người ta làm ra nó như vậy. Chưa trả lời được thì mới chỉ là bắt chước. Với Go, có một câu hỏi rất tự nhiên: Python và Java gom lỗi lại xử lý bằng `try`, gọi là exception, còn Go thì bắt kiểm tra từng lần. Vì sao?
 
-Lúc này mới mở tài liệu chính thức. Tài liệu của Go có đúng câu này: [Why does Go not have exceptions?](https://go.dev/doc/faq#exceptions) Nhóm làm Go cho rằng exception làm code rối, và làm người viết coi những lỗi bình thường, như không mở được file, là chuyện bất thường. Vì vậy trong Go, lỗi chỉ là một giá trị bình thường. Hàm trả nó về, còn nơi gọi hàm phải tự kiểm tra.
+Lúc này mới mở official docs. Docs của Go có đúng câu này: [Why does Go not have exceptions?](https://go.dev/doc/faq#exceptions) Nhóm làm Go cho rằng exception làm code rối, và làm người viết coi những lỗi bình thường, như không mở được file, là chuyện bất thường. Vì vậy trong Go, lỗi chỉ là một giá trị bình thường. Hàm trả nó về, còn nơi gọi hàm phải tự kiểm tra.
 
 Đây chính là phần fundamental mà cách cũ dạy ngay từ đầu. Chỉ khác là bây giờ mình học nó khi đã có câu hỏi. Xong một pattern thì lấy pattern tiếp theo trong danh sách và làm lại. Mỗi vòng có thêm một phần fundamental.
 
-## Những điều còn lo
+## Những lo lắng thường gặp
 
-Tôi nghĩ ra công thức này từ những điều mình lo khi học một ngôn ngữ mới. Dưới đây là sáu điều đó.
+Tôi nghĩ ra công thức này từ những điều mình lo khi học một ngôn ngữ mới. Dưới đây là sáu lo lắng đó.
 
 **Bắt đầu từ đâu?** Từ code thật. Riêng người chưa từng viết code thì nên học một khóa nhập môn trước, như [CS50](https://cs50.harvard.edu/x/) của Harvard, vì code thật lúc này còn quá khó.
 
@@ -124,7 +124,7 @@ Tôi nghĩ ra công thức này từ những điều mình lo khi học một ng
 
 **Dùng AI có mất kỹ năng không?** Có thể, nếu để nó viết hộ hết. Trong [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do phổ biến nhất khiến người ta tránh dùng AI là sợ mất kỹ năng, hoặc sợ đang dạy AI để nó thay mình. Vì vậy công thức mới có bước tự làm.
 
-**AI nói sai thì sao?** So lại với tài liệu chính thức, như ở bước cuối. Với thư viện thì phải cẩn thận hơn. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, và model nào cũng có lúc bịa ra thư viện không tồn tại. Kẻ xấu có thể lấy đúng tên đó đăng ký rồi đưa mã độc vào, nên phải kiểm tra trước khi cài.
+**AI nói sai thì sao?** So lại với official docs, như ở bước cuối. Với thư viện thì phải cẩn thận hơn. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, và model nào cũng có lúc bịa ra thư viện không tồn tại. Kẻ xấu có thể lấy đúng tên đó đăng ký rồi đưa mã độc vào, nên phải kiểm tra trước khi cài.
 
 **Không có thời gian thì sao?** Học ngay trong lúc làm. [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể rằng deadline quá gấp nên phải dùng AI, và không có được kinh nghiệm thật. Nếu vậy thì mỗi task học một pattern: chọn một đoạn hay gặp mà mình chưa hiểu, tự viết lại, rồi hỏi vì sao.
 
