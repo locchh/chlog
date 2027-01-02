@@ -79,7 +79,7 @@ Bốn câu cuối là phần **fundamental**. Với bốn câu này, biết câu
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Hai bảng và hai hình dưới đây trả lời các câu hỏi trên cho 12 ngôn ngữ.
+Hai bảng và hai hình dưới đây trả lời năm câu đầu cho 12 ngôn ngữ.
 
 <div align="center">
 
@@ -181,30 +181,30 @@ Muốn biết ngôn ngữ nào nhiều người dùng, nhiều việc làm thì 
 
 Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Các video là của kênh Người Thành Công.
 
-Bảng thứ hai trả lời câu 3 đến 9:
+Chọn được ngôn ngữ rồi thì bắt đầu bằng bảng thứ hai:
 
 <div align="center">
 
-| No | Ngôn ngữ | Câu 3<br/>Chạy thử | Câu 4<br/>Thư viện | Câu 5<br/>Project, test, debug | Câu 6<br/>Kiểm tra type<br/>trước hay lúc chạy | Câu 7<br/>Bộ nhớ | Câu 8<br/>Lỗi | Câu 9<br/>Nhiều việc<br/>cùng lúc |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **JavaScript** | <span style="white-space: nowrap">`node hello.js`</span> | npm | `package.json`, <span style="white-space: nowrap">`node --test`</span>, DevTools | Lúc chạy | Tự dọn | Exception | `async`, `await` |
-| 2 | **SQL** | <span style="white-space: nowrap">`psql -f hello.sql`</span> (PostgreSQL) | – | – | Tùy database | Database lo | Database báo lỗi | Database lo |
-| 3 | **Python** | <span style="white-space: nowrap">`python hello.py`</span> | pip | `pyproject.toml`, pytest, `pdb` | Lúc chạy | Tự dọn | Exception | Thread, `asyncio` |
-| 4 | **TypeScript** | <span style="white-space: nowrap">`tsc hello.ts`</span> rồi <span style="white-space: nowrap">`node hello.js`</span> | npm | `tsconfig.json`, còn lại như JavaScript | Trước | Tự dọn | Exception | `async`, `await` |
-| 5 | **Java** | <span style="white-space: nowrap">`java Hello.java`</span> | Maven, Gradle | `pom.xml`, JUnit, `jdb` | Trước | Tự dọn | Exception | Thread |
-| 6 | **C#** | <span style="white-space: nowrap">`dotnet run`</span> | NuGet | `.csproj`, <span style="white-space: nowrap">`dotnet test`</span>, Visual Studio | Trước | Tự dọn | Exception | `async`, `await` |
-| 7 | **C++** | <span style="white-space: nowrap">`g++ hello.cpp`</span> | vcpkg | `CMakeLists.txt`, GoogleTest, `gdb` | Trước | Tự quản lý | Exception | Thread |
-| 8 | **C** | <span style="white-space: nowrap">`gcc hello.c`</span> | vcpkg | `CMakeLists.txt`, CTest, `gdb` | Trước | Tự quản lý | Trả về mã lỗi | Thread |
-| 9 | **Rust** | <span style="white-space: nowrap">`cargo run`</span> | Cargo | `Cargo.toml`, <span style="white-space: nowrap">`cargo test`</span>, <span style="white-space: nowrap">`rust-gdb`</span> | Trước | Ownership | Trả về `Result` | Thread, `async` |
-| 10 | **PHP** | <span style="white-space: nowrap">`php hello.php`</span> | Composer | `composer.json`, PHPUnit, Xdebug | Lúc chạy | Tự dọn | Exception | Fiber |
-| 11 | **Go** | <span style="white-space: nowrap">`go run hello.go`</span> | <span style="white-space: nowrap">`go get`</span> | `go.mod`, <span style="white-space: nowrap">`go test`</span>, Delve | Trước | Tự dọn | Trả về `error` | Goroutine |
-| 12 | **Pascal** | <span style="white-space: nowrap">`fpc hello.pas`</span> | fppkg | `.lpi` (Lazarus), FPCUnit, `gdb` | Trước | Tự quản lý | Exception | Thread |
+| No | Ngôn ngữ | Chạy thử | Thư viện | Project, test, debug |
+| --- | --- | --- | --- | --- |
+| 1 | **JavaScript** | <span style="white-space: nowrap">`node hello.js`</span> | npm | `package.json`, <span style="white-space: nowrap">`node --test`</span>, DevTools |
+| 2 | **SQL** | <span style="white-space: nowrap">`psql -f hello.sql`</span> (PostgreSQL) | – | – |
+| 3 | **Python** | <span style="white-space: nowrap">`python hello.py`</span> | pip | `pyproject.toml`, pytest, `pdb` |
+| 4 | **TypeScript** | <span style="white-space: nowrap">`tsc hello.ts`</span> rồi <span style="white-space: nowrap">`node hello.js`</span> | npm | `tsconfig.json`, còn lại như JavaScript |
+| 5 | **Java** | <span style="white-space: nowrap">`java Hello.java`</span> | Maven, Gradle | `pom.xml`, JUnit, `jdb` |
+| 6 | **C#** | <span style="white-space: nowrap">`dotnet run`</span> | NuGet | `.csproj`, <span style="white-space: nowrap">`dotnet test`</span>, Visual Studio |
+| 7 | **C++** | <span style="white-space: nowrap">`g++ hello.cpp`</span> | vcpkg | `CMakeLists.txt`, GoogleTest, `gdb` |
+| 8 | **C** | <span style="white-space: nowrap">`gcc hello.c`</span> | vcpkg | `CMakeLists.txt`, CTest, `gdb` |
+| 9 | **Rust** | <span style="white-space: nowrap">`cargo run`</span> | Cargo | `Cargo.toml`, <span style="white-space: nowrap">`cargo test`</span>, <span style="white-space: nowrap">`rust-gdb`</span> |
+| 10 | **PHP** | <span style="white-space: nowrap">`php hello.php`</span> | Composer | `composer.json`, PHPUnit, Xdebug |
+| 11 | **Go** | <span style="white-space: nowrap">`go run hello.go`</span> | <span style="white-space: nowrap">`go get`</span> | `go.mod`, <span style="white-space: nowrap">`go test`</span>, Delve |
+| 12 | **Pascal** | <span style="white-space: nowrap">`fpc hello.pas`</span> | fppkg | `.lpi` (Lazarus), FPCUnit, `gdb` |
 
 </div>
 
 <p style="text-align: center"><em>Bảng chỉ ghi cách hay gặp. C, C++ và Pascal biên dịch xong thì phải chạy file vừa tạo ra.</em></p>
 
-Bảng này mới cho biết mỗi ngôn ngữ làm **thế nào**, chưa cho biết **vì sao**. Vì sao Rust dùng ownership? Vì sao Go không dùng exception như Java? Trả lời được những câu đó mới là nắm được fundamental. Công thức dưới đây giúp bạn đi từ code thật đến câu trả lời.
+Bốn câu cuối không có trong bảng. Đó là phần fundamental, phải tự tìm trong code thật thì mới hiểu. Công thức dưới đây giúp bạn làm việc đó.
 
 ## Công thức học ngược
 
@@ -293,7 +293,7 @@ Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Kh
 - **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị có một chủ, chủ hết scope thì bộ nhớ được dọn. Hàm khác muốn dùng thì mượn bằng `&`, chủ vẫn giữ giá trị đó.
 - **Go:** Nhóm làm Go cho rằng exception làm code rối, nên Go [không có exception](https://go.dev/doc/faq#exceptions). Lỗi là một giá trị hàm trả về, bạn phải tự kiểm tra bằng `if`.
 
-Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó. Giờ bạn biết vì sao Rust dùng ownership (câu 7), Go trả về lỗi (câu 8) và JavaScript dùng `await` (câu 9). Còn `self` là chuyện riêng của Python.
+Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó. Ví dụ về Rust, Go và JavaScript cũng trả lời luôn ba trong bốn câu cuối: bộ nhớ, lỗi và làm nhiều việc cùng lúc. Còn `self` là chuyện riêng của Python.
 
 Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.
 
