@@ -51,13 +51,41 @@ Cách học cũ vẫn dạy fundamental, nhưng quá lâu. Học gần xong mớ
 
 <p style="text-align: center"><em>Cách cũ đi từ dưới lên, code thật là bước 4. Học ngược đi từ trên xuống, code thật là bước 1.</em></p>
 
-Trước khi học, phải biết mình học ngôn ngữ nào và tra thông tin đúng ở đâu.
+Dù học theo cách nào, trước khi bắt đầu cũng phải trả lời vài câu hỏi.
+
+## Các câu hỏi chung trước khi học
+
+Học ngôn ngữ nào cũng có chín câu hỏi giống nhau:
+
+<div align="center">
+
+| No | Câu hỏi | Ví dụ |
+| --- | --- | --- |
+| 1 | Nó sinh ra để làm gì, có hợp với thứ mình muốn làm không? | PHP để làm website, C để viết hệ điều hành |
+| 2 | Có nhiều người dùng, nhiều việc làm không? | JavaScript nhiều người dùng, Python nhiều tin tuyển dụng |
+| 3 | Cài đặt và chạy chương trình đầu tiên thế nào? | Python gõ `python hello.py`, Java gõ `java Hello.java` |
+| 4 | Cài thư viện bằng gì, tìm thư viện ở đâu? | JavaScript dùng npm, Rust dùng Cargo |
+| 5 | Một project được tổ chức ra sao, test và debug bằng gì? | Rust để code trong thư mục `src`, chạy test bằng `cargo test` |
+| 6 | Type được kiểm tra trước khi chạy hay trong lúc chạy? | TypeScript kiểm tra trước, Python kiểm tra trong lúc chạy |
+| 7 | Bộ nhớ tự dọn hay phải tự quản lý? | Java tự dọn, C phải tự quản lý |
+| 8 | Gặp lỗi thì xử lý thế nào? | C# dùng exception, Go trả về lỗi |
+| 9 | Làm nhiều việc cùng lúc bằng cách nào? | JavaScript dùng `await`, Java dùng thread |
+
+</div>
+
+<p style="text-align: center"><em>Câu 1 và 2 để chọn ngôn ngữ, câu 3 đến 5 để bắt đầu, câu 6 đến 9 để hiểu cách nó chạy.</em></p>
+
+Khó nhất là bốn câu cuối, vì đó là phần **fundamental**: trả lời được thì mới hiểu vì sao ngôn ngữ được thiết kế như vậy.
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Bảng dưới đây cho biết 12 ngôn ngữ do ai tạo ra, vì sao ra đời, dùng để làm gì và tra ở đâu. Bấm vào tên ngôn ngữ để mở trang chủ, riêng SQL không có trang chủ chung.
+Bảng dưới đây giúp trả lời các câu hỏi trên cho 12 ngôn ngữ:
 
-Hai cột quan trọng nhất là **Docs** và **Source code**. Đây là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại.
+- **Câu 1:** xem cột **Ai tạo ra, vì sao** và cột **Dùng để làm gì**.
+- **Câu 2:** xem hai hình ở dưới bảng.
+- **Câu 3 đến 9:** tra trong cột **Docs**, không hiểu thì hỏi ở cột **Forum**.
+
+Docs và source code trong bảng là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại. Bấm vào tên ngôn ngữ để mở trang chủ, riêng SQL không có trang chủ chung.
 
 <div align="center">
 
@@ -80,7 +108,7 @@ Hai cột quan trọng nhất là **Docs** và **Source code**. Đây là offici
 
 <p style="text-align: center"><em>12 ngôn ngữ này do tôi chọn, xếp theo số người dùng. Năm là lúc bắt đầu làm hoặc ra mắt. Dấu – nghĩa là tôi chưa có video.</em></p>
 
-Nếu chưa biết nên học ngôn ngữ nào, hãy xem hai hình dưới đây. Số trong mỗi miếng là số **No** trong bảng.
+Muốn biết ngôn ngữ nào nhiều người dùng, nhiều việc làm thì xem hai hình dưới đây. Số trong mỗi miếng là số **No** trong bảng ngôn ngữ ở trên.
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
 
@@ -159,31 +187,7 @@ Nếu chưa biết nên học ngôn ngữ nào, hãy xem hai hình dưới đây
 
 Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Cột **Video giới thiệu** là video của kênh Người Thành Công, kể về lịch sử của từng ngôn ngữ, riêng C# là video về Java và .NET.
 
-## Các câu hỏi chung trước khi học
-
-Học ngôn ngữ nào thì trước khi bắt đầu cũng có chín câu hỏi giống nhau. Bảng và hai hình ở trên mới trả lời được hai câu đầu.
-
-<div align="center">
-
-| No | Câu hỏi | Ví dụ |
-| --- | --- | --- |
-| 1 | Nó sinh ra để làm gì, có hợp với thứ mình muốn làm không? | PHP để làm website, C để viết hệ điều hành |
-| 2 | Có nhiều người dùng, nhiều việc làm không? | JavaScript nhiều người dùng nhất, Python nhiều tin tuyển dụng nhất |
-| 3 | Cài đặt và chạy chương trình đầu tiên thế nào? | Python gõ `python hello.py`, Java gõ `java Hello.java` |
-| 4 | Cài thư viện bằng gì, tìm thư viện ở đâu? | JavaScript dùng npm, Rust dùng Cargo |
-| 5 | Một project được tổ chức ra sao, test và debug bằng gì? | Rust để code trong thư mục `src`, chạy test bằng `cargo test` |
-| 6 | Type được kiểm tra trước khi chạy hay trong lúc chạy? | TypeScript kiểm tra trước, Python kiểm tra trong lúc chạy |
-| 7 | Bộ nhớ tự dọn hay phải tự quản lý? | Java tự dọn, C phải tự quản lý |
-| 8 | Gặp lỗi thì xử lý thế nào? | C# dùng exception, Go trả về lỗi |
-| 9 | Làm nhiều việc cùng lúc bằng cách nào? | JavaScript dùng `await`, Java dùng thread |
-
-</div>
-
-<p style="text-align: center"><em>Câu 1 và 2 để chọn ngôn ngữ, câu 3 đến 5 để bắt đầu, câu 6 đến 9 để hiểu cách nó chạy.</em></p>
-
-Câu 3 thì bài nhập môn nào trong docs cũng có. Câu 4 và 5 thì mở một repo thật ra là thấy. Khó nhất là bốn câu cuối, vì đó là phần **fundamental**: trả lời được thì mới hiểu vì sao ngôn ngữ được thiết kế như vậy.
-
-Câu trả lời có trong docs, nhưng docs rất dài, đọc từ đầu đến cuối thì lại quay về cách học cũ. Công thức dưới đây giúp bạn đi từ code thật đến những câu đó.
+Vậy là xong câu 1 và 2. Câu 3 đến 5 thì xem bài nhập môn, thường có sẵn trong docs. Còn bốn câu cuối, nếu đọc docs từ đầu đến cuối để tìm thì rất lâu, lại quay về cách học cũ. Công thức dưới đây giúp bạn đi từ code thật đến những câu đó.
 
 ## Công thức học ngược
 
