@@ -143,19 +143,21 @@ Những câu hỏi như vậy thì nên tra docs. Docs của Go có đúng câu 
 
 Hiểu được lý do này là bạn đã nắm được một phần fundamental của Go. Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.
 
-## Một số câu hỏi thường gặp
+## Các concern thực tế khi học ngôn ngữ
 
-**Nên bắt đầu từ đâu?** Bắt đầu từ code thật. Nhưng nếu bạn chưa từng viết code thì đọc code thật sẽ rất khó. Khi đó nên học một khóa nhập môn trước, ví dụ [CS50](https://cs50.harvard.edu/x/) của Harvard.
+Công thức chỉ có bốn bước, nhưng lúc học thật sẽ gặp những chuyện dưới đây.
 
-**Thư viện nhiều quá, học sao hết?** Không cần học hết. Mỗi repo có một file ghi những thư viện nó dùng, ví dụ Go có `go.mod`, JavaScript có `package.json`. Đếm thử, thư viện nào được nhiều repo dùng nhất thì học trước. Trong sáu repo Go ở trên, có bốn repo dùng `cobra`, một thư viện để làm CLI.
+**Không biết bắt đầu từ đâu.** Mở một repo lớn ra là thấy hàng trăm file, không biết nên đọc file nào. Đừng đọc lần lượt từng file. Cứ đếm pattern trước, rồi chỉ đọc những đoạn có pattern đó. Còn nếu bạn chưa từng viết code, hãy học một khóa nhập môn trước, ví dụ [CS50](https://cs50.harvard.edu/x/) của Harvard.
 
-**Có cần nhớ cú pháp nữa không?** Không cần học thuộc. Cú pháp nào hay gặp thì viết vài lần sẽ nhớ, cú pháp nào hiếm thì tra.
+**Thư viện quá nhiều, không biết học cái nào.** Không ai đọc hết docs của mọi thư viện được, nên phải chọn. Mỗi repo có một file ghi những thư viện nó dùng, ví dụ Go có `go.mod`, JavaScript có `package.json`. Thư viện nào được nhiều repo dùng nhất thì học trước. Ví dụ, bốn trong sáu repo Go ở trên dùng `cobra`, thư viện để làm CLI. Muốn biết cách dùng, tìm chỗ repo gọi nó rồi học như một pattern.
 
-**Dùng AI nhiều có mất kỹ năng không?** Có thể, nếu cái gì cũng để AI viết. Nhiều developer cũng sợ điều này. Theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do phổ biến nhất khiến họ tránh dùng AI là sợ mất kỹ năng, hoặc sợ đang dạy AI để nó thay thế mình. Vì vậy công thức có bước tự làm.
+**Học cú pháp xong lại quên.** Cú pháp vẫn phải hiểu thì mới đọc được code, nhưng không cần học thuộc. Cú pháp nào hay gặp thì viết vài lần sẽ nhớ, cú pháp nào hiếm thì tra.
 
-**AI trả lời sai thì sao?** So lại với docs, như ở bước cuối. Riêng thư viện thì phải kiểm tra trước khi cài. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, model nào cũng có lúc bịa ra thư viện không có thật. Kẻ xấu có thể đăng ký đúng tên đó rồi đưa mã độc vào.
+**AI trả lời sai mà mình không biết.** Người mới học rất khó nhận ra, vì câu nào nghe cũng hợp lý. Vì vậy phải so lại với docs, như ở bước cuối. Riêng thư viện thì phải kiểm tra trước khi cài. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, model nào cũng có lúc bịa ra thư viện không có thật. Kẻ xấu có thể đăng ký đúng tên đó rồi đưa mã độc vào.
 
-**Không có thời gian học thì sao?** Vừa làm vừa học. [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể rằng deadline gấp quá nên phải dùng AI, cuối cùng không tích lũy được kinh nghiệm gì. Nếu bạn cũng vậy, mỗi task chỉ cần học một pattern: chọn một đoạn code hay gặp mà bạn chưa hiểu, tự viết lại, rồi hỏi vì sao.
+**Dùng AI nhiều rồi mất kỹ năng.** Nhiều developer cũng sợ điều này. Theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do phổ biến nhất khiến họ tránh dùng AI là sợ mất kỹ năng, hoặc sợ đang dạy AI để nó thay thế mình. Nếu cái gì cũng để AI viết thì chuyện này dễ xảy ra thật. Vì vậy công thức có bước tự làm.
+
+**Đi làm rồi, không có thời gian học.** [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể rằng deadline gấp quá nên phải dùng AI, cuối cùng không tích lũy được kinh nghiệm gì. Nếu bạn cũng vậy, hãy học ngay trong lúc làm, mỗi task một pattern: chọn một đoạn code hay gặp mà bạn chưa hiểu, tự viết lại, rồi hỏi vì sao.
 
 Tóm lại, dùng AI nhiều hay ít không quan trọng bằng việc bạn có hiểu hay không.
 
