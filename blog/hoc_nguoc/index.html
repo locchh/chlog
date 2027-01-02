@@ -17,7 +17,8 @@
 <p>Hồi chưa có AI, thứ tự đó hợp lý. Không hiểu ngôn ngữ thì không viết nổi chương trình, cho nên ai viết được code, thường cũng hiểu code.</p>
 <p>Bây giờ hai chuyện đó tách làm đôi. Chưa học một ngôn ngữ ngày nào, người ta vẫn nhờ AI viết ra được chương trình, chạy đàng hoàng. Đến khi nó lỗi, lại phải đi tìm một người hiểu code.</p>
 <p>Cho nên theo tôi, thứ đáng học nhất bây giờ là <strong>fundamental</strong>: hiểu vì sao code viết như vậy, vì sao người ta thiết kế ngôn ngữ như vậy. Ý này tôi học từ bài nói <a href="https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf">Math 2.0</a> của Terence Tao. Ông nói về toán: giải được bài chưa phải là đích cuối cùng, quan trọng hơn là con người có hiểu toán hay không. AI càng giải được nhiều bài, khoảng cách giữa hai chuyện đó càng lộ rõ.</p>
-<p>Cách cũ ấy cũng dạy fundamental, chỉ có điều quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết. Làm sao để sớm làm được việc mà vẫn nắm được fundamental? Nếu đã biết ít nhất một ngôn ngữ, bạn thử đi ngược lại thứ tự ấy, cách này gọi là <strong>học ngược</strong>:</p>
+<p>Người học võ phải luyện gân cốt. Gân cốt chưa vững, động tác cơ bản còn sai mà đã học chiêu khó thì dễ chấn thương. Học code cũng vậy, mà thời nay ai cũng muốn làm cái khó cho thật nhanh, còn căn bản thì bỏ qua.</p>
+<p>Cách cũ ấy không bỏ qua fundamental, chỉ có điều quá lâu. Học gần xong mới được đụng vào code thật, mà thư viện bây giờ nhiều đến mức không ai học hết. Làm sao để sớm làm được việc mà vẫn nắm được fundamental? Nếu đã biết ít nhất một ngôn ngữ, tức là đã có sẵn chút gân cốt, bạn thử đi ngược lại thứ tự ấy: học một chiêu, luyện luôn gân cốt của chiêu ấy cho vững. Cách này gọi là <strong>học ngược</strong>:</p>
 <div align="center">
 <svg viewBox="0 0 360 330" width="460" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Cách cũ đi từ dưới lên: khái niệm, cú pháp, thư viện, rồi code thật ở bước 4. Học ngược đi từ trên xuống: code thật ở bước 1, rồi pattern, tự làm, vì sao.">
 <text x="85" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="rgb(var(--gray))">Cách cũ</text>
@@ -261,7 +262,7 @@
 </tbody>
 </table>
 </div>
-<p>Đông người dùng nhất là JavaScript, còn được tin tuyển dụng nhắc đến nhiều nhất lại là Python.</p>
+<p>Đông người dùng nhất là JavaScript, còn tin tuyển dụng nhắc đến nhiều nhất lại là Python.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.5rem">
 <svg viewBox="0 0 360 332" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="% developer đã dùng: JavaScript 62,0%, SQL 58,4%, Python 58,0%, TypeScript 43,8%, Java 27,6%, C# 27,1%, C++ 24,3%, C 21,8%, Rust 18,0%, PHP 17,7%, Go 16,5%, Pascal 1,9%">
 <text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">% developer đã dùng</text>
@@ -501,7 +502,7 @@
 <p>Có kết quả rồi cũng khoan tin. Mở vài file ra xem những đoạn đó có giống nhau thật không, script có đếm sót chỗ nào không.</p>
 <h3 id="tự-viết-lại">Tự viết lại</h3>
 <p>Trước hết, đọc kỹ một đoạn code có pattern vừa tìm được, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì đóng file lại và <strong>tự làm</strong>: viết một chương trình nhỏ dùng pattern đó, không nhìn code mẫu, cũng không nhờ AI.</p>
-<p>Viết xong mới đưa cho AI review. Cách “viết trước, sửa sau” này tôi có bàn kỹ hơn trong bài <a href="/chlog/blog/how_to_learn/">How to learn?</a>. <a href="https://arxiv.org/abs/2601.20245v3">Một nghiên cứu</a> cho 52 developer học một thư viện mới. Đến khi kiểm tra về thư viện đó, nhóm dùng AI lúc học có điểm thấp hơn nhóm tự làm, thua nhiều nhất ở phần debug.</p>
+<p><a href="https://arxiv.org/abs/2601.20245v3">Một nghiên cứu</a> cho 52 developer học một thư viện mới. Đến khi kiểm tra về thư viện đó, nhóm dùng AI lúc học có điểm thấp hơn nhóm tự làm, thua nhiều nhất ở phần debug. Cho nên viết xong mới đưa cho AI review. Cách “viết trước, sửa sau” này tôi có bàn kỹ hơn trong bài <a href="/chlog/blog/how_to_learn/">How to learn?</a>.</p>
 <h3 id="hỏi-vì-sao">Hỏi vì sao</h3>
 <p>Viết được rồi thì hỏi tiếp: <strong>vì sao</strong> lại viết như vậy? Chưa trả lời được thì mới chỉ là bắt chước. Như bốn câu trong bảng trên, tra docs sẽ thấy:</p>
 <ul>
@@ -511,14 +512,14 @@
 <li><strong>Go:</strong> Trong Go, <a href="https://go.dev/tour/moretypes/24">hàm cũng là một giá trị</a>, nên cất được vào struct. Hàm chạy lấy mọi thứ từ struct đó, kể cả hàm tạo kết nối đến GitHub. Tách riêng hàm chạy thì lúc test chỉ cần đưa <a href="https://github.com/cli/cli/blob/trunk/docs/testing.md">một kết nối giả</a> vào, không phải gọi GitHub thật.</li>
 </ul>
 <p>Trả lời được những câu đó tức là đã nắm được một phần fundamental của ngôn ngữ.</p>
-<p>Cách cũ dạy phần này trước, khi người học còn chưa kịp hỏi. Học ngược thì có câu hỏi rồi mới học. Xong pattern này thì sang pattern khác, lặp lại như vậy.</p>
+<p>Cách cũ dạy phần này trước, khi người học còn chưa kịp hỏi. Học ngược thì có câu hỏi rồi mới học, như học chiêu nào thì luyện gân cốt cho chiêu đó. Vững rồi mới sang chiêu khác.</p>
 <h2 id="các-concern-thực-tế-khi-học-ngôn-ngữ">Các concern thực tế khi học ngôn ngữ</h2>
 <p>Công thức nghe thì gọn, nhưng bắt tay vào học vẫn hay vướng những câu này.</p>
 <p><strong>Nên bắt đầu từ đâu?</strong> Mở một repo lớn ra, thấy hàng trăm file, không biết đọc file nào. Đừng đọc lần lượt. Tìm pattern trước, rồi chỉ đọc những đoạn có pattern đó. Còn nếu chưa từng viết code, bạn nên học một khóa nhập môn trước, như <a href="https://cs50.harvard.edu/x/">CS50</a> của Harvard.</p>
 <p><strong>Thư viện quá nhiều, nên học cái nào?</strong> Không ai đọc hết docs của ngần ấy thư viện, nên phải chọn. Repo nào cũng có một file ghi các thư viện nó dùng, như <code>package.json</code> của JavaScript hay <code>Cargo.toml</code> của Rust. Thư viện nào nhiều repo dùng nhất thì học trước. Muốn biết cách dùng thì tìm chỗ repo gọi nó, rồi học như một pattern.</p>
 <p><strong>Học cú pháp xong lại quên thì sao?</strong> Phải hiểu cú pháp mới đọc được code, nhưng hiểu chứ không cần thuộc. Cái nào hay gặp, viết vài lần là nhớ. Cái nào hiếm thì tra.</p>
 <p><strong>AI trả lời sai mà mình không biết thì sao?</strong> Người mới học rất khó nhận ra, vì AI sai mà nghe vẫn có lý. Cho nên phải so lại với docs, như ở bước cuối. Còn thư viện thì kiểm tra kỹ rồi hãy cài. <a href="https://arxiv.org/abs/2406.10279">Một nghiên cứu năm 2024</a> thử 16 model, model nào cũng có lúc bịa ra thư viện không có thật. Kẻ xấu có thể đăng ký đúng cái tên đó rồi để sẵn mã độc bên trong.</p>
-<p><strong>Dùng AI nhiều có mất kỹ năng không?</strong> Nhiều developer cũng sợ như vậy. Theo <a href="https://survey.stackoverflow.co/2026/ai">khảo sát Stack Overflow 2026</a>, lý do nhiều người nêu nhất khi tránh dùng AI là sợ mất kỹ năng, hoặc sợ mình đang dạy AI để nó thay mình. Cái gì cũng để AI viết thì dễ mất thật. Bởi vậy công thức mới có bước tự làm.</p>
+<p><strong>Dùng AI nhiều có mất kỹ năng không?</strong> Nhiều developer cũng sợ như vậy. Theo <a href="https://survey.stackoverflow.co/2026/ai">khảo sát Stack Overflow 2026</a>, lý do nhiều người nêu nhất khi tránh dùng AI là sợ mất kỹ năng, hoặc sợ mình đang dạy AI để nó thay mình. Cái gì cũng để AI viết thì dễ mất thật. Bởi vậy công thức này mới có bước tự làm.</p>
 <p><strong>Đi làm rồi, không có thời gian học thì sao?</strong> <a href="https://news.ycombinator.com/item?id=50210502">Một developer mới đi làm</a> kể deadline gấp quá nên phải dùng AI, rốt cuộc không tích lũy được kinh nghiệm gì. Nếu bạn cũng vậy thì học ngay trong lúc làm, mỗi task một pattern: chọn một đoạn code hay gặp mà mình chưa hiểu, tự viết lại, rồi hỏi vì sao.</p>
 <p>Tóm lại, dùng AI nhiều hay ít không quan trọng bằng có hiểu hay không.</p>
 <div align="center">
