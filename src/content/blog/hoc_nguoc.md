@@ -22,11 +22,11 @@ Cách học cũ vẫn cho mình fundamental, nhưng lâu. Học gần xong mới
 
 <p style="text-align: center"><em>Cách cũ để code thật ở cuối. Học ngược đưa nó lên đầu.</em></p>
 
-Muốn học như vậy phải có hai thứ: official source để kiểm tra lại lời AI, và một cách để biết nên học gì trước. Tôi nói về official source trước.
+Muốn học như vậy phải có hai thứ: official source để kiểm tra lại lời AI, và một cách để biết nên học gì trước. Trước hết là các ngôn ngữ và official source của chúng.
 
-## Official source của 12 ngôn ngữ lập trình
+## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Code AI viết ra chạy được chưa chắc đã đúng. Lời AI giải thích nghe hợp lý cũng chưa chắc đã đúng. Vì vậy cần một chỗ để kiểm tra lại. Chỗ đáng tin nhất là **official source**: docs do chính nhóm làm ra ngôn ngữ viết, và source code của ngôn ngữ đó. Bảng dưới đây gom chúng cho 12 ngôn ngữ, kèm forum để hỏi và video về lịch sử.
+Bảng dưới đây gồm 12 ngôn ngữ phổ biến: dùng để làm gì, có nhiều người dùng không, và **official source** ở đâu. Official source là docs do chính nhóm làm ra ngôn ngữ viết, và source code của ngôn ngữ đó. Cần nó vì code AI viết ra chạy được chưa chắc đã đúng, và lời AI giải thích nghe hợp lý cũng chưa chắc đã đúng. Bảng còn có forum để hỏi và video về lịch sử của từng ngôn ngữ.
 
 <div align="center">
 
