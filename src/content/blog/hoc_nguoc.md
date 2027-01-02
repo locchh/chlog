@@ -336,7 +336,7 @@ Blood còn là pre-alpha, học để biết thì được, chưa nên dùng cho
 
 ### Cái chung của các ngôn ngữ
 
-Docs của Rust có hẳn một chương về [những khái niệm gần như ngôn ngữ nào cũng có](https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html). Tính thêm vài thứ nữa thì cái chung gồm:
+Phần phụ lục về các thành phần của ngôn ngữ được tổng hợp từ các nguồn như [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript), [PostgreSQL Docs](https://www.postgresql.org/docs/current/), [Python Docs](https://docs.python.org/3/), [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html), [Java Tutorials](https://docs.oracle.com/javase/tutorial/), [C# Docs](https://learn.microsoft.com/en-us/dotnet/csharp/), [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), [chuẩn C](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf), [The Rust Book](https://doc.rust-lang.org/book/), [PHP Manual](https://www.php.net/manual/en/), [A Tour of Go](https://go.dev/tour/) và [Free Pascal Reference](https://www.freepascal.org/docs-html/current/ref/ref.html).
 
 <div align="center">
 
