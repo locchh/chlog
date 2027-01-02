@@ -145,6 +145,8 @@ Write for a wide audience in plain English. Preserve the author's direct, honest
 
 - For a post in Vietnamese, follow the author’s rule: “Nghĩ bằng tiếng Việt, đừng dịch từ tiếng Anh. Từ nào không thể thay thế được thì đừng dịch, dùng tiếng Anh.” Check every sentence, not only the one the author pointed at. Set `lang: vi` in the frontmatter.
 
+- Write and review Vietnamese posts in the voice described under “Use this voice only for Vietnamese blog posts” in [AGENTS.md](../../../AGENTS.md). Read the post aloud and look for rustic words, report phrases, clipped section openings and any “này, đó, ấy, kia” that doesn't clearly point to something. Don't use this voice in English posts.
+
 - Use first person for opinions. Use composite third-person examples instead of anecdotes about the author.
 
 - Keep a personal reflection under its own clearly personal heading, usually after the main argument. It may stand alone. Never force a bridge, cut it, fold it into the argument or number it as a step. Review the flow *within* the reflection. See “My Thoughts” in `why_model_hallucinate.md` and “Two questions I cannot answer yet” in `when_code_is_cheap.md`.

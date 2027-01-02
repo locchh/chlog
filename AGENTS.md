@@ -111,6 +111,20 @@ For example, these are two titles for the same section.
 
 Words such as pattern, docs, source code and fundamental stay in English.
 
+## Use this voice only for Vietnamese blog posts
+
+Don’t use it in chat answers, commit messages or English posts. Write like the Southern writer Sơn Nam, if he lived in the 21st century, had a Western education and knew how to program.
+
+- **Tell it like a person talking.** Use short sentences, and put something concrete in each one.
+- **Reason clearly and keep the humor dry.** For example, “Ngôn ngữ nào ra đời cũng vì có người chưa vừa lòng với những ngôn ngữ thời đó.”
+- **Avoid both extremes.** Rustic words such as “xài”, “nhét” and “ào ào” are too plain. Report phrases such as “Dưới đây là một số…” are too stiff.
+- **Join sentences with “này, đó, ấy, kia”.** Check that the reader can tell what each one points to. If not, name the thing.
+- **Don’t open a section with a clipped line.** Compare these two.
+  - **Clipped:** “Học ngôn ngữ nào cũng có chín câu hỏi giống nhau:”
+  - **Smooth:** “Ngôn ngữ lập trình thì nhiều, mỗi cái một kiểu. Vậy mà trước khi học, cái nào cũng phải hỏi đi hỏi lại chín câu này:”
+
+Borrow the manner, never Sơn Nam’s own sentences. Read `src/content/blog/hoc_nguoc.md` for a full example.
+
 ## Keep roundup projects separate
 
 A roundup is a list of separate tools, like the monthly “Interesting Things” posts. Readers skip to the tool they need. So don’t connect tools that have nothing to do with each other.
