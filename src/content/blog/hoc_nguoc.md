@@ -75,17 +75,11 @@ Học ngôn ngữ nào cũng có chín câu hỏi giống nhau:
 
 <p style="text-align: center"><em>Câu 1 và 2 để chọn ngôn ngữ, câu 3 đến 5 để bắt đầu, câu 6 đến 9 để hiểu cách nó chạy.</em></p>
 
-Khó nhất là bốn câu cuối, vì đó là phần **fundamental**: trả lời được thì mới hiểu vì sao ngôn ngữ được thiết kế như vậy.
+Bốn câu cuối là phần **fundamental**. Với bốn câu này, biết câu trả lời chưa đủ, còn phải hiểu vì sao ngôn ngữ được thiết kế như vậy.
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Bảng dưới đây giúp trả lời các câu hỏi trên cho 12 ngôn ngữ:
-
-- **Câu 1:** xem cột **Ai tạo ra, vì sao** và cột **Dùng để làm gì**.
-- **Câu 2:** xem hai hình ở dưới bảng.
-- **Câu 3 đến 9:** tra trong cột **Docs**, không hiểu thì hỏi ở cột **Forum**.
-
-Docs và source code trong bảng là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại. Bấm vào tên ngôn ngữ để mở trang chủ, riêng SQL không có trang chủ chung.
+Hai bảng và hai hình dưới đây trả lời gần hết các câu hỏi trên cho 12 ngôn ngữ.
 
 <div align="center">
 
@@ -108,7 +102,7 @@ Docs và source code trong bảng là official source, phần lớn do chính nh
 
 <p style="text-align: center"><em>12 ngôn ngữ này do tôi chọn, xếp theo số người dùng. Năm là lúc bắt đầu làm hoặc ra mắt. Dấu – nghĩa là tôi chưa có video.</em></p>
 
-Muốn biết ngôn ngữ nào nhiều người dùng, nhiều việc làm thì xem hai hình dưới đây. Số trong mỗi miếng là số **No** trong bảng ngôn ngữ ở trên.
+Muốn biết ngôn ngữ nào nhiều người dùng, nhiều việc làm thì xem hai hình dưới đây.
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
 
@@ -185,9 +179,32 @@ Muốn biết ngôn ngữ nào nhiều người dùng, nhiều việc làm thì 
 
 **Developer đã dùng** là phần trăm developer dùng ngôn ngữ đó nhiều trong năm qua, lấy từ [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data). **Tin tuyển dụng** là phần trăm tin tuyển dụng có nhắc đến ngôn ngữ đó, lấy từ [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026). Số tuyển dụng thấp hơn nhiều vì tính trên tất cả các ngành nghề, không riêng ngành IT. Tôi chưa có số tuyển dụng của C, PHP, Go và Pascal.
 
-Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Cột **Video giới thiệu** là video của kênh Người Thành Công, kể về lịch sử của từng ngôn ngữ, riêng C# là video về Java và .NET.
+Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Các video là của kênh Người Thành Công.
 
-Vậy là xong câu 1 và 2. Câu 3 đến 5 thì xem bài nhập môn, thường có sẵn trong docs. Còn bốn câu cuối, nếu đọc docs từ đầu đến cuối để tìm thì rất lâu, lại quay về cách học cũ. Công thức dưới đây giúp bạn đi từ code thật đến những câu đó.
+Bảng thứ hai trả lời câu 4 và câu 6 đến 9:
+
+<div align="center">
+
+| No | Ngôn ngữ | Câu 4: cài thư viện | Câu 6: type | Câu 7: bộ nhớ | Câu 8: lỗi | Câu 9: nhiều việc cùng lúc |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **JavaScript** | npm | Kiểm tra lúc chạy | Tự dọn | Exception | `async`, `await` |
+| 2 | **SQL** | – | Tùy database | Database lo | Database báo lỗi | Database lo, dùng transaction |
+| 3 | **Python** | pip | Kiểm tra lúc chạy | Tự dọn | Exception | Thread, `asyncio` |
+| 4 | **TypeScript** | npm | Kiểm tra trước | Tự dọn | Exception | `async`, `await` |
+| 5 | **Java** | Maven, Gradle | Kiểm tra trước | Tự dọn | Exception | Thread |
+| 6 | **C#** | NuGet | Kiểm tra trước | Tự dọn | Exception | `async`, `await`, thread |
+| 7 | **C++** | Không có công cụ chính thức, hay dùng vcpkg | Kiểm tra trước | Tự quản lý, có smart pointer giúp | Exception | Thread |
+| 8 | **C** | Không có công cụ chính thức, hay dùng vcpkg | Kiểm tra trước | Tự quản lý bằng `malloc`, `free` | Hàm trả về mã lỗi | Thread |
+| 9 | **Rust** | Cargo | Kiểm tra trước | Ownership | Hàm trả về `Result` | Thread, `async` |
+| 10 | **PHP** | Composer | Kiểm tra lúc chạy | Tự dọn | Exception | Fiber |
+| 11 | **Go** | `go get` | Kiểm tra trước | Tự dọn | Hàm trả về `error` | Goroutine |
+| 12 | **Pascal** | fppkg | Kiểm tra trước | Tự quản lý | Exception | Thread |
+
+</div>
+
+<p style="text-align: center"><em>Bảng chỉ ghi cách hay gặp nhất.</em></p>
+
+Bảng này mới cho biết mỗi ngôn ngữ làm **thế nào**, chưa cho biết **vì sao**. Vì sao Rust dùng ownership? Vì sao Go không dùng exception như Java? Trả lời được những câu đó mới là nắm được fundamental. Công thức dưới đây giúp bạn đi từ code thật đến câu trả lời.
 
 ## Công thức học ngược
 
@@ -222,17 +239,44 @@ Những thứ lặp lại nhiều như vậy gọi là **pattern**. Pattern nào
 
 Muốn biết thì phải đếm. Nếu hỏi AI, có khi nó chỉ đoán. Vì vậy nên bảo AI viết một script để đếm trên code thật:
 
-```text
-Viết script tải các repo này
-về rồi đếm: cú pháp nào và
-hàm có sẵn nào được dùng
-nhiều nhất. Bỏ qua file test
-và generated code.
-```
+<div style="max-width: 30rem; margin: 1.5rem auto; border: 1.5px solid var(--accent); border-radius: 8px; overflow: hidden">
+<div style="background: var(--accent); color: rgb(var(--paper)); padding: 0.5rem 1rem; text-align: center; font-weight: 700">Prompt: “Viết một script để…”</div>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 1.2rem; padding: 1rem 1.2rem">
+<strong>1. Tải</strong><span>các repo này về máy</span>
+<strong>2. Bỏ qua</strong><span>file test và generated code</span>
+<strong>3. Đếm</strong><span>cú pháp nào và hàm có sẵn nào được dùng nhiều nhất</span>
+</div>
+</div>
 
 Có kết quả rồi thì tự đếm lại vài file, xem script đếm có đúng không.
 
-Ví dụ, thử đếm những hàm có sẵn khi cài ngôn ngữ trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo). Với Python, **9 hàm** đã chiếm một nửa số lần gọi, nhiều nhất là `isinstance`, `super` và `len`. Với Go chỉ có **5 hàm**, nhiều nhất là `len`, `fmt.Errorf` và `append`. Vậy nên học những hàm này trước.
+Ví dụ, hai hình dưới đây là kết quả đếm những hàm có sẵn khi cài ngôn ngữ, trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo).
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
+
+<svg viewBox="0 0 360 236" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Python: isinstance 14,8%, super 9,3%, len 7,7%, getattr 4,9%, hasattr 3,9%">
+<text x="180" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Python</text>
+<text x="112" y="64" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">isinstance</text><path d="M120 48h136.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-136.6z" fill="var(--accent)"/><text x="267.6" y="64" font-size="14" fill="rgb(var(--gray))">14,8%</text>
+<text x="112" y="101" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">super</text><path d="M120 85h84.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-84.4z" fill="var(--accent)"/><text x="215.4" y="101" font-size="14" fill="rgb(var(--gray))">9,3%</text>
+<text x="112" y="138" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">len</text><path d="M120 122h69.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-69.2z" fill="var(--accent)"/><text x="200.2" y="138" font-size="14" fill="rgb(var(--gray))">7,7%</text>
+<text x="112" y="175" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">getattr</text><path d="M120 159h42.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-42.6z" fill="var(--accent)"/><text x="173.6" y="175" font-size="14" fill="rgb(var(--gray))">4,9%</text>
+<text x="112" y="212" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">hasattr</text><path d="M120 196h33.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-33.1z" fill="var(--accent)"/><text x="164.1" y="212" font-size="14" fill="rgb(var(--gray))">3,9%</text>
+</svg>
+
+<svg viewBox="0 0 360 236" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Go: len 18,5%, fmt.Errorf 11,0%, append 10,8%, make 6,7%, fmt.Sprintf 4,3%">
+<text x="180" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Go</text>
+<text x="112" y="64" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">len</text><path d="M120 48h171.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-171.8z" fill="var(--accent)"/><text x="302.8" y="64" font-size="14" fill="rgb(var(--gray))">18,5%</text>
+<text x="112" y="101" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">fmt.Errorf</text><path d="M120 85h100.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-100.5z" fill="var(--accent)"/><text x="231.5" y="101" font-size="14" fill="rgb(var(--gray))">11,0%</text>
+<text x="112" y="138" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">append</text><path d="M120 122h98.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-98.6z" fill="var(--accent)"/><text x="229.6" y="138" font-size="14" fill="rgb(var(--gray))">10,8%</text>
+<text x="112" y="175" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">make</text><path d="M120 159h59.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-59.7z" fill="var(--accent)"/><text x="190.7" y="175" font-size="14" fill="rgb(var(--gray))">6,7%</text>
+<text x="112" y="212" text-anchor="end" font-size="14" font-family="monospace" fill="rgb(var(--black))">fmt.Sprintf</text><path d="M120 196h36.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-36.9z" fill="var(--accent)"/><text x="167.8" y="212" font-size="14" fill="rgb(var(--gray))">4,3%</text>
+</svg>
+
+</div>
+
+<p style="text-align: center"><em>Năm hàm được gọi nhiều nhất, tính theo phần trăm số lần gọi hàm có sẵn.</em></p>
+
+Với Python, **9 hàm** đã chiếm một nửa số lần gọi. Với Go chỉ cần **5 hàm** trong hình. Vậy nên học những hàm này trước.
 
 ### Tự viết lại
 
@@ -249,7 +293,7 @@ Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Kh
 - **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị có một chủ, chủ hết scope thì bộ nhớ được dọn. Hàm khác muốn dùng thì mượn bằng `&`, chủ vẫn giữ giá trị đó.
 - **Go:** Nhóm làm Go cho rằng exception làm code rối, nên Go [không có exception](https://go.dev/doc/faq#exceptions). Lỗi là một giá trị hàm trả về, bạn phải tự kiểm tra bằng `if`.
 
-Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó. Trong chín câu hỏi chung, ví dụ về Rust trả lời câu 7, Go trả lời câu 8 và JavaScript trả lời câu 9. Còn `self` là chuyện riêng của Python.
+Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó. Giờ bạn biết vì sao Rust dùng ownership (câu 7), Go trả về lỗi (câu 8) và JavaScript dùng `await` (câu 9). Còn `self` là chuyện riêng của Python.
 
 Cách cũ dạy phần này trước, khi người học chưa gặp vấn đề. Học ngược thì gặp vấn đề rồi mới học. Xong pattern này thì chuyển sang pattern tiếp theo và làm lại như vậy.
 
