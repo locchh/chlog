@@ -55,30 +55,105 @@ Trước khi học, phải biết mình học ngôn ngữ nào và tra thông ti
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
-Bảng dưới đây cho biết 12 ngôn ngữ dùng để làm gì, có nhiều người dùng không và tra ở đâu. Hai cột quan trọng nhất là **Docs** và **Source code**. Đây là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại.
+Bảng dưới đây cho biết 12 ngôn ngữ dùng để làm gì và tra ở đâu. Hai cột quan trọng nhất là **Docs** và **Source code**. Đây là official source, phần lớn do chính nhóm làm ra ngôn ngữ đó viết. AI trả lời nghe rất hợp lý nhưng vẫn có thể sai, nên phải có chỗ để kiểm tra lại.
 
 <div align="center">
 
-| Ngôn ngữ | Dùng để làm gì | Dev dùng / Tin tuyển | Docs | Source code | Forum | Video giới thiệu |
+| No | Ngôn ngữ | Dùng để làm gì | Docs | Source code | Forum | Video giới thiệu |
 |---|---|---|---|---|---|---|
-| **JavaScript** | Trang web, backend (Node.js) | 62,0% / 3,1% | [Chuẩn ECMAScript](https://tc39.es/ecma262/) | [V8](https://github.com/v8/v8) | [TC39](https://es.discourse.group/) (bàn về chuẩn) | [Xem](https://youtu.be/TdJrj8Up9Hk) |
-| **SQL** | Truy vấn cơ sở dữ liệu | 58,4% / 7,7% | [PostgreSQL Docs](https://www.postgresql.org/docs/) | [PostgreSQL](https://github.com/postgres/postgres), [SQLite](https://github.com/sqlite/sqlite) | [PostgreSQL Lists](https://lists.postgresql.org/) | – |
-| **Python** | AI, dữ liệu, tự động hóa | 58,0% / 10,7% | [Python Docs](https://docs.python.org) | [CPython](https://github.com/python/cpython) | [Python Discuss](https://discuss.python.org/) | [Xem](https://youtu.be/d81BcsZmAW4) |
-| **TypeScript** | Ứng dụng web lớn, JavaScript có type | 43,8% / 2,6% | [TypeScript Docs](https://www.typescriptlang.org/docs/) | [TypeScript](https://github.com/microsoft/TypeScript) | [Cộng đồng TypeScript](https://www.typescriptlang.org/community/) | – |
-| **Java** | Phần mềm doanh nghiệp, Android | 27,6% / 4,4% | [Dev.java](https://dev.java/) | [OpenJDK](https://github.com/openjdk/jdk) | [Stack Overflow](https://stackoverflow.com/questions/tagged/java) | [Xem](https://youtu.be/8kEfqi5okKQ) |
-| **C#** | Ứng dụng Windows, web, game (Unity) | 27,1% / 1,5% | [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/) | [Roslyn](https://github.com/dotnet/roslyn) | [Cộng đồng .NET](https://dotnet.microsoft.com/en-us/platform/community) | [Java vs .NET](https://youtu.be/2PUPH0wigsU) |
-| **C++** | Game, trình duyệt, phần mềm cần tốc độ | 24,3% / 2,7% | [ISO C++](https://isocpp.org/) | [LLVM/Clang](https://github.com/llvm/llvm-project), [GCC](https://github.com/gcc-mirror/gcc) | [ISO C++](https://isocpp.org/std/forums) | [Xem](https://youtu.be/i76xPeDr8QA) |
-| **C** | Hệ điều hành, thiết bị nhúng | 21,8% / – | [ISO C (WG14)](https://www.open-std.org/jtc1/sc22/wg14/) | [GCC](https://github.com/gcc-mirror/gcc), [LLVM/Clang](https://github.com/llvm/llvm-project) | [Stack Overflow](https://stackoverflow.com/questions/tagged/c) | – |
-| **Rust** | Phần mềm hệ thống, CLI | 18,0% / 0,7% | [The Rust Book](https://doc.rust-lang.org/book/) | [rust](https://github.com/rust-lang/rust) | [Rust Users](https://users.rust-lang.org) | [Xem](https://youtu.be/LAy7EfGF_1w) |
-| **PHP** | Website, WordPress | 17,7% / – | [PHP Docs](https://www.php.net/docs) | [php-src](https://github.com/php/php-src) | [Cộng đồng PHP](https://www.php.net/support.php) | [Xem](https://youtu.be/ozTMD4KxqPY) |
-| **Go** | Cloud, backend (Docker, Kubernetes) | 16,5% / – | [Go Docs](https://go.dev/doc/) | [go](https://github.com/golang/go) | [Go Forum](https://forum.golangbridge.org/) | [Xem](https://youtu.be/iN69QnqCp4M) |
-| **Pascal** | Dạy lập trình, ứng dụng desktop | 1,9% / – | [Free Pascal](https://www.freepascal.org/docs.html) | [Free Pascal](https://gitlab.com/freepascal.org/fpc/source) | [Lazarus](https://forum.lazarus.freepascal.org/) | [Xem](https://youtu.be/UI0PX0-M6wg) |
+| 1 | **JavaScript** | Trang web, backend (Node.js) | [Chuẩn ECMAScript](https://tc39.es/ecma262/) | [V8](https://github.com/v8/v8) | [TC39](https://es.discourse.group/) (bàn về chuẩn) | [Xem](https://youtu.be/TdJrj8Up9Hk) |
+| 2 | **SQL** | Truy vấn cơ sở dữ liệu | [PostgreSQL Docs](https://www.postgresql.org/docs/) | [PostgreSQL](https://github.com/postgres/postgres), [SQLite](https://github.com/sqlite/sqlite) | [PostgreSQL Lists](https://lists.postgresql.org/) | – |
+| 3 | **Python** | AI, dữ liệu, tự động hóa | [Python Docs](https://docs.python.org) | [CPython](https://github.com/python/cpython) | [Python Discuss](https://discuss.python.org/) | [Xem](https://youtu.be/d81BcsZmAW4) |
+| 4 | **TypeScript** | Ứng dụng web lớn, JavaScript có type | [TypeScript Docs](https://www.typescriptlang.org/docs/) | [TypeScript](https://github.com/microsoft/TypeScript) | [Cộng đồng TypeScript](https://www.typescriptlang.org/community/) | – |
+| 5 | **Java** | Phần mềm doanh nghiệp, Android | [Dev.java](https://dev.java/) | [OpenJDK](https://github.com/openjdk/jdk) | [Stack Overflow](https://stackoverflow.com/questions/tagged/java) | [Xem](https://youtu.be/8kEfqi5okKQ) |
+| 6 | **C#** | Ứng dụng Windows, web, game (Unity) | [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/) | [Roslyn](https://github.com/dotnet/roslyn) | [Cộng đồng .NET](https://dotnet.microsoft.com/en-us/platform/community) | [Java vs .NET](https://youtu.be/2PUPH0wigsU) |
+| 7 | **C++** | Game, trình duyệt, phần mềm cần tốc độ | [ISO C++](https://isocpp.org/) | [LLVM/Clang](https://github.com/llvm/llvm-project), [GCC](https://github.com/gcc-mirror/gcc) | [ISO C++](https://isocpp.org/std/forums) | [Xem](https://youtu.be/i76xPeDr8QA) |
+| 8 | **C** | Hệ điều hành, thiết bị nhúng | [ISO C (WG14)](https://www.open-std.org/jtc1/sc22/wg14/) | [GCC](https://github.com/gcc-mirror/gcc), [LLVM/Clang](https://github.com/llvm/llvm-project) | [Stack Overflow](https://stackoverflow.com/questions/tagged/c) | – |
+| 9 | **Rust** | Phần mềm hệ thống, CLI | [The Rust Book](https://doc.rust-lang.org/book/) | [rust](https://github.com/rust-lang/rust) | [Rust Users](https://users.rust-lang.org) | [Xem](https://youtu.be/LAy7EfGF_1w) |
+| 10 | **PHP** | Website, WordPress | [PHP Docs](https://www.php.net/docs) | [php-src](https://github.com/php/php-src) | [Cộng đồng PHP](https://www.php.net/support.php) | [Xem](https://youtu.be/ozTMD4KxqPY) |
+| 11 | **Go** | Cloud, backend (Docker, Kubernetes) | [Go Docs](https://go.dev/doc/) | [go](https://github.com/golang/go) | [Go Forum](https://forum.golangbridge.org/) | [Xem](https://youtu.be/iN69QnqCp4M) |
+| 12 | **Pascal** | Dạy lập trình, ứng dụng desktop | [Free Pascal](https://www.freepascal.org/docs.html) | [Free Pascal](https://gitlab.com/freepascal.org/fpc/source) | [Lazarus](https://forum.lazarus.freepascal.org/) | [Xem](https://youtu.be/UI0PX0-M6wg) |
 
 </div>
 
-<p style="text-align: center"><em>Xếp theo số người dùng, từ nhiều đến ít. Dấu – nghĩa là tôi chưa có số liệu hoặc video.</em></p>
+<p style="text-align: center"><em>Xếp theo số người dùng, từ nhiều đến ít. Dấu – nghĩa là tôi chưa có video.</em></p>
 
-Nếu chưa biết nên học ngôn ngữ nào, hãy xem cột **Dev dùng / Tin tuyển**. Số đầu là phần trăm developer đã dùng ngôn ngữ đó nhiều trong năm qua, lấy từ [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data). Số sau là phần trăm tin tuyển dụng có nhắc đến ngôn ngữ đó, lấy từ [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026). Số sau thấp hơn nhiều vì tính trên tất cả các ngành nghề, không riêng ngành IT.
+Nếu chưa biết nên học ngôn ngữ nào, hãy xem hai hình dưới đây. Số trong mỗi miếng là số **No** trong bảng.
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
+
+<svg viewBox="0 0 360 320" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Developer đã dùng: JavaScript 62,0%, SQL 58,4%, Python 58,0%, TypeScript 43,8%, Java 27,6%, C# 27,1%, C++ 24,3%, C 21,8%, Rust 18,0%, PHP 17,7%, Go 16,5%, Pascal 1,9%">
+<text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Developer đã dùng</text>
+<path d="M180 170L107.5 113.4A92 92 0 0 1 191.5 78.7Z" fill="rgb(var(--black))" fill-opacity="0.95" stroke="rgb(var(--surface))" stroke-width="2"><title>JavaScript 62,0%</title></path>
+<text x="154.8" y="113.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">1</text>
+<text text-anchor="end" font-size="14" fill="rgb(var(--black))"><tspan x="141.1" y="66.3">JavaScript</tspan><tspan x="141.1" y="81.3" fill="rgb(var(--gray))">62,0%</tspan></text>
+<path d="M180 170L191.5 78.7A92 92 0 0 1 261.9 128.1Z" fill="rgb(var(--black))" fill-opacity="0.86" stroke="rgb(var(--surface))" stroke-width="2"><title>SQL 58,4%</title></path>
+<text x="218.1" y="120.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">2</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="238.6" y="78.0">SQL</tspan><tspan x="238.6" y="93.0" fill="rgb(var(--gray))">58,4%</tspan></text>
+<path d="M180 170L261.9 128.1A92 92 0 0 1 261.0 213.6Z" fill="rgb(var(--black))" fill-opacity="0.78" stroke="rgb(var(--surface))" stroke-width="2"><title>Python 58,0%</title></path>
+<text x="246.2" y="175.2" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">3</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="282.0" y="169.2">Python</tspan><tspan x="282.0" y="184.2" fill="rgb(var(--gray))">58,0%</tspan></text>
+<path d="M180 170L261.0 213.6A92 92 0 0 1 211.3 256.5Z" fill="rgb(var(--black))" fill-opacity="0.7" stroke="rgb(var(--surface))" stroke-width="2"><title>TypeScript 43,8%</title></path>
+<text x="223.3" y="224.7" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">4</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="246.6" y="251.3">TypeScript</tspan><tspan x="246.6" y="266.3" fill="rgb(var(--gray))">43,8%</tspan></text>
+<path d="M180 170L211.3 256.5A92 92 0 0 1 169.6 261.4Z" fill="rgb(var(--black))" fill-opacity="0.62" stroke="rgb(var(--surface))" stroke-width="2"><title>Java 27,6%</title></path>
+<text x="187.7" y="240.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">5</text>
+<text x="191.9" y="284.2" text-anchor="middle" font-size="14" fill="rgb(var(--black))">Java <tspan fill="rgb(var(--gray))">27,6%</tspan></text>
+<path d="M180 170L169.6 261.4A92 92 0 0 1 130.8 247.7Z" fill="rgb(var(--black))" fill-opacity="0.56" stroke="rgb(var(--surface))" stroke-width="2"><title>C# 27,1%</title></path>
+<text x="158.0" y="237.0" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">6</text>
+<text x="146.1" y="278.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">C# <tspan fill="rgb(var(--gray))">27,1%</tspan></text>
+<path d="M180 170L130.8 247.7A92 92 0 0 1 104.1 222.1Z" fill="rgb(var(--black))" fill-opacity="0.42" stroke="rgb(var(--surface))" stroke-width="2"><title>C++ 24,3%</title></path>
+<text x="134.0" y="222.2" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">7</text>
+<text x="109.2" y="254.2" text-anchor="end" font-size="14" fill="rgb(var(--black))">C++ <tspan fill="rgb(var(--gray))">24,3%</tspan></text>
+<path d="M180 170L104.1 222.1A92 92 0 0 1 90.6 191.7Z" fill="rgb(var(--black))" fill-opacity="0.36" stroke="rgb(var(--surface))" stroke-width="2"><title>C 21,8%</title></path>
+<text x="119.5" y="201.5" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">8</text>
+<text x="86.9" y="219.8" text-anchor="end" font-size="14" fill="rgb(var(--black))">C <tspan fill="rgb(var(--gray))">21,8%</tspan></text>
+<path d="M180 170L90.6 191.7A92 92 0 0 1 88.2 164.3Z" fill="rgb(var(--black))" fill-opacity="0.3" stroke="rgb(var(--surface))" stroke-width="2"><title>Rust 18,0%</title></path>
+<text x="114.0" y="180.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">9</text>
+<text x="78.4" y="184.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">Rust <tspan fill="rgb(var(--gray))">18,0%</tspan></text>
+<path d="M180 170L88.2 164.3A92 92 0 0 1 93.8 137.9Z" fill="rgb(var(--black))" fill-opacity="0.24" stroke="rgb(var(--surface))" stroke-width="2"><title>PHP 17,7%</title></path>
+<text x="115.2" y="160.7" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">10</text>
+<text x="80.2" y="152.2" text-anchor="end" font-size="14" fill="rgb(var(--black))">PHP <tspan fill="rgb(var(--gray))">17,7%</tspan></text>
+<path d="M180 170L93.8 137.9A92 92 0 0 1 105.7 115.7Z" fill="rgb(var(--black))" fill-opacity="0.18" stroke="rgb(var(--surface))" stroke-width="2"><title>Go 16,5%</title></path>
+<text x="121.7" y="143.1" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">11</text>
+<text x="90.2" y="122.8" text-anchor="end" font-size="14" fill="rgb(var(--black))">Go <tspan fill="rgb(var(--gray))">16,5%</tspan></text>
+<path d="M180 170L105.7 115.7A92 92 0 0 1 107.5 113.4Z" fill="rgb(var(--black))" fill-opacity="0.12" stroke="rgb(var(--surface))" stroke-width="2"><title>Pascal 1,9%</title></path>
+<path d="M105.0 113.3L89.6 93.5" stroke="rgb(var(--gray))" stroke-width="1" fill="none"/>
+<text x="86.6" y="94.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">12 Pascal <tspan fill="rgb(var(--gray))">1,9%</tspan></text>
+</svg>
+
+<svg viewBox="0 0 360 320" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Tin tuyển dụng: JavaScript 3,1%, SQL 7,7%, Python 10,7%, TypeScript 2,6%, Java 4,4%, C# 1,5%, C++ 2,7%, Rust 0,7%">
+<text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Tin tuyển dụng</text>
+<path d="M180 170L100.3 124.0A92 92 0 0 1 138.8 87.7Z" fill="rgb(var(--black))" fill-opacity="0.95" stroke="rgb(var(--surface))" stroke-width="2"><title>JavaScript 3,1%</title></path>
+<text x="134.6" y="126.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">1</text>
+<text text-anchor="end" font-size="14" fill="rgb(var(--black))"><tspan x="110.1" y="87.9">JavaScript</tspan><tspan x="110.1" y="102.9" fill="rgb(var(--gray))">3,1%</tspan></text>
+<path d="M180 170L138.8 87.7A92 92 0 0 1 256.6 119.1Z" fill="rgb(var(--black))" fill-opacity="0.86" stroke="rgb(var(--surface))" stroke-width="2"><title>SQL 7,7%</title></path>
+<text x="197.0" y="110.5" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">2</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="206.2" y="61.7">SQL</tspan><tspan x="206.2" y="76.7" fill="rgb(var(--gray))">7,7%</tspan></text>
+<path d="M180 170L256.6 119.1A92 92 0 0 1 193.2 261.0Z" fill="rgb(var(--black))" fill-opacity="0.78" stroke="rgb(var(--surface))" stroke-width="2"><title>Python 10,7%</title></path>
+<text x="240.5" y="201.5" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">3</text>
+<text text-anchor="start" font-size="14" fill="rgb(var(--black))"><tspan x="273.1" y="212.9">Python</tspan><tspan x="273.1" y="227.9" fill="rgb(var(--gray))">10,7%</tspan></text>
+<path d="M180 170L193.2 261.0A92 92 0 0 1 148.9 256.6Z" fill="rgb(var(--black))" fill-opacity="0.7" stroke="rgb(var(--surface))" stroke-width="2"><title>TypeScript 2,6%</title></path>
+<text x="173.4" y="240.4" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">4</text>
+<text x="169.8" y="284.4" text-anchor="middle" font-size="14" fill="rgb(var(--black))">TypeScript <tspan fill="rgb(var(--gray))">2,6%</tspan></text>
+<path d="M180 170L148.9 256.6A92 92 0 0 1 95.2 205.7Z" fill="rgb(var(--black))" fill-opacity="0.62" stroke="rgb(var(--surface))" stroke-width="2"><title>Java 4,4%</title></path>
+<text x="134.4" y="222.6" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">5</text>
+<text text-anchor="end" font-size="14" fill="rgb(var(--black))"><tspan x="109.8" y="247.8">Java</tspan><tspan x="109.8" y="262.8" fill="rgb(var(--gray))">4,4%</tspan></text>
+<path d="M180 170L95.2 205.7A92 92 0 0 1 88.6 180.6Z" fill="rgb(var(--black))" fill-opacity="0.56" stroke="rgb(var(--surface))" stroke-width="2"><title>C# 1,5%</title></path>
+<text x="115.9" y="191.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">6</text>
+<text x="81.4" y="203.0" text-anchor="end" font-size="14" fill="rgb(var(--black))">C# <tspan fill="rgb(var(--gray))">1,5%</tspan></text>
+<path d="M180 170L88.6 180.6A92 92 0 0 1 95.0 134.9Z" fill="rgb(var(--black))" fill-opacity="0.42" stroke="rgb(var(--surface))" stroke-width="2"><title>C++ 2,7%</title></path>
+<text x="114.4" y="165.4" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">7</text>
+<text x="79.0" y="159.9" text-anchor="end" font-size="14" fill="rgb(var(--black))">C++ <tspan fill="rgb(var(--gray))">2,7%</tspan></text>
+<path d="M180 170L95.0 134.9A92 92 0 0 1 100.3 124.0Z" fill="rgb(var(--black))" fill-opacity="0.3" stroke="rgb(var(--surface))" stroke-width="2"><title>Rust 0,7%</title></path>
+<text x="88.5" y="126.4" text-anchor="end" font-size="14" fill="rgb(var(--black))">9 Rust <tspan fill="rgb(var(--gray))">0,7%</tspan></text>
+</svg>
+
+</div>
+
+<p style="text-align: center"><em>Một người có thể dùng nhiều ngôn ngữ, một tin tuyển dụng cũng có thể cần nhiều ngôn ngữ, nên các số không cộng lại thành 100%. Miếng to hay nhỏ chỉ để so sánh.</em></p>
+
+**Developer đã dùng** là phần trăm developer dùng ngôn ngữ đó nhiều trong năm qua, lấy từ [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/technology/data). **Tin tuyển dụng** là phần trăm tin tuyển dụng có nhắc đến ngôn ngữ đó, lấy từ [SeekerScore tháng 7/2026](https://www.seekerscore.com/blog/most-requested-programming-languages-2026). Số tuyển dụng thấp hơn nhiều vì tính trên tất cả các ngành nghề, không riêng ngành IT. Tôi chưa có số tuyển dụng của C, PHP, Go và Pascal.
 
 Riêng Pascal, tôi lấy số của Delphi, một ngôn ngữ phát triển từ Pascal. JavaScript, SQL, C và C++ mỗi ngôn ngữ có nhiều implementation do các nhóm khác nhau làm, nên tôi chọn những cái phổ biến. Cột **Video giới thiệu** là video của kênh Người Thành Công, kể về lịch sử của từng ngôn ngữ.
 
