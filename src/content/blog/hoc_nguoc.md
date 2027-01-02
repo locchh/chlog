@@ -4,8 +4,9 @@ description: "Bây giờ ai cũng nhờ AI viết code được, nhưng có hi�
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
-draft: true
+draft: false
 dense: true
+lang: vi
 ---
 
 Từ trước đến nay, mọi người thường học một ngôn ngữ lập trình theo thứ tự: khái niệm cơ bản, cú pháp, thư viện, rồi mới đến code của dự án thật.
@@ -49,7 +50,7 @@ Cách học cũ vẫn dạy fundamental, nhưng quá lâu. Học gần xong mớ
 
 </div>
 
-Dù học theo cách nào, trước khi bắt đầu cũng phải trả lời vài câu hỏi.
+Dù học theo cách nào thì cũng có vài câu hỏi phải trả lời.
 
 ## Các câu hỏi chung trước khi học
 
@@ -71,7 +72,7 @@ Học ngôn ngữ nào cũng có chín câu hỏi giống nhau:
 
 </div>
 
-Bốn câu cuối là phần **fundamental**. Với bốn câu này, biết câu trả lời chưa đủ, còn phải hiểu vì sao ngôn ngữ được thiết kế như vậy.
+Bốn câu cuối thuộc phần **fundamental**. Với bốn câu này, biết câu trả lời chưa đủ, còn phải hiểu vì sao ngôn ngữ được thiết kế như vậy.
 
 ## Một số loại ngôn ngữ phổ biến trong lập trình
 
@@ -100,7 +101,7 @@ JavaScript có nhiều người dùng nhất, còn tin tuyển dụng nhắc đ�
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
 
-<svg viewBox="0 0 360 320" width="400" style="overflow: visible; max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Developer đã dùng: JavaScript 62,0%, SQL 58,4%, Python 58,0%, TypeScript 43,8%, Java 27,6%, C# 27,1%, C++ 24,3%, C 21,8%, Rust 18,0%, PHP 17,7%, Go 16,5%, Delphi 1,9%">
+<svg viewBox="0 0 360 320" width="400" style="overflow: visible; max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Developer đã dùng: JavaScript 62,0%, SQL 58,4%, Python 58,0%, TypeScript 43,8%, Java 27,6%, C# 27,1%, C++ 24,3%, C 21,8%, Rust 18,0%, PHP 17,7%, Go 16,5%, Pascal 1,9%">
 <text x="180" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="rgb(var(--black))">Developer đã dùng</text>
 <path d="M180 170L107.5 113.4A92 92 0 0 1 191.5 78.7Z" fill="rgb(var(--black))" fill-opacity="0.95" stroke="rgb(var(--surface))" stroke-width="2"><title>JavaScript 62,0%</title></path>
 <text x="154.8" y="113.3" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--surface))">1</text>
@@ -137,7 +138,7 @@ JavaScript có nhiều người dùng nhất, còn tin tuyển dụng nhắc đ�
 <text x="90.2" y="122.8" text-anchor="end" font-size="14" fill="rgb(var(--black))">Go <tspan fill="rgb(var(--gray))">16,5%</tspan></text>
 <path d="M180 170L105.7 115.7A92 92 0 0 1 107.5 113.4Z" fill="rgb(var(--black))" fill-opacity="0.12" stroke="rgb(var(--surface))" stroke-width="2"><title>Pascal 1,9%</title></path>
 <path d="M105.0 113.3L89.6 93.5" stroke="rgb(var(--gray))" stroke-width="1" fill="none"/>
-<text x="86.6" y="94.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">12 Delphi <tspan fill="rgb(var(--gray))">1,9%</tspan></text>
+<text x="86.6" y="94.7" text-anchor="end" font-size="14" fill="rgb(var(--black))">12 Pascal <tspan fill="rgb(var(--gray))">1,9%</tspan></text>
 </svg>
 
 <svg viewBox="0 0 360 320" width="400" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Tin tuyển dụng: JavaScript 3,1%, SQL 7,7%, Python 10,7%, TypeScript 2,6%, Java 4,4%, C# 1,5%, C++ 2,7%, Rust 0,7%">
@@ -169,7 +170,7 @@ JavaScript có nhiều người dùng nhất, còn tin tuyển dụng nhắc đ�
 
 </div>
 
-<p style="text-align: center"><em>Nguồn: <a href="https://survey.stackoverflow.co/2026/technology/data">Stack Overflow 2026</a>, <a href="https://www.seekerscore.com/blog/most-requested-programming-languages-2026">SeekerScore 7/2026</a> (mọi ngành nghề, chưa có số của C, PHP, Go và Pascal)</em></p>
+<p style="text-align: center"><em>Nguồn: <a href="https://survey.stackoverflow.co/2026/technology/data">Stack Overflow 2026</a> (Pascal tính theo Delphi), <a href="https://www.seekerscore.com/blog/most-requested-programming-languages-2026">SeekerScore 7/2026</a> (mọi ngành nghề, chưa có số của C, PHP, Go và Pascal)</em></p>
 
 Chọn được ngôn ngữ rồi thì chạy thử một chương trình nhỏ, sau đó làm quen với công cụ của nó.
 
@@ -192,7 +193,7 @@ Chọn được ngôn ngữ rồi thì chạy thử một chương trình nhỏ,
 
 </div>
 
-Chạy được rồi thì còn bốn câu cuối, tức là phần fundamental. Phần này phải tìm trong code thật thì mới hiểu.
+Chạy được rồi thì còn bốn câu cuối, thuộc phần fundamental. Phần này phải gặp trong code thật rồi mới dễ hiểu.
 
 ## Công thức học ngược
 
@@ -227,7 +228,7 @@ Muốn biết thì phải đếm. Nếu hỏi AI, có khi nó chỉ đoán. Vì 
 
 Có kết quả rồi thì tự đếm lại vài file, xem script đếm có đúng không.
 
-Ví dụ, đây là những hàm có sẵn được gọi nhiều nhất trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo), tính theo phần trăm số lần gọi:
+Ví dụ, đây là những hàm có sẵn khi cài ngôn ngữ, được gọi nhiều nhất trong sáu repo Python (Django, Flask, FastAPI, Requests, Black, Scrapy) và sáu repo Go (GitHub CLI, Docker CLI, Prometheus, Gin, etcd, Hugo), tính theo phần trăm số lần gọi:
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem">
 
@@ -251,7 +252,7 @@ Ví dụ, đây là những hàm có sẵn được gọi nhiều nhất trong s
 
 </div>
 
-Với Python, **9 hàm** đã chiếm một nửa số lần gọi. Với Go chỉ cần **5 hàm**. Vậy nên học những hàm này trước.
+Với Go, **5 hàm** này đã chiếm một nửa số lần gọi. Với Python thì cần **9 hàm**. Vậy nên học những hàm như vậy trước.
 
 ### Tự viết lại
 
@@ -265,7 +266,7 @@ Viết được rồi thì hỏi tiếp: **vì sao** lại viết như vậy? Kh
 
 - **JavaScript:** Chương trình JavaScript [chỉ làm một việc tại một thời điểm](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing), đứng chờ việc nào lâu thì cả chương trình bị treo. Vì vậy việc lâu như tải dữ liệu được chạy riêng, còn `await` dùng để lấy kết quả khi xong.
 - **Python:** `self.name` là dữ liệu của object, còn `name` chỉ là biến trong hàm. Python không bắt khai báo biến, nên [phải ghi `self`](https://docs.python.org/3/faq/design.html#why-must-self-be-used-explicitly-in-method-definitions-and-calls) để phân biệt.
-- **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị có một chủ, chủ hết scope thì bộ nhớ được dọn. Hàm khác muốn dùng thì mượn bằng `&`, chủ vẫn giữ giá trị đó.
+- **Rust:** Rust quản lý bộ nhớ bằng [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): mỗi giá trị thuộc về một biến, biến đó hết scope thì bộ nhớ được dọn. Hàm khác muốn dùng thì mượn bằng `&`, biến ban đầu vẫn giữ giá trị đó.
 - **Go:** Nhóm làm Go cho rằng exception làm code rối, nên Go [không có exception](https://go.dev/doc/faq#exceptions). Lỗi là một giá trị hàm trả về, bạn phải tự kiểm tra bằng `if`.
 
 Trả lời được câu hỏi này là bạn đã nắm được một phần fundamental của ngôn ngữ đó.
@@ -301,7 +302,7 @@ Tóm lại, dùng AI nhiều hay ít không quan trọng bằng việc bạn có
 
 <p style="text-align: center"><em>Phỏng theo bảng bốn ô trong bài nói của Tao</em></p>
 
-Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sớm làm được việc, dùng AI nhiều mà vẫn hiểu.
+Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm là khi hiểu ít mà lại dùng AI nhiều: code ra rất nhanh, nhưng sai ở đâu thì không biết. Học ngược là để sớm làm được việc: lúc học thì tự làm, lúc đi làm dùng AI nhiều mà vẫn hiểu.
 
 Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ, học một pattern, rồi thử trả lời câu hỏi "vì sao".
 
@@ -311,13 +312,13 @@ Phần [appendix](#học-ngược-với-blood) có một ví dụ với Blood, n
 
 ### Học ngược với Blood
 
-[Blood](https://github.com/anomalyco/blood) là ngôn ngữ do nhóm làm OpenCode tạo ra. Nó còn mới nên hỏi AI thì rất dễ bị trả lời đoán mò. Muốn học thì phải đọc code thật và docs.
+[Blood](https://github.com/anomalyco/blood) là ngôn ngữ do nhóm làm OpenCode tạo ra. Nó còn mới nên AI rất dễ đoán mò. Muốn học thì phải đọc code thật và docs.
 
-Bản compiler đầu tiên của Blood viết bằng Rust. AI agent viết code rất nhanh, nhưng sửa xong lại phải chờ biên dịch và test, càng về sau càng lâu. [Kit Langton](https://www.theneuron.ai/explainer-articles/opencodes-creators-just-launched-blood-a-programming-language-built-for-the-ai-era/), người tạo ra Blood, phải viết lại compiler bằng chính Blood. Mục tiêu là [sửa code xong, vài giây sau biết ngay đúng hay sai](https://github.com/anomalyco/blood/blob/HEAD/AGENTS.md).
+Bản compiler đầu tiên của Blood viết bằng Rust. AI agent viết code rất nhanh, nhưng sửa xong lại phải chờ biên dịch và test, càng về sau càng lâu. [Kit Langton](https://www.theneuron.ai/explainer-articles/opencodes-creators-just-launched-blood-a-programming-language-built-for-the-ai-era/), người tạo ra Blood, phải viết lại compiler bằng chính Blood. Với Blood, sửa chỗ nào thì chỉ kiểm tra lại phần liên quan đến chỗ đó. Mục tiêu là [sửa code xong, vài giây sau biết ngay đúng hay sai](https://github.com/anomalyco/blood/blob/HEAD/AGENTS.md).
 
-**Code thật.** [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) là công cụ tìm chữ trong file, giống ripgrep, dài hơn 26.000 dòng.
+**Code thật.** [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) là công cụ tìm chữ trong file, giống ripgrep, do chính nhóm Blood viết, dài hơn 26.000 dòng.
 
-**Pattern.** Không tính những thứ ngôn ngữ nào cũng có như `let`, `if`, `for`, bgrep lặp lại nhiều nhất bốn thứ:
+**Pattern.** Không tính những thứ quen thuộc như `let`, `if`, `for`, bốn thứ lặp lại nhiều nhất trong bgrep là:
 
 <div align="center">
 
@@ -346,12 +347,12 @@ test "read the page size from a file" {
 }
 ```
 
-Hàm `page_size` phải đọc file nên ghi `needs { std.sys.Fs }`. Lúc test, `provide` đưa cho nó `MemFs`, tức là file giả nằm trong bộ nhớ.
+Hàm `page_size` phải đọc file nên ghi `needs { std.sys.Fs }`. Lúc test, `provide` đưa cho nó `MemFs`, tức là file giả nằm trong bộ nhớ. Còn `??` là giá trị dùng thay khi có lỗi.
 
 **Tự làm.** Viết hàm đọc tên từ một file rồi trả về lời chào, không có file thì trả về "Chào bạn". Sau đó test hàm này mà không dùng file thật.
 
-**Vì sao phải ghi `needs`?** Để lúc test [thay được file hay đồng hồ thật bằng đồ giả](https://github.com/anomalyco/blood#readme). Test như vậy không phụ thuộc vào máy, lần nào chạy cũng ra một kết quả. AI agent sửa code liên tục, nên test phải nhanh và tin được.
+**Vì sao phải ghi `needs`?** Để lúc test [thay được file thật bằng file giả](https://github.com/anomalyco/blood#readme). Test như vậy không phụ thuộc vào máy, lần nào chạy cũng ra cùng một kết quả. AI agent sửa code liên tục, nên test phải nhanh và tin được.
 
-Blood cũng có chỗ chưa bằng Rust. Trong [benchmark của chính nhóm](https://github.com/anomalyco/blood-benchmarks/blob/HEAD/benches/compile-scale/BUILD.md) với project khoảng một triệu dòng, sửa một dòng rồi kiểm tra lại thì Blood mất 0,08 giây, Rust mất 0,54 giây. Nhưng để tạo ra chương trình chạy được thì Blood mất 9,48 giây, Rust chỉ mất 0,74 giây.
+Blood cũng có chỗ chưa bằng Rust. Trong [benchmark của chính nhóm](https://github.com/anomalyco/blood-benchmarks/blob/HEAD/benches/compile-scale/BUILD.md) với project khoảng một triệu dòng, sửa một dòng rồi kiểm tra lỗi thì Blood mất 0,08 giây, Rust mất 0,54 giây. Nhưng cũng sửa một dòng mà biên dịch lại để chạy thì Blood mất 9,48 giây, Rust chỉ mất 0,74 giây.
 
 Blood còn là pre-alpha, học để biết thì được, chưa nên dùng cho sản phẩm thật.
