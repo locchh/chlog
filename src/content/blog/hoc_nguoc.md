@@ -336,86 +336,114 @@ Blood còn là pre-alpha, học để biết thì được, chưa nên dùng cho
 
 ### Cái chung và cái riêng của các ngôn ngữ
 
-Trừ SQL, ngôn ngữ nào trong bài này cũng có biến, điều kiện, vòng lặp và hàm. Ví dụ, cộng các số dương trong một danh sách:
+Docs của Rust có hẳn một chương về [những khái niệm gần như ngôn ngữ nào cũng có](https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html): biến, kiểu dữ liệu, hàm, điều kiện và loop. Đó là **cái chung**. Còn **cái riêng** là mỗi ngôn ngữ làm những thứ đó theo cách của nó. Ví dụ với Python, TypeScript, Rust và Go:
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 1.5rem">
-<div>
-
-**JavaScript**
-
-```js
-let total = 0;
-for (const n of numbers) {
-    if (n > 0) {
-        total += n;
-    }
-}
-```
-
-</div>
-<div>
-
-**Python**
-
-```python
-total = 0
-for n in numbers:
-    if n > 0:
-        total += n
-```
-
-</div>
-<div>
-
-**Rust**
-
-```rust
-let mut total = 0;
-for n in numbers {
-    if n > 0 {
-        total += n;
-    }
-}
-```
-
-</div>
-<div>
-
-**Go**
-
-```go
-total := 0
-for _, n := range numbers {
-    if n > 0 {
-        total += n
-    }
-}
-```
-
-</div>
-</div>
-
-Bốn đoạn chỉ khác nhau vài ký hiệu. Biết một ngôn ngữ rồi thì nhìn là hiểu. Nhưng ngôn ngữ nào cũng có cái riêng:
+**Biến** là tên đặt cho một giá trị để dùng lại.
 
 <div align="center">
 
-| No | Ngôn ngữ | Cái riêng |
+| Ngôn ngữ | Cách viết | Cái riêng |
 | --- | --- | --- |
-| 1 | **JavaScript** | Mỗi lúc chỉ làm một việc, [xong việc này mới đến việc khác](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#run-to-completion) |
-| 2 | **SQL** | Không viết vòng lặp, chỉ nói cần dữ liệu gì: `SELECT SUM(n) FROM numbers WHERE n > 0` |
-| 3 | **Python** | [Thụt đầu dòng](https://docs.python.org/3/reference/lexical_analysis.html#indentation) là cú pháp, thụt sai thì code chạy sai hoặc báo lỗi |
-| 4 | **TypeScript** | Type [chỉ để kiểm tra code](https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types), lúc chạy thì không còn |
-| 5 | **Java** | Có những exception mà không xử lý thì compiler không cho qua |
-| 6 | **C#** | Có [LINQ](https://learn.microsoft.com/en-us/dotnet/csharp/linq/), viết câu truy vấn dữ liệu ngay trong code |
-| 7 | **C++** | Object hết scope thì [tự trả lại](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-raii) bộ nhớ, file hay kết nối mà nó giữ |
-| 8 | **C** | Tự xin bộ nhớ bằng `malloc`, dùng xong phải tự trả bằng `free` |
-| 9 | **Rust** | [Ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): gán một `String` sang biến khác thì biến cũ không dùng được nữa |
-| 10 | **PHP** | Mỗi lần mở trang là code chạy lại từ đầu, muốn nhớ gì từ lần trước thì phải dùng [session](https://www.php.net/manual/en/intro.session.php) hoặc database |
-| 11 | **Go** | Thêm chữ `go` trước khi gọi hàm thì hàm đó chạy cùng lúc với phần code còn lại, gọi là [goroutine](https://go.dev/doc/effective_go#goroutines) |
-| 12 | **Pascal** | Phải khai báo biến trước `begin`, không khai báo giữa chừng được |
+| **Python** | <span style="white-space: nowrap">`x = 1`</span> | [Không cần khai báo](https://docs.python.org/3/faq/design.html#why-must-self-be-used-explicitly-in-method-definitions-and-calls), gán giá trị là có biến |
+| **TypeScript** | <span style="white-space: nowrap">`let x = 1;`</span> | Dùng [`const`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const) thì không gán lại được |
+| **Rust** | <span style="white-space: nowrap">`let x = 1;`</span> | [Mặc định không đổi được](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html), muốn đổi phải thêm `mut` |
+| **Go** | <span style="white-space: nowrap">`x := 1`</span> | Khai báo trong hàm mà không dùng thì [không biên dịch được](https://go.dev/doc/faq#unused_variables_and_imports) |
 
 </div>
 
-Cái riêng cũng là chỗ dễ nhầm. [Một nghiên cứu](https://www.microsoft.com/en-us/research/publication/here-we-go-again/) đọc 450 câu hỏi trên Stack Overflow của những người đang học thêm ngôn ngữ mới. Có 276 câu hiểu sai vì mang cách nghĩ của ngôn ngữ cũ sang. Ví dụ, người quen PHP sang JavaScript thì hỏi session lưu ở đâu.
+**Kiểu dữ liệu** cơ bản thì ở đâu cũng có số, chuỗi và boolean (đúng hoặc sai).
 
-Hơn một nửa những cái riêng ở trên là về type, bộ nhớ, xử lý lỗi và làm nhiều việc cùng lúc, tức là bốn câu hỏi fundamental. Vì vậy khi sang ngôn ngữ mới, phần chung chỉ cần lướt qua, còn thời gian thì để dành cho phần riêng.
+<div align="center">
+
+| Ngôn ngữ | Cách viết | Cái riêng |
+| --- | --- | --- |
+| **Python** | `age = 20` | Số nguyên [lớn bao nhiêu cũng được](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex). Một biến đang là số, gán sang chuỗi cũng được |
+| **TypeScript** | `let age: number = 20;` | [Số nguyên và số thực đều là `number`](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#the-primitives-string-number-and-boolean) |
+| **Rust** | `let age: i32 = 20;` | Số nguyên [có nhiều cỡ](https://doc.rust-lang.org/book/ch03-02-data-types.html), ví dụ `u8` chỉ chứa được từ 0 đến 255 |
+| **Go** | `var age int = 20` | Cũng có nhiều cỡ. Không gán giá trị thì tự có [zero value](https://go.dev/tour/basics/12): số là 0, chuỗi là chuỗi rỗng |
+
+</div>
+
+**Điều kiện** gồm `if`, `else`, và một cách để chọn một trong nhiều trường hợp.
+
+<div align="center">
+
+| Ngôn ngữ | Cách viết | Cái riêng |
+| --- | --- | --- |
+| **Python** | <span style="white-space: nowrap">`if x > 0:`</span> | Số 0, chuỗi rỗng và list rỗng [đều tính là sai](https://docs.python.org/3/library/stdtypes.html#truth-value-testing) |
+| **TypeScript** | <span style="white-space: nowrap">`if (x > 0) { }`</span> | Số 0 và chuỗi rỗng tính là sai, nhưng [mảng rỗng lại tính là đúng](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling#falsy_values) |
+| **Rust** | <span style="white-space: nowrap">`if x > 0 { }`</span> | Điều kiện [phải là `bool`](https://doc.rust-lang.org/book/ch03-05-control-flow.html). Dùng `match` thì [phải xét đủ mọi trường hợp](https://doc.rust-lang.org/book/ch06-02-match.html#matches-are-exhaustive) |
+| **Go** | <span style="white-space: nowrap">`if x > 0 { }`</span> | Điều kiện [phải là boolean](https://go.dev/ref/spec#If_statements). `switch` [chỉ chạy đúng một case](https://go.dev/tour/flowcontrol/9), không cần `break` |
+
+</div>
+
+**Loop** dùng để đi qua từng phần tử, hoặc lặp cho đến khi điều kiện không còn đúng.
+
+<div align="center">
+
+| Ngôn ngữ | Cách viết | Cái riêng |
+| --- | --- | --- |
+| **Python** | `for x in items:` | `for` [chỉ đi qua từng phần tử](https://docs.python.org/3/tutorial/controlflow.html#for-statements), muốn đếm số thì dùng `range(3)` |
+| **TypeScript** | `for (const x of items) { }` | `for...of` lấy giá trị, còn [`for...in` lấy tên key](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration#for...of_statement), rất dễ nhầm |
+| **Rust** | `for x in items { }` | Có thêm [`loop`](https://doc.rust-lang.org/book/ch03-05-control-flow.html#returning-values-from-loops), lặp mãi đến khi `break`, và trả về được giá trị |
+| **Go** | `for _, x := range items { }` | [Chỉ có `for`](https://go.dev/tour/flowcontrol/1), không có `while` |
+
+</div>
+
+**Hàm** nhận tham số và trả về kết quả.
+
+<div align="center">
+
+| Ngôn ngữ | Cách viết | Cái riêng |
+| --- | --- | --- |
+| **Python** | `def add(a, b):` | Ghi type cũng được, nhưng [lúc chạy không kiểm tra](https://docs.python.org/3/library/typing.html) |
+| **TypeScript** | `function add(a: number, b: number) { }` | Thêm `?` vào tham số thì [có thể bỏ trống](https://www.typescriptlang.org/docs/handbook/2/functions.html#optional-parameters) |
+| **Rust** | `fn add(a: i32, b: i32) -> i32 { }` | [Bắt buộc ghi type](https://doc.rust-lang.org/book/ch03-03-how-functions-work.html#parameters) cho mọi tham số |
+| **Go** | `func add(a int, b int) int { }` | [Trả về nhiều kết quả](https://go.dev/tour/basics/6) cùng lúc được |
+
+</div>
+
+Bốn câu hỏi fundamental ở đầu bài cũng là cái chung. Kiểu dữ liệu đã có ở trên, còn lại là ba câu sau.
+
+**Xử lý lỗi** là báo cho chỗ gọi hàm biết có chuyện không ổn.
+
+<div align="center">
+
+| Ngôn ngữ | Cách viết | Cái riêng |
+| --- | --- | --- |
+| **Python** | `try: … except ValueError: …` | [Exception](https://docs.python.org/3/tutorial/errors.html#handling-exceptions), bắt theo từng loại lỗi |
+| **TypeScript** | `try { } catch (e) { }` | Cũng là exception, nhưng [gần như thứ gì cũng `throw` được](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling#exception_types), kể cả một con số |
+| **Rust** | `match f() { Ok(v) => …, Err(e) => … }` | [Không có exception](https://doc.rust-lang.org/book/ch09-00-error-handling.html), hàm trả về `Result` |
+| **Go** | `if err != nil { }` | [Không có exception](https://go.dev/doc/faq#exceptions), lỗi là một trong các kết quả trả về |
+
+</div>
+
+**Bộ nhớ** dùng xong thì phải trả lại.
+
+<div align="center">
+
+| Ngôn ngữ | Cái riêng |
+| --- | --- |
+| **Python** | Tự dọn. CPython [đếm số chỗ còn dùng](https://docs.python.org/3/faq/design.html#how-does-python-manage-memory), không còn chỗ nào thì dọn |
+| **TypeScript** | Tự dọn bằng [garbage collector](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management) |
+| **Rust** | Không có garbage collector. Biến giữ giá trị [hết scope thì dọn](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html) |
+| **Go** | Tự dọn bằng [garbage collector](https://go.dev/doc/faq#garbage_collection) |
+
+</div>
+
+**Làm nhiều việc cùng lúc** để không phải đứng chờ một việc lâu.
+
+<div align="center">
+
+| Ngôn ngữ | Cách viết | Cái riêng |
+| --- | --- | --- |
+| **Python** | <span style="white-space: nowrap">`await load()`</span> | Có cả thread, nhưng mặc định [mỗi lúc chỉ một thread chạy code Python](https://docs.python.org/3/glossary.html#term-global-interpreter-lock) |
+| **TypeScript** | <span style="white-space: nowrap">`await load()`</span> | Việc lâu được chạy riêng, còn code thì [xong việc này mới đến việc khác](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#run-to-completion) |
+| **Rust** | <span style="white-space: nowrap">`thread::spawn(load)`</span> | Nhiều lỗi khi các thread dùng chung dữ liệu [bị bắt ngay lúc biên dịch](https://doc.rust-lang.org/book/ch16-00-concurrency.html) |
+| **Go** | <span style="white-space: nowrap">`go load()`</span> | Thêm chữ `go` là hàm chạy trong một [goroutine](https://go.dev/tour/concurrency/1), nhẹ hơn thread |
+
+</div>
+
+Cái chung thì học một lần, sang ngôn ngữ khác vẫn dùng được. Cái riêng thì phải học lại, và đó cũng là chỗ dễ nhầm: list rỗng ở Python tính là sai, sang TypeScript lại tính là đúng. [Một nghiên cứu](https://www.microsoft.com/en-us/research/publication/here-we-go-again/) đọc 450 câu hỏi trên Stack Overflow của những người đang học thêm ngôn ngữ mới. Có 276 câu hiểu sai vì mang cách nghĩ của ngôn ngữ cũ sang.
+
+Vì vậy khi sang ngôn ngữ mới, mở docs ra so từng mục như trên với ngôn ngữ mình đã biết. Chỗ nào giống thì lướt qua, chỗ nào khác thì học kỹ.
