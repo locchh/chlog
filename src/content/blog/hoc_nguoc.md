@@ -222,7 +222,7 @@ Repo lớn thì không ai đọc hết được. Django và GitHub CLI mỗi rep
 
 ### Tìm pattern
 
-Cách viết lặp lại như vậy gọi là **pattern**. `await` hay `if` chưa phải là pattern, đó mới là cú pháp. Pattern là cách ghép chúng lại với nhau để làm một loại việc. Ví dụ, đây là một đoạn trong Uptime Kuma, đã viết gọn lại:
+Cách viết lặp lại như vậy gọi là **pattern**. Mỗi pattern gồm nhiều dòng code đi cùng nhau để làm một loại việc. Ví dụ, đây là một đoạn trong Uptime Kuma, đã viết gọn lại:
 
 ```js
 socket.on("shrinkDatabase", async (callback) => {
@@ -238,9 +238,9 @@ socket.on("shrinkDatabase", async (callback) => {
 
 Uptime Kuma có 64 chỗ viết theo khung này. Mỗi chỗ làm một việc khác nhau, nhưng chỗ nào cũng kiểm tra đăng nhập, làm việc, rồi trả kết quả, có lỗi thì báo lỗi. Hiểu một chỗ là đọc được những chỗ còn lại.
 
-Pattern nào gặp nhiều thì học trước, pattern nào hiếm thì khi gặp mới tra. [Bài của MDN về cách học](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning) cũng nói học web chủ yếu là học giải quyết vấn đề và học pattern, không phải học thật nhiều cú pháp. Nhưng bài đó không nói nên học pattern nào trước.
+Pattern nào gặp nhiều thì học trước, pattern nào hiếm thì khi gặp mới tra. [Bài của MDN về cách học](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning) cũng nói học web chủ yếu là học giải quyết vấn đề và học pattern, không phải học thật nhiều cú pháp.
 
-Muốn biết thì phải đếm. Nếu hỏi chung chung, có khi AI chỉ đoán. Vì vậy nên bảo nó tìm trong code thật:
+Muốn biết pattern nào gặp nhiều thì phải đếm. Hỏi chung chung thì có khi AI chỉ đoán, nên hãy bảo nó tìm trong code thật:
 
 > Tìm trong repo này những đoạn code viết theo cùng một khung, lặp lại ở nhiều file. Với mỗi khung, cho tôi ba ví dụ kèm tên file, rồi viết script đếm xem có bao nhiêu chỗ như vậy. Bỏ qua file test và generated code.
 
