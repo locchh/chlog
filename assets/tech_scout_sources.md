@@ -129,6 +129,7 @@ Browse the [Microsoft Research publications index](https://www.microsoft.com/en-
 ### AI labs and model releases
 
 - [Google Research](https://research.google/blog/) ([RSS](https://research.google/blog/rss/)) covers scientific applications, perception and computing systems. The [Google DeepMind blog](https://deepmind.google/blog/rss.xml) covers research and releases.
+- [Google Codelabs](https://codelabs.developers.google.com/) has step-by-step exercises for Google's tools, such as [building a code graph with SpannerCG](https://codelabs.developers.google.com/spannercg-code-graphs-ai-agents). A codelab gives the date of its last update, so take the release date from the tool's announcement.
 - [Physical Intelligence](https://www.pi.website/blog) demonstrates robots learning tasks. [Waymo Research](https://waymo.com/research/) publishes work on autonomous driving. [World Labs](https://worldlabs.ai/blog) covers generating and exploring 3D worlds.
 - [Anthropic news](https://www.anthropic.com/news), [engineering](https://www.anthropic.com/engineering) and [research](https://www.anthropic.com/research): announcements and technical posts.
 - [claude.dev](https://claude.dev/) shares how Anthropic's developers build agents and work with Claude Code.
