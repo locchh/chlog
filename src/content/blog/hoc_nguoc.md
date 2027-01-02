@@ -178,14 +178,14 @@ Chọn được ngôn ngữ rồi thì chạy thử một chương trình nhỏ,
 
 | No | Ngôn ngữ | Chạy thử | Thư viện | Project, test, debug |
 | --- | --- | --- | --- | --- |
-| 1 | **JavaScript** | <span style="white-space: nowrap">`node hello.js`</span> | npm | `package.json`, <span style="white-space: nowrap">`node --test`</span>, DevTools |
+| 1 | **JavaScript** | <span style="white-space: nowrap">`node hello.js`</span> hoặc <span style="white-space: nowrap">`bun hello.js`</span> | npm, pnpm, Bun | `package.json`, <span style="white-space: nowrap">`node --test`</span> hoặc <span style="white-space: nowrap">`bun test`</span>, DevTools |
 | 2 | **SQL** | <span style="white-space: nowrap">`psql -f hello.sql`</span> (PostgreSQL) | – | – |
-| 3 | **Python** | <span style="white-space: nowrap">`python hello.py`</span> | pip | `pyproject.toml`, pytest, `pdb` |
-| 4 | **TypeScript** | <span style="white-space: nowrap">`tsc hello.ts`</span> rồi <span style="white-space: nowrap">`node hello.js`</span> | npm | `tsconfig.json`, còn lại như JavaScript |
+| 3 | **Python** | <span style="white-space: nowrap">`python hello.py`</span> hoặc <span style="white-space: nowrap">`uv run hello.py`</span> | pip, uv | `pyproject.toml`, pytest, `pdb` |
+| 4 | **TypeScript** | <span style="white-space: nowrap">`node hello.ts`</span> hoặc <span style="white-space: nowrap">`bun hello.ts`</span> | npm, pnpm, Bun | `tsconfig.json`, `tsc` để kiểm tra type, còn lại như JavaScript |
 | 5 | **Java** | <span style="white-space: nowrap">`java Hello.java`</span> | Maven, Gradle | `pom.xml`, JUnit, `jdb` |
 | 6 | **C#** | <span style="white-space: nowrap">`dotnet run`</span> | NuGet | `.csproj`, <span style="white-space: nowrap">`dotnet test`</span>, Visual Studio |
-| 7 | **C++** | <span style="white-space: nowrap">`g++ hello.cpp`</span> rồi <span style="white-space: nowrap">`./a.out`</span> | vcpkg | `CMakeLists.txt`, GoogleTest, `gdb` |
-| 8 | **C** | <span style="white-space: nowrap">`gcc hello.c`</span> rồi <span style="white-space: nowrap">`./a.out`</span> | vcpkg | `CMakeLists.txt`, CTest, `gdb` |
+| 7 | **C++** | <span style="white-space: nowrap">`g++ hello.cpp`</span> rồi <span style="white-space: nowrap">`./a.out`</span> | vcpkg, Conan | `CMakeLists.txt`, GoogleTest, `gdb` |
+| 8 | **C** | <span style="white-space: nowrap">`gcc hello.c`</span> rồi <span style="white-space: nowrap">`./a.out`</span> | vcpkg, Conan | `CMakeLists.txt`, CTest, `gdb` |
 | 9 | **Rust** | <span style="white-space: nowrap">`cargo run`</span> | Cargo | `Cargo.toml`, <span style="white-space: nowrap">`cargo test`</span>, <span style="white-space: nowrap">`rust-gdb`</span> |
 | 10 | **PHP** | <span style="white-space: nowrap">`php hello.php`</span> | Composer | `composer.json`, PHPUnit, Xdebug |
 | 11 | **Go** | <span style="white-space: nowrap">`go run hello.go`</span> | <span style="white-space: nowrap">`go get`</span> | `go.mod`, <span style="white-space: nowrap">`go test`</span>, Delve |
@@ -199,7 +199,7 @@ Chạy được rồi thì còn bốn câu cuối, thuộc phần fundamental. P
 
 <p style="text-align: center"><strong>Code thật → Pattern → Tự làm → Vì sao</strong></p>
 
-Công thức này dành cho người đã biết ít nhất một ngôn ngữ. Học ngôn ngữ nào cũng làm như nhau, ví dụ:
+Công thức này dành cho người đã biết ít nhất một ngôn ngữ, vì [phần chung](#cái-chung-và-cái-riêng-của-các-ngôn-ngữ) của các ngôn ngữ thì đã biết rồi. Học ngôn ngữ nào cũng làm như nhau, ví dụ:
 
 <div align="center">
 
@@ -296,7 +296,7 @@ Mới học thì ai cũng hiểu ít, chuyện đó bình thường. Nguy hiểm
 
 Tôi chưa thấy nghiên cứu nào kiểm chứng cả bốn bước này, nên chưa thể nói chắc cách này tốt hơn. Nhưng thử thì rất dễ. Tuần này, bạn chọn một ngôn ngữ, học một pattern, rồi thử trả lời câu hỏi "vì sao".
 
-Phần [appendix](#học-ngược-với-blood) có một ví dụ với Blood, ngôn ngữ mới ra cuối năm 2026.
+Phần appendix có [một ví dụ với Blood](#học-ngược-với-blood), ngôn ngữ mới ra cuối năm 2026, và nói thêm về [cái chung và cái riêng của các ngôn ngữ](#cái-chung-và-cái-riêng-của-các-ngôn-ngữ).
 
 ## Appendix
 
@@ -333,3 +333,89 @@ Hàm `page_size` phải đọc file nên ghi `needs { std.sys.Fs }`. Lúc test, 
 Blood cũng có chỗ chưa bằng Rust. Trong [benchmark của chính nhóm](https://github.com/anomalyco/blood-benchmarks/blob/HEAD/benches/compile-scale/BUILD.md) với project khoảng một triệu dòng, sửa một dòng rồi kiểm tra lỗi thì Blood mất 0,08 giây, Rust mất 0,54 giây. Nhưng cũng sửa một dòng mà biên dịch lại để chạy thì Blood mất 9,48 giây, Rust chỉ mất 0,74 giây.
 
 Blood còn là pre-alpha, học để biết thì được, chưa nên dùng cho sản phẩm thật.
+
+### Cái chung và cái riêng của các ngôn ngữ
+
+Trừ SQL, ngôn ngữ nào trong bài này cũng có biến, điều kiện, vòng lặp và hàm. Ví dụ, cộng các số dương trong một danh sách:
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 1.5rem">
+<div>
+
+**JavaScript**
+
+```js
+let total = 0;
+for (const n of numbers) {
+    if (n > 0) {
+        total += n;
+    }
+}
+```
+
+</div>
+<div>
+
+**Python**
+
+```python
+total = 0
+for n in numbers:
+    if n > 0:
+        total += n
+```
+
+</div>
+<div>
+
+**Rust**
+
+```rust
+let mut total = 0;
+for n in numbers {
+    if n > 0 {
+        total += n;
+    }
+}
+```
+
+</div>
+<div>
+
+**Go**
+
+```go
+total := 0
+for _, n := range numbers {
+    if n > 0 {
+        total += n
+    }
+}
+```
+
+</div>
+</div>
+
+Bốn đoạn chỉ khác nhau vài ký hiệu. Biết một ngôn ngữ rồi thì nhìn là hiểu. Nhưng ngôn ngữ nào cũng có cái riêng:
+
+<div align="center">
+
+| No | Ngôn ngữ | Cái riêng |
+| --- | --- | --- |
+| 1 | **JavaScript** | Mỗi lúc chỉ làm một việc, [xong việc này mới đến việc khác](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#run-to-completion) |
+| 2 | **SQL** | Không viết vòng lặp, chỉ nói cần dữ liệu gì: `SELECT SUM(n) FROM numbers WHERE n > 0` |
+| 3 | **Python** | [Thụt đầu dòng](https://docs.python.org/3/reference/lexical_analysis.html#indentation) là cú pháp, thụt sai thì code chạy sai hoặc báo lỗi |
+| 4 | **TypeScript** | Type [chỉ để kiểm tra code](https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types), lúc chạy thì không còn |
+| 5 | **Java** | Có những exception mà không xử lý thì compiler không cho qua |
+| 6 | **C#** | Có [LINQ](https://learn.microsoft.com/en-us/dotnet/csharp/linq/), viết câu truy vấn dữ liệu ngay trong code |
+| 7 | **C++** | Object hết scope thì [tự trả lại](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-raii) bộ nhớ, file hay kết nối mà nó giữ |
+| 8 | **C** | Tự xin bộ nhớ bằng `malloc`, dùng xong phải tự trả bằng `free` |
+| 9 | **Rust** | [Ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): gán một `String` sang biến khác thì biến cũ không dùng được nữa |
+| 10 | **PHP** | Mỗi lần mở trang là code chạy lại từ đầu, muốn nhớ gì từ lần trước thì phải dùng [session](https://www.php.net/manual/en/intro.session.php) hoặc database |
+| 11 | **Go** | Thêm chữ `go` trước khi gọi hàm thì hàm đó chạy cùng lúc với phần code còn lại, gọi là [goroutine](https://go.dev/doc/effective_go#goroutines) |
+| 12 | **Pascal** | Phải khai báo biến trước `begin`, không khai báo giữa chừng được |
+
+</div>
+
+Cái riêng cũng là chỗ dễ nhầm. [Một nghiên cứu](https://www.microsoft.com/en-us/research/publication/here-we-go-again/) đọc 450 câu hỏi trên Stack Overflow của những người đang học thêm ngôn ngữ mới. Có 276 câu hiểu sai vì mang cách nghĩ của ngôn ngữ cũ sang. Ví dụ, người quen PHP sang JavaScript thì hỏi session lưu ở đâu.
+
+Hơn một nửa những cái riêng ở trên là về type, bộ nhớ, xử lý lỗi và làm nhiều việc cùng lúc, tức là bốn câu hỏi fundamental. Vì vậy khi sang ngôn ngữ mới, phần chung chỉ cần lướt qua, còn thời gian thì để dành cho phần riêng.
