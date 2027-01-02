@@ -4,7 +4,7 @@ description: "Bây giờ ai cũng nhờ AI viết code được, nhưng có hi�
 pubDate: "2027-01-02"
 author: "locchh"
 tags: ["learning", "programming", "ai"]
-draft: true
+draft: false
 dense: true
 lang: vi
 ---
@@ -248,7 +248,7 @@ Có kết quả rồi thì mở vài file ra xem các đoạn đó có giống n
 
 Trước tiên, đọc kỹ một đoạn code có pattern đó, chỗ nào không hiểu thì hỏi AI hoặc tra docs. Hiểu từng dòng rồi thì **tự làm**: viết một chương trình nhỏ có dùng pattern đó, không nhìn code mẫu, cũng không nhờ AI viết.
 
-Viết xong mới đưa cho AI review. [Một nghiên cứu](https://arxiv.org/abs/2601.20245v3) cho 52 developer học một thư viện mới. Khi làm bài kiểm tra, nhóm dùng AI có điểm thấp hơn nhóm tự làm, chênh nhau nhiều nhất ở phần debug. Cách "viết trước, sửa sau" tôi có nói kỹ hơn trong bài [How to learn?](/chlog/blog/how_to_learn/).
+Viết xong mới đưa cho AI review. [Một nghiên cứu](https://arxiv.org/abs/2601.20245v3) cho 52 developer học một thư viện mới. Khi làm bài kiểm tra, nhóm dùng AI lúc học có điểm thấp hơn nhóm tự làm, chênh nhau nhiều nhất ở phần debug. Cách "viết trước, sửa sau" tôi có nói kỹ hơn trong bài [How to learn?](/chlog/blog/how_to_learn/).
 
 ### Hỏi vì sao
 
@@ -330,7 +330,7 @@ Hàm `page_size` phải đọc file nên ghi `needs { std.sys.Fs }`. Lúc test, 
 
 **Vì sao phải ghi `needs`?** Để lúc test [thay được file thật bằng file giả](https://github.com/anomalyco/blood#readme). Test như vậy không phụ thuộc vào máy, lần nào chạy cũng ra cùng một kết quả. AI agent sửa code liên tục, nên test phải nhanh và tin được.
 
-Blood cũng có chỗ chưa bằng Rust. Trong [benchmark của chính nhóm](https://github.com/anomalyco/blood-benchmarks/blob/HEAD/benches/compile-scale/BUILD.md) với project khoảng một triệu dòng, sửa một dòng rồi kiểm tra lỗi thì Blood mất 0,08 giây, Rust mất 0,54 giây. Nhưng cũng sửa một dòng mà biên dịch lại để chạy thì Blood mất 9,48 giây, Rust chỉ mất 0,74 giây.
+Blood cũng có chỗ chưa bằng Rust. Trong [benchmark của chính nhóm](https://github.com/anomalyco/blood-benchmarks/blob/HEAD/benches/compile-scale/BUILD.md) với project khoảng một triệu dòng, sửa một dòng ở package cuối cùng rồi kiểm tra lỗi thì Blood mất 0,08 giây, Rust mất 0,54 giây. Nhưng cũng sửa một dòng mà biên dịch lại để chạy thì Blood mất 9,48 giây, Rust chỉ mất 0,74 giây.
 
 Blood còn là pre-alpha, học để biết thì được, chưa nên dùng cho sản phẩm thật.
 
@@ -409,13 +409,13 @@ Cũng có cái là do hoàn cảnh. Nhờ có GIL mà [code của CPython đơn 
 
 Có những cái trùng tên mà khác nhau, ví dụ trait của Rust và trait của PHP. Cái riêng vì vậy rất dễ nhầm. [Một nghiên cứu](https://www.microsoft.com/en-us/research/publication/here-we-go-again/) đọc 450 câu hỏi trên Stack Overflow của những người đang học thêm ngôn ngữ mới. Có 276 câu hiểu sai vì mang cách nghĩ của ngôn ngữ cũ sang.
 
-Cái chung thì hiểu một lần, sang ngôn ngữ khác chỉ cần xem cách viết. Thời gian còn lại để dành cho cái riêng.
+Cái chung thì hiểu một lần, sang ngôn ngữ khác chỉ cần xem cách viết rồi chạy thử xem có giống không. Thời gian còn lại để dành cho cái riêng.
 
 ### Sự phát triển của tính toán
 
 Ngôn ngữ lập trình được viết ra để phục vụ tính toán, vì người ta không thể tính nhẩm quá nhiều. Chuyện này có từ rất lâu trước khi có máy tính. Khoảng 4.000 năm trước, người Babylon đã khắc [bảng bình phương của các số đến 59](https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_mathematics/) lên đất sét để tra cho nhanh. Họ còn ghi cách giải từng bước một, mà Donald Knuth gọi là [thuật toán](https://www.historyofinformation.com/detail.php?id=3920). Ở Trung Quốc, từ thế kỷ 4 trước Công nguyên, người ta [xếp que tre lên bàn chia ô](https://mathshistory.st-andrews.ac.uk/HistTopics/Chinese_numerals/) để tính.
 
-Từ những cách tính đó, toán học dần có lý thuyết. Thế kỷ 9, al-Khwarizmi viết cuốn sách [được xem là đầu tiên về đại số](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/), và chữ "algorithm" là từ tên ông mà ra. Năm 1679, Leibniz hoàn thiện [hệ nhị phân](https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/), số nào cũng viết được bằng 0 và 1. Năm 1847, George Boole biến cả chuyện suy luận đúng sai thành phép tính, [chỉ cần AND, OR và NOT](https://www.computerhistory.org/revolution/digital-logic/12/269).
+Từ những cách tính đó, lý thuyết toán cứ phát triển dần. Thế kỷ 9, al-Khwarizmi viết cuốn sách [được xem là đầu tiên về đại số](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/), và chữ "algorithm" là từ tên ông mà ra. Năm 1679, Leibniz hoàn thiện [hệ nhị phân](https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/), số nào cũng viết được bằng 0 và 1. Năm 1847, George Boole biến cả chuyện suy luận đúng sai thành phép tính, [chỉ cần AND, OR và NOT](https://www.computerhistory.org/revolution/digital-logic/12/269).
 
 Đến năm 1936, Alan Turing chứng minh rằng [chỉ cần một chiếc máy](https://mathshistory.st-andrews.ac.uk/Biographies/Turing/) là làm được việc của mọi chiếc máy tính toán khác, miễn là đưa đúng bản hướng dẫn cho nó. Bản hướng dẫn đó bây giờ mình gọi là chương trình. Bảy năm sau, McCulloch và Pitts dùng logic để mô tả [mạng nơ-ron](https://www.computerhistory.org/timeline/1943/), nền móng của AI ngày nay.
 
@@ -431,7 +431,7 @@ Máy tính càng nhỏ, càng làm được nhiều việc thì càng có thêm 
 
 Lúc này không chỉ còn là tính công thức nữa, tính toán đã thành phần mềm. Người viết phần mềm phải nghĩ trước từng trường hợp: bấm nút này thì làm gì, nhập sai thì báo gì. Đến AI thì không ai viết từng quy tắc nữa. Hỏi gì nó cũng trả lời, có vẻ đáp ứng được cả những yêu cầu không ai lường trước.
 
-Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư viện luôn kéo nhau đi lên. Logic của Boole phải chờ 90 năm mới được [Claude Shannon đem vào mạch điện](https://www.computerhistory.org/revolution/digital-logic/12/269). Máy Baby có bộ nhớ thì mới lưu được chương trình. C ra đời là để viết Unix. AI cũng vậy: [Llama 3.1](https://arxiv.org/pdf/2407.21783) là mạng nơ-ron, train bằng thư viện PyTorch trên 16.000 GPU, loại chip [ban đầu làm ra để xử lý đồ họa](https://www.computerhistory.org/timeline/1999/).
+Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư viện phải có nhau mới đi lên được. Logic của Boole phải chờ 90 năm mới được [Claude Shannon đem vào mạch điện](https://www.computerhistory.org/revolution/digital-logic/12/269). Máy Baby có bộ nhớ thì mới lưu được chương trình. C ra đời là để viết Unix. AI cũng vậy: [Llama 3.1](https://arxiv.org/pdf/2407.21783) là mạng nơ-ron, train bằng thư viện PyTorch trên 16.000 GPU, loại chip [ban đầu làm ra để xử lý đồ họa](https://www.computerhistory.org/timeline/1999/).
 
 <style>
 .tt-ngang, .tt-doc { --tt-1: #257de0; --tt-2: #f2a600; --tt-3: #00b894; --tt-4: #ec4647; width: 100%; height: auto; margin: 1.5em auto; font-family: inherit; }
@@ -440,7 +440,7 @@ Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư
 .tt-doc { display: none; max-width: 340px; }
 @media (max-width: 800px) { .tt-ngang { display: none; } .tt-doc { display: block; } }
 </style>
-<svg class="tt-ngang" viewBox="0 0 1040 150" role="img" aria-label="Các mốc của tính toán theo thời gian. Babylon, 2000 TCN: lý thuyết. Que tính, Thế kỷ 4 TCN: phần cứng. Đại số, Thế kỷ 9: lý thuyết. Nhị phân, 1679: lý thuyết. Boole, 1847: lý thuyết. Turing, 1936: lý thuyết. Mạch logic, 1937: lý thuyết và phần cứng. Mạng nơ-ron, 1943: lý thuyết. ENIAC, 1946: phần cứng. Baby, 1948: phần cứng và phần mềm. Fortran, 1957: ngôn ngữ, thư viện. CPU, 1971: phần cứng. C, 1972: ngôn ngữ, thư viện. Unix, Viết bằng C: phần mềm và ngôn ngữ, thư viện. Python, 1989: ngôn ngữ, thư viện. JavaScript, 1995: ngôn ngữ, thư viện. GPU, 1999: phần cứng. PyTorch, 2017: ngôn ngữ, thư viện. Llama 3.1, 2024: lý thuyết và phần cứng và phần mềm và ngôn ngữ, thư viện.">
+<svg class="tt-ngang" viewBox="0 0 1040 150" role="img" aria-label="Các mốc của tính toán theo thời gian. Babylon, 2000 TCN: lý thuyết. Que tính, Thế kỷ 4 TCN: phần cứng. Đại số, Thế kỷ 9: lý thuyết. Nhị phân, 1679: lý thuyết. Boole, 1847: lý thuyết. Turing, 1936: lý thuyết. Mạch logic, 1937: lý thuyết và phần cứng. Mạng nơ-ron, 1943: lý thuyết. ENIAC, 1946: phần cứng. Baby, 1948: phần cứng và phần mềm. Fortran, 1957: ngôn ngữ, thư viện. Chip CPU, 1971: phần cứng. C, 1972: ngôn ngữ, thư viện. Unix, Viết bằng C: phần mềm và ngôn ngữ, thư viện. Python, 1989: ngôn ngữ, thư viện. JavaScript, 1995: ngôn ngữ, thư viện. GPU, 1999: phần cứng. PyTorch, 2017: ngôn ngữ, thư viện. Llama 3.1, 2024: lý thuyết và phần cứng và phần mềm và ngôn ngữ, thư viện.">
 <path d="M30 100H1036M1029 95L1037 100L1029 105" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
 <circle cx="262" cy="14" r="6" fill="var(--tt-1)"/>
 <text x="274" y="19" text-anchor="start" font-size="14.5" fill="rgb(var(--gray))">Lý thuyết</text>
@@ -485,7 +485,7 @@ Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư
 <text x="572" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Fortran</text>
 <circle cx="626" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="626" cy="100" r="7" fill="var(--tt-2)"/>
 <text x="626" y="64" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1971</text>
-<text x="626" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">CPU</text>
+<text x="626" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Chip CPU</text>
 <circle cx="680" cy="100" r="9" fill="rgb(var(--surface))"/><circle cx="680" cy="100" r="7" fill="var(--tt-4)"/>
 <text x="680" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1972</text>
 <text x="680" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">C</text>
@@ -508,7 +508,7 @@ Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư
 <text x="1004" y="143" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">2024</text>
 <text x="1004" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Llama 3.1</text>
 </svg>
-<svg class="tt-doc" viewBox="0 0 313 696" role="img" aria-label="Các mốc của tính toán theo thời gian. Babylon, 2000 TCN: lý thuyết. Que tính, Thế kỷ 4 TCN: phần cứng. Đại số, Thế kỷ 9: lý thuyết. Nhị phân, 1679: lý thuyết. Boole, 1847: lý thuyết. Turing, 1936: lý thuyết. Mạch logic, 1937: lý thuyết và phần cứng. Mạng nơ-ron, 1943: lý thuyết. ENIAC, 1946: phần cứng. Baby, 1948: phần cứng và phần mềm. Fortran, 1957: ngôn ngữ, thư viện. CPU, 1971: phần cứng. C, 1972: ngôn ngữ, thư viện. Unix, Viết bằng C: phần mềm và ngôn ngữ, thư viện. Python, 1989: ngôn ngữ, thư viện. JavaScript, 1995: ngôn ngữ, thư viện. GPU, 1999: phần cứng. PyTorch, 2017: ngôn ngữ, thư viện. Llama 3.1, 2024: lý thuyết và phần cứng và phần mềm và ngôn ngữ, thư viện.">
+<svg class="tt-doc" viewBox="0 0 313 696" role="img" aria-label="Các mốc của tính toán theo thời gian. Babylon, 2000 TCN: lý thuyết. Que tính, Thế kỷ 4 TCN: phần cứng. Đại số, Thế kỷ 9: lý thuyết. Nhị phân, 1679: lý thuyết. Boole, 1847: lý thuyết. Turing, 1936: lý thuyết. Mạch logic, 1937: lý thuyết và phần cứng. Mạng nơ-ron, 1943: lý thuyết. ENIAC, 1946: phần cứng. Baby, 1948: phần cứng và phần mềm. Fortran, 1957: ngôn ngữ, thư viện. Chip CPU, 1971: phần cứng. C, 1972: ngôn ngữ, thư viện. Unix, Viết bằng C: phần mềm và ngôn ngữ, thư viện. Python, 1989: ngôn ngữ, thư viện. JavaScript, 1995: ngôn ngữ, thư viện. GPU, 1999: phần cứng. PyTorch, 2017: ngôn ngữ, thư viện. Llama 3.1, 2024: lý thuyết và phần cứng và phần mềm và ngôn ngữ, thư viện.">
 <path d="M126 72V692M121 685L126 693L131 685" fill="none" stroke="rgb(var(--gray))" stroke-width="2"/>
 <circle cx="38" cy="12" r="6" fill="var(--tt-1)"/>
 <text x="50" y="17" text-anchor="start" font-size="14" fill="rgb(var(--gray))">Lý thuyết</text>
@@ -553,7 +553,7 @@ Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư
 <text x="146" y="407" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Fortran</text>
 <circle cx="126" cy="435" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="435" r="7" fill="var(--tt-2)"/>
 <text x="106" y="440" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1971</text>
-<text x="146" y="440" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">CPU</text>
+<text x="146" y="440" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Chip CPU</text>
 <circle cx="126" cy="468" r="9" fill="rgb(var(--surface))"/><circle cx="126" cy="468" r="7" fill="var(--tt-4)"/>
 <text x="106" y="473" text-anchor="end" font-size="14" fill="rgb(var(--gray))">1972</text>
 <text x="146" y="473" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">C</text>
@@ -577,7 +577,7 @@ Nhìn lại thì lý thuyết, phần cứng, phần mềm, ngôn ngữ và thư
 <text x="146" y="671" text-anchor="start" font-size="15" font-weight="700" fill="rgb(var(--black))">Llama 3.1</text>
 </svg>
 
-Vậy là AI cũng do người lập trình ra, và nó còn cần data để train. GPT-3 học từ [300 tỷ token](https://arxiv.org/pdf/2005.14165), Llama 3.1 học từ [15.600 tỷ token](https://arxiv.org/pdf/2407.21783). Data nhiều đến mức mình có cảm giác nó biết tất cả mọi thứ. Thực ra, mình đang so trí tuệ của bản thân với một model khổng lồ:
+Vậy là AI cũng do người lập trình ra. Người ta không viết sẵn từng câu trả lời, mà viết code để nó học từ data. Data thì rất nhiều: GPT-3 học từ [300 tỷ token](https://arxiv.org/pdf/2005.14165), Llama 3.1 học từ [15.600 tỷ token](https://arxiv.org/pdf/2407.21783), mỗi token là một mẩu chữ. Nhiều đến mức mình có cảm giác nó biết tất cả mọi thứ. Thực ra, mình đang so trí tuệ của bản thân với một model khổng lồ:
 
 <div align="center">
 <svg viewBox="0 0 360 330" width="460" style="max-width: 100%; height: auto; font-family: inherit" role="img" aria-label="Llama 3.1 học 15.600 tỷ token, GPT-3 học 300 tỷ token, một người đọc 60 năm được khoảng 0,44 tỷ token. Vẽ đúng tỷ lệ thì một người chỉ là một chấm nhỏ.">
@@ -590,13 +590,13 @@ Vậy là AI cũng do người lập trình ra, và nó còn cần data để tr
 <rect x="289.2" y="300" width="1.6" height="1.6" fill="rgb(var(--black))"/>
 <path d="M290 274V294M286 289L290 294L294 289" fill="none" stroke="rgb(var(--black))" stroke-width="1.5"/>
 <text x="320" y="250" text-anchor="end" font-size="15" font-weight="700" fill="rgb(var(--black))">Bạn</text>
-<text x="320" y="267" text-anchor="end" font-size="13" fill="rgb(var(--gray))">đọc sách suốt 60 năm</text>
+<text x="320" y="267" text-anchor="end" font-size="13" fill="rgb(var(--gray))">đọc 60 năm: 0,44 tỷ token</text>
 </svg>
 </div>
 
-<p style="text-align: center"><em>Tính theo mỗi ngày đọc một tiếng, mỗi phút 250 từ</em></p>
+<p style="text-align: center"><em>Tính theo mỗi ngày đọc một tiếng, mỗi phút 250 từ, mỗi từ khoảng 1,33 token</em></p>
 
-Thấy AI thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước, đó chỉ là **ảo giác**.
+Nó trả lời được nhiều là vì đã học quá nhiều, không phải vì nó biết tất cả. Thấy AI thông minh, biết hết mọi thứ và đáp ứng được mọi yêu cầu không lường trước, đó chỉ là **ảo giác** của mình.
 
 Ảo giác này không mới. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng thay vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với một bản rút gọn, chỉ có năm quy tắc:
 
@@ -611,8 +611,8 @@ Thấy AI thông minh, biết tất cả và đáp ứng được mọi yêu c�
   const reply = (t) => {
     const s = ' ' + t.replace(/[.!,]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
     if (s.includes('?')) return 'Sao bạn lại hỏi vậy?';
-    if (/ (mẹ|bố|ba|cha|vợ|chồng|gia đình) /i.test(s)) return 'Kể thêm về gia đình bạn đi.';
-    if (/ (ai|máy|máy tính|chatgpt|claude) /i.test(s)) return 'Máy móc làm bạn lo à?';
+    if (/ (mẹ|bố|cha|vợ|chồng|gia đình) /i.test(s)) return 'Kể thêm về gia đình bạn đi.';
+    if ((/ AI /.test(s) || / (máy|máy tính|chatgpt|claude) /i.test(s))) return 'Máy móc làm bạn lo à?';
     const m = s.match(/ (?:tôi|tao|mình|em|anh|tớ) (.+) $/i);
     if (m) return 'Vì sao bạn ' + m[1].replace(/(^| )(tôi|tao|mình|em|anh|tớ)(?= |$)/gi, '$1bạn') + '?';
     return next[n++ % next.length];
