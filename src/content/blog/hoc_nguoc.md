@@ -425,7 +425,9 @@ Rồi máy làm thay người. Năm 1946, ENIAC ra mắt, [nhanh hơn mọi máy
 
 Nếu tính xong là bỏ thì một chiếc Casio cũng đủ. Nhưng người ta còn muốn viết cách tính ra và lưu lại để dùng tiếp. Năm 1948, một chiếc máy ở Manchester tên là Baby [lần đầu chạy được chương trình lưu trong bộ nhớ](https://www.computerhistory.org/revolution/story/87), dài đúng 17 lệnh. Chín năm sau thì có [Fortran](https://www.ibm.com/history/fortran), nhà khoa học tự viết được công thức của mình mà không cần biết mã máy.
 
-Máy tính càng làm được nhiều việc thì càng có thêm ngôn ngữ mới. Khoảng năm 1972 có C để viết hệ điều hành Unix. Cũng trong những năm 1970 có SQL để lấy dữ liệu. Năm 1989, Guido van Rossum bắt đầu làm Python, vì viết bằng C thì lâu quá. Đến năm 1995 thì có JavaScript để trang web phản ứng được với người dùng. [Mười hai ngôn ngữ trong bài](#một-số-loại-ngôn-ngữ-phổ-biến-trong-lập-trình) đều ra đời như vậy: có việc mà ngôn ngữ cũ chưa làm tốt thì người ta viết ra ngôn ngữ mới.
+Máy cũng nhỏ dần. Năm 1971, Intel gói [cả CPU vào một con chip](https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/), tên là 4004. Ban đầu nó được làm ra cho [một hãng calculator của Nhật](https://www.computerhistory.org/timeline/1971/), vậy mà bây giờ gần như máy tính nào cũng có CPU nằm trong một con chip.
+
+Máy tính càng nhỏ, càng làm được nhiều việc thì càng có thêm ngôn ngữ mới. Khoảng năm 1972 có C để viết hệ điều hành Unix. Cũng trong những năm 1970 có SQL để lấy dữ liệu. Năm 1989, Guido van Rossum bắt đầu làm Python, vì viết bằng C thì lâu quá. Đến năm 1995 thì có JavaScript để trang web phản ứng được với người dùng. [Mười hai ngôn ngữ trong bài](#một-số-loại-ngôn-ngữ-phổ-biến-trong-lập-trình) đều ra đời như vậy: có việc mà ngôn ngữ cũ chưa làm tốt thì người ta viết ra ngôn ngữ mới.
 
 Lúc này không chỉ còn là tính công thức nữa, tính toán đã thành phần mềm. Người viết phần mềm phải nghĩ trước từng trường hợp: bấm nút này thì làm gì, nhập sai thì báo gì. Đến AI thì không ai viết từng quy tắc nữa. Hỏi gì nó cũng trả lời, có vẻ đáp ứng được cả những yêu cầu không ai lường trước.
 
@@ -475,6 +477,9 @@ AI làm được như vậy là nhờ bốn thứ gặp nhau: lý thuyết, ph�
 <circle cx="632" cy="152" r="6" fill="rgb(var(--black))"/>
 <text x="632" y="121" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1948</text>
 <text x="632" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">Baby</text>
+<circle cx="744" cy="152" r="6" fill="rgb(var(--black))"/>
+<text x="744" y="138" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">1971</text>
+<text x="744" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">CPU</text>
 <circle cx="907" cy="152" r="6" fill="rgb(var(--black))"/>
 <text x="907" y="138" text-anchor="middle" font-size="13.5" fill="rgb(var(--gray))">Nay</text>
 <text x="907" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="rgb(var(--black))">GPU</text>
@@ -552,6 +557,10 @@ AI làm được như vậy là nhờ bốn thứ gặp nhau: lý thuyết, ph�
 <circle cx="126" cy="403" r="6" fill="rgb(var(--black))"/>
 <text x="126" y="423" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">Baby</text>
 <text x="126" y="437" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1948</text>
+<rect x="110" y="488" width="32" height="29" fill="rgb(var(--surface))"/>
+<circle cx="126" cy="479" r="6" fill="rgb(var(--black))"/>
+<text x="126" y="499" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">CPU</text>
+<text x="126" y="513" text-anchor="middle" font-size="12" fill="rgb(var(--gray))">1971</text>
 <rect x="111" y="599" width="30" height="29" fill="rgb(var(--surface))"/>
 <circle cx="126" cy="590" r="6" fill="rgb(var(--black))"/>
 <text x="126" y="610" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(var(--black))">GPU</text>
