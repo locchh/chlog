@@ -50,7 +50,7 @@ Cách cũ cũng dạy fundamental, chỉ có điều quá lâu. Học gần xong
 
 </div>
 
-Học xuôi hay học ngược, trước tiên cũng phải trả lời vài câu hỏi.
+Học xuôi hay học ngược, trước tiên cũng phải trả lời những câu hỏi chung.
 
 ## Các câu hỏi chung trước khi học
 
@@ -276,7 +276,7 @@ Học một ngôn ngữ mới thường vướng những câu này.
 
 **AI trả lời sai mà mình không biết thì sao?** Người mới học rất khó nhận ra, vì AI sai mà nghe vẫn có lý. Cho nên phải so lại với docs, như ở bước cuối. Còn thư viện thì kiểm tra kỹ rồi hãy cài. [Một nghiên cứu năm 2024](https://arxiv.org/abs/2406.10279) thử 16 model, model nào cũng có lúc bịa ra thư viện không có thật. Kẻ xấu có thể đăng ký đúng cái tên đó rồi để sẵn mã độc bên trong.
 
-**Dùng AI nhiều có mất kỹ năng không?** Nhiều developer cũng có nỗi sợ này. Theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do nhiều người nêu nhất khi tránh dùng AI là sợ mất kỹ năng, hoặc sợ mình đang dạy AI để nó thay mình. Cái gì cũng để AI viết thì dễ mất thật. Bởi vậy công thức mới có bước tự làm.
+**Dùng AI nhiều có mất kỹ năng không?** Nhiều developer cũng sợ như vậy. Theo [khảo sát Stack Overflow 2026](https://survey.stackoverflow.co/2026/ai), lý do nhiều người nêu nhất khi tránh dùng AI là sợ mất kỹ năng, hoặc sợ mình đang dạy AI để nó thay mình. Cái gì cũng để AI viết thì dễ mất thật. Bởi vậy công thức mới có bước tự làm.
 
 **Đi làm rồi, không có thời gian học thì sao?** [Một developer mới đi làm](https://news.ycombinator.com/item?id=50210502) kể deadline gấp quá nên phải dùng AI, rốt cuộc không tích lũy được kinh nghiệm gì. Nếu bạn cũng vậy thì học ngay trong lúc làm, mỗi task một pattern: chọn một đoạn code hay gặp mà mình chưa hiểu, tự viết lại, rồi hỏi vì sao.
 
@@ -319,7 +319,7 @@ Compiler đầu tiên của Blood viết bằng Rust. AI agent viết code thì 
 
 **Code thật.** [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) là công cụ tìm chữ trong file, giống ripgrep, do chính nhóm Blood viết, dài hơn 26.000 dòng.
 
-**Pattern.** Hàm nào cần đến thứ bên ngoài, như file hay hệ điều hành, thì ghi ra bằng `needs`. Test dùng `provide` để đưa thứ đó vào, thật hay giả đều được. Trong bgrep có hơn 230 hàm và hơn 240 test viết như vậy. Ví dụ trong README:
+**Pattern.** Hàm nào cần đến thứ bên ngoài, như file hay hệ điều hành, thì ghi ra bằng `needs`. Test dùng `provide` để đưa thứ đó vào, thật hay giả đều được. Trong bgrep có hơn 230 hàm và hơn 240 test viết như vậy. Ví dụ trong README của Blood:
 
 ```rust
 fn page_size() -> u64 needs { std.sys.Fs } {
@@ -365,7 +365,7 @@ Phần phụ lục về các thành phần của ngôn ngữ được tổng h�
 | 10 | **Nhóm dữ liệu** | array, map, struct, class | map: `dict`, `Map`, `HashMap`, `map` |
 | 11 | **Chia file, thư viện** | module, package | `import`, `use`, `using`, `#include`, `require`, `uses` |
 | 12 | **Xử lý lỗi** | exception, hoặc trả lỗi về như một kết quả | `try` và `catch`, `try` và `except`, `Result`, <span style="white-space: nowrap">`err != nil`</span> |
-| 13 | **Bộ nhớ** | stack, heap, tự dọn hoặc tự trả lại | garbage collector, `free`, ownership |
+| 13 | **Bộ nhớ** | stack, heap, tự dọn hoặc phải tự quản lý | garbage collector, `free`, ownership |
 | 14 | **Làm nhiều việc cùng lúc** | thread, async | `async` và `await`, `new Thread`, `go` |
 
 </div>
@@ -407,7 +407,7 @@ Cái riêng phần lớn do tư duy thiết kế: người tạo ra ngôn ngữ 
 | 4 | **TypeScript** | [union type](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types), [narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html), [structural typing](https://www.typescriptlang.org/docs/handbook/type-compatibility.html), [utility type](https://www.typescriptlang.org/docs/handbook/utility-types.html), [erased type](https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types) | [Thêm type mà không đổi cách JavaScript chạy](https://github.com/microsoft/TypeScript/wiki/TypeScript-Design-Goals), nên kiểm tra xong là bỏ type đi. JavaScript hay tạo object mà không cần class, nên type chỉ so cấu trúc. Một biến có lúc là số, có lúc là chuỗi, nên có union type và narrowing |
 | 5 | **Java** | [checked exception](https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html), [annotation](https://docs.oracle.com/javase/tutorial/java/annotations/index.html), [type erasure](https://docs.oracle.com/javase/tutorial/java/generics/erasure.html), [record](https://docs.oracle.com/en/java/javase/25/language/records.html), [virtual thread](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html) | Hạn chế lỗi bất ngờ: hàm có thể gặp lỗi gì thì [phải ghi ra cho người gọi biết](https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html), đó là checked exception. Record để khỏi viết code lặp lại. Virtual thread rất nhẹ, nên mở được rất nhiều cùng lúc |
 | 6 | **C#** | [LINQ](https://learn.microsoft.com/en-us/dotnet/csharp/linq/), [property](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties), [delegate](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/), [event](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/events/), [extension method](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods), [nullable reference type](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references) | C# coi phần mềm là [nhiều component ghép lại](https://www.artima.com/articles/delegates-components-and-simplexity), nên có sẵn property, delegate và event để các component làm việc với nhau. LINQ cho viết truy vấn ngay trong C#, sai type là compiler báo |
-| 7 | **C++** | [RAII](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-raii), [smart pointer](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-smart), [template](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#s-templates), [reference](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-ptr-ref), [move](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rc-move-semantic), [operator overloading](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-overload) | [Thêm tính năng nhưng vẫn phải chạy nhanh](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-aims). Không dùng garbage collector, nên có RAII và smart pointer để tự trả bộ nhớ khi hết scope. Có move thì khỏi phải copy dữ liệu |
+| 7 | **C++** | [RAII](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-raii), [smart pointer](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-smart), [template](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#s-templates), [reference](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-ptr-ref), [move](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rc-move-semantic), [operator overloading](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-overload) | [Thêm tính năng nhưng vẫn phải chạy nhanh](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-aims). Không dùng garbage collector, nên có RAII và smart pointer để bộ nhớ tự dọn khi hết scope. Có move thì khỏi phải copy dữ liệu |
 | 8 | **C** | pointer, `malloc` và `free`, macro, header file, undefined behavior ([chuẩn C](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf)) | [Tin người viết code, giữ ngôn ngữ nhỏ và nhanh](https://www.open-std.org/jtc1/sc22/wg14/www/C99RationaleV5.10.pdf). Pointer và `malloc` cho làm việc thẳng với bộ nhớ. Lỡ viết sai thì có lỗi compiler không bắt buộc phải báo, gọi là undefined behavior |
 | 9 | **Rust** | [ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html), [borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html), [lifetime](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html), [shadowing](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#shadowing), [trait](https://doc.rust-lang.org/book/ch10-02-traits.html), [macro](https://doc.rust-lang.org/book/ch20-05-macros.html) | [An toàn bộ nhớ mà không cần garbage collector](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html). Compiler phải biết ai giữ giá trị (ownership), ai chỉ mượn (borrowing), mượn được bao lâu (lifetime). Biến mặc định không đổi được, nên có shadowing để dùng lại tên cũ |
 | 10 | **PHP** | [superglobal](https://www.php.net/manual/en/language.variables.superglobals.php), [session](https://www.php.net/manual/en/intro.session.php), [associative array](https://www.php.net/manual/en/language.types.array.php), [trait](https://www.php.net/manual/en/language.oop5.traits.php), [magic method](https://www.php.net/manual/en/language.oop5.magic.php) | [Sinh ra để làm web](https://www.php.net/manual/en/intro-whatis.php). Dữ liệu người dùng gửi lên có sẵn trong superglobal. Mỗi request chạy riêng, nên cần session để nhớ người dùng. Class chỉ kế thừa được một class, nên có trait để dùng lại code |
@@ -434,7 +434,7 @@ Lý thuyết thì đã có, còn tính thì phần lớn vẫn nhờ người. T
 
 Rồi máy làm thay người. Năm 1946, ENIAC ra mắt, [nhanh hơn mọi máy trước đó hơn 1.000 lần](https://www.computerhistory.org/timeline/1946/). Nhanh, nhưng không nhớ được các bước, như chiếc Casio một dòng. Muốn tính bài khác thì phải nối lại dây, gạt lại công tắc.
 
-Tính xong rồi bỏ thì một chiếc Casio cũng đủ. Nhưng người ta còn muốn viết cách tính ra, lưu lại để dùng tiếp. Năm 1948, một chiếc máy ở Manchester tên Baby [lần đầu chạy được chương trình lưu trong bộ nhớ](https://www.computerhistory.org/revolution/story/87), dài đúng 17 lệnh. Chín năm sau có [Fortran](https://www.ibm.com/history/fortran), nhà khoa học tự viết được công thức của mình, không cần biết mã máy.
+Tính xong rồi bỏ thì một chiếc Casio cũng đủ. Nhưng người ta còn muốn viết ra cách tính, lưu lại để dùng tiếp. Năm 1948, một chiếc máy ở Manchester tên Baby [lần đầu chạy được chương trình lưu trong bộ nhớ](https://www.computerhistory.org/revolution/story/87), dài đúng 17 lệnh. Chín năm sau có [Fortran](https://www.ibm.com/history/fortran), nhà khoa học tự viết được công thức của mình, không cần biết mã máy.
 
 Máy cũng nhỏ dần. Năm 1971, Intel gói [cả CPU vào một con chip](https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/), tên là 4004. Ban đầu chỉ làm cho [một hãng calculator của Nhật](https://www.computerhistory.org/timeline/1971/), vậy mà bây giờ gần như máy tính nào cũng có CPU nằm gọn trong một con chip.
 
@@ -609,7 +609,7 @@ Vậy là AI cũng do người lập trình ra, và nó còn cần data để tr
 
 So với mình thì nó quá lớn, nên mình thấy nó thông minh, biết tất cả và đáp ứng được mọi yêu cầu không lường trước. Nhưng đó chỉ là **ảo giác**.
 
-Chuyện máy làm người ta ảo giác không mới. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng ghép vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với bản rút gọn này, chỉ có năm quy tắc:
+Máy làm người ta ảo giác, chuyện đó không mới. Năm 1966, Joseph Weizenbaum làm ra ELIZA, một chương trình chỉ có những câu viết sẵn, rồi lấy từ khóa của người dùng ghép vào. Vậy mà [có người tưởng đang nói chuyện với người thật](https://www.computerhistory.org/timeline/1966/). Bạn thử nói chuyện với bản rút gọn này, chỉ có năm quy tắc:
 
 <div id="eliza" style="max-width: 460px; margin: 1.5em auto; border: 1px solid rgb(var(--border-color)); border-radius: 6px; padding: 1em">
 <div id="eliza-log" aria-live="polite" style="height: 210px; overflow-y: auto"><p style="margin: 0 0 0.5em"><strong>ELIZA:</strong> Chào bạn. Hôm nay bạn thấy thế nào?</p></div>
