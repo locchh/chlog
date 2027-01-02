@@ -444,6 +444,12 @@ main.dense .prose td {
 	padding: 0.45em 0.6em;
 	text-align: left;
 }
+/* A table inside <div align="center"> shrinks to its content and sits in the middle. */
+.prose div[align='center'] > table {
+	width: fit-content;
+	margin-left: auto;
+	margin-right: auto;
+}
 /* A number column (#) stays narrow. */
 main.dense .prose th:first-child,
 main.dense .prose td:first-child {
