@@ -338,16 +338,26 @@ Blood còn là pre-alpha, học để biết thì được, chưa nên dùng cho
 
 Docs của Rust có hẳn một chương về [những khái niệm gần như ngôn ngữ nào cũng có](https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html). Tính thêm vài thứ nữa thì cái chung gồm:
 
-- **Biến và hằng số**
-- **Kiểu dữ liệu:** số, chuỗi, boolean
-- **Toán tử:** tính toán, so sánh, và, hoặc
-- **Điều kiện:** `if`, `else`, chọn một trong nhiều trường hợp
-- **Loop:** lặp theo số lần hoặc theo điều kiện
-- **Hàm:** tham số, kết quả trả về, đệ quy
-- **Scope:** biến dùng được ở đâu
-- **Nhóm dữ liệu:** mảng, struct hoặc class
-- **Chia code ra nhiều file, dùng thư viện**
-- **Bốn câu hỏi fundamental ở đầu bài:** type, bộ nhớ, xử lý lỗi, làm nhiều việc cùng lúc
+<div align="center">
+
+| Cái chung | Các loại | Ví dụ cách viết |
+| --- | --- | --- |
+| **Biến** | đổi được, hoặc cố định (hằng số) | <span style="white-space: nowrap">`x = 1`</span>, <span style="white-space: nowrap">`let x = 1`</span>, <span style="white-space: nowrap">`int x = 1`</span>, <span style="white-space: nowrap">`x := 1`</span> |
+| **Kiểu dữ liệu** | int, float, boolean, char, string | int: `int`, `i32`, `integer`, `number`<br>boolean: `bool`, `boolean` |
+| **Toán tử** | cộng trừ nhân chia, chia lấy dư, so sánh, and, or, not | `&&` và `and`, `!` và `not` |
+| **Điều kiện** | if, else if, else, switch case | `else if`, `elif`, `elseif`<br>`switch`, `match`, `case` |
+| **Loop** | for, for each, while, do while, repeat until, break, continue | `for x in items`, `for (const x of items)`, `foreach ($items as $x)` |
+| **Hàm** | tham số, return, đệ quy | `def`, `function`, `fn`, `func` |
+| **Scope** | global, local, trong một block | `{ }`, thụt đầu dòng, `begin` và `end` |
+| **Nhóm dữ liệu** | array, map, struct, class | map: `dict`, `Map`, `HashMap`, `map` |
+| **Chia file, thư viện** | module, package | `import`, `use`, `using`, `#include`, `require`, `uses` |
+| **Xử lý lỗi** | exception, hoặc trả lỗi về như một kết quả | `try` và `catch`, `try` và `except`, `Result`, <span style="white-space: nowrap">`err != nil`</span> |
+| **Bộ nhớ** | stack, heap, tự dọn hoặc tự trả lại | garbage collector, `free`, ownership |
+| **Làm nhiều việc cùng lúc** | thread, async | `async` và `await`, `thread::spawn`, `go` |
+
+</div>
+
+Không phải ngôn ngữ nào cũng có đủ các loại. Ví dụ Python, Rust và Go không có `do while`, còn JavaScript gộp int và float thành một kiểu `number`.
 
 Riêng SQL thì khác, câu truy vấn không có biến hay loop.
 
